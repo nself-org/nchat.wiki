@@ -3,19 +3,19 @@
 **Version**: 1.0.0
 **Date**: 2026-02-03
 
----
+***
 
 ## Overview
 
 The ɳChat template system allows you to instantly transform your chat application to mimic popular platforms like WhatsApp, Telegram, Slack, or Discord. Each template includes:
 
-- Complete UI redesign
-- Platform-specific features
-- Custom terminology
-- Authentic color schemes
-- Component overrides
+*   Complete UI redesign
+*   Platform-specific features
+*   Custom terminology
+*   Authentic color schemes
+*   Component overrides
 
----
+***
 
 ## Quick Examples
 
@@ -126,7 +126,7 @@ function CreateChannelButton() {
 }
 ```
 
----
+***
 
 ## Environment Configuration
 
@@ -149,7 +149,7 @@ NEXT_PUBLIC_MESSAGE_DENSITY=compact
 NEXT_PUBLIC_THEME_PRIMARY=#4A154B
 ```
 
----
+***
 
 ## Available Templates
 
@@ -162,11 +162,11 @@ NEXT_PUBLIC_THEME_PRIMARY=#4A154B
 
 **Features**:
 
-- ✅ All features enabled
-- ✅ Threads (panel)
-- ✅ Voice channels
-- ✅ E2E encryption
-- ✅ Bots & webhooks
+*   ✅ All features enabled
+*   ✅ Threads (panel)
+*   ✅ Voice channels
+*   ✅ E2E encryption
+*   ✅ Bots & webhooks
 
 ### 2. WhatsApp
 
@@ -177,12 +177,12 @@ NEXT_PUBLIC_THEME_PRIMARY=#4A154B
 
 **Features**:
 
-- ✅ Chat bubbles
-- ✅ Double-check receipts (✓✓)
-- ✅ Voice messages
-- ✅ Status/Stories
-- ❌ No threads
-- ❌ No public channels
+*   ✅ Chat bubbles
+*   ✅ Double-check receipts (✓✓)
+*   ✅ Voice messages
+*   ✅ Status/Stories
+*   ❌ No threads
+*   ❌ No public channels
 
 ### 3. Telegram
 
@@ -193,12 +193,12 @@ NEXT_PUBLIC_THEME_PRIMARY=#4A154B
 
 **Features**:
 
-- ✅ Chat folders
-- ✅ Secret chats
-- ✅ Bots
-- ✅ Scheduled messages
-- ✅ Polls & quizzes
-- ❌ No voice channels
+*   ✅ Chat folders
+*   ✅ Secret chats
+*   ✅ Bots
+*   ✅ Scheduled messages
+*   ✅ Polls & quizzes
+*   ❌ No voice channels
 
 ### 4. Slack
 
@@ -209,12 +209,12 @@ NEXT_PUBLIC_THEME_PRIMARY=#4A154B
 
 **Features**:
 
-- ✅ Thread panel
-- ✅ Workspace switcher
-- ✅ Huddles
-- ✅ App integrations
-- ✅ Workflows
-- ❌ No voice channels
+*   ✅ Thread panel
+*   ✅ Workspace switcher
+*   ✅ Huddles
+*   ✅ App integrations
+*   ✅ Workflows
+*   ❌ No voice channels
 
 ### 5. Discord
 
@@ -225,14 +225,14 @@ NEXT_PUBLIC_THEME_PRIMARY=#4A154B
 
 **Features**:
 
-- ✅ Server list
-- ✅ Voice channels
-- ✅ Role colors
-- ✅ Rich embeds
-- ✅ Member list
-- ❌ No stories
+*   ✅ Server list
+*   ✅ Voice channels
+*   ✅ Role colors
+*   ✅ Rich embeds
+*   ✅ Member list
+*   ❌ No stories
 
----
+***
 
 ## Common Use Cases
 
@@ -318,7 +318,7 @@ function TemplatePreview() {
 }
 ```
 
----
+***
 
 ## API Reference
 
@@ -401,7 +401,7 @@ const custom = customizeTemplate(baseTemplate, {
 })
 ```
 
----
+***
 
 ## Color Properties
 
@@ -434,7 +434,7 @@ All templates include these 16 color properties:
 | `selectionBg`         | Text selection              |
 | `highlightBg`         | Highlighted text            |
 
----
+***
 
 ## Feature Flags
 
@@ -452,7 +452,7 @@ Common features you can check:
 | `readReceipts`  | ✅       | ✅       | ❌    | ❌      |
 | `presence`      | ✅       | ✅       | ✅    | ✅      |
 
----
+***
 
 ## Terminology Mapping
 
@@ -465,7 +465,7 @@ Common features you can check:
 | `member`        | Member         | Participant | Member   | Member         |
 | `createChannel` | Create Channel | New Chat    | New Chat | Create Channel |
 
----
+***
 
 ## Admin UI Components
 
@@ -486,7 +486,7 @@ import { TemplateGallery } from '@/components/admin/template-gallery'
 ;<TemplateGallery />
 ```
 
----
+***
 
 ## Troubleshooting
 
@@ -532,71 +532,71 @@ const { features } = useTemplate()
 console.log('Thread style:', features.threadStyle) // 'panel' | 'inline' | 'popup'
 ```
 
----
+***
 
 ## Best Practices
 
-1. **Always wrap app in TemplateProvider**
+1.  **Always wrap app in TemplateProvider**
 
-   ```tsx
-   <TemplateProvider>
-     <App />
-   </TemplateProvider>
-   ```
+    ```tsx
+    <TemplateProvider>
+      <App />
+    </TemplateProvider>
+    ```
 
-2. **Use hooks instead of direct imports**
+2.  **Use hooks instead of direct imports**
 
-   ```tsx
-   // ✅ Good
-   const colors = useThemeColors()
+    ```tsx
+    // ✅ Good
+    const colors = useThemeColors()
 
-   // ❌ Bad
-   import { colors } from '@/templates/whatsapp/config'
-   ```
+    // ❌ Bad
+    import { colors } from '@/templates/whatsapp/config'
+    ```
 
-3. **Check features before rendering**
+3.  **Check features before rendering**
 
-   ```tsx
-   // ✅ Good
-   {
-     hasThreads && <ThreadButton />
-   }
+    ```tsx
+    // ✅ Good
+    {
+      hasThreads && <ThreadButton />
+    }
 
-   // ❌ Bad
-   ;<ThreadButton /> // Will always render
-   ```
+    // ❌ Bad
+    ;<ThreadButton /> // Will always render
+    ```
 
-4. **Use terminology for labels**
+4.  **Use terminology for labels**
 
-   ```tsx
-   // ✅ Good
-   const { t } = useTerminology()
-   <button>{t('createChannel')}</button>
+    ```tsx
+    // ✅ Good
+    const { t } = useTerminology()
+    <button>{t('createChannel')}</button>
 
-   // ❌ Bad
-   <button>Create Channel</button> // Hardcoded
-   ```
+    // ❌ Bad
+    <button>Create Channel</button> // Hardcoded
+    ```
 
-5. **Prefer CSS variables over inline styles**
+5.  **Prefer CSS variables over inline styles**
 
-   ```tsx
-   // ✅ Good
-   <div className="bg-surface text-foreground">
+    ```tsx
+    // ✅ Good
+    <div className="bg-surface text-foreground">
 
-   // ❌ Bad
-   <div style={{ backgroundColor: colors.surfaceColor }}>
-   ```
+    // ❌ Bad
+    <div style={{ backgroundColor: colors.surfaceColor }}>
+    ```
 
----
+***
 
 ## Resources
 
-- **Documentation**: `/Users/admin/Sites/nself-chat/docs/WHITE-LABEL-TEMPLATES-COMPLETE.md`
-- **Implementation**: `/Users/admin/Sites/nself-chat/docs/TASKS-109-113-COMPLETE.md`
-- **Types**: `/Users/admin/Sites/nself-chat/src/templates/types.ts`
-- **Presets**: `/Users/admin/Sites/nself-chat/src/lib/theme-presets.ts`
+*   **Documentation**: `/Users/admin/Sites/nself-chat/docs/WHITE-LABEL-TEMPLATES-COMPLETE.md`
+*   **Implementation**: `/Users/admin/Sites/nself-chat/docs/TASKS-109-113-COMPLETE.md`
+*   **Types**: `/Users/admin/Sites/nself-chat/src/templates/types.ts`
+*   **Presets**: `/Users/admin/Sites/nself-chat/src/lib/theme-presets.ts`
 
----
+***
 
-_Quick Start Guide v1.0.0_
-_Last Updated: 2026-02-03_
+*Quick Start Guide v1.0.0*
+*Last Updated: 2026-02-03*

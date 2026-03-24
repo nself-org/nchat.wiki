@@ -2,33 +2,33 @@
 
 Complete guide to real-time features in nself-chat, including WebSocket connections, presence tracking, typing indicators, and message delivery.
 
----
+***
 
 ## Table of Contents
 
-1. [Overview](#overview)
-2. [WebSocket Connection](#websocket-connection)
-3. [Presence System](#presence-system)
-4. [Typing Indicators](#typing-indicators)
-5. [Connection Status](#connection-status)
-6. [Message Delivery](#message-delivery)
-7. [API Reference](#api-reference)
-8. [Examples](#examples)
+1.  [Overview](#overview)
+2.  [WebSocket Connection](#websocket-connection)
+3.  [Presence System](#presence-system)
+4.  [Typing Indicators](#typing-indicators)
+5.  [Connection Status](#connection-status)
+6.  [Message Delivery](#message-delivery)
+7.  [API Reference](#api-reference)
+8.  [Examples](#examples)
 
----
+***
 
 ## Overview
 
 nself-chat provides production-ready real-time features built on Socket.io with:
 
-- **WebSocket Optimization** - Connection pooling, message batching, compression
-- **Auto-Reconnection** - Exponential backoff with connection quality monitoring
-- **Presence Tracking** - Online/away/DND status with last seen timestamps
-- **Typing Indicators** - Debounced, throttled typing events
-- **Message Delivery** - Sent/delivered/read receipts
-- **Connection Quality** - Latency monitoring and quality indicators
+*   **WebSocket Optimization** - Connection pooling, message batching, compression
+*   **Auto-Reconnection** - Exponential backoff with connection quality monitoring
+*   **Presence Tracking** - Online/away/DND status with last seen timestamps
+*   **Typing Indicators** - Debounced, throttled typing events
+*   **Message Delivery** - Sent/delivered/read receipts
+*   **Connection Quality** - Latency monitoring and quality indicators
 
----
+***
 
 ## WebSocket Connection
 
@@ -58,33 +58,33 @@ socketManager.disconnect()
 
 #### Connection Pooling
 
-- Maintains pool of idle connections for instant reconnect
-- Round-robin load balancing for multiple connections
-- Automatic cleanup of idle connections (5-minute timeout)
+*   Maintains pool of idle connections for instant reconnect
+*   Round-robin load balancing for multiple connections
+*   Automatic cleanup of idle connections (5-minute timeout)
 
 #### Message Batching
 
-- Batches messages sent within 50ms window
-- Maximum batch size: 10 messages
-- Reduces network overhead for rapid operations
+*   Batches messages sent within 50ms window
+*   Maximum batch size: 10 messages
+*   Reduces network overhead for rapid operations
 
 #### Compression
 
-- Per-message deflate compression for payloads > 1KB
-- Reduces bandwidth usage by ~60% for text messages
+*   Per-message deflate compression for payloads > 1KB
+*   Reduces bandwidth usage by ~60% for text messages
 
 #### Heartbeat/Ping-Pong
 
-- 30-second heartbeat interval to keep connections alive
-- Latency measurement via ping/pong
-- Automatic reconnection on missed heartbeats
+*   30-second heartbeat interval to keep connections alive
+*   Latency measurement via ping/pong
+*   Automatic reconnection on missed heartbeats
 
 #### Exponential Backoff
 
-- Initial delay: 1000ms
-- Max delay: 5000ms
-- Max attempts: 5
-- Auto-reconnect on unexpected disconnect
+*   Initial delay: 1000ms
+*   Max delay: 5000ms
+*   Max attempts: 5
+*   Auto-reconnect on unexpected disconnect
 
 ### React Hooks
 
@@ -110,7 +110,7 @@ function ChatComponent() {
 }
 ```
 
----
+***
 
 ## Presence System
 
@@ -120,10 +120,10 @@ Track user online status with automatic away detection and last seen timestamps.
 
 ### Status Types
 
-- **online** - User is active and available
-- **away** - User is inactive (auto-set after 5 minutes)
-- **dnd** - Do Not Disturb (manually set)
-- **offline** - User is disconnected
+*   **online** - User is active and available
+*   **away** - User is inactive (auto-set after 5 minutes)
+*   **dnd** - Do Not Disturb (manually set)
+*   **offline** - User is disconnected
 
 ### Usage
 
@@ -165,10 +165,10 @@ function PresenceDemo() {
 
 Automatically sets status to "away" after inactivity:
 
-- **Default timeout**: 5 minutes
-- **Activity events**: mousedown, keydown, touchstart, mousemove
-- **Visibility tracking**: Sets away when tab is hidden
-- **Online/offline**: Automatically updates on network changes
+*   **Default timeout**: 5 minutes
+*   **Activity events**: mousedown, keydown, touchstart, mousemove
+*   **Visibility tracking**: Sets away when tab is hidden
+*   **Online/offline**: Automatically updates on network changes
 
 ```typescript
 const { recordActivity } = usePresence(userIds, {
@@ -211,7 +211,7 @@ import { PresenceSelector } from '@/components/user/PresenceIndicator'
 ;<PresenceSelector value={currentStatus} onChange={(status) => updateOwnPresence(status)} />
 ```
 
----
+***
 
 ## Typing Indicators
 
@@ -221,10 +221,10 @@ Show who is typing with debounced, throttled indicators.
 
 ### Features
 
-- **Debouncing** - 300ms debounce before sending typing event
-- **Throttling** - 2-second minimum between typing events
-- **Auto-timeout** - Removes typing indicator after 5 seconds of inactivity
-- **Multi-user** - Shows up to 3 users typing, with overflow count
+*   **Debouncing** - 300ms debounce before sending typing event
+*   **Throttling** - 2-second minimum between typing events
+*   **Auto-timeout** - Removes typing indicator after 5 seconds of inactivity
+*   **Multi-user** - Shows up to 3 users typing, with overflow count
 
 ### Usage
 
@@ -299,7 +299,7 @@ import { MessageInputWithTyping } from '@/components/chat/MessageInputWithTyping
 />
 ```
 
----
+***
 
 ## Connection Status
 
@@ -332,10 +332,10 @@ import { ConnectionQualityBar } from '@/components/realtime/ConnectionStatus'
 
 Shows 4 bars indicating connection quality:
 
-- **4 bars (green)**: Excellent (< 100ms)
-- **3 bars (yellow)**: Good (100-300ms)
-- **2 bars (orange)**: Poor (> 300ms)
-- **0 bars**: Offline
+*   **4 bars (green)**: Excellent (< 100ms)
+*   **3 bars (yellow)**: Good (100-300ms)
+*   **2 bars (orange)**: Poor (> 300ms)
+*   **0 bars**: Offline
 
 #### ConnectionStatusCard
 
@@ -346,11 +346,11 @@ import { ConnectionStatusCard } from '@/components/realtime/ConnectionStatus'
 
 Full card showing:
 
-- Connection status
-- Quality indicator
-- Latency
-- Uptime
-- Socket ID
+*   Connection status
+*   Quality indicator
+*   Latency
+*   Uptime
+*   Socket ID
 
 ### React Context
 
@@ -380,7 +380,7 @@ function Component() {
 }
 ```
 
----
+***
 
 ## Message Delivery
 
@@ -449,7 +449,7 @@ interface MessageFailedPayload {
 }
 ```
 
----
+***
 
 ## API Reference
 
@@ -519,7 +519,7 @@ const presenceConfig = {
 }
 ```
 
----
+***
 
 ## Examples
 
@@ -648,53 +648,53 @@ function UserSettings() {
 }
 ```
 
----
+***
 
 ## Best Practices
 
-1. **Always clean up subscriptions**
+1.  **Always clean up subscriptions**
 
-   ```typescript
-   useEffect(() => {
-     const unsubscribe = subscribe('event', handler)
-     return unsubscribe // Cleanup on unmount
-   }, [subscribe])
-   ```
+    ```typescript
+    useEffect(() => {
+      const unsubscribe = subscribe('event', handler)
+      return unsubscribe // Cleanup on unmount
+    }, [subscribe])
+    ```
 
-2. **Use forceStopTyping on message send**
+2.  **Use forceStopTyping on message send**
 
-   ```typescript
-   const handleSend = () => {
-     forceStopTyping() // Stop immediately
-     sendMessage()
-   }
-   ```
+    ```typescript
+    const handleSend = () => {
+      forceStopTyping() // Stop immediately
+      sendMessage()
+    }
+    ```
 
-3. **Check connection before emitting**
+3.  **Check connection before emitting**
 
-   ```typescript
-   if (isConnected) {
-     emit('message:new', data)
-   }
-   ```
+    ```typescript
+    if (isConnected) {
+      emit('message:new', data)
+    }
+    ```
 
-4. **Handle reconnection gracefully**
+4.  **Handle reconnection gracefully**
 
-   ```typescript
-   useEffect(() => {
-     if (isConnected) {
-       // Re-subscribe to channels
-       // Fetch missed messages
-     }
-   }, [isConnected])
-   ```
+    ```typescript
+    useEffect(() => {
+      if (isConnected) {
+        // Re-subscribe to channels
+        // Fetch missed messages
+      }
+    }, [isConnected])
+    ```
 
-5. **Debounce expensive operations**
-   ```typescript
-   const debouncedUpdate = useMemo(() => debounce(updatePresence, 1000), [])
-   ```
+5.  **Debounce expensive operations**
+    ```typescript
+    const debouncedUpdate = useMemo(() => debounce(updatePresence, 1000), [])
+    ```
 
----
+***
 
 ## Troubleshooting
 
@@ -704,10 +704,10 @@ function UserSettings() {
 
 **Solutions**:
 
-- Check `NEXT_PUBLIC_SOCKET_URL` environment variable
-- Verify backend is running
-- Check browser console for errors
-- Test with `curl http://localhost:3001/socket.io/`
+*   Check `NEXT_PUBLIC_SOCKET_URL` environment variable
+*   Verify backend is running
+*   Check browser console for errors
+*   Test with `curl http://localhost:3001/socket.io/`
 
 ### Typing Indicators Not Working
 
@@ -715,10 +715,10 @@ function UserSettings() {
 
 **Solutions**:
 
-- Ensure `channelId` is correct
-- Check that other user is connected
-- Verify event subscription is active
-- Look for throttling (2-second minimum between events)
+*   Ensure `channelId` is correct
+*   Check that other user is connected
+*   Verify event subscription is active
+*   Look for throttling (2-second minimum between events)
 
 ### Presence Not Updating
 
@@ -726,10 +726,10 @@ function UserSettings() {
 
 **Solutions**:
 
-- Check auto-away timeout (default 5 minutes)
-- Verify user activity events are firing
-- Check that presence subscription includes user ID
-- Look for connection issues
+*   Check auto-away timeout (default 5 minutes)
+*   Verify user activity events are firing
+*   Check that presence subscription includes user ID
+*   Look for connection issues
 
 ### High Latency
 
@@ -737,32 +737,32 @@ function UserSettings() {
 
 **Solutions**:
 
-- Check network connection quality
-- Disable message batching for critical messages
-- Use `emitImmediate()` instead of `emit()`
-- Monitor connection quality indicator
+*   Check network connection quality
+*   Disable message batching for critical messages
+*   Use `emitImmediate()` instead of `emit()`
+*   Monitor connection quality indicator
 
----
+***
 
 ## Performance
 
 ### Metrics
 
-- **Connection time**: < 500ms
-- **Message latency**: < 100ms (local), < 300ms (remote)
-- **Typing indicator delay**: 300ms debounce
-- **Presence update**: 30-second heartbeat
-- **Auto-reconnect**: 1-5 seconds exponential backoff
+*   **Connection time**: < 500ms
+*   **Message latency**: < 100ms (local), < 300ms (remote)
+*   **Typing indicator delay**: 300ms debounce
+*   **Presence update**: 30-second heartbeat
+*   **Auto-reconnect**: 1-5 seconds exponential backoff
 
 ### Optimization Tips
 
-1. **Use connection pooling** for multiple simultaneous connections
-2. **Enable message batching** for bulk operations
-3. **Enable compression** for large payloads
-4. **Throttle typing events** to reduce network traffic
-5. **Debounce presence updates** to avoid excessive updates
+1.  **Use connection pooling** for multiple simultaneous connections
+2.  **Enable message batching** for bulk operations
+3.  **Enable compression** for large payloads
+4.  **Throttle typing events** to reduce network traffic
+5.  **Debounce presence updates** to avoid excessive updates
 
----
+***
 
 ## License
 
