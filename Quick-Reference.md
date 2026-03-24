@@ -2,7 +2,7 @@
 
 **nself-chat Command Cheat Sheet** - All essential commands in one place.
 
----
+***
 
 ## 🚀 Quick Start Commands
 
@@ -21,7 +21,7 @@ pnpm install
 pnpm dev
 ```
 
----
+***
 
 ## 🔧 Backend Commands (nself CLI)
 
@@ -95,7 +95,7 @@ nself reset             # Reset all services
 nself reset postgres    # Reset specific service
 ```
 
----
+***
 
 ## 💻 Frontend Web Commands
 
@@ -171,7 +171,7 @@ pnpm format:check
 pnpm check:all
 ```
 
----
+***
 
 ## 📱 Mobile App Commands
 
@@ -225,7 +225,7 @@ pnpm build && pnpm sync:android
 # Then in Android Studio: Build > Generate Signed Bundle/APK
 ```
 
----
+***
 
 ## 🖥️ Desktop App Commands
 
@@ -263,7 +263,7 @@ pnpm dist:linux
 # Output: release/linux/nself-chat-0.9.2.AppImage
 ```
 
----
+***
 
 ## 🔐 Environment Variables
 
@@ -309,7 +309,7 @@ NEXT_PUBLIC_TENOR_API_KEY=your_tenor_key
 NEXT_PUBLIC_SENTRY_DSN=your_sentry_dsn
 ```
 
----
+***
 
 ## 🔗 Important URLs
 
@@ -338,7 +338,7 @@ https://api.yourdomain.com/v1/graphql    # GraphQL endpoint
 https://api.yourdomain.com/console       # Hasura console (disable in prod)
 ```
 
----
+***
 
 ## 🧪 Testing Commands
 
@@ -388,7 +388,7 @@ pnpm test:integration
 pnpm test:db
 ```
 
----
+***
 
 ## 📦 Package Management
 
@@ -436,7 +436,7 @@ pnpm -r build
 pnpm -r test
 ```
 
----
+***
 
 ## 🐛 Debugging & Troubleshooting
 
@@ -488,7 +488,7 @@ pnpm install
 pnpm dev
 ```
 
----
+***
 
 ## 🚀 Deployment Commands
 
@@ -537,7 +537,7 @@ vercel
 vercel --prod
 ```
 
----
+***
 
 ## 💡 Pro Tips
 
@@ -589,16 +589,16 @@ Add to `.vscode/tasks.json`:
 }
 ```
 
----
+***
 
 ## 📚 Additional Resources
 
-- [Full Documentation](./) - Complete wiki
-- [Getting Started](getting-started/Quick-Start.md) - Detailed setup guide
-- [Architecture Overview](Architecture-Overview.md) - System design
-- [Troubleshooting](troubleshooting/README.md) - Common issues
-- [API Reference](api/API.md) - Complete API docs
+*   [Full Documentation](./) - Complete wiki
+*   [Getting Started](getting-started/Quick-Start) - Detailed setup guide
+*   [Architecture Overview](Architecture-Overview) - System design
+*   [Troubleshooting](troubleshooting/README) - Common issues
+*   [API Reference](api/API) - Complete API docs
 
----
+***
 
-**Need help?** Check the [FAQ](troubleshooting/FAQ.md) or [open an issue](https://github.com/nself-org/chat/issues).
+**Need help?** Check the [FAQ](troubleshooting/FAQ) or [open an issue](https://github.com/nself-org/chat/issues).

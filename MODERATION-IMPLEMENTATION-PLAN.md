@@ -5,53 +5,53 @@
 **Status**: Planning
 **Tasks**: 101-105 (Moderation, Compliance, Reporting)
 
----
+***
 
 ## Table of Contents
 
-1. [Executive Summary](#executive-summary)
-2. [Reporting Workflows (Task 101)](#1-reporting-workflows-task-101)
-3. [AI Moderation (Task 102)](#2-ai-moderation-task-102)
-4. [Legal Hold & Retention (Task 103)](#3-legal-hold--retention-task-103)
-5. [GDPR Compliance (Task 104)](#4-gdpr-compliance-task-104)
-6. [Audit Logs (Task 105)](#5-audit-logs-task-105)
-7. [Database Schema](#6-database-schema)
-8. [API Endpoints](#7-api-endpoints)
-9. [Admin Dashboard](#8-admin-dashboard)
+1.  [Executive Summary](#executive-summary)
+2.  [Reporting Workflows (Task 101)](#1-reporting-workflows-task-101)
+3.  [AI Moderation (Task 102)](#2-ai-moderation-task-102)
+4.  [Legal Hold & Retention (Task 103)](#3-legal-hold--retention-task-103)
+5.  [GDPR Compliance (Task 104)](#4-gdpr-compliance-task-104)
+6.  [Audit Logs (Task 105)](#5-audit-logs-task-105)
+7.  [Database Schema](#6-database-schema)
+8.  [API Endpoints](#7-api-endpoints)
+9.  [Admin Dashboard](#8-admin-dashboard)
 10. [Automation Rules](#9-automation-rules)
 11. [Implementation Timeline](#10-implementation-timeline)
 12. [Testing Strategy](#11-testing-strategy)
 13. [References](#12-references)
 
----
+***
 
 ## Executive Summary
 
 This document outlines the comprehensive implementation plan for moderation and compliance features in nChat. The system is designed to:
 
-- **Protect users** through proactive content moderation and abuse reporting
-- **Ensure compliance** with GDPR, CCPA, HIPAA, and SOC 2 requirements
-- **Support legal processes** through legal holds and eDiscovery capabilities
-- **Maintain accountability** via immutable audit trails
+*   **Protect users** through proactive content moderation and abuse reporting
+*   **Ensure compliance** with GDPR, CCPA, HIPAA, and SOC 2 requirements
+*   **Support legal processes** through legal holds and eDiscovery capabilities
+*   **Maintain accountability** via immutable audit trails
 
 ### Key Principles
 
-1. **Hybrid Moderation Model**: Combine AI automation, rule-based filtering, and human review
-2. **Privacy by Design**: Build compliance into the architecture, not as an afterthought
-3. **Immutability**: Audit logs must be tamper-evident with cryptographic verification
-4. **User Empowerment**: Give users control over their data and privacy settings
-5. **Scalability**: Design for horizontal scaling with distributed architectures
+1.  **Hybrid Moderation Model**: Combine AI automation, rule-based filtering, and human review
+2.  **Privacy by Design**: Build compliance into the architecture, not as an afterthought
+3.  **Immutability**: Audit logs must be tamper-evident with cryptographic verification
+4.  **User Empowerment**: Give users control over their data and privacy settings
+5.  **Scalability**: Design for horizontal scaling with distributed architectures
 
 ### Current State
 
 The project already has foundational schemas in place:
 
-- `026_compliance_system.sql`: Legal holds, data export/deletion, consents, retention policies
-- `026_ai_moderation_system.sql`: Moderation queue, rules, actions, user history
+*   `026_compliance_system.sql`: Legal holds, data export/deletion, consents, retention policies
+*   `026_ai_moderation_system.sql`: Moderation queue, rules, actions, user history
 
 This plan builds upon these foundations to create a complete, production-ready system.
 
----
+***
 
 ## 1. Reporting Workflows (Task 101)
 
@@ -98,48 +98,46 @@ enum ViolationCategory {
 
 ### 1.4 Report Workflow
 
-```
-                                    +-----------------+
-                                    |   User Reports  |
-                                    |     Content     |
-                                    +--------+--------+
-                                             |
-                                             v
-                                    +--------+--------+
-                                    |  Auto-Classify  |
-                                    |    (AI/Rules)   |
-                                    +--------+--------+
-                                             |
-                    +------------------------+------------------------+
-                    |                        |                        |
-                    v                        v                        v
-           +-------+-------+       +--------+--------+       +-------+-------+
-           |   Low Risk    |       |  Medium Risk    |       |   High Risk   |
-           |  (Standard)   |       |  (Prioritized)  |       |  (Critical)   |
-           +-------+-------+       +--------+--------+       +-------+-------+
-                    |                        |                        |
-                    v                        v                        v
-           +-------+-------+       +--------+--------+       +-------+-------+
-           |    Queue      |       |    Queue with   |       |  Immediate    |
-           |   Position    |       |    Priority     |       |    Review     |
-           +-------+-------+       +--------+--------+       +-------+-------+
-                    |                        |                        |
-                    +------------------------+------------------------+
-                                             |
-                                             v
-                                    +--------+--------+
-                                    |   Moderator     |
-                                    |    Review       |
-                                    +--------+--------+
-                                             |
-                    +------------------------+------------------------+
-                    |                        |                        |
-                    v                        v                        v
-           +-------+-------+       +--------+--------+       +-------+-------+
-           |   Dismiss     |       |   Take Action   |       |   Escalate    |
-           |   (False +)   |       |  (Warn/Ban/etc) |       |  (to Admin)   |
-           +---------------+       +-----------------+       +---------------+
-```
+                                        +-----------------+
+                                        |   User Reports  |
+                                        |     Content     |
+                                        +--------+--------+
+                                                 |
+                                                 v
+                                        +--------+--------+
+                                        |  Auto-Classify  |
+                                        |    (AI/Rules)   |
+                                        +--------+--------+
+                                                 |
+                        +------------------------+------------------------+
+                        |                        |                        |
+                        v                        v                        v
+               +-------+-------+       +--------+--------+       +-------+-------+
+               |   Low Risk    |       |  Medium Risk    |       |   High Risk   |
+               |  (Standard)   |       |  (Prioritized)  |       |  (Critical)   |
+               +-------+-------+       +--------+--------+       +-------+-------+
+                        |                        |                        |
+                        v                        v                        v
+               +-------+-------+       +--------+--------+       +-------+-------+
+               |    Queue      |       |    Queue with   |       |  Immediate    |
+               |   Position    |       |    Priority     |       |    Review     |
+               +-------+-------+       +--------+--------+       +-------+-------+
+                        |                        |                        |
+                        +------------------------+------------------------+
+                                                 |
+                                                 v
+                                        +--------+--------+
+                                        |   Moderator     |
+                                        |    Review       |
+                                        +--------+--------+
+                                                 |
+                        +------------------------+------------------------+
+                        |                        |                        |
+                        v                        v                        v
+               +-------+-------+       +--------+--------+       +-------+-------+
+               |   Dismiss     |       |   Take Action   |       |   Escalate    |
+               |   (False +)   |       |  (Warn/Ban/etc) |       |  (to Admin)   |
+               +---------------+       +-----------------+       +---------------+
 
 ### 1.5 Report Status Flow
 
@@ -261,13 +259,13 @@ CREATE TABLE IF NOT EXISTS nchat_report_appeals (
 
 ### 1.7 Report Queue Features
 
-1. **Claim System**: Moderators claim reports to prevent duplicate work
-2. **Auto-Assignment**: Round-robin or load-balanced assignment
-3. **Priority Escalation**: Reports exceeding threshold auto-escalate
-4. **Batch Review**: Similar reports grouped for efficient review
-5. **Status Updates**: Users notified of report progress
+1.  **Claim System**: Moderators claim reports to prevent duplicate work
+2.  **Auto-Assignment**: Round-robin or load-balanced assignment
+3.  **Priority Escalation**: Reports exceeding threshold auto-escalate
+4.  **Batch Review**: Similar reports grouped for efficient review
+5.  **Status Updates**: Users notified of report progress
 
----
+***
 
 ## 2. AI Moderation (Task 102)
 
@@ -338,41 +336,39 @@ interface AIDetectionResult {
 
 ### 2.4 Processing Pipeline
 
-```
-+-------------------+     +-------------------+     +-------------------+
-|   Message/File    | --> |   Pre-Processing  | --> |   AI Analysis     |
-|     Submitted     |     |   (Normalize)     |     |   (Parallel)      |
-+-------------------+     +-------------------+     +-------------------+
-                                                            |
-                          +----------------------------------+
-                          |                |                |
-                          v                v                v
-                    +----------+    +----------+    +----------+
-                    |   Text   |    |  Image   |    |  Links   |
-                    | Analysis |    | Analysis |    | Analysis |
-                    +----------+    +----------+    +----------+
-                          |                |                |
-                          +----------------------------------+
+    +-------------------+     +-------------------+     +-------------------+
+    |   Message/File    | --> |   Pre-Processing  | --> |   AI Analysis     |
+    |     Submitted     |     |   (Normalize)     |     |   (Parallel)      |
+    +-------------------+     +-------------------+     +-------------------+
+                                                                |
+                              +----------------------------------+
+                              |                |                |
+                              v                v                v
+                        +----------+    +----------+    +----------+
+                        |   Text   |    |  Image   |    |  Links   |
+                        | Analysis |    | Analysis |    | Analysis |
+                        +----------+    +----------+    +----------+
+                              |                |                |
+                              +----------------------------------+
+                                               |
+                                               v
+                        +-------------------+-------------------+
+                        |           Score Aggregation          |
+                        +-------------------+-------------------+
+                                               |
+                        +-------------------+--+------------------+
+                        |                   |                    |
+                        v                   v                    v
+                  +----------+       +----------+        +----------+
+                  |   Pass   |       |   Flag   |        |  Block   |
+                  | (< 0.3)  |       | (0.3-0.7)|        | (> 0.7)  |
+                  +----------+       +----------+        +----------+
                                            |
                                            v
-                    +-------------------+-------------------+
-                    |           Score Aggregation          |
-                    +-------------------+-------------------+
-                                           |
-                    +-------------------+--+------------------+
-                    |                   |                    |
-                    v                   v                    v
-              +----------+       +----------+        +----------+
-              |   Pass   |       |   Flag   |        |  Block   |
-              | (< 0.3)  |       | (0.3-0.7)|        | (> 0.7)  |
-              +----------+       +----------+        +----------+
-                                       |
-                                       v
-                               +---------------+
-                               |  Moderation   |
-                               |    Queue      |
-                               +---------------+
-```
+                                   +---------------+
+                                   |  Moderation   |
+                                   |    Queue      |
+                                   +---------------+
 
 ### 2.5 Automated Actions
 
@@ -483,7 +479,7 @@ interface ImageModerationConfig {
 }
 ```
 
----
+***
 
 ## 3. Legal Hold & Retention (Task 103)
 
@@ -491,39 +487,37 @@ interface ImageModerationConfig {
 
 Legal holds preserve data during litigation or investigation, overriding normal retention policies. Based on [enterprise eDiscovery practices](https://learn.microsoft.com/en-us/purview/ediscovery-teams-legal-hold), the system supports:
 
-- Custodian-based holds (specific users)
-- Channel/workspace holds
-- Date-range holds
-- Matter management with chain of custody
+*   Custodian-based holds (specific users)
+*   Channel/workspace holds
+*   Date-range holds
+*   Matter management with chain of custody
 
 ### 3.2 Legal Hold Workflow
 
-```
-+-------------------+     +-------------------+     +-------------------+
-|   Legal Request   | --> |   Create Hold     | --> |  Notify Custodians|
-|   (Litigation)    |     |   (Define Scope)  |     |   (Acknowledgment)|
-+-------------------+     +-------------------+     +-------------------+
-                                    |
-                                    v
-                          +-------------------+
-                          |   Data Preserved  |
-                          | (Override Deletion)|
-                          +-------------------+
-                                    |
-                    +---------------+---------------+
-                    |                               |
-                    v                               v
-          +-------------------+           +-------------------+
-          |   Collect Data    |           |   Release Hold    |
-          |   (eDiscovery)    |           |   (Matter Closed) |
-          +-------------------+           +-------------------+
-                    |
-                    v
-          +-------------------+
-          |   Export Package  |
-          | (Chain of Custody)|
-          +-------------------+
-```
+    +-------------------+     +-------------------+     +-------------------+
+    |   Legal Request   | --> |   Create Hold     | --> |  Notify Custodians|
+    |   (Litigation)    |     |   (Define Scope)  |     |   (Acknowledgment)|
+    +-------------------+     +-------------------+     +-------------------+
+                                        |
+                                        v
+                              +-------------------+
+                              |   Data Preserved  |
+                              | (Override Deletion)|
+                              +-------------------+
+                                        |
+                        +---------------+---------------+
+                        |                               |
+                        v                               v
+              +-------------------+           +-------------------+
+              |   Collect Data    |           |   Release Hold    |
+              |   (eDiscovery)    |           |   (Matter Closed) |
+              +-------------------+           +-------------------+
+                        |
+                        v
+              +-------------------+
+              |   Export Package  |
+              | (Chain of Custody)|
+              +-------------------+
 
 ### 3.3 Database Schema Updates
 
@@ -643,7 +637,7 @@ interface RetentionPolicy {
 | **Load File** | eDiscovery platforms | Relativity, Concordance |
 | **HTML**      | Human review         | Rendered conversations  |
 
----
+***
 
 ## 4. GDPR Compliance (Task 104)
 
@@ -697,28 +691,26 @@ interface DataExportRequest {
 
 ### 4.4 Data Export Package Structure
 
-```
-user-data-export-{user_id}-{timestamp}.zip
-├── manifest.json           # Export metadata
-├── profile/
-│   ├── profile.json       # User profile data
-│   ├── settings.json      # User settings
-│   └── avatar.png         # Profile picture
-├── messages/
-│   ├── messages.json      # All messages
-│   ├── messages.csv       # CSV format
-│   └── threads.json       # Thread data
-├── files/
-│   ├── attachments/       # Uploaded files
-│   └── file-index.json    # File metadata
-├── activity/
-│   ├── login-history.json # Login records
-│   ├── ip-addresses.json  # IP log
-│   └── activity-log.json  # User actions
-├── channels/
-│   └── memberships.json   # Channel memberships
-└── README.txt             # Export instructions
-```
+    user-data-export-{user_id}-{timestamp}.zip
+    ├── manifest.json           # Export metadata
+    ├── profile/
+    │   ├── profile.json       # User profile data
+    │   ├── settings.json      # User settings
+    │   └── avatar.png         # Profile picture
+    ├── messages/
+    │   ├── messages.json      # All messages
+    │   ├── messages.csv       # CSV format
+    │   └── threads.json       # Thread data
+    ├── files/
+    │   ├── attachments/       # Uploaded files
+    │   └── file-index.json    # File metadata
+    ├── activity/
+    │   ├── login-history.json # Login records
+    │   ├── ip-addresses.json  # IP log
+    │   └── activity-log.json  # User actions
+    ├── channels/
+    │   └── memberships.json   # Channel memberships
+    └── README.txt             # Export instructions
 
 ### 4.5 Data Deletion (Article 17)
 
@@ -766,45 +758,43 @@ interface DataDeletionRequest {
 
 ### 4.6 Deletion Process
 
-```
-+-------------------+     +-------------------+     +-------------------+
-|   User Requests   | --> |   Verify Identity | --> |   Check Legal     |
-|     Deletion      |     |   (Email/2FA)     |     |     Holds         |
-+-------------------+     +-------------------+     +-------------------+
-                                                            |
-                    +---------------------------------------+
-                    |                                       |
-                    v                                       v
-          +-------------------+                   +-------------------+
-          |   Hold Blocking   |                   |   No Hold         |
-          |   (Notify User)   |                   |   (Proceed)       |
-          +-------------------+                   +-------------------+
-                                                            |
-                                                            v
-                                                  +-------------------+
-                                                  |   Grace Period    |
-                                                  |   (30 days)       |
-                                                  +-------------------+
-                                                            |
-                                                            v
-                                                  +-------------------+
-                                                  |   Execute Delete  |
-                                                  |   (Background Job)|
-                                                  +-------------------+
-                                                            |
-                    +---------------------------------------+
-                    |                       |               |
-                    v                       v               v
-          +-------------+          +-------------+  +-------------+
-          |   Messages  |          |    Files    |  |   Profile   |
-          |   (Anonymize)|         |   (Delete)  |  |   (Delete)  |
-          +-------------+          +-------------+  +-------------+
-                                                            |
-                                                            v
-                                                  +-------------------+
-                                                  |  Send Confirmation|
-                                                  +-------------------+
-```
+    +-------------------+     +-------------------+     +-------------------+
+    |   User Requests   | --> |   Verify Identity | --> |   Check Legal     |
+    |     Deletion      |     |   (Email/2FA)     |     |     Holds         |
+    +-------------------+     +-------------------+     +-------------------+
+                                                                |
+                        +---------------------------------------+
+                        |                                       |
+                        v                                       v
+              +-------------------+                   +-------------------+
+              |   Hold Blocking   |                   |   No Hold         |
+              |   (Notify User)   |                   |   (Proceed)       |
+              +-------------------+                   +-------------------+
+                                                                |
+                                                                v
+                                                      +-------------------+
+                                                      |   Grace Period    |
+                                                      |   (30 days)       |
+                                                      +-------------------+
+                                                                |
+                                                                v
+                                                      +-------------------+
+                                                      |   Execute Delete  |
+                                                      |   (Background Job)|
+                                                      +-------------------+
+                                                                |
+                        +---------------------------------------+
+                        |                       |               |
+                        v                       v               v
+              +-------------+          +-------------+  +-------------+
+              |   Messages  |          |    Files    |  |   Profile   |
+              |   (Anonymize)|         |   (Delete)  |  |   (Delete)  |
+              +-------------+          +-------------+  +-------------+
+                                                                |
+                                                                v
+                                                      +-------------------+
+                                                      |  Send Confirmation|
+                                                      +-------------------+
 
 ### 4.7 Consent Management
 
@@ -902,7 +892,7 @@ interface DPOConfig {
 }
 ```
 
----
+***
 
 ## 5. Audit Logs (Task 105)
 
@@ -910,10 +900,10 @@ interface DPOConfig {
 
 Audit logs provide an [immutable, tamper-evident trail](https://www.designgurus.io/answers/detail/how-do-you-enforce-immutability-and-appendonly-audit-trails) of all significant actions. Following best practices:
 
-- Append-only storage with no UPDATE/DELETE capability
-- Cryptographic hash chains for tamper detection
-- Sequence numbers for ordering (not timestamps alone)
-- Encrypted sensitive fields for GDPR compliance
+*   Append-only storage with no UPDATE/DELETE capability
+*   Cryptographic hash chains for tamper detection
+*   Sequence numbers for ordering (not timestamps alone)
+*   Encrypted sensitive fields for GDPR compliance
 
 ### 5.2 Audit Event Categories
 
@@ -1175,50 +1165,48 @@ interface AuditRetentionConfig {
 }
 ```
 
----
+***
 
 ## 6. Database Schema
 
 ### 6.1 Complete Schema Overview
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                        MODERATION TABLES                            │
-├─────────────────────────────────────────────────────────────────────┤
-│ nchat_reports              - User reports of content/users          │
-│ nchat_report_aggregates    - Aggregated report counts               │
-│ nchat_report_appeals       - Appeal tracking                        │
-│ nchat_moderation_queue     - Content awaiting review (existing)     │
-│ nchat_moderation_actions   - Action history (existing)              │
-│ nchat_moderation_rules     - Custom rules (existing)                │
-│ nchat_user_moderation_history - Per-user violation history          │
-│ nchat_word_lists           - Custom blocked/allowed words           │
-│ nchat_word_list_entries    - Word list entries                      │
-└─────────────────────────────────────────────────────────────────────┘
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │                        MODERATION TABLES                            │
+    ├─────────────────────────────────────────────────────────────────────┤
+    │ nchat_reports              - User reports of content/users          │
+    │ nchat_report_aggregates    - Aggregated report counts               │
+    │ nchat_report_appeals       - Appeal tracking                        │
+    │ nchat_moderation_queue     - Content awaiting review (existing)     │
+    │ nchat_moderation_actions   - Action history (existing)              │
+    │ nchat_moderation_rules     - Custom rules (existing)                │
+    │ nchat_user_moderation_history - Per-user violation history          │
+    │ nchat_word_lists           - Custom blocked/allowed words           │
+    │ nchat_word_list_entries    - Word list entries                      │
+    └─────────────────────────────────────────────────────────────────────┘
 
-┌─────────────────────────────────────────────────────────────────────┐
-│                        COMPLIANCE TABLES                            │
-├─────────────────────────────────────────────────────────────────────┤
-│ nchat_retention_policies   - Data retention rules (existing)        │
-│ nchat_legal_holds          - Legal hold definitions (existing)      │
-│ nchat_legal_hold_audit     - Legal hold audit trail                 │
-│ nchat_legal_exports        - eDiscovery exports                     │
-│ nchat_data_export_requests - GDPR data export (existing)            │
-│ nchat_data_deletion_requests - GDPR deletion (existing)             │
-│ nchat_consent_purposes     - Consent purpose definitions            │
-│ nchat_consent_records      - User consent records                   │
-│ nchat_user_consents        - User consent state (existing)          │
-│ nchat_privacy_settings     - User privacy preferences (existing)    │
-└─────────────────────────────────────────────────────────────────────┘
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │                        COMPLIANCE TABLES                            │
+    ├─────────────────────────────────────────────────────────────────────┤
+    │ nchat_retention_policies   - Data retention rules (existing)        │
+    │ nchat_legal_holds          - Legal hold definitions (existing)      │
+    │ nchat_legal_hold_audit     - Legal hold audit trail                 │
+    │ nchat_legal_exports        - eDiscovery exports                     │
+    │ nchat_data_export_requests - GDPR data export (existing)            │
+    │ nchat_data_deletion_requests - GDPR deletion (existing)             │
+    │ nchat_consent_purposes     - Consent purpose definitions            │
+    │ nchat_consent_records      - User consent records                   │
+    │ nchat_user_consents        - User consent state (existing)          │
+    │ nchat_privacy_settings     - User privacy preferences (existing)    │
+    └─────────────────────────────────────────────────────────────────────┘
 
-┌─────────────────────────────────────────────────────────────────────┐
-│                          AUDIT TABLES                               │
-├─────────────────────────────────────────────────────────────────────┤
-│ nchat_audit_log            - Immutable audit trail (new)            │
-│ nchat_compliance_audit_log - Compliance-specific audit (existing)   │
-│ nchat_compliance_reports   - Generated compliance reports           │
-└─────────────────────────────────────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │                          AUDIT TABLES                               │
+    ├─────────────────────────────────────────────────────────────────────┤
+    │ nchat_audit_log            - Immutable audit trail (new)            │
+    │ nchat_compliance_audit_log - Compliance-specific audit (existing)   │
+    │ nchat_compliance_reports   - Generated compliance reports           │
+    └─────────────────────────────────────────────────────────────────────┘
 
 ### 6.2 New Migration File
 
@@ -1234,7 +1222,7 @@ Create migration `027_moderation_compliance_system.sql`:
 -- This migration consolidates all new tables and extensions
 ```
 
----
+***
 
 ## 7. API Endpoints
 
@@ -1435,160 +1423,152 @@ interface VerifyResponse {
 // GET /api/admin/audit-log/stats - Audit statistics
 ```
 
----
+***
 
 ## 8. Admin Dashboard
 
 ### 8.1 Moderation Dashboard
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│ MODERATION DASHBOARD                                    [Settings]  │
-├─────────────────────────────────────────────────────────────────────┤
-│                                                                     │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────┐│
-│  │   Pending    │  │   High       │  │   Reviewed   │  │  Actions ││
-│  │     127      │  │   Priority   │  │    Today     │  │   Today  ││
-│  │   Reports    │  │     23       │  │     89       │  │    45    ││
-│  └──────────────┘  └──────────────┘  └──────────────┘  └──────────┘│
-│                                                                     │
-│  MODERATION QUEUE                          [Filter ▼] [Search...]   │
-│  ┌─────────────────────────────────────────────────────────────────┐│
-│  │ ● Toxic    User: john@... | "This message cont..." | 5m ago    ││
-│  │            [View] [Approve] [Warn] [Delete] [Ban]              ││
-│  ├─────────────────────────────────────────────────────────────────┤│
-│  │ ● NSFW     Image in #general | user: alice@... | 12m ago       ││
-│  │            [View Image] [Approve] [Delete] [Warn User]         ││
-│  ├─────────────────────────────────────────────────────────────────┤│
-│  │ ● Spam     Multiple messages from bot@... | 15m ago            ││
-│  │            [View All] [Approve] [Delete All] [Ban User]        ││
-│  └─────────────────────────────────────────────────────────────────┘│
-│                                                                     │
-│  AI MODERATION STATS (Last 24 Hours)                               │
-│  ┌─────────────────────────────────────────────────────────────────┐│
-│  │  Messages Scanned: 12,456  |  Flagged: 234 (1.9%)              ││
-│  │  Auto-Actions: 45  |  False Positives: 12  |  Accuracy: 94.8%  ││
-│  └─────────────────────────────────────────────────────────────────┘│
-│                                                                     │
-└─────────────────────────────────────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │ MODERATION DASHBOARD                                    [Settings]  │
+    ├─────────────────────────────────────────────────────────────────────┤
+    │                                                                     │
+    │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────┐│
+    │  │   Pending    │  │   High       │  │   Reviewed   │  │  Actions ││
+    │  │     127      │  │   Priority   │  │    Today     │  │   Today  ││
+    │  │   Reports    │  │     23       │  │     89       │  │    45    ││
+    │  └──────────────┘  └──────────────┘  └──────────────┘  └──────────┘│
+    │                                                                     │
+    │  MODERATION QUEUE                          [Filter ▼] [Search...]   │
+    │  ┌─────────────────────────────────────────────────────────────────┐│
+    │  │ ● Toxic    User: john@... | "This message cont..." | 5m ago    ││
+    │  │            [View] [Approve] [Warn] [Delete] [Ban]              ││
+    │  ├─────────────────────────────────────────────────────────────────┤│
+    │  │ ● NSFW     Image in #general | user: alice@... | 12m ago       ││
+    │  │            [View Image] [Approve] [Delete] [Warn User]         ││
+    │  ├─────────────────────────────────────────────────────────────────┤│
+    │  │ ● Spam     Multiple messages from bot@... | 15m ago            ││
+    │  │            [View All] [Approve] [Delete All] [Ban User]        ││
+    │  └─────────────────────────────────────────────────────────────────┘│
+    │                                                                     │
+    │  AI MODERATION STATS (Last 24 Hours)                               │
+    │  ┌─────────────────────────────────────────────────────────────────┐│
+    │  │  Messages Scanned: 12,456  |  Flagged: 234 (1.9%)              ││
+    │  │  Auto-Actions: 45  |  False Positives: 12  |  Accuracy: 94.8%  ││
+    │  └─────────────────────────────────────────────────────────────────┘│
+    │                                                                     │
+    └─────────────────────────────────────────────────────────────────────┘
 
 ### 8.2 Compliance Dashboard
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│ COMPLIANCE DASHBOARD                                    [Settings]  │
-├─────────────────────────────────────────────────────────────────────┤
-│                                                                     │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────┐│
-│  │   Active     │  │   Pending    │  │   Pending    │  │  Audit   ││
-│  │   Legal      │  │   Export     │  │   Deletion   │  │  Events  ││
-│  │   Holds: 3   │  │   Reqs: 5    │  │   Reqs: 2    │  │  Today:  ││
-│  └──────────────┘  └──────────────┘  └──────────────┘  │  1,234   ││
-│                                                         └──────────┘│
-│  DATA SUBJECT REQUESTS                      [New Request] [Export]  │
-│  ┌─────────────────────────────────────────────────────────────────┐│
-│  │ Type     | User           | Status     | Created    | Actions  ││
-│  ├──────────┼────────────────┼────────────┼────────────┼──────────┤│
-│  │ Export   | user@email.com | Processing | 2h ago     | [View]   ││
-│  │ Delete   | ex@company.com | Pending    | 1d ago     | [Review] ││
-│  │ Export   | john@doe.com   | Completed  | 3d ago     | [View]   ││
-│  └─────────────────────────────────────────────────────────────────┘│
-│                                                                     │
-│  LEGAL HOLDS                                          [Create Hold] │
-│  ┌─────────────────────────────────────────────────────────────────┐│
-│  │ Name           | Matter #     | Custodians | Status  | Actions ││
-│  ├────────────────┼──────────────┼────────────┼─────────┼─────────┤│
-│  │ Patent Case A  | CASE-2026-01 | 5 users    | Active  | [Manage]││
-│  │ HR Matter B    | HR-2026-03   | 2 users    | Active  | [Manage]││
-│  │ Audit 2025     | AUD-2025-Q4  | 12 users   | Released| [View]  ││
-│  └─────────────────────────────────────────────────────────────────┘│
-│                                                                     │
-│  COMPLIANCE STATUS                                                  │
-│  ┌────────────┬────────────┬────────────┬────────────┬────────────┐│
-│  │    GDPR    │    CCPA    │   HIPAA    │   SOC 2    │  ISO27001  ││
-│  │   ✓ Pass   │   ✓ Pass   │  ⚠ Partial │  ✓ Pass    │  ○ N/A     ││
-│  └────────────┴────────────┴────────────┴────────────┴────────────┘│
-│                                                                     │
-└─────────────────────────────────────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │ COMPLIANCE DASHBOARD                                    [Settings]  │
+    ├─────────────────────────────────────────────────────────────────────┤
+    │                                                                     │
+    │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────┐│
+    │  │   Active     │  │   Pending    │  │   Pending    │  │  Audit   ││
+    │  │   Legal      │  │   Export     │  │   Deletion   │  │  Events  ││
+    │  │   Holds: 3   │  │   Reqs: 5    │  │   Reqs: 2    │  │  Today:  ││
+    │  └──────────────┘  └──────────────┘  └──────────────┘  │  1,234   ││
+    │                                                         └──────────┘│
+    │  DATA SUBJECT REQUESTS                      [New Request] [Export]  │
+    │  ┌─────────────────────────────────────────────────────────────────┐│
+    │  │ Type     | User           | Status     | Created    | Actions  ││
+    │  ├──────────┼────────────────┼────────────┼────────────┼──────────┤│
+    │  │ Export   | user@email.com | Processing | 2h ago     | [View]   ││
+    │  │ Delete   | ex@company.com | Pending    | 1d ago     | [Review] ││
+    │  │ Export   | john@doe.com   | Completed  | 3d ago     | [View]   ││
+    │  └─────────────────────────────────────────────────────────────────┘│
+    │                                                                     │
+    │  LEGAL HOLDS                                          [Create Hold] │
+    │  ┌─────────────────────────────────────────────────────────────────┐│
+    │  │ Name           | Matter #     | Custodians | Status  | Actions ││
+    │  ├────────────────┼──────────────┼────────────┼─────────┼─────────┤│
+    │  │ Patent Case A  | CASE-2026-01 | 5 users    | Active  | [Manage]││
+    │  │ HR Matter B    | HR-2026-03   | 2 users    | Active  | [Manage]││
+    │  │ Audit 2025     | AUD-2025-Q4  | 12 users   | Released| [View]  ││
+    │  └─────────────────────────────────────────────────────────────────┘│
+    │                                                                     │
+    │  COMPLIANCE STATUS                                                  │
+    │  ┌────────────┬────────────┬────────────┬────────────┬────────────┐│
+    │  │    GDPR    │    CCPA    │   HIPAA    │   SOC 2    │  ISO27001  ││
+    │  │   ✓ Pass   │   ✓ Pass   │  ⚠ Partial │  ✓ Pass    │  ○ N/A     ││
+    │  └────────────┴────────────┴────────────┴────────────┴────────────┘│
+    │                                                                     │
+    └─────────────────────────────────────────────────────────────────────┘
 
 ### 8.3 Audit Log Viewer
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│ AUDIT LOG VIEWER                           [Export] [Verify Chain]  │
-├─────────────────────────────────────────────────────────────────────┤
-│                                                                     │
-│  Filters:                                                           │
-│  [Date Range ▼] [Category ▼] [Severity ▼] [Actor ▼] [Search...]    │
-│                                                                     │
-│  ┌─────────────────────────────────────────────────────────────────┐│
-│  │ #     | Time       | Category | Action        | Actor | Status ││
-│  ├───────┼────────────┼──────────┼───────────────┼───────┼────────┤│
-│  │ 12456 | 10:23:45   | auth     | login         | john@ | ✓      ││
-│  │ 12455 | 10:22:31   | mod      | content_flag  | AI    | ✓      ││
-│  │ 12454 | 10:20:12   | user     | role_change   | admin | ✓      ││
-│  │ 12453 | 10:18:05   | message  | deleted       | jane@ | ✓      ││
-│  │ 12452 | 10:15:33   | channel  | created       | bob@  | ✓      ││
-│  └─────────────────────────────────────────────────────────────────┘│
-│                                                                     │
-│  Log Details (ID: 12454)                                            │
-│  ┌─────────────────────────────────────────────────────────────────┐│
-│  │ Event: user.role_changed                                        ││
-│  │ Actor: admin@nself.org (Admin)                                  ││
-│  │ Target: john@company.com                                        ││
-│  │ Changes: role: "member" → "moderator"                           ││
-│  │ IP: 192.168.1.100                                               ││
-│  │ Session: sess_abc123...                                         ││
-│  │ Hash: 7f83b1657ff1fc53b92dc18148a1d65d...                       ││
-│  │ Previous Hash: a591a6d40bf420404a011733cfb7b190...              ││
-│  └─────────────────────────────────────────────────────────────────┘│
-│                                                                     │
-│  Integrity Status: ✓ Verified | Last Check: 5 minutes ago          │
-│                                                                     │
-└─────────────────────────────────────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │ AUDIT LOG VIEWER                           [Export] [Verify Chain]  │
+    ├─────────────────────────────────────────────────────────────────────┤
+    │                                                                     │
+    │  Filters:                                                           │
+    │  [Date Range ▼] [Category ▼] [Severity ▼] [Actor ▼] [Search...]    │
+    │                                                                     │
+    │  ┌─────────────────────────────────────────────────────────────────┐│
+    │  │ #     | Time       | Category | Action        | Actor | Status ││
+    │  ├───────┼────────────┼──────────┼───────────────┼───────┼────────┤│
+    │  │ 12456 | 10:23:45   | auth     | login         | john@ | ✓      ││
+    │  │ 12455 | 10:22:31   | mod      | content_flag  | AI    | ✓      ││
+    │  │ 12454 | 10:20:12   | user     | role_change   | admin | ✓      ││
+    │  │ 12453 | 10:18:05   | message  | deleted       | jane@ | ✓      ││
+    │  │ 12452 | 10:15:33   | channel  | created       | bob@  | ✓      ││
+    │  └─────────────────────────────────────────────────────────────────┘│
+    │                                                                     │
+    │  Log Details (ID: 12454)                                            │
+    │  ┌─────────────────────────────────────────────────────────────────┐│
+    │  │ Event: user.role_changed                                        ││
+    │  │ Actor: admin@nself.org (Admin)                                  ││
+    │  │ Target: john@company.com                                        ││
+    │  │ Changes: role: "member" → "moderator"                           ││
+    │  │ IP: 192.168.1.100                                               ││
+    │  │ Session: sess_abc123...                                         ││
+    │  │ Hash: 7f83b1657ff1fc53b92dc18148a1d65d...                       ││
+    │  │ Previous Hash: a591a6d40bf420404a011733cfb7b190...              ││
+    │  └─────────────────────────────────────────────────────────────────┘│
+    │                                                                     │
+    │  Integrity Status: ✓ Verified | Last Check: 5 minutes ago          │
+    │                                                                     │
+    └─────────────────────────────────────────────────────────────────────┘
 
 ### 8.4 Component Structure
 
-```
-src/components/admin/
-├── moderation/
-│   ├── ModerationDashboard.tsx
-│   ├── ModerationQueue.tsx
-│   ├── ModerationQueueItem.tsx
-│   ├── ModerationActionDialog.tsx
-│   ├── ModerationRulesManager.tsx
-│   ├── WordListManager.tsx
-│   ├── UserModerationHistory.tsx
-│   └── AIStatsPanel.tsx
-├── compliance/
-│   ├── ComplianceDashboard.tsx
-│   ├── DataRequestsTable.tsx
-│   ├── DataRequestDetail.tsx
-│   ├── LegalHoldsManager.tsx
-│   ├── LegalHoldDetail.tsx
-│   ├── LegalHoldExportDialog.tsx
-│   ├── ConsentManager.tsx
-│   ├── RetentionPolicies.tsx
-│   └── ComplianceBadges.tsx
-├── audit/
-│   ├── AuditLogViewer.tsx
-│   ├── AuditLogFilters.tsx
-│   ├── AuditLogEntry.tsx
-│   ├── AuditLogDetail.tsx
-│   ├── AuditExportDialog.tsx
-│   └── IntegrityVerifier.tsx
-└── reports/
-    ├── ReportsQueue.tsx
-    ├── ReportDetail.tsx
-    ├── ReportActionDialog.tsx
-    ├── ReportStats.tsx
-    └── AppealsManager.tsx
-```
+    src/components/admin/
+    ├── moderation/
+    │   ├── ModerationDashboard.tsx
+    │   ├── ModerationQueue.tsx
+    │   ├── ModerationQueueItem.tsx
+    │   ├── ModerationActionDialog.tsx
+    │   ├── ModerationRulesManager.tsx
+    │   ├── WordListManager.tsx
+    │   ├── UserModerationHistory.tsx
+    │   └── AIStatsPanel.tsx
+    ├── compliance/
+    │   ├── ComplianceDashboard.tsx
+    │   ├── DataRequestsTable.tsx
+    │   ├── DataRequestDetail.tsx
+    │   ├── LegalHoldsManager.tsx
+    │   ├── LegalHoldDetail.tsx
+    │   ├── LegalHoldExportDialog.tsx
+    │   ├── ConsentManager.tsx
+    │   ├── RetentionPolicies.tsx
+    │   └── ComplianceBadges.tsx
+    ├── audit/
+    │   ├── AuditLogViewer.tsx
+    │   ├── AuditLogFilters.tsx
+    │   ├── AuditLogEntry.tsx
+    │   ├── AuditLogDetail.tsx
+    │   ├── AuditExportDialog.tsx
+    │   └── IntegrityVerifier.tsx
+    └── reports/
+        ├── ReportsQueue.tsx
+        ├── ReportDetail.tsx
+        ├── ReportActionDialog.tsx
+        ├── ReportStats.tsx
+        └── AppealsManager.tsx
 
----
+***
 
 ## 9. Automation Rules
 
@@ -1758,7 +1738,7 @@ interface NotificationConfig {
 }
 ```
 
----
+***
 
 ## 10. Implementation Timeline
 
@@ -1832,7 +1812,7 @@ interface NotificationConfig {
 | Security audit              | High     | 2d     | All tests    |
 | Documentation               | Medium   | 2d     | All phases   |
 
----
+***
 
 ## 11. Testing Strategy
 
@@ -1919,46 +1899,46 @@ describe('User Privacy', () => {
 })
 ```
 
----
+***
 
 ## 12. References
 
 ### Moderation Best Practices
 
-- [GetStream: Chat Moderation 101](https://getstream.io/blog/chat-moderation/)
-- [CometChat: 9 Effective Chat Moderation Best Practices](https://www.cometchat.com/blog/chat-moderation-best-practices)
-- [RST Software: Smart Chat Moderation Strategies](https://www.rst.software/blog/smart-chat-moderation)
+*   [GetStream: Chat Moderation 101](https://getstream.io/blog/chat-moderation/)
+*   [CometChat: 9 Effective Chat Moderation Best Practices](https://www.cometchat.com/blog/chat-moderation-best-practices)
+*   [RST Software: Smart Chat Moderation Strategies](https://www.rst.software/blog/smart-chat-moderation)
 
 ### AI Moderation APIs
 
-- [Estha: 12 Best AI Content Moderation APIs](https://estha.ai/blog/12-best-ai-content-moderation-apis-compared-the-complete-guide/)
-- [Eden AI: Best Text Moderation APIs 2025](https://www.edenai.co/post/best-text-moderation-apis)
-- [OpenAI Moderation API](https://platform.openai.com/docs/guides/moderation)
+*   [Estha: 12 Best AI Content Moderation APIs](https://estha.ai/blog/12-best-ai-content-moderation-apis-compared-the-complete-guide/)
+*   [Eden AI: Best Text Moderation APIs 2025](https://www.edenai.co/post/best-text-moderation-apis)
+*   [OpenAI Moderation API](https://platform.openai.com/docs/guides/moderation)
 
 ### GDPR Compliance
 
-- [Microsoft GDPR Documentation](https://learn.microsoft.com/en-us/compliance/regulatory/gdpr)
-- [ComplyDog: GDPR Compliance Checklist 2025](https://complydog.com/blog/gdpr-compliance-checklist-complete-guide-b2b-saas-companies)
-- [Jetico: Right to Erasure Guide](https://jetico.com/blog/how-right-erasure-applied-under-gdpr-complete-guide-organizational-compliance/)
+*   [Microsoft GDPR Documentation](https://learn.microsoft.com/en-us/compliance/regulatory/gdpr)
+*   [ComplyDog: GDPR Compliance Checklist 2025](https://complydog.com/blog/gdpr-compliance-checklist-complete-guide-b2b-saas-companies)
+*   [Jetico: Right to Erasure Guide](https://jetico.com/blog/how-right-erasure-applied-under-gdpr-complete-guide-organizational-compliance/)
 
 ### Legal Hold & eDiscovery
 
-- [Microsoft: Teams Legal Hold](https://learn.microsoft.com/en-us/purview/ediscovery-teams-legal-hold)
-- [Slack: Create and Manage Legal Holds](https://slack.com/help/articles/4401830811795-Create-and-manage-legal-holds)
-- [Jatheon: Legal Hold Explained](https://jatheon.com/blog/legal-hold-feature-in-email-archiving/)
+*   [Microsoft: Teams Legal Hold](https://learn.microsoft.com/en-us/purview/ediscovery-teams-legal-hold)
+*   [Slack: Create and Manage Legal Holds](https://slack.com/help/articles/4401830811795-Create-and-manage-legal-holds)
+*   [Jatheon: Legal Hold Explained](https://jatheon.com/blog/legal-hold-feature-in-email-archiving/)
 
 ### Audit Log Design
 
-- [DesignGurus: Immutable Audit Trails](https://www.designgurus.io/answers/detail/how-do-you-enforce-immutability-and-appendonly-audit-trails)
-- [HubiFi: Immutable Audit Log Guide](https://www.hubifi.com/blog/immutable-audit-log-guide)
-- [DZone: SQL Server Ledger for Audit Trails](https://dzone.com/articles/sql-server-ledger-tamper-evident-audit-trails)
+*   [DesignGurus: Immutable Audit Trails](https://www.designgurus.io/answers/detail/how-do-you-enforce-immutability-and-appendonly-audit-trails)
+*   [HubiFi: Immutable Audit Log Guide](https://www.hubifi.com/blog/immutable-audit-log-guide)
+*   [DZone: SQL Server Ledger for Audit Trails](https://dzone.com/articles/sql-server-ledger-tamper-evident-audit-trails)
 
 ### Database Design
 
-- [SQLServerCentral: Content Moderation Database Architecture](https://www.sqlservercentral.com/articles/database-architecture-considerations-for-implementing-content-moderation-services)
-- [Martin Fowler: Reporting Database](https://martinfowler.com/bliki/ReportingDatabase.html)
+*   [SQLServerCentral: Content Moderation Database Architecture](https://www.sqlservercentral.com/articles/database-architecture-considerations-for-implementing-content-moderation-services)
+*   [Martin Fowler: Reporting Database](https://martinfowler.com/bliki/ReportingDatabase.html)
 
----
+***
 
 ## Appendix A: Configuration Schema
 
@@ -2004,7 +1984,7 @@ interface ModerationComplianceConfig {
 }
 ```
 
----
+***
 
 ## Appendix B: GraphQL Schema
 
@@ -2076,7 +2056,7 @@ type LegalHold {
 }
 ```
 
----
+***
 
 **Document Status**: Ready for Review
 **Next Steps**: Engineering review, timeline confirmation, resource allocation

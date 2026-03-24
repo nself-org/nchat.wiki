@@ -18,22 +18,22 @@ Universal reporting modal supporting users, messages, and channels.
 
 **Features:**
 
-- Multi-target support (user, message, channel)
-- Category-based classification with 7+ default categories
-- Evidence collection (screenshots, links, text, files)
-- Smart validation and duplicate detection
-- Priority calculation based on category and evidence
-- Auto-escalation indicators
-- Success state with confirmation
-- Fully accessible (ARIA compliant)
-- Responsive design (mobile-friendly)
+*   Multi-target support (user, message, channel)
+*   Category-based classification with 7+ default categories
+*   Evidence collection (screenshots, links, text, files)
+*   Smart validation and duplicate detection
+*   Priority calculation based on category and evidence
+*   Auto-escalation indicators
+*   Success state with confirmation
+*   Fully accessible (ARIA compliant)
+*   Responsive design (mobile-friendly)
 
 **Key Components:**
 
-- `ReportModal` - Main modal component
-- `TargetPreview` - Context preview for reported item
-- `EvidenceItem` - Evidence attachment display
-- Evidence form with type selection
+*   `ReportModal` - Main modal component
+*   `TargetPreview` - Context preview for reported item
+*   `EvidenceItem` - Evidence attachment display
+*   Evidence form with type selection
 
 **Props:**
 
@@ -57,25 +57,25 @@ Admin/moderator interface for managing report queue.
 
 **Features:**
 
-- Filterable report list (status, priority, type, search)
-- Bulk selection and actions
-- Detailed report view dialog
-- Quick actions (approve, dismiss, escalate)
-- Advanced actions (remove content, warn, mute, ban)
-- Evidence viewing
-- Note-taking system
-- Assignment tracking
-- Real-time statistics
-- Responsive card layout
-- Loading states and error handling
+*   Filterable report list (status, priority, type, search)
+*   Bulk selection and actions
+*   Detailed report view dialog
+*   Quick actions (approve, dismiss, escalate)
+*   Advanced actions (remove content, warn, mute, ban)
+*   Evidence viewing
+*   Note-taking system
+*   Assignment tracking
+*   Real-time statistics
+*   Responsive card layout
+*   Loading states and error handling
 
 **Key Components:**
 
-- `ReportQueue` - Main queue component
-- `ReportCard` - Individual report card
-- `ReportDetailDialog` - Detailed view dialog
-- Filter controls
-- Bulk action toolbar
+*   `ReportQueue` - Main queue component
+*   `ReportCard` - Individual report card
+*   `ReportDetailDialog` - Detailed view dialog
+*   Filter controls
+*   Bulk action toolbar
 
 **Props:**
 
@@ -98,33 +98,33 @@ Server-side report processing engine.
 
 **Features:**
 
-- Report submission with validation
-- Action processing (9 action types)
-- Auto-escalation based on rules
-- Notification system (email, in-app, webhook)
-- Moderation action logging
-- Audit trail maintenance
-- Configurable workflows
-- Custom action executors
+*   Report submission with validation
+*   Action processing (9 action types)
+*   Auto-escalation based on rules
+*   Notification system (email, in-app, webhook)
+*   Moderation action logging
+*   Audit trail maintenance
+*   Configurable workflows
+*   Custom action executors
 
 **Key Classes:**
 
-- `ReportHandler` - Main handler class
-- Action processors for each action type
-- Notification queue management
-- Escalation rule engine
+*   `ReportHandler` - Main handler class
+*   Action processors for each action type
+*   Notification queue management
+*   Escalation rule engine
 
 **Actions Supported:**
 
-1. `approve` - No violation found
-2. `dismiss` - Invalid/duplicate report
-3. `escalate` - Increase priority
-4. `remove-content` - Delete content
-5. `warn-user` - Send warning
-6. `mute-user` - Temporary restriction
-7. `ban-user` - Permanent ban
-8. `assign` - Assign to moderator
-9. `resolve` - Manual resolution
+1.  `approve` - No violation found
+2.  `dismiss` - Invalid/duplicate report
+3.  `escalate` - Increase priority
+4.  `remove-content` - Delete content
+5.  `warn-user` - Send warning
+6.  `mute-user` - Temporary restriction
+7.  `ban-user` - Permanent ban
+8.  `assign` - Assign to moderator
+9.  `resolve` - Manual resolution
 
 **Configuration:**
 
@@ -157,11 +157,11 @@ RESTful API for report management.
 
 **Security:**
 
-- Authentication verification
-- Role-based authorization
-- Input validation and sanitization
-- Rate limiting ready
-- CORS configuration
+*   Authentication verification
+*   Role-based authorization
+*   Input validation and sanitization
+*   Rate limiting ready
+*   CORS configuration
 
 **Response Format:**
 
@@ -180,16 +180,16 @@ interface APIResponse<T = unknown> {
 
 Comprehensive documentation including:
 
-- Architecture overview
-- Component usage examples
-- API reference
-- Report categories
-- Workflow diagrams
-- Best practices
-- Testing guide
-- Troubleshooting
-- Security considerations
-- Future enhancements
+*   Architecture overview
+*   Component usage examples
+*   API reference
+*   Report categories
+*   Workflow diagrams
+*   Best practices
+*   Testing guide
+*   Troubleshooting
+*   Security considerations
+*   Future enhancements
 
 ## Report Categories
 
@@ -207,25 +207,23 @@ Pre-configured with 7 default categories:
 
 ## Data Flow
 
-```
-User Report Submission:
-┌─────────┐     ┌──────────┐     ┌───────────┐     ┌─────────┐
-│ User UI │ --> │ API POST │ --> │  Handler  │ --> │  Queue  │
-└─────────┘     └──────────┘     └───────────┘     └─────────┘
-                                         │
-                                         ├─> Auto-Escalation
-                                         ├─> Duplicate Check
-                                         └─> Send Notifications
+    User Report Submission:
+    ┌─────────┐     ┌──────────┐     ┌───────────┐     ┌─────────┐
+    │ User UI │ --> │ API POST │ --> │  Handler  │ --> │  Queue  │
+    └─────────┘     └──────────┘     └───────────┘     └─────────┘
+                                             │
+                                             ├─> Auto-Escalation
+                                             ├─> Duplicate Check
+                                             └─> Send Notifications
 
-Moderator Action:
-┌───────────┐     ┌────────────┐     ┌──────────┐     ┌────────┐
-│ Admin UI  │ --> │ API PATCH  │ --> │ Handler  │ --> │ Action │
-└───────────┘     └────────────┘     └──────────┘     └────────┘
-                                           │
-                                           ├─> Update Status
-                                           ├─> Log Action
-                                           └─> Send Notifications
-```
+    Moderator Action:
+    ┌───────────┐     ┌────────────┐     ┌──────────┐     ┌────────┐
+    │ Admin UI  │ --> │ API PATCH  │ --> │ Handler  │ --> │ Action │
+    └───────────┘     └────────────┘     └──────────┘     └────────┘
+                                               │
+                                               ├─> Update Status
+                                               ├─> Log Action
+                                               └─> Send Notifications
 
 ## Integration Points
 
@@ -233,42 +231,42 @@ Moderator Action:
 
 The Reporting & Flagging System integrates with:
 
-1. **Authentication System** (`/src/contexts/auth-context.tsx`)
-   - User identity verification
-   - Role-based permissions
-   - Reporter tracking
+1.  **Authentication System** (`/src/contexts/auth-context.tsx`)
+    *   User identity verification
+    *   Role-based permissions
+    *   Reporter tracking
 
-2. **Moderation Store** (`/src/lib/moderation/report-store.ts`)
-   - Report state management
-   - Modal state control
-   - Filter persistence
+2.  **Moderation Store** (`/src/lib/moderation/report-store.ts`)
+    *   Report state management
+    *   Modal state control
+    *   Filter persistence
 
-3. **GraphQL API** (`/src/graphql/moderation.ts`)
-   - Report persistence (when connected to backend)
-   - Real-time subscriptions
-   - Data synchronization
+3.  **GraphQL API** (`/src/graphql/moderation.ts`)
+    *   Report persistence (when connected to backend)
+    *   Real-time subscriptions
+    *   Data synchronization
 
-4. **Notification System** (Future integration)
-   - In-app notifications
-   - Email notifications
-   - Webhook notifications
+4.  **Notification System** (Future integration)
+    *   In-app notifications
+    *   Email notifications
+    *   Webhook notifications
 
 ### Future Integrations
 
-1. **AI Moderation** (`/src/lib/moderation/ai-moderator.ts`)
-   - Auto-categorization
-   - Content analysis
-   - Priority prediction
+1.  **AI Moderation** (`/src/lib/moderation/ai-moderator.ts`)
+    *   Auto-categorization
+    *   Content analysis
+    *   Priority prediction
 
-2. **Analytics Dashboard** (`/src/app/admin/analytics/page.tsx`)
-   - Report trends
-   - Category distribution
-   - Response times
+2.  **Analytics Dashboard** (`/src/app/admin/analytics/page.tsx`)
+    *   Report trends
+    *   Category distribution
+    *   Response times
 
-3. **User Profile** (`/src/components/user/`)
-   - User report history
-   - Moderation actions
-   - Trust score
+3.  **User Profile** (`/src/components/user/`)
+    *   User report history
+    *   Moderation actions
+    *   Trust score
 
 ## Usage Examples
 
@@ -440,42 +438,42 @@ pnpm test:e2e -- --grep "moderator report processing"
 
 ## Performance Considerations
 
-1. **Lazy Loading** - Components load on demand
-2. **Pagination** - Reports loaded in batches
-3. **Filtering** - Client-side filtering for responsiveness
-4. **Caching** - Report data cached in store
-5. **Debouncing** - Search input debounced
-6. **Virtual Scrolling** - For large report lists (future)
+1.  **Lazy Loading** - Components load on demand
+2.  **Pagination** - Reports loaded in batches
+3.  **Filtering** - Client-side filtering for responsiveness
+4.  **Caching** - Report data cached in store
+5.  **Debouncing** - Search input debounced
+6.  **Virtual Scrolling** - For large report lists (future)
 
 ## Security Features
 
-1. **Authentication Required** - All endpoints verify user identity
-2. **Role-Based Access** - Moderator/admin permissions checked
-3. **Input Validation** - All inputs sanitized and validated
-4. **Rate Limiting** - Prevent report spam (ready for implementation)
-5. **Audit Trail** - All actions logged
-6. **Privacy Protection** - Reporter identity protected
-7. **CSRF Protection** - Token-based protection (when connected to backend)
-8. **SQL Injection Prevention** - Parameterized queries
+1.  **Authentication Required** - All endpoints verify user identity
+2.  **Role-Based Access** - Moderator/admin permissions checked
+3.  **Input Validation** - All inputs sanitized and validated
+4.  **Rate Limiting** - Prevent report spam (ready for implementation)
+5.  **Audit Trail** - All actions logged
+6.  **Privacy Protection** - Reporter identity protected
+7.  **CSRF Protection** - Token-based protection (when connected to backend)
+8.  **SQL Injection Prevention** - Parameterized queries
 
 ## Accessibility
 
-1. **ARIA Labels** - All interactive elements labeled
-2. **Keyboard Navigation** - Full keyboard support
-3. **Screen Reader** - Compatible with screen readers
-4. **Focus Management** - Logical focus flow
-5. **Color Contrast** - WCAG AA compliant
-6. **Error Messages** - Clear, descriptive errors
-7. **Loading States** - Accessible loading indicators
+1.  **ARIA Labels** - All interactive elements labeled
+2.  **Keyboard Navigation** - Full keyboard support
+3.  **Screen Reader** - Compatible with screen readers
+4.  **Focus Management** - Logical focus flow
+5.  **Color Contrast** - WCAG AA compliant
+6.  **Error Messages** - Clear, descriptive errors
+7.  **Loading States** - Accessible loading indicators
 
 ## Browser Support
 
-- Chrome 90+
-- Firefox 88+
-- Safari 14+
-- Edge 90+
-- Mobile Safari 14+
-- Chrome Android 90+
+*   Chrome 90+
+*   Firefox 88+
+*   Safari 14+
+*   Edge 90+
+*   Mobile Safari 14+
+*   Chrome Android 90+
 
 ## Dependencies
 
@@ -497,63 +495,63 @@ All dependencies already present in the project:
 
 ### Immediate (Ready to Use)
 
-1. ✅ Import components into your pages
-2. ✅ Connect to authentication system
-3. ✅ Add to message/user context menus
-4. ✅ Set up moderator dashboard route
+1.  ✅ Import components into your pages
+2.  ✅ Connect to authentication system
+3.  ✅ Add to message/user context menus
+4.  ✅ Set up moderator dashboard route
 
 ### Short-term (1-2 weeks)
 
-1. Connect to GraphQL backend
-2. Implement real notification system
-3. Add webhook integrations
-4. Set up email notifications
-5. Create analytics dashboard
+1.  Connect to GraphQL backend
+2.  Implement real notification system
+3.  Add webhook integrations
+4.  Set up email notifications
+5.  Create analytics dashboard
 
 ### Long-term (1-3 months)
 
-1. AI-powered content analysis
-2. Pattern detection for repeat offenders
-3. Automated actions for clear violations
-4. Appeal system for disputed reports
-5. Machine learning for priority calculation
+1.  AI-powered content analysis
+2.  Pattern detection for repeat offenders
+3.  Automated actions for clear violations
+4.  Appeal system for disputed reports
+5.  Machine learning for priority calculation
 
 ## Monitoring
 
 Track these metrics:
 
-1. **Report Volume** - Reports per day/week
-2. **Response Time** - Average time to first action
-3. **Resolution Time** - Average time to resolution
-4. **Action Distribution** - Which actions most used
-5. **Category Distribution** - Most reported categories
-6. **Moderator Performance** - Actions per moderator
-7. **False Report Rate** - Dismissed reports ratio
-8. **Escalation Rate** - Auto-escalated reports
+1.  **Report Volume** - Reports per day/week
+2.  **Response Time** - Average time to first action
+3.  **Resolution Time** - Average time to resolution
+4.  **Action Distribution** - Which actions most used
+5.  **Category Distribution** - Most reported categories
+6.  **Moderator Performance** - Actions per moderator
+7.  **False Report Rate** - Dismissed reports ratio
+8.  **Escalation Rate** - Auto-escalated reports
 
 ## Support
 
 For issues or questions:
 
-- **Documentation:** `/src/components/moderation/README.md`
-- **Code:** Check inline comments in each file
-- **Examples:** See usage examples in this document
-- **Tests:** Review test files for usage patterns
+*   **Documentation:** `/src/components/moderation/README.md`
+*   **Code:** Check inline comments in each file
+*   **Examples:** See usage examples in this document
+*   **Tests:** Review test files for usage patterns
 
 ## Changelog
 
 ### v1.0.0 (February 1, 2026)
 
-- ✅ Initial implementation
-- ✅ ReportModal component (universal reporting)
-- ✅ ReportQueue component (admin interface)
-- ✅ ReportHandler service (business logic)
-- ✅ API routes (REST endpoints)
-- ✅ Complete documentation
-- ✅ TypeScript types
-- ✅ Accessibility features
-- ✅ Responsive design
-- ✅ Auto-escalation system
-- ✅ Evidence collection
-- ✅ Notification framework
-- ✅ Audit logging
+*   ✅ Initial implementation
+*   ✅ ReportModal component (universal reporting)
+*   ✅ ReportQueue component (admin interface)
+*   ✅ ReportHandler service (business logic)
+*   ✅ API routes (REST endpoints)
+*   ✅ Complete documentation
+*   ✅ TypeScript types
+*   ✅ Accessibility features
+*   ✅ Responsive design
+*   ✅ Auto-escalation system
+*   ✅ Evidence collection
+*   ✅ Notification framework
+*   ✅ Audit logging
