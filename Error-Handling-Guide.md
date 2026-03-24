@@ -4,26 +4,26 @@ Comprehensive guide to error handling in nself-chat.
 
 ## Table of Contents
 
-1.  [Overview](#overview)
-2.  [Error Types](#error-types)
-3.  [Error Handler](#error-handler)
-4.  [Retry Logic](#retry-logic)
-5.  [Error Boundary](#error-boundary)
-6.  [Error Toasts](#error-toasts)
-7.  [Usage Examples](#usage-examples)
-8.  [Best Practices](#best-practices)
+1. [Overview](#overview)
+2. [Error Types](#error-types)
+3. [Error Handler](#error-handler)
+4. [Retry Logic](#retry-logic)
+5. [Error Boundary](#error-boundary)
+6. [Error Toasts](#error-toasts)
+7. [Usage Examples](#usage-examples)
+8. [Best Practices](#best-practices)
 
 ## Overview
 
 The nself-chat error handling system provides:
 
-*   **Typed Errors**: Strongly-typed error classes with context
-*   **Centralized Handling**: Single point for error processing
-*   **Retry Logic**: Exponential backoff with circuit breaker
-*   **Error Boundary**: React error boundaries for component errors
-*   **User Notifications**: Toast notifications with retry actions
-*   **Sentry Integration**: Automatic error reporting
-*   **Offline Support**: Queue operations when offline
+- **Typed Errors**: Strongly-typed error classes with context
+- **Centralized Handling**: Single point for error processing
+- **Retry Logic**: Exponential backoff with circuit breaker
+- **Error Boundary**: React error boundaries for component errors
+- **User Notifications**: Toast notifications with retry actions
+- **Sentry Integration**: Automatic error reporting
+- **Offline Support**: Queue operations when offline
 
 ## Error Types
 
@@ -74,18 +74,18 @@ class AppError extends Error {
 
 ### Specific Error Classes
 
-*   `NetworkError` - Network connection errors
-*   `AuthenticationError` - Authentication failures
-*   `AuthorizationError` - Permission denied
-*   `ValidationError` - Invalid input
-*   `NotFoundError` - Resource not found
-*   `RateLimitError` - Rate limit exceeded
-*   `ServerError` - Server errors (5xx)
-*   `ClientError` - Client errors (4xx)
-*   `GraphQLErrorClass` - GraphQL errors
-*   `UploadError` - File upload failures
-*   `OfflineError` - Offline status
-*   `TimeoutError` - Request timeouts
+- `NetworkError` - Network connection errors
+- `AuthenticationError` - Authentication failures
+- `AuthorizationError` - Permission denied
+- `ValidationError` - Invalid input
+- `NotFoundError` - Resource not found
+- `RateLimitError` - Rate limit exceeded
+- `ServerError` - Server errors (5xx)
+- `ClientError` - Client errors (4xx)
+- `GraphQLErrorClass` - GraphQL errors
+- `UploadError` - File upload failures
+- `OfflineError` - Offline status
+- `TimeoutError` - Request timeouts
 
 ## Error Handler
 
@@ -186,9 +186,9 @@ await withConservativeRetry(() => fetchData())
 
 The retry manager includes a circuit breaker pattern:
 
-*   **Closed**: Normal operation
-*   **Open**: Too many failures, reject requests
-*   **Half-Open**: Testing if service recovered
+- **Closed**: Normal operation
+- **Open**: Too many failures, reject requests
+- **Half-Open**: Testing if service recovered
 
 ```typescript
 const retryManager = new RetryManager({
@@ -792,5 +792,5 @@ The nself-chat error handling system provides:
 
 For more information, see the source code in:
 
-*   `/src/lib/errors/` - Error handling utilities
-*   `/src/components/errors/` - Error UI components
+- `/src/lib/errors/` - Error handling utilities
+- `/src/components/errors/` - Error UI components

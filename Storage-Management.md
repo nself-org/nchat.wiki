@@ -10,29 +10,29 @@ The storage management system provides comprehensive quota tracking, usage monit
 
 ### Core Components
 
-1.  **QuotaManager** (`src/lib/storage/quota-manager.ts`)
-    *   Central quota management service
-    *   Tracks usage per user/channel/team
-    *   Enforces limits and generates warnings
-    *   Supports cleanup policies
+1. **QuotaManager** (`src/lib/storage/quota-manager.ts`)
+   - Central quota management service
+   - Tracks usage per user/channel/team
+   - Enforces limits and generates warnings
+   - Supports cleanup policies
 
-2.  **Storage API** (`src/app/api/storage/route.ts`)
-    *   REST API for storage operations
-    *   GET: Fetch quota, usage, warnings
-    *   POST: Update quota, record uploads/deletions, apply cleanup
-    *   DELETE: Remove files and clear storage
+2. **Storage API** (`src/app/api/storage/route.ts`)
+   - REST API for storage operations
+   - GET: Fetch quota, usage, warnings
+   - POST: Update quota, record uploads/deletions, apply cleanup
+   - DELETE: Remove files and clear storage
 
-3.  **Admin UI** (`src/components/admin/StorageManagement.tsx`)
-    *   Team-wide storage overview
-    *   Usage breakdown by type/user/channel
-    *   Cleanup policy configuration
-    *   Storage tier management
+3. **Admin UI** (`src/components/admin/StorageManagement.tsx`)
+   - Team-wide storage overview
+   - Usage breakdown by type/user/channel
+   - Cleanup policy configuration
+   - Storage tier management
 
-4.  **User UI** (`src/components/settings/StorageUsage.tsx`)
-    *   Personal storage quota display
-    *   Usage breakdown by file type
-    *   Quick cleanup actions
-    *   Plan upgrade prompts
+4. **User UI** (`src/components/settings/StorageUsage.tsx`)
+   - Personal storage quota display
+   - Usage breakdown by file type
+   - Quick cleanup actions
+   - Plan upgrade prompts
 
 ## Features
 
@@ -40,9 +40,9 @@ The storage management system provides comprehensive quota tracking, usage monit
 
 **Default Quotas:**
 
-*   User: 5 GB
-*   Channel: 10 GB
-*   Team: 100 GB
+- User: 5 GB
+- Channel: 10 GB
+- Team: 100 GB
 
 **Quota Tracking:**
 
@@ -64,10 +64,10 @@ interface StorageQuota {
 
 Track storage by:
 
-*   **Type**: Messages, files, images, videos, audio, documents, archives, code, cache
-*   **User**: Individual user contributions (team/channel view)
-*   **Channel**: Per-channel usage (team view)
-*   **Time**: Largest files, oldest files
+- **Type**: Messages, files, images, videos, audio, documents, archives, code, cache
+- **User**: Individual user contributions (team/channel view)
+- **Channel**: Per-channel usage (team view)
+- **Time**: Largest files, oldest files
 
 ```typescript
 interface StorageUsageBreakdown {
@@ -106,17 +106,17 @@ Four built-in tiers with upgrade paths:
 
 Three warning levels with automatic notifications:
 
-1.  **Approaching (80%)**: Yellow warning
-    *   "Storage quota approaching limit"
-    *   Suggests cleanup or upgrade
+1. **Approaching (80%)**: Yellow warning
+   - "Storage quota approaching limit"
+   - Suggests cleanup or upgrade
 
-2.  **Critical (95%)**: Orange warning
-    *   "Storage quota critical"
-    *   Recommends immediate action
+2. **Critical (95%)**: Orange warning
+   - "Storage quota critical"
+   - Recommends immediate action
 
-3.  **Exceeded (100%)**: Red error
-    *   "Storage quota exceeded"
-    *   Blocks new uploads
+3. **Exceeded (100%)**: Red error
+   - "Storage quota exceeded"
+   - Blocks new uploads
 
 ```typescript
 interface QuotaWarning {
@@ -148,11 +148,11 @@ interface CleanupPolicy {
 
 **Actions:**
 
-*   Delete old files
-*   Compress images
-*   Archive messages
-*   Clear cache
-*   Optimize storage
+- Delete old files
+- Compress images
+- Archive messages
+- Clear cache
+- Optimize storage
 
 ### Storage Statistics
 
@@ -181,12 +181,12 @@ Retrieve storage information.
 
 **Query Parameters:**
 
-*   `action`: Operation type
-    *   `stats` - Overall statistics
-    *   `quota` - Entity quota (requires `entityId`, `entityType`)
-    *   `breakdown` - Usage breakdown (requires `entityId`, `entityType`)
-    *   `warnings` - Quota warnings (requires `entityId`, `entityType`)
-    *   `check-upload` - Check if upload allowed (requires `entityId`, `entityType`, `fileSize`)
+- `action`: Operation type
+  - `stats` - Overall statistics
+  - `quota` - Entity quota (requires `entityId`, `entityType`)
+  - `breakdown` - Usage breakdown (requires `entityId`, `entityType`)
+  - `warnings` - Quota warnings (requires `entityId`, `entityType`)
+  - `check-upload` - Check if upload allowed (requires `entityId`, `entityType`, `fileSize`)
 
 **Examples:**
 
@@ -222,7 +222,7 @@ Update storage or trigger actions.
 
 **Actions:**
 
-1.  **update-quota**: Change quota limit
+1. **update-quota**: Change quota limit
 
 ```typescript
 {
@@ -233,7 +233,7 @@ Update storage or trigger actions.
 }
 ```
 
-2.  **record-upload**: Track file upload
+2. **record-upload**: Track file upload
 
 ```typescript
 {
@@ -244,7 +244,7 @@ Update storage or trigger actions.
 }
 ```
 
-3.  **record-deletion**: Track file deletion
+3. **record-deletion**: Track file deletion
 
 ```typescript
 {
@@ -255,7 +255,7 @@ Update storage or trigger actions.
 }
 ```
 
-4.  **cleanup**: Apply cleanup policy
+4. **cleanup**: Apply cleanup policy
 
 ```typescript
 {
@@ -270,7 +270,7 @@ Update storage or trigger actions.
 }
 ```
 
-5.  **optimize**: Optimize storage
+5. **optimize**: Optimize storage
 
 ```typescript
 {
@@ -280,7 +280,7 @@ Update storage or trigger actions.
 }
 ```
 
-6.  **delete-old-files**: Delete old files
+6. **delete-old-files**: Delete old files
 
 ```typescript
 {
@@ -291,7 +291,7 @@ Update storage or trigger actions.
 }
 ```
 
-7.  **archive-messages**: Archive old messages
+7. **archive-messages**: Archive old messages
 
 ```typescript
 {
@@ -302,7 +302,7 @@ Update storage or trigger actions.
 }
 ```
 
-8.  **clear-cache**: Clear cached data
+8. **clear-cache**: Clear cached data
 
 ```typescript
 {
@@ -312,7 +312,7 @@ Update storage or trigger actions.
 }
 ```
 
-9.  **acknowledge-warning**: Dismiss warning
+9. **acknowledge-warning**: Dismiss warning
 
 ```typescript
 {
@@ -327,9 +327,9 @@ Delete files or clear storage.
 
 **Query Parameters:**
 
-*   `entityId`: Entity ID (required)
-*   `entityType`: Entity type (required)
-*   `fileId`: Specific file to delete (optional)
+- `entityId`: Entity ID (required)
+- `entityType`: Entity type (required)
+- `fileId`: Specific file to delete (optional)
 
 **Examples:**
 
@@ -428,12 +428,12 @@ Full storage management dashboard for administrators.
 
 **Features:**
 
-*   Storage overview (total, used, growth rate)
-*   Usage breakdown by type
-*   User and channel breakdowns
-*   Cleanup policy configuration
-*   Storage tier management
-*   Quick actions
+- Storage overview (total, used, growth rate)
+- Usage breakdown by type
+- User and channel breakdowns
+- Cleanup policy configuration
+- Storage tier management
+- Quick actions
 
 **Props:**
 
@@ -455,11 +455,11 @@ Personal storage usage widget for user settings.
 
 **Features:**
 
-*   Quota display with progress bar
-*   Usage breakdown by type
-*   Quick cleanup actions
-*   Current plan details
-*   Upgrade prompts
+- Quota display with progress bar
+- Usage breakdown by type
+- Quick cleanup actions
+- Current plan details
+- Upgrade prompts
 
 **Props:**
 
@@ -618,29 +618,29 @@ query GetLargestFiles($entityId: String!, $limit: Int = 10) {
 
 ## Future Enhancements
 
-*   \[ ] **Smart Compression**: Automatically compress images and videos
-*   \[ ] **Deduplication**: Detect and remove duplicate files
-*   \[ ] **Cold Storage**: Move rarely-accessed files to cheaper storage
-*   \[ ] **Version History**: Track file versions with rollback
-*   \[ ] **Storage Analytics**: Detailed trends and predictions
-*   \[ ] **Custom Tiers**: Allow custom storage plans
-*   \[ ] **Storage API**: External storage providers (S3, GCS, Azure)
-*   \[ ] **Quota Inheritance**: Hierarchical quota management
-*   \[ ] **Storage Policies**: Fine-grained retention rules
-*   \[ ] **Audit Trail**: Complete storage activity logs
+- [ ] **Smart Compression**: Automatically compress images and videos
+- [ ] **Deduplication**: Detect and remove duplicate files
+- [ ] **Cold Storage**: Move rarely-accessed files to cheaper storage
+- [ ] **Version History**: Track file versions with rollback
+- [ ] **Storage Analytics**: Detailed trends and predictions
+- [ ] **Custom Tiers**: Allow custom storage plans
+- [ ] **Storage API**: External storage providers (S3, GCS, Azure)
+- [ ] **Quota Inheritance**: Hierarchical quota management
+- [ ] **Storage Policies**: Fine-grained retention rules
+- [ ] **Audit Trail**: Complete storage activity logs
 
 ## Related Documentation
 
-*   [File Upload System](./File-Upload)
-*   [Media Management](./Media-Management)
-*   [Data Retention](./Data-Retention)
-*   [Backup & Recovery](./Backup-Recovery)
+- [File Upload System](./File-Upload.md)
+- [Media Management](./Media-Management.md)
+- [Data Retention](./Data-Retention.md)
+- [Backup & Recovery](./Backup-Recovery.md)
 
 ## Support
 
 For issues or questions about storage management:
 
-1.  Check the [Common Issues](../COMMON-ISSUES.md) guide
-2.  Review the [Storage API](./API#storage) documentation
-3.  Search existing [GitHub Issues](https://github.com/your-org/nself-chat/issues)
-4.  Create a new issue with the `storage` label
+1. Check the [Common Issues](../COMMON-ISSUES.md) guide
+2. Review the [Storage API](./API.md#storage) documentation
+3. Search existing [GitHub Issues](https://github.com/your-org/nself-chat/issues)
+4. Create a new issue with the `storage` label

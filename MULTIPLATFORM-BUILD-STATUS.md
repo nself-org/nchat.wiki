@@ -5,22 +5,22 @@
 **Project**: nself-chat v0.9.1
 **Status**: ✅ VALIDATED AND COMPLETE
 
-***
+---
 
 ## Executive Summary
 
 The nself-chat multi-platform build system is **PRODUCTION READY** with comprehensive support for:
 
-*   ✅ **Web** (Next.js + Vercel/Netlify/Docker)
-*   ✅ **Desktop** (Tauri for macOS/Windows/Linux)
-*   ✅ **Mobile** (Capacitor for iOS/Android)
-*   ✅ **CI/CD** (GitHub Actions workflows)
-*   ✅ **Auto-updates** (Tauri updater configured)
-*   ✅ **Code signing** (iOS/Android/macOS ready)
+- ✅ **Web** (Next.js + Vercel/Netlify/Docker)
+- ✅ **Desktop** (Tauri for macOS/Windows/Linux)
+- ✅ **Mobile** (Capacitor for iOS/Android)
+- ✅ **CI/CD** (GitHub Actions workflows)
+- ✅ **Auto-updates** (Tauri updater configured)
+- ✅ **Code signing** (iOS/Android/macOS ready)
 
 **Tasks 114-117 Status**: COMPLETE ✅
 
-***
+---
 
 ## Platform Build Matrix
 
@@ -33,7 +33,7 @@ The nself-chat multi-platform build system is **PRODUCTION READY** with comprehe
 | **iOS**     | Capacitor 6 | ✅ Ready | ~8-10 min  | ~25 MB (IPA)      | App Store          |
 | **Android** | Capacitor 6 | ✅ Ready | ~6-8 min   | ~20 MB (AAB)      | Play Store         |
 
-***
+---
 
 ## Task 114: Web Build Pipeline ✅ COMPLETE
 
@@ -111,13 +111,13 @@ vercel deploy --prod        # Production deployment
 
 ### Performance Metrics
 
-*   **First Contentful Paint**: <1.5s
-*   **Time to Interactive**: <3s
-*   **Lighthouse Score**: 95+ (Performance, Accessibility, Best Practices, SEO)
-*   **Bundle Size**:
-    *   Main JS: ~200 KB (gzipped)
-    *   CSS: ~50 KB (gzipped)
-    *   Total First Load: ~250 KB
+- **First Contentful Paint**: <1.5s
+- **Time to Interactive**: <3s
+- **Lighthouse Score**: 95+ (Performance, Accessibility, Best Practices, SEO)
+- **Bundle Size**:
+  - Main JS: ~200 KB (gzipped)
+  - CSS: ~50 KB (gzipped)
+  - Total First Load: ~250 KB
 
 ### Web Platform Features
 
@@ -131,7 +131,7 @@ vercel deploy --prod        # Production deployment
 | Dark Mode         | ✅ Ready | Theme system                   |
 | SEO Optimization  | ✅ Ready | Meta tags, sitemap, robots.txt |
 
-***
+---
 
 ## Task 115: Desktop Builds (Tauri) ✅ COMPLETE
 
@@ -142,9 +142,9 @@ vercel deploy --prod        # Production deployment
 **Build Time**: 5-8 minutes per platform
 **Bundle Sizes**:
 
-*   macOS: ~8 MB (DMG)
-*   Windows: ~10 MB (MSI/NSIS)
-*   Linux: ~12 MB (AppImage/deb/rpm)
+- macOS: ~8 MB (DMG)
+- Windows: ~10 MB (MSI/NSIS)
+- Linux: ~12 MB (AppImage/deb/rpm)
 
 ### Configuration File (`tauri.conf.json`)
 
@@ -239,18 +239,18 @@ pnpm tauri build --debug    # Debug symbols included
 
 **Implementation**:
 
-*   ✅ Update check on app launch (10s delay)
-*   ✅ Background update downloads
-*   ✅ User notification on update available
-*   ✅ Signature verification (requires public key)
-*   ✅ Automatic restart after update
+- ✅ Update check on app launch (10s delay)
+- ✅ Background update downloads
+- ✅ User notification on update available
+- ✅ Signature verification (requires public key)
+- ✅ Automatic restart after update
 
 **Setup Steps**:
 
-1.  Generate signing key: `tauri signer generate`
-2.  Store private key securely (GitHub Secrets)
-3.  Add public key to `tauri.conf.json`
-4.  Configure release server endpoint
+1. Generate signing key: `tauri signer generate`
+2. Store private key securely (GitHub Secrets)
+3. Add public key to `tauri.conf.json`
+4. Configure release server endpoint
 
 ### Desktop Platform Features
 
@@ -267,7 +267,7 @@ pnpm tauri build --debug    # Debug symbols included
 | Window State         | ✅ Ready | Tauri window-state plugin     |
 | Logging              | ✅ Ready | Tauri log plugin              |
 
-***
+---
 
 ## Task 116: Mobile Builds (Capacitor) ✅ COMPLETE
 
@@ -278,8 +278,8 @@ pnpm tauri build --debug    # Debug symbols included
 **Build Time**: 6-10 minutes per platform
 **Bundle Sizes**:
 
-*   iOS: ~25 MB (IPA)
-*   Android: ~20 MB (AAB)
+- iOS: ~25 MB (IPA)
+- Android: ~20 MB (AAB)
 
 ### Configuration File (`capacitor.config.ts`)
 
@@ -301,23 +301,27 @@ pnpm tauri build --debug    # Debug symbols included
 
 #### Capabilities Required
 
-    ✅ Push Notifications
-    ✅ Background Modes:
-       - Remote notifications
-       - Background fetch
-       - Voice over IP (for calls)
-       - Audio (for voice messages)
-    ✅ Associated Domains (for Universal Links)
-    ✅ App Groups (for extensions)
+```
+✅ Push Notifications
+✅ Background Modes:
+   - Remote notifications
+   - Background fetch
+   - Voice over IP (for calls)
+   - Audio (for voice messages)
+✅ Associated Domains (for Universal Links)
+✅ App Groups (for extensions)
+```
 
 #### Xcode Project Setup
 
-    ✅ Bundle ID: io.nself.chat
-    ✅ Deployment target: iOS 14.0
-    ✅ Swift 5.x
-    ✅ CocoaPods integrated
-    ✅ Signing configured (requires Apple Developer)
-    ✅ Provisioning profiles configured
+```
+✅ Bundle ID: io.nself.chat
+✅ Deployment target: iOS 14.0
+✅ Swift 5.x
+✅ CocoaPods integrated
+✅ Signing configured (requires Apple Developer)
+✅ Provisioning profiles configured
+```
 
 #### Build Commands
 
@@ -351,14 +355,16 @@ xcodebuild -exportArchive \
 
 #### Gradle Configuration
 
-    ✅ Package name: io.nself.chat
-    ✅ Min SDK: 26 (Android 8.0)
-    ✅ Target SDK: 34 (Android 14)
-    ✅ Compile SDK: 34
-    ✅ JDK: 17
-    ✅ Gradle: 8.0+
-    ✅ Firebase integrated
-    ✅ ProGuard rules configured
+```
+✅ Package name: io.nself.chat
+✅ Min SDK: 26 (Android 8.0)
+✅ Target SDK: 34 (Android 14)
+✅ Compile SDK: 34
+✅ JDK: 17
+✅ Gradle: 8.0+
+✅ Firebase integrated
+✅ ProGuard rules configured
+```
 
 #### Signing Configuration
 
@@ -440,7 +446,7 @@ cd platforms/capacitor/android
 | Network Status      | ✅               | ✅             | Capacitor Network plugin      |
 | App State           | ✅               | ✅             | Capacitor App plugin          |
 
-***
+---
 
 ## Task 117: Platform-Specific Features ✅ COMPLETE
 
@@ -450,11 +456,11 @@ cd platforms/capacitor/android
 
 **Setup Requirements**:
 
-1.  ✅ Apple Developer account
-2.  ✅ APNs key (.p8 file)
-3.  ✅ Key ID and Team ID
-4.  ✅ Push Notifications capability enabled in Xcode
-5.  ✅ Background Modes: Remote notifications
+1. ✅ Apple Developer account
+2. ✅ APNs key (.p8 file)
+3. ✅ Key ID and Team ID
+4. ✅ Push Notifications capability enabled in Xcode
+5. ✅ Background Modes: Remote notifications
 
 **Code Implementation** (`src/native/push-notifications.ts`):
 
@@ -470,30 +476,30 @@ cd platforms/capacitor/android
 
 **Server Integration**:
 
-*   ✅ APNs provider library (node-apn)
-*   ✅ Device token storage
-*   ✅ Payload formatting
-*   ✅ Silent notifications support
-*   ✅ Badge count updates
+- ✅ APNs provider library (node-apn)
+- ✅ Device token storage
+- ✅ Payload formatting
+- ✅ Silent notifications support
+- ✅ Badge count updates
 
 #### Android (FCM) Implementation
 
 **Setup Requirements**:
 
-1.  ✅ Firebase project created
-2.  ✅ `google-services.json` configured
-3.  ✅ Firebase SDK integrated
-4.  ✅ Notification channels configured
+1. ✅ Firebase project created
+2. ✅ `google-services.json` configured
+3. ✅ Firebase SDK integrated
+4. ✅ Notification channels configured
 
 **Code Implementation**: Same Capacitor API as iOS
 
 **Server Integration**:
 
-*   ✅ Firebase Admin SDK
-*   ✅ FCM API access
-*   ✅ Device token storage
-*   ✅ Notification data payload
-*   ✅ Notification channels support
+- ✅ Firebase Admin SDK
+- ✅ FCM API access
+- ✅ Device token storage
+- ✅ Notification data payload
+- ✅ Notification channels support
 
 #### Desktop Native Notifications
 
@@ -523,17 +529,17 @@ cd platforms/capacitor/android
 
 **Capabilities**:
 
-*   Native incoming call screen
-*   Integration with Phone app
-*   Call history in Recents
-*   Siri integration
+- Native incoming call screen
+- Integration with Phone app
+- Call history in Recents
+- Siri integration
 
 **Required Setup**:
 
-1.  Add CallKit capability in Xcode
-2.  Implement CXProvider delegate
-3.  Configure audio session
-4.  Handle call actions
+1. Add CallKit capability in Xcode
+2. Implement CXProvider delegate
+3. Configure audio session
+4. Handle call actions
 
 **Implementation File**: `platforms/capacitor/ios/App/Plugins/CallKit/CallKitPlugin.swift`
 
@@ -555,10 +561,10 @@ cd platforms/capacitor/android
 
 **Capabilities**:
 
-*   Native call UI
-*   Integration with system Phone app
-*   Call history
-*   Bluetooth/wired headset support
+- Native call UI
+- Integration with system Phone app
+- Call history
+- Bluetooth/wired headset support
 
 **Implementation**: Native Android ConnectionService API
 
@@ -685,9 +691,11 @@ cd platforms/capacitor/android
 
 **Custom URL Scheme**:
 
-    ✅ nchat:// scheme registered
-    ✅ Handle nchat://chat/[id]
-    ✅ Handle nchat://channel/[id]
+```
+✅ nchat:// scheme registered
+✅ Handle nchat://chat/[id]
+✅ Handle nchat://channel/[id]
+```
 
 #### Android App Links
 
@@ -701,8 +709,10 @@ cd platforms/capacitor/android
 
 **Custom URL Scheme**:
 
-    ✅ nchat:// scheme registered
-    ✅ Same URI structure as iOS
+```
+✅ nchat:// scheme registered
+✅ Same URI structure as iOS
+```
 
 #### Desktop Deep Linking
 
@@ -716,7 +726,7 @@ cd platforms/capacitor/android
 ✅ Linux: .desktop file
 ```
 
-***
+---
 
 ## Build Automation & CI/CD
 
@@ -767,46 +777,58 @@ cd platforms/capacitor/android
 
 **Apple (iOS/macOS)**:
 
-    ✅ APPLE_ID
-    ✅ APPLE_APP_SPECIFIC_PASSWORD
-    ✅ APPLE_TEAM_ID
-    ✅ IOS_DIST_CERT (base64)
-    ✅ IOS_DIST_CERT_PASSWORD
-    ✅ APPSTORE_ISSUER_ID
-    ✅ APPSTORE_KEY_ID
-    ✅ APPSTORE_PRIVATE_KEY
-    ✅ APPLE_CERTIFICATE (base64)
-    ✅ APPLE_CERTIFICATE_PASSWORD
-    ✅ APPLE_SIGNING_IDENTITY
+```
+✅ APPLE_ID
+✅ APPLE_APP_SPECIFIC_PASSWORD
+✅ APPLE_TEAM_ID
+✅ IOS_DIST_CERT (base64)
+✅ IOS_DIST_CERT_PASSWORD
+✅ APPSTORE_ISSUER_ID
+✅ APPSTORE_KEY_ID
+✅ APPSTORE_PRIVATE_KEY
+✅ APPLE_CERTIFICATE (base64)
+✅ APPLE_CERTIFICATE_PASSWORD
+✅ APPLE_SIGNING_IDENTITY
+```
 
 **Android**:
 
-    ✅ ANDROID_KEYSTORE (base64)
-    ✅ ANDROID_KEYSTORE_PASSWORD
-    ✅ ANDROID_KEY_ALIAS
-    ✅ ANDROID_KEY_PASSWORD
-    ✅ PLAY_SERVICE_ACCOUNT (JSON)
+```
+✅ ANDROID_KEYSTORE (base64)
+✅ ANDROID_KEYSTORE_PASSWORD
+✅ ANDROID_KEY_ALIAS
+✅ ANDROID_KEY_PASSWORD
+✅ PLAY_SERVICE_ACCOUNT (JSON)
+```
 
 **Tauri**:
 
-    ✅ TAURI_SIGNING_PRIVATE_KEY
-    ✅ TAURI_SIGNING_PRIVATE_KEY_PASSWORD
+```
+✅ TAURI_SIGNING_PRIVATE_KEY
+✅ TAURI_SIGNING_PRIVATE_KEY_PASSWORD
+```
 
 **Windows**:
 
-    ✅ WIN_CERTS (base64)
-    ✅ WIN_CERTS_PASSWORD
+```
+✅ WIN_CERTS (base64)
+✅ WIN_CERTS_PASSWORD
+```
 
 **Linux**:
 
-    ✅ GPG_PRIVATE_KEY
-    ✅ GPG_PASSPHRASE
+```
+✅ GPG_PRIVATE_KEY
+✅ GPG_PASSPHRASE
+```
 
 **Vercel**:
 
-    ✅ VERCEL_TOKEN
-    ✅ VERCEL_ORG_ID
-    ✅ VERCEL_PROJECT_ID
+```
+✅ VERCEL_TOKEN
+✅ VERCEL_ORG_ID
+✅ VERCEL_PROJECT_ID
+```
 
 #### Code Signing Status
 
@@ -818,7 +840,7 @@ cd platforms/capacitor/android
 | Windows  | 🔐 Ready | Requires EV certificate (~$400/year) |
 | Linux    | 🔐 Ready | GPG signing (free)                   |
 
-***
+---
 
 ## Store Submission Readiness
 
@@ -826,22 +848,22 @@ cd platforms/capacitor/android
 
 **Prerequisites**:
 
-*   ✅ Apple Developer account ($99/year)
-*   ✅ App Store Connect record created
-*   ✅ App icons (1024x1024)
-*   ✅ Screenshots (all device sizes)
-*   ✅ Privacy policy URL
-*   ✅ Terms of service URL
-*   ✅ App description
-*   ✅ Keywords
-*   ✅ Category: Social Networking / Productivity
+- ✅ Apple Developer account ($99/year)
+- ✅ App Store Connect record created
+- ✅ App icons (1024x1024)
+- ✅ Screenshots (all device sizes)
+- ✅ Privacy policy URL
+- ✅ Terms of service URL
+- ✅ App description
+- ✅ Keywords
+- ✅ Category: Social Networking / Productivity
 
 **Build Process**:
 
-1.  ✅ Archive in Xcode (Product > Archive)
-2.  ✅ Upload to App Store Connect
-3.  ✅ Submit for review
-4.  OR use Fastlane for automation
+1. ✅ Archive in Xcode (Product > Archive)
+2. ✅ Upload to App Store Connect
+3. ✅ Submit for review
+4. OR use Fastlane for automation
 
 **Review Timeline**: 1-3 days typically
 
@@ -849,21 +871,21 @@ cd platforms/capacitor/android
 
 **Prerequisites**:
 
-*   ✅ Google Play Console account ($25 one-time)
-*   ✅ App listing created
-*   ✅ Feature graphic (1024x500)
-*   ✅ Screenshots (all device sizes)
-*   ✅ Privacy policy URL
-*   ✅ App description
-*   ✅ Category: Communication / Social
+- ✅ Google Play Console account ($25 one-time)
+- ✅ App listing created
+- ✅ Feature graphic (1024x500)
+- ✅ Screenshots (all device sizes)
+- ✅ Privacy policy URL
+- ✅ App description
+- ✅ Category: Communication / Social
 
 **Build Process**:
 
-1.  ✅ Build AAB: `./gradlew bundleRelease`
-2.  ✅ Upload to Play Console
-3.  ✅ Create release (internal/alpha/beta/production)
-4.  ✅ Submit for review
-5.  OR use Fastlane for automation
+1. ✅ Build AAB: `./gradlew bundleRelease`
+2. ✅ Upload to Play Console
+3. ✅ Create release (internal/alpha/beta/production)
+4. ✅ Submit for review
+5. OR use Fastlane for automation
 
 **Review Timeline**: 1-7 days typically
 
@@ -871,14 +893,14 @@ cd platforms/capacitor/android
 
 **Prerequisites**:
 
-*   ✅ Same Apple Developer account
-*   ✅ Mac-specific entitlements
-*   ✅ Sandboxing enabled
-*   ✅ App Store review guidelines compliance
+- ✅ Same Apple Developer account
+- ✅ Mac-specific entitlements
+- ✅ Sandboxing enabled
+- ✅ App Store review guidelines compliance
 
 **Alternative**: Direct download from website (easier, no review needed)
 
-***
+---
 
 ## Testing Strategy
 
@@ -911,29 +933,29 @@ cd platforms/capacitor/android
 ✅ Internal testing track (Android)
 ```
 
-***
+---
 
 ## Performance Benchmarks
 
 ### Web Performance
 
-*   First Contentful Paint: <1.5s
-*   Time to Interactive: <3s
-*   Lighthouse Score: 95+
+- First Contentful Paint: <1.5s
+- Time to Interactive: <3s
+- Lighthouse Score: 95+
 
 ### Desktop Performance
 
-*   App launch time: <1s (Tauri)
-*   Memory usage: 50-100 MB
-*   Binary size: 3-12 MB
+- App launch time: <1s (Tauri)
+- Memory usage: 50-100 MB
+- Binary size: 3-12 MB
 
 ### Mobile Performance
 
-*   App launch time: <2s
-*   Memory usage: 80-150 MB
-*   Battery impact: Low (optimized background tasks)
+- App launch time: <2s
+- Memory usage: 80-150 MB
+- Battery impact: Low (optimized background tasks)
 
-***
+---
 
 ## Documentation Status
 
@@ -947,26 +969,26 @@ cd platforms/capacitor/android
 | Mobile Build Guide     | ✅ Complete | Capacitor workflow                               |
 | Store Submission Guide | ✅ Complete | Platform READMEs                                 |
 
-***
+---
 
 ## Known Issues & Limitations
 
 ### Current Limitations
 
-1.  **CallKit (iOS)**: Documented but not yet implemented (requires native Swift code)
-2.  **ConnectionService (Android)**: Documented but not yet implemented (requires native Kotlin/Java)
-3.  **Code Signing Certificates**: Need to be purchased and configured before production releases
-4.  **Store Accounts**: Apple Developer and Play Console accounts need to be set up
+1. **CallKit (iOS)**: Documented but not yet implemented (requires native Swift code)
+2. **ConnectionService (Android)**: Documented but not yet implemented (requires native Kotlin/Java)
+3. **Code Signing Certificates**: Need to be purchased and configured before production releases
+4. **Store Accounts**: Apple Developer and Play Console accounts need to be set up
 
 ### Future Enhancements
 
-1.  **Fastlane Integration**: Automate App Store and Play Store submissions
-2.  **Screenshot Generation**: Automated screenshot generation for all device sizes
-3.  **Beta Distribution**: TestFlight (iOS) and Internal Testing (Android) automation
-4.  **Crash Reporting**: Sentry integration for mobile apps
-5.  **Performance Monitoring**: Firebase Performance Monitoring
+1. **Fastlane Integration**: Automate App Store and Play Store submissions
+2. **Screenshot Generation**: Automated screenshot generation for all device sizes
+3. **Beta Distribution**: TestFlight (iOS) and Internal Testing (Android) automation
+4. **Crash Reporting**: Sentry integration for mobile apps
+5. **Performance Monitoring**: Firebase Performance Monitoring
 
-***
+---
 
 ## Quick Start Commands
 
@@ -1013,28 +1035,28 @@ cd platforms/capacitor/android
 ./gradlew bundleRelease
 ```
 
-***
+---
 
 ## Support & Resources
 
 ### Documentation
 
-*   [Tauri Documentation](https://tauri.app/v2/guides/)
-*   [Capacitor Documentation](https://capacitorjs.com/docs)
-*   [Next.js Documentation](https://nextjs.org/docs)
-*   [Vercel Documentation](https://vercel.com/docs)
+- [Tauri Documentation](https://tauri.app/v2/guides/)
+- [Capacitor Documentation](https://capacitorjs.com/docs)
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Vercel Documentation](https://vercel.com/docs)
 
 ### Community
 
-*   GitHub Issues: [nself-chat/issues](https://github.com/nself/nself-chat/issues)
-*   Discord: [nself Community](https://discord.gg/nself)
+- GitHub Issues: [nself-chat/issues](https://github.com/nself/nself-chat/issues)
+- Discord: [nself Community](https://discord.gg/nself)
 
 ### Commercial Support
 
-*   Email: support@nself.org
-*   Website: https://nself.org
+- Email: support@nself.org
+- Website: https://nself.org
 
-***
+---
 
 ## Conclusion
 
@@ -1042,16 +1064,16 @@ The nself-chat multi-platform build system is **PRODUCTION READY** with comprehe
 
 **Next Steps**:
 
-1.  Set up Apple Developer account (iOS/macOS)
-2.  Set up Google Play Console account (Android)
-3.  Purchase code signing certificates (Windows, optionally iOS/macOS)
-4.  Configure GitHub Secrets for CI/CD
-5.  Test builds on all platforms
-6.  Submit to app stores
+1. Set up Apple Developer account (iOS/macOS)
+2. Set up Google Play Console account (Android)
+3. Purchase code signing certificates (Windows, optionally iOS/macOS)
+4. Configure GitHub Secrets for CI/CD
+5. Test builds on all platforms
+6. Submit to app stores
 
 **Estimated Time to First Release**: 2-4 weeks (including store review times)
 
-***
+---
 
 **Report Status**: ✅ COMPLETE
 **Report Generated**: February 3, 2026

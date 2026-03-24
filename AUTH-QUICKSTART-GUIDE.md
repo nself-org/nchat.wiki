@@ -4,7 +4,7 @@
 **Estimated Time**: 12-18 hours
 **Current Status**: 85% complete
 
-***
+---
 
 ## Phase 1: Email Service Integration (1-2 hours)
 
@@ -146,29 +146,29 @@ curl -X POST http://localhost:3000/api/auth/password-reset \
 # Check your email inbox
 ```
 
-***
+---
 
 ## Phase 2: OAuth Testing & Completion (2-3 hours)
 
 ### Step 1: Google OAuth Setup
 
-1.  Go to [Google Cloud Console](https://console.cloud.google.com/)
-2.  Create new project or select existing
-3.  Enable Google+ API
-4.  Go to "Credentials" → "Create Credentials" → "OAuth 2.0 Client ID"
-5.  Set:
-    *   Application type: Web application
-    *   Authorized redirect URIs: `http://localhost:3000/auth/callback`
-6.  Copy Client ID and Client Secret
+1. Go to [Google Cloud Console](https://console.cloud.google.com/)
+2. Create new project or select existing
+3. Enable Google+ API
+4. Go to "Credentials" → "Create Credentials" → "OAuth 2.0 Client ID"
+5. Set:
+   - Application type: Web application
+   - Authorized redirect URIs: `http://localhost:3000/auth/callback`
+6. Copy Client ID and Client Secret
 
 ### Step 2: GitHub OAuth Setup
 
-1.  Go to [GitHub Developer Settings](https://github.com/settings/developers)
-2.  Click "New OAuth App"
-3.  Set:
-    *   Homepage URL: `http://localhost:3000`
-    *   Authorization callback URL: `http://localhost:3000/auth/callback`
-4.  Copy Client ID and Client Secret
+1. Go to [GitHub Developer Settings](https://github.com/settings/developers)
+2. Click "New OAuth App"
+3. Set:
+   - Homepage URL: `http://localhost:3000`
+   - Authorization callback URL: `http://localhost:3000/auth/callback`
+4. Copy Client ID and Client Secret
 
 ### Step 3: Update Environment
 
@@ -241,7 +241,7 @@ export default function TestOAuthPage() {
 
 Visit `http://localhost:3000/test-oauth` and test each provider.
 
-***
+---
 
 ## Phase 3: ID.me Integration (2-3 hours)
 
@@ -304,12 +304,12 @@ export async function GET(request: NextRequest) {
 
 ### Step 2: Register with ID.me
 
-1.  Go to [ID.me Developer Portal](https://developers.id.me/)
-2.  Create account and verify
-3.  Create new application
-4.  Set redirect URI: `http://localhost:3000/api/auth/idme/callback`
-5.  Request access to verification groups (military, first-responder, etc.)
-6.  Copy Client ID and Client Secret
+1. Go to [ID.me Developer Portal](https://developers.id.me/)
+2. Create account and verify
+3. Create new application
+4. Set redirect URI: `http://localhost:3000/api/auth/idme/callback`
+5. Request access to verification groups (military, first-responder, etc.)
+6. Copy Client ID and Client Secret
 
 ### Step 3: Environment Variables
 
@@ -342,13 +342,13 @@ Ensure ID.me is enabled in your app config (via setup wizard or directly):
 
 ### Step 5: Test
 
-1.  Start dev server
-2.  Navigate to `/test-oauth` (or add ID.me button)
-3.  Click "Sign in with ID.me"
-4.  Complete verification flow
-5.  Verify user is created with correct verification group
+1. Start dev server
+2. Navigate to `/test-oauth` (or add ID.me button)
+3. Click "Sign in with ID.me"
+4. Complete verification flow
+5. Verify user is created with correct verification group
 
-***
+---
 
 ## Phase 4: Security Hardening (3-4 hours)
 
@@ -550,7 +550,7 @@ async function getRecentFailedAttempts(userId: string): Promise<number> {
 }
 ```
 
-***
+---
 
 ## Phase 5: Testing (4-6 hours)
 
@@ -654,57 +654,57 @@ Tests are in `/e2e/`. Run:
 pnpm test:e2e
 ```
 
-***
+---
 
 ## Phase 6: Documentation (2-3 hours)
 
 ### Create Setup Guides
 
-1.  **OAuth Setup Guide** (`/docs/auth/OAUTH-SETUP.md`)
-    *   Google OAuth configuration
-    *   GitHub OAuth configuration
-    *   Microsoft OAuth configuration
-    *   Troubleshooting common issues
+1. **OAuth Setup Guide** (`/docs/auth/OAUTH-SETUP.md`)
+   - Google OAuth configuration
+   - GitHub OAuth configuration
+   - Microsoft OAuth configuration
+   - Troubleshooting common issues
 
-2.  **ID.me Setup Guide** (`/docs/auth/IDME-SETUP.md`)
-    *   Registration process
-    *   Verification group setup
-    *   Testing in sandbox
-    *   Production deployment
+2. **ID.me Setup Guide** (`/docs/auth/IDME-SETUP.md`)
+   - Registration process
+   - Verification group setup
+   - Testing in sandbox
+   - Production deployment
 
-3.  **Email Service Guide** (`/docs/auth/EMAIL-SERVICE.md`)
-    *   SendGrid setup
-    *   Postmark setup
-    *   Custom SMTP setup
-    *   Email template customization
+3. **Email Service Guide** (`/docs/auth/EMAIL-SERVICE.md`)
+   - SendGrid setup
+   - Postmark setup
+   - Custom SMTP setup
+   - Email template customization
 
-4.  **Production Deployment Guide** (`/docs/auth/PRODUCTION-DEPLOYMENT.md`)
-    *   Environment variables checklist
-    *   Database migrations
-    *   SSL/TLS configuration
-    *   Monitoring setup
+4. **Production Deployment Guide** (`/docs/auth/PRODUCTION-DEPLOYMENT.md`)
+   - Environment variables checklist
+   - Database migrations
+   - SSL/TLS configuration
+   - Monitoring setup
 
-***
+---
 
 ## Verification Checklist
 
 After completing all phases, verify:
 
-*   \[ ] Email password reset works end-to-end
-*   \[ ] Magic link login works end-to-end
-*   \[ ] Email verification works
-*   \[ ] Google OAuth works
-*   \[ ] GitHub OAuth works
-*   \[ ] 2FA setup and verification works
-*   \[ ] SAML/SSO works with test IdP
-*   \[ ] ID.me verification works (if applicable)
-*   \[ ] Audit logs are being created
-*   \[ ] Rate limiting works correctly
-*   \[ ] Session management works (refresh, logout)
-*   \[ ] All tests pass
-*   \[ ] Documentation is complete
+- [ ] Email password reset works end-to-end
+- [ ] Magic link login works end-to-end
+- [ ] Email verification works
+- [ ] Google OAuth works
+- [ ] GitHub OAuth works
+- [ ] 2FA setup and verification works
+- [ ] SAML/SSO works with test IdP
+- [ ] ID.me verification works (if applicable)
+- [ ] Audit logs are being created
+- [ ] Rate limiting works correctly
+- [ ] Session management works (refresh, logout)
+- [ ] All tests pass
+- [ ] Documentation is complete
 
-***
+---
 
 ## Estimated Timeline
 
@@ -718,7 +718,7 @@ After completing all phases, verify:
 | 6         | Documentation             | 2-3h       | LOW      |
 | **TOTAL** |                           | **14-21h** |          |
 
-***
+---
 
 ## Quick Commands Reference
 
@@ -747,24 +747,24 @@ pnpm build                 # Build for production
 pnpm start                 # Start production server
 ```
 
-***
+---
 
 ## Getting Help
 
 **Issues?**
 
-*   Check `/docs/AUTH-COMPLETION-REPORT.md` for detailed status
-*   Review `/docs/AUTH-IMPLEMENTATION-PLAN.md` for architecture
-*   Check `.claude/COMMON-ISSUES.md` for known problems
-*   Review Sentry errors in production
+- Check `/docs/AUTH-COMPLETION-REPORT.md` for detailed status
+- Review `/docs/AUTH-IMPLEMENTATION-PLAN.md` for architecture
+- Check `.claude/COMMON-ISSUES.md` for known problems
+- Review Sentry errors in production
 
 **Need Assistance?**
 
-*   Authentication code is well-documented inline
-*   SAML implementation has extensive comments
-*   NhostAuthService has method-level documentation
-*   Auth config has inline security checks explained
+- Authentication code is well-documented inline
+- SAML implementation has extensive comments
+- NhostAuthService has method-level documentation
+- Auth config has inline security checks explained
 
-***
+---
 
 Good luck! The system is 85% complete - you're almost there!
