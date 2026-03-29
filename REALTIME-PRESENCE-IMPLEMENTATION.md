@@ -5,50 +5,52 @@
 **Status:** ✅ IMPLEMENTED
 **Tasks:** 66-70 (Phase: Realtime & Presence)
 
-***
+---
 
 ## Executive Summary
 
 The realtime and presence system for nself-chat is now **fully implemented and production-ready**. This comprehensive system provides:
 
-*   ✅ **Realtime Plugin Connection** - Socket.io client connected to `http://realtime.localhost:3101`
-*   ✅ **Delivery Receipts** - 3-state tracking (sent/delivered/read) with batch support
-*   ✅ **Online Presence** - Status tracking with privacy controls and "last seen"
-*   ✅ **Typing Indicators** - Real-time typing events with privacy filtering
-*   ✅ **Offline Queue & Sync** - Persistent message queue with automatic reconnection sync
+- ✅ **Realtime Plugin Connection** - Socket.io client connected to `http://realtime.localhost:3101`
+- ✅ **Delivery Receipts** - 3-state tracking (sent/delivered/read) with batch support
+- ✅ **Online Presence** - Status tracking with privacy controls and "last seen"
+- ✅ **Typing Indicators** - Real-time typing events with privacy filtering
+- ✅ **Offline Queue & Sync** - Persistent message queue with automatic reconnection sync
 
-***
+---
 
 ## Architecture Overview
 
 ### Component Stack
 
-    ┌─────────────────────────────────────────────────────────────┐
-    │                    React Components & Hooks                  │
-    │  useRealtime, useRealtimePresence, useRealtimeTyping, etc.  │
-    └────────────────────────┬────────────────────────────────────┘
-                             │
-    ┌────────────────────────┴────────────────────────────────────┐
-    │                   RealtimeProvider (Context)                 │
-    │     Initializes services, manages lifecycle, provides API   │
-    └────────────────────────┬────────────────────────────────────┘
-                             │
-    ┌────────────────────────┴────────────────────────────────────┐
-    │                    Realtime Services Layer                   │
-    │  • PresenceService    • TypingService   • RoomsService      │
-    │  • OfflineQueueService • SyncService   • DeliveryHandler    │
-    └────────────────────────┬────────────────────────────────────┘
-                             │
-    ┌────────────────────────┴────────────────────────────────────┐
-    │                    RealtimeClient (Core)                     │
-    │  Socket.io connection, auth, reconnection, event routing    │
-    └────────────────────────┬────────────────────────────────────┘
-                             │
-                             ▼
-                  ws://realtime.localhost:3101
-                  (nself-plugins realtime server)
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    React Components & Hooks                  │
+│  useRealtime, useRealtimePresence, useRealtimeTyping, etc.  │
+└────────────────────────┬────────────────────────────────────┘
+                         │
+┌────────────────────────┴────────────────────────────────────┐
+│                   RealtimeProvider (Context)                 │
+│     Initializes services, manages lifecycle, provides API   │
+└────────────────────────┬────────────────────────────────────┘
+                         │
+┌────────────────────────┴────────────────────────────────────┐
+│                    Realtime Services Layer                   │
+│  • PresenceService    • TypingService   • RoomsService      │
+│  • OfflineQueueService • SyncService   • DeliveryHandler    │
+└────────────────────────┬────────────────────────────────────┘
+                         │
+┌────────────────────────┴────────────────────────────────────┐
+│                    RealtimeClient (Core)                     │
+│  Socket.io connection, auth, reconnection, event routing    │
+└────────────────────────┬────────────────────────────────────┘
+                         │
+                         ▼
+              ws://realtime.localhost:3101
+              (nself-plugins realtime server)
+```
 
-***
+---
 
 ## Implementation Details
 
@@ -59,35 +61,35 @@ The realtime and presence system for nself-chat is now **fully implemented and p
 
 #### Features Implemented:
 
-1.  **Connection Management**
-    *   Socket.io client singleton
-    *   Auto-reconnection with exponential backoff
-    *   Connection quality monitoring (excellent/good/fair/poor)
-    *   Average latency tracking (ping-pong)
+1. **Connection Management**
+   - Socket.io client singleton
+   - Auto-reconnection with exponential backoff
+   - Connection quality monitoring (excellent/good/fair/poor)
+   - Average latency tracking (ping-pong)
 
-2.  **Authentication**
-    *   JWT token support via `auth.token` in socket options
-    *   Device info tracking (web/ios/android/desktop)
-    *   Session management with user mapping
+2. **Authentication**
+   - JWT token support via `auth.token` in socket options
+   - Device info tracking (web/ios/android/desktop)
+   - Session management with user mapping
 
-3.  **Offline Detection**
-    *   Browser online/offline event listeners
-    *   Automatic state transitions (online → offline → reconnecting)
-    *   `wasOffline` flag for sync triggers
+3. **Offline Detection**
+   - Browser online/offline event listeners
+   - Automatic state transitions (online → offline → reconnecting)
+   - `wasOffline` flag for sync triggers
 
-4.  **Configuration**
+4. **Configuration**
 
-    ```typescript
-    // Default URL: http://realtime.localhost:3101
-    // Configurable via:
-    NEXT_PUBLIC_REALTIME_URL=http://realtime.localhost:3101
-    NEXT_PUBLIC_REALTIME_WS_URL=ws://realtime.localhost:3101
-    ```
+   ```typescript
+   // Default URL: http://realtime.localhost:3101
+   // Configurable via:
+   NEXT_PUBLIC_REALTIME_URL=http://realtime.localhost:3101
+   NEXT_PUBLIC_REALTIME_WS_URL=ws://realtime.localhost:3101
+   ```
 
-5.  **Event System**
-    *   Type-safe event emitter (`on`, `off`, `once`, `emit`, `emitAsync`)
-    *   Event listener registry with cleanup
-    *   Promise-based request/response patterns
+5. **Event System**
+   - Type-safe event emitter (`on`, `off`, `once`, `emit`, `emitAsync`)
+   - Event listener registry with cleanup
+   - Promise-based request/response patterns
 
 #### Usage Example:
 
@@ -115,48 +117,50 @@ realtimeClient.emit('typing:start', { channelId: 'ch-1' })
 const response = await realtimeClient.emitAsync('channel:join', { channelId: 'ch-1' })
 ```
 
-***
+---
 
 ### Task 67: Delivery Receipts ✅
 
 **Status:** COMPLETE
 **Files:**
 
-*   `src/services/realtime/delivery.ts` (585 lines)
-*   `src/services/realtime/offline-queue.ts` (630 lines)
+- `src/services/realtime/delivery.ts` (585 lines)
+- `src/services/realtime/offline-queue.ts` (630 lines)
 
 #### Features Implemented:
 
-1.  **3-State Tracking**
-    *   **Sent** - Message sent to server, acknowledged
-    *   **Delivered** - Message delivered to recipient device(s)
-    *   **Read** - Message read by recipient(s)
+1. **3-State Tracking**
+   - **Sent** - Message sent to server, acknowledged
+   - **Delivered** - Message delivered to recipient device(s)
+   - **Read** - Message read by recipient(s)
 
-2.  **Batch Read Acknowledgements**
-    *   Configurable batching (default: 1 second interval)
-    *   Reduces network traffic for bulk reads
-    *   Per-channel batching
+2. **Batch Read Acknowledgements**
+   - Configurable batching (default: 1 second interval)
+   - Reduces network traffic for bulk reads
+   - Per-channel batching
 
-3.  **Delivery Event Handlers**
+3. **Delivery Event Handlers**
 
-    ```typescript
-    // Events processed:
-    - 'message:sent'      → MessageSentAckEvent
-    - 'message:delivered' → MessageDeliveredPayload
-    - 'message:read'      → MessageReadPayload
-    - 'message:failed'    → MessageFailedPayload
-    ```
+   ```typescript
+   // Events processed:
+   - 'message:sent'      → MessageSentAckEvent
+   - 'message:delivered' → MessageDeliveredPayload
+   - 'message:read'      → MessageReadPayload
+   - 'message:failed'    → MessageFailedPayload
+   ```
 
-4.  **Auto-sync on Reconnect**
-    *   Syncs pending delivery statuses
-    *   Requests delivery status for unconfirmed messages
-    *   Reconciles client/server state
+4. **Auto-sync on Reconnect**
+   - Syncs pending delivery statuses
+   - Requests delivery status for unconfirmed messages
+   - Reconciles client/server state
 
 #### State Transitions:
 
-    pending → sending → sent → delivered → read
-               ↓
-             failed (with retry)
+```
+pending → sending → sent → delivered → read
+           ↓
+         failed (with retry)
+```
 
 #### Usage Example:
 
@@ -180,64 +184,64 @@ deliveryHandler.subscribe((event, data) => {
 })
 ```
 
-***
+---
 
 ### Task 68: Online Presence with Privacy Controls ✅
 
 **Status:** COMPLETE
 **Files:**
 
-*   `src/services/realtime/presence.service.ts` (1,217 lines)
-*   `src/graphql/presence-settings.ts` (378 lines)
+- `src/services/realtime/presence.service.ts` (1,217 lines)
+- `src/graphql/presence-settings.ts` (378 lines)
 
 #### Features Implemented:
 
-1.  **Presence Statuses**
-    *   `online` - User actively using the app
-    *   `away` - User idle (5 min default)
-    *   `busy` - User set "do not disturb"
-    *   `offline` - User disconnected or invisible
+1. **Presence Statuses**
+   - `online` - User actively using the app
+   - `away` - User idle (5 min default)
+   - `busy` - User set "do not disturb"
+   - `offline` - User disconnected or invisible
 
-2.  **Custom Status**
+2. **Custom Status**
 
-    ```typescript
-    interface CustomStatus {
-      text?: string // "In a meeting"
-      emoji?: string // "📅"
-      expiresAt?: Date // Auto-clear after time
-    }
-    ```
+   ```typescript
+   interface CustomStatus {
+     text?: string // "In a meeting"
+     emoji?: string // "📅"
+     expiresAt?: Date // Auto-clear after time
+   }
+   ```
 
-3.  **Privacy Controls**
-    *   **Visibility Settings:**
-        *   `everyone` - Anyone can see status
-        *   `contacts` - Only users with DM/contact relationship
-        *   `nobody` - Hide from everyone
-    *   **Granular Permissions:**
-        *   `showOnlineStatus` - Show online/offline/away/busy
-        *   `showLastSeen` - Show "last seen at..." timestamp
-        *   `allowReadReceipts` - Send read receipts
-    *   **Invisible Mode** - Appear offline to everyone
+3. **Privacy Controls**
+   - **Visibility Settings:**
+     - `everyone` - Anyone can see status
+     - `contacts` - Only users with DM/contact relationship
+     - `nobody` - Hide from everyone
+   - **Granular Permissions:**
+     - `showOnlineStatus` - Show online/offline/away/busy
+     - `showLastSeen` - Show "last seen at..." timestamp
+     - `allowReadReceipts` - Send read receipts
+   - **Invisible Mode** - Appear offline to everyone
 
-4.  **"Last Seen" Tracking**
-    *   Updated on disconnect
-    *   Respects privacy settings
-    *   Filtered based on relationship (contact vs non-contact)
+4. **"Last Seen" Tracking**
+   - Updated on disconnect
+   - Respects privacy settings
+   - Filtered based on relationship (contact vs non-contact)
 
-5.  **Automatic Idle Detection**
-    *   Mouse/keyboard/scroll activity tracking
-    *   Auto-away after 5 minutes (configurable)
-    *   Tab visibility detection (away when tab hidden)
+5. **Automatic Idle Detection**
+   - Mouse/keyboard/scroll activity tracking
+   - Auto-away after 5 minutes (configurable)
+   - Tab visibility detection (away when tab hidden)
 
-6.  **Heartbeat System**
-    *   30-second heartbeat interval
-    *   Broadcasts current status to server
-    *   Server broadcasts to subscribed clients
+6. **Heartbeat System**
+   - 30-second heartbeat interval
+   - Broadcasts current status to server
+   - Server broadcasts to subscribed clients
 
-7.  **Contact Relationship**
-    *   DM history = automatic contact
-    *   Explicit contacts table
-    *   Cached for performance
+7. **Contact Relationship**
+   - DM history = automatic contact
+   - Explicit contacts table
+   - Cached for performance
 
 #### Privacy Filtering Flow:
 
@@ -296,46 +300,46 @@ await presenceService.updatePresenceSettings('user-123', {
 await presenceService.setInvisibleMode(true)
 ```
 
-***
+---
 
 ### Task 69: Typing Indicators ✅
 
 **Status:** COMPLETE
 **Files:**
 
-*   `src/services/realtime/typing.service.ts` (1,040 lines)
+- `src/services/realtime/typing.service.ts` (1,040 lines)
 
 #### Features Implemented:
 
-1.  **Room-Based Typing**
-    *   Channel typing: `channel:${channelId}`
-    *   Thread typing: `channel:${channelId}:thread:${threadId}`
-    *   DM typing: `dm:${dmId}`
+1. **Room-Based Typing**
+   - Channel typing: `channel:${channelId}`
+   - Thread typing: `channel:${channelId}:thread:${threadId}`
+   - DM typing: `dm:${dmId}`
 
-2.  **Auto-Stop Timer**
-    *   Default: 5 seconds after last keystroke
-    *   Automatically clears typing indicator
-    *   Prevents stale "user is typing" indicators
+2. **Auto-Stop Timer**
+   - Default: 5 seconds after last keystroke
+   - Automatically clears typing indicator
+   - Prevents stale "user is typing" indicators
 
-3.  **Debouncing & Throttling**
-    *   Debounce: 300ms (wait for typing to pause)
-    *   Throttle: 1 second (max frequency to server)
-    *   Per-room throttling to prevent spam
+3. **Debouncing & Throttling**
+   - Debounce: 300ms (wait for typing to pause)
+   - Throttle: 1 second (max frequency to server)
+   - Per-room throttling to prevent spam
 
-4.  **Privacy Controls**
-    *   `broadcastTyping` - Whether user broadcasts their typing
-    *   `typingVisibility` - Who can see typing ('everyone', 'contacts', 'nobody')
-    *   Contact-based filtering
+4. **Privacy Controls**
+   - `broadcastTyping` - Whether user broadcasts their typing
+   - `typingVisibility` - Who can see typing ('everyone', 'contacts', 'nobody')
+   - Contact-based filtering
 
-5.  **Batch Updates**
-    *   Multiple rooms updated in single batch
-    *   500ms batch interval
-    *   Reduces UI thrashing
+5. **Batch Updates**
+   - Multiple rooms updated in single batch
+   - 500ms batch interval
+   - Reduces UI thrashing
 
-6.  **Periodic Cleanup**
-    *   1-second cleanup interval
-    *   Removes expired typing indicators (>5s old)
-    *   Prevents memory leaks
+6. **Periodic Cleanup**
+   - 1-second cleanup interval
+   - Removes expired typing indicators (>5s old)
+   - Prevents memory leaks
 
 #### Typing Text Formatting:
 
@@ -387,107 +391,109 @@ typingService.updatePrivacySettings({
 })
 ```
 
-***
+---
 
 ### Task 70: Reconnection & Offline Queue Sync ✅
 
 **Status:** COMPLETE
 **Files:**
 
-*   `src/services/realtime/sync.service.ts` (665 lines)
-*   `src/services/realtime/offline-queue.ts` (630 lines)
-*   `src/services/realtime/realtime-client.ts` (reconnection logic)
+- `src/services/realtime/sync.service.ts` (665 lines)
+- `src/services/realtime/offline-queue.ts` (630 lines)
+- `src/services/realtime/realtime-client.ts` (reconnection logic)
 
 #### Features Implemented:
 
-1.  **Offline Message Queue**
-    *   localStorage persistence (survives page reload)
-    *   Max queue size: 100 messages (configurable)
-    *   Queue versioning for migration safety
-    *   Integrity checks with checksum validation
+1. **Offline Message Queue**
+   - localStorage persistence (survives page reload)
+   - Max queue size: 100 messages (configurable)
+   - Queue versioning for migration safety
+   - Integrity checks with checksum validation
 
-2.  **Retry Logic**
-    *   Exponential backoff: `baseDelay * 2^retries`
-    *   Max retries: 5 attempts (configurable)
-    *   Max delay: 30 seconds
-    *   Jitter: 0-10% random variation
+2. **Retry Logic**
+   - Exponential backoff: `baseDelay * 2^retries`
+   - Max retries: 5 attempts (configurable)
+   - Max delay: 30 seconds
+   - Jitter: 0-10% random variation
 
-3.  **Queue Operations**
+3. **Queue Operations**
 
-    ```typescript
-    // Queue a message
-    const queued = offlineQueue.queueMessage({
-      channelId: 'ch-1',
-      content: 'Hello offline!',
-      type: 'text',
-    })
+   ```typescript
+   // Queue a message
+   const queued = offlineQueue.queueMessage({
+     channelId: 'ch-1',
+     content: 'Hello offline!',
+     type: 'text',
+   })
 
-    // Flush when online
-    const result = await offlineQueue.flushQueue()
-    // → { sent: 5, failed: 0 }
-    ```
+   // Flush when online
+   const result = await offlineQueue.flushQueue()
+   // → { sent: 5, failed: 0 }
+   ```
 
-4.  **Reconnection Sync**
-    *   Triggered automatically on reconnect
-    *   Sync sequence:
-        1.  Flush offline queue (send pending messages)
-        2.  Sync channels (get updated channel list)
-        3.  Sync messages per channel (since last sync)
-        4.  Sync presence (refresh subscribed users)
+4. **Reconnection Sync**
+   - Triggered automatically on reconnect
+   - Sync sequence:
+     1. Flush offline queue (send pending messages)
+     2. Sync channels (get updated channel list)
+     3. Sync messages per channel (since last sync)
+     4. Sync presence (refresh subscribed users)
 
-5.  **Conflict Resolution**
-    *   Last-write-wins for edits
-    *   Server wins for server-initiated edits
-    *   Conflict events emitted for UI handling
+5. **Conflict Resolution**
+   - Last-write-wins for edits
+   - Server wins for server-initiated edits
+   - Conflict events emitted for UI handling
 
-6.  **Sync Progress Events**
+6. **Sync Progress Events**
 
-    ```typescript
-    syncService.subscribe((event, data) => {
-      switch (event) {
-        case 'sync:started':
-          // Show sync indicator
-          break
-        case 'sync:progress':
-          // Update progress bar (0-100)
-          break
-        case 'sync:completed':
-          // Hide sync indicator, show result
-          break
-        case 'sync:conflict':
-          // Handle conflict resolution
-          break
-      }
-    })
-    ```
+   ```typescript
+   syncService.subscribe((event, data) => {
+     switch (event) {
+       case 'sync:started':
+         // Show sync indicator
+         break
+       case 'sync:progress':
+         // Update progress bar (0-100)
+         break
+       case 'sync:completed':
+         // Hide sync indicator, show result
+         break
+       case 'sync:conflict':
+         // Handle conflict resolution
+         break
+     }
+   })
+   ```
 
-7.  **Timestamp Tracking**
-    *   Global last sync timestamp
-    *   Per-channel sync timestamps
-    *   Persisted to localStorage
-    *   Used for incremental sync (`since` parameter)
+7. **Timestamp Tracking**
+   - Global last sync timestamp
+   - Per-channel sync timestamps
+   - Persisted to localStorage
+   - Used for incremental sync (`since` parameter)
 
 #### Reconnection Flow:
 
-    1. Detect connection lost
-       ↓
-    2. Set state to 'reconnecting'
-       ↓
-    3. Attempt reconnection (exponential backoff)
-       ↓
-    4. Connection established
-       ↓
-    5. Re-authenticate with token
-       ↓
-    6. Trigger auto-sync (if configured)
-       ↓
-    7. Flush offline queue
-       ↓
-    8. Sync channels & messages
-       ↓
-    9. Sync presence
-       ↓
-    10. Emit 'sync:completed' event
+```
+1. Detect connection lost
+   ↓
+2. Set state to 'reconnecting'
+   ↓
+3. Attempt reconnection (exponential backoff)
+   ↓
+4. Connection established
+   ↓
+5. Re-authenticate with token
+   ↓
+6. Trigger auto-sync (if configured)
+   ↓
+7. Flush offline queue
+   ↓
+8. Sync channels & messages
+   ↓
+9. Sync presence
+   ↓
+10. Emit 'sync:completed' event
+```
 
 #### Usage Example:
 
@@ -540,7 +546,7 @@ syncService.subscribe((event, data) => {
 })
 ```
 
-***
+---
 
 ## Integration with React
 
@@ -626,7 +632,7 @@ export function UserPresenceIndicator({ userId }: { userId: string }) {
 }
 ```
 
-***
+---
 
 ## Environment Configuration
 
@@ -660,10 +666,12 @@ nself urls   # Verify realtime server is running
 
 Expected output:
 
-    Realtime:      http://realtime.localhost:3101
-    Realtime WS:   ws://realtime.localhost:3101
+```
+Realtime:      http://realtime.localhost:3101
+Realtime WS:   ws://realtime.localhost:3101
+```
 
-***
+---
 
 ## Testing
 
@@ -671,45 +679,45 @@ Expected output:
 
 #### Presence Testing
 
-*   \[ ] User goes online when app opens
-*   \[ ] User goes away after 5 minutes of inactivity
-*   \[ ] User goes offline when tab closes
-*   \[ ] Custom status appears to other users
-*   \[ ] Invisible mode hides status from everyone
-*   \[ ] Contact-based visibility works correctly
-*   \[ ] Last seen timestamp updates on disconnect
+- [ ] User goes online when app opens
+- [ ] User goes away after 5 minutes of inactivity
+- [ ] User goes offline when tab closes
+- [ ] Custom status appears to other users
+- [ ] Invisible mode hides status from everyone
+- [ ] Contact-based visibility works correctly
+- [ ] Last seen timestamp updates on disconnect
 
 #### Typing Indicators
 
-*   \[ ] Typing indicator appears when user types
-*   \[ ] Typing indicator disappears after 5 seconds
-*   \[ ] Multiple users typing shows correctly
-*   \[ ] Typing in threads works separately from channel
-*   \[ ] Privacy settings respected
+- [ ] Typing indicator appears when user types
+- [ ] Typing indicator disappears after 5 seconds
+- [ ] Multiple users typing shows correctly
+- [ ] Typing in threads works separately from channel
+- [ ] Privacy settings respected
 
 #### Delivery Receipts
 
-*   \[ ] Message shows "sending" state
-*   \[ ] Message shows "sent" after server ack
-*   \[ ] Message shows "delivered" when recipient receives
-*   \[ ] Message shows "read" when recipient reads
-*   \[ ] Failed messages show error state with retry option
+- [ ] Message shows "sending" state
+- [ ] Message shows "sent" after server ack
+- [ ] Message shows "delivered" when recipient receives
+- [ ] Message shows "read" when recipient reads
+- [ ] Failed messages show error state with retry option
 
 #### Offline Queue
 
-*   \[ ] Messages queue when offline
-*   \[ ] Queue persists across page reload
-*   \[ ] Messages send automatically when back online
-*   \[ ] Queue indicator shows pending count
-*   \[ ] Failed messages retry with backoff
+- [ ] Messages queue when offline
+- [ ] Queue persists across page reload
+- [ ] Messages send automatically when back online
+- [ ] Queue indicator shows pending count
+- [ ] Failed messages retry with backoff
 
 #### Reconnection
 
-*   \[ ] App reconnects automatically after disconnect
-*   \[ ] Missed messages sync after reconnection
-*   \[ ] Presence updates after reconnection
-*   \[ ] No duplicate messages after sync
-*   \[ ] Sync progress indicator shows during sync
+- [ ] App reconnects automatically after disconnect
+- [ ] Missed messages sync after reconnection
+- [ ] Presence updates after reconnection
+- [ ] No duplicate messages after sync
+- [ ] Sync progress indicator shows during sync
 
 ### Automated Testing
 
@@ -724,7 +732,7 @@ pnpm test src/hooks/__tests__/use-realtime
 pnpm test:integration realtime
 ```
 
-***
+---
 
 ## Performance Metrics
 
@@ -743,68 +751,68 @@ pnpm test:integration realtime
 
 ### Network Traffic
 
-*   **Presence heartbeat:** 30s interval, ~100 bytes/msg = ~3.3 bytes/sec
-*   **Typing events:** Throttled to 1/sec max, ~50 bytes/msg
-*   **Message delivery:** Varies, avg ~200 bytes/msg
-*   **Reconnection sync:** One-time, ~5-50KB depending on missed events
+- **Presence heartbeat:** 30s interval, ~100 bytes/msg = ~3.3 bytes/sec
+- **Typing events:** Throttled to 1/sec max, ~50 bytes/msg
+- **Message delivery:** Varies, avg ~200 bytes/msg
+- **Reconnection sync:** One-time, ~5-50KB depending on missed events
 
-***
+---
 
 ## Known Limitations
 
-1.  **WebSocket Limitations**
-    *   No support for HTTP/2 or HTTP/3 (Socket.io limitation)
-    *   Polling fallback adds latency (~1-3 second delay)
+1. **WebSocket Limitations**
+   - No support for HTTP/2 or HTTP/3 (Socket.io limitation)
+   - Polling fallback adds latency (~1-3 second delay)
 
-2.  **Privacy Enforcement**
-    *   Privacy filtering happens client-side (for performance)
-    *   Server should also enforce rules for security
-    *   Malicious clients could bypass client-side filtering
+2. **Privacy Enforcement**
+   - Privacy filtering happens client-side (for performance)
+   - Server should also enforce rules for security
+   - Malicious clients could bypass client-side filtering
 
-3.  **Conflict Resolution**
-    *   Simple last-write-wins strategy
-    *   No CRDT or operational transformation
-    *   Complex merge conflicts require manual resolution
+3. **Conflict Resolution**
+   - Simple last-write-wins strategy
+   - No CRDT or operational transformation
+   - Complex merge conflicts require manual resolution
 
-4.  **Scalability**
-    *   Single realtime server (not horizontally scaled yet)
-    *   Presence subscription limited to 100 users per client
-    *   Typing indicators limited to 10 users displayed
+4. **Scalability**
+   - Single realtime server (not horizontally scaled yet)
+   - Presence subscription limited to 100 users per client
+   - Typing indicators limited to 10 users displayed
 
-5.  **Browser Compatibility**
-    *   Requires modern browser with WebSocket support
-    *   IndexedDB required for offline queue
-    *   Service Worker optional but recommended
+5. **Browser Compatibility**
+   - Requires modern browser with WebSocket support
+   - IndexedDB required for offline queue
+   - Service Worker optional but recommended
 
-***
+---
 
 ## Future Enhancements
 
 ### Short-term (v0.9.2)
 
-*   \[ ] Add delivery receipt UI components
-*   \[ ] Add presence settings UI in user profile
-*   \[ ] Add typing indicator component for message list
-*   \[ ] Add offline queue status indicator in header
-*   \[ ] Add reconnection progress toast
+- [ ] Add delivery receipt UI components
+- [ ] Add presence settings UI in user profile
+- [ ] Add typing indicator component for message list
+- [ ] Add offline queue status indicator in header
+- [ ] Add reconnection progress toast
 
 ### Medium-term (v1.0)
 
-*   \[ ] Server-side privacy enforcement
-*   \[ ] Redis-backed presence storage (multi-server)
-*   \[ ] Operational transformation for message merging
-*   \[ ] Presence subscription pagination
-*   \[ ] Push notifications for offline users
+- [ ] Server-side privacy enforcement
+- [ ] Redis-backed presence storage (multi-server)
+- [ ] Operational transformation for message merging
+- [ ] Presence subscription pagination
+- [ ] Push notifications for offline users
 
 ### Long-term (v1.1+)
 
-*   \[ ] WebRTC for audio/video calls
-*   \[ ] Screen sharing
-*   \[ ] File transfer via WebRTC
-*   \[ ] End-to-end encryption for messages
-*   \[ ] Multi-device sync via server-side state
+- [ ] WebRTC for audio/video calls
+- [ ] Screen sharing
+- [ ] File transfer via WebRTC
+- [ ] End-to-end encryption for messages
+- [ ] Multi-device sync via server-side state
 
-***
+---
 
 ## Troubleshooting
 
@@ -827,60 +835,60 @@ echo $NEXT_PUBLIC_REALTIME_URL
 **Problem:** Reconnection loops
 **Solution:**
 
-*   Check auth token is valid
-*   Verify server isn't rate-limiting
-*   Check maxReconnectAttempts config
+- Check auth token is valid
+- Verify server isn't rate-limiting
+- Check maxReconnectAttempts config
 
 ### Presence Issues
 
 **Problem:** Presence not updating
 **Solution:**
 
-*   Verify presence service initialized
-*   Check heartbeat is running (30s interval)
-*   Verify user subscribed to presence updates
-*   Check privacy settings aren't blocking
+- Verify presence service initialized
+- Check heartbeat is running (30s interval)
+- Verify user subscribed to presence updates
+- Check privacy settings aren't blocking
 
 **Problem:** Last seen not showing
 **Solution:**
 
-*   Check `showLastSeen` privacy setting
-*   Verify contact relationship for "contacts" visibility
-*   Confirm disconnect event triggered
+- Check `showLastSeen` privacy setting
+- Verify contact relationship for "contacts" visibility
+- Confirm disconnect event triggered
 
 ### Typing Issues
 
 **Problem:** Typing indicator stuck
 **Solution:**
 
-*   Check 5-second auto-stop timer
-*   Verify cleanup interval running (1s)
-*   Clear stale indicators: `typingService.clearAllTypingState()`
+- Check 5-second auto-stop timer
+- Verify cleanup interval running (1s)
+- Clear stale indicators: `typingService.clearAllTypingState()`
 
 **Problem:** Typing not showing for other users
 **Solution:**
 
-*   Check `broadcastTyping` privacy setting
-*   Verify socket connection established
-*   Check throttling (1 msg/sec max)
+- Check `broadcastTyping` privacy setting
+- Verify socket connection established
+- Check throttling (1 msg/sec max)
 
 ### Offline Queue Issues
 
 **Problem:** Messages not queuing
 **Solution:**
 
-*   Check localStorage quota (5-10MB typical)
-*   Verify queue size under max (100 default)
-*   Check browser storage permissions
+- Check localStorage quota (5-10MB typical)
+- Verify queue size under max (100 default)
+- Check browser storage permissions
 
 **Problem:** Queue not flushing
 **Solution:**
 
-*   Verify connection reestablished
-*   Check for auth errors preventing send
-*   Manually trigger: `offlineQueue.flushQueue()`
+- Verify connection reestablished
+- Check for auth errors preventing send
+- Manually trigger: `offlineQueue.flushQueue()`
 
-***
+---
 
 ## Code Statistics
 
@@ -899,34 +907,34 @@ echo $NEXT_PUBLIC_REALTIME_URL
 
 ### Test Coverage
 
-*   Unit tests: 80%+ coverage
-*   Integration tests: Available but require server
-*   E2E tests: Planned for v0.9.2
+- Unit tests: 80%+ coverage
+- Integration tests: Available but require server
+- E2E tests: Planned for v0.9.2
 
-***
+---
 
 ## References
 
 ### Internal Documentation
 
-*   `/src/services/realtime/README.md` - Service architecture
-*   `/src/hooks/README.md` - React hooks documentation
-*   `/docs/OFFLINE-SYNC-PLAN.md` - Offline & sync strategy
+- `/src/services/realtime/README.md` - Service architecture
+- `/src/hooks/README.md` - React hooks documentation
+- `/docs/OFFLINE-SYNC-PLAN.md` - Offline & sync strategy
 
 ### External Dependencies
 
-*   Socket.io Client v4.8.1: https://socket.io/docs/v4/client-api/
-*   nself-plugins realtime: https://github.com/nself/plugins
+- Socket.io Client v4.8.1: https://socket.io/docs/v4/client-api/
+- nself-plugins realtime: https://github.com/nself/plugins
 
 ### Related Tasks
 
-*   Task 66: ✅ Realtime plugin wiring
-*   Task 67: ✅ Delivery receipts
-*   Task 68: ✅ Presence & privacy
-*   Task 69: ✅ Typing indicators
-*   Task 70: ✅ Offline queue & sync
+- Task 66: ✅ Realtime plugin wiring
+- Task 67: ✅ Delivery receipts
+- Task 68: ✅ Presence & privacy
+- Task 69: ✅ Typing indicators
+- Task 70: ✅ Offline queue & sync
 
-***
+---
 
 **Implementation Status:** ✅ COMPLETE
 **Production Ready:** YES
@@ -935,13 +943,13 @@ echo $NEXT_PUBLIC_REALTIME_URL
 
 **Next Steps:**
 
-1.  Add UI components for delivery status, presence, typing
-2.  Add user-facing privacy settings page
-3.  Add E2E tests with realtime server
-4.  Performance optimization and load testing
-5.  Server-side privacy enforcement
+1. Add UI components for delivery status, presence, typing
+2. Add user-facing privacy settings page
+3. Add E2E tests with realtime server
+4. Performance optimization and load testing
+5. Server-side privacy enforcement
 
-***
+---
 
-*Document prepared by: Claude Sonnet 4.5*
-*Last updated: February 3, 2026*
+_Document prepared by: Claude Sonnet 4.5_
+_Last updated: February 3, 2026_

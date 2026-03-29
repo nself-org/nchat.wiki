@@ -10,98 +10,98 @@ The v0.7.0 release introduces a comprehensive AI-powered auto-moderation system 
 
 #### 1. AI Moderator Core (`src/lib/moderation/ai-moderator.ts`)
 
-*   **Multi-model approach** combining multiple AI detectors
-*   **Confidence scoring** based on model agreement
-*   **Auto-action decision logic** with configurable thresholds
-*   **False positive learning system** for continuous improvement
-*   **User violation tracking** with trust scoring
+- **Multi-model approach** combining multiple AI detectors
+- **Confidence scoring** based on model agreement
+- **Auto-action decision logic** with configurable thresholds
+- **False positive learning system** for continuous improvement
+- **User violation tracking** with trust scoring
 
 **Key Features:**
 
-*   Content analysis with detailed issue detection
-*   Configurable moderation policies
-*   User behavior history tracking
-*   Whitelist/blacklist support
-*   Automated action recommendations
+- Content analysis with detailed issue detection
+- Configurable moderation policies
+- User behavior history tracking
+- Whitelist/blacklist support
+- Automated action recommendations
 
 #### 2. Toxicity Detector (`src/lib/moderation/toxicity-detector.ts`)
 
-*   **Google Perspective API integration**
-*   Detects: toxicity, severe toxicity, insults, profanity, threats, identity attacks
-*   **Fallback detection** using rule-based patterns
-*   **Result caching** for performance
-*   Configurable thresholds for each category
+- **Google Perspective API integration**
+- Detects: toxicity, severe toxicity, insults, profanity, threats, identity attacks
+- **Fallback detection** using rule-based patterns
+- **Result caching** for performance
+- Configurable thresholds for each category
 
 **Detection Categories:**
 
-*   Toxicity (general harmful content)
-*   Severe Toxicity (extreme harmful content)
-*   Insult (personal attacks)
-*   Profanity (inappropriate language)
-*   Threat (violent threats)
-*   Identity Attack (discrimination)
-*   Sexually Explicit (adult content)
+- Toxicity (general harmful content)
+- Severe Toxicity (extreme harmful content)
+- Insult (personal attacks)
+- Profanity (inappropriate language)
+- Threat (violent threats)
+- Identity Attack (discrimination)
+- Sexually Explicit (adult content)
 
 #### 3. ML Spam Detector (`src/lib/moderation/spam-detector-ml.ts`)
 
-*   **Pattern-based detection** with ML-inspired heuristics
-*   **User behavior analysis** (message rate, duplicates)
-*   **Link spam detection** with domain whitelisting
-*   **Promotional content detection**
+- **Pattern-based detection** with ML-inspired heuristics
+- **User behavior analysis** (message rate, duplicates)
+- **Link spam detection** with domain whitelisting
+- **Promotional content detection**
 
 **Spam Types Detected:**
 
-*   Link spam (excessive URLs)
-*   Promotional content (marketing, sales)
-*   Repetitive content (flooding)
-*   Excessive caps/punctuation
-*   Shortened URLs (bit.ly, etc.)
-*   Duplicate messages
-*   High message frequency
+- Link spam (excessive URLs)
+- Promotional content (marketing, sales)
+- Repetitive content (flooding)
+- Excessive caps/punctuation
+- Shortened URLs (bit.ly, etc.)
+- Duplicate messages
+- High message frequency
 
 #### 4. Content Classifier (`src/lib/moderation/content-classifier.ts`)
 
-*   **Category detection** (technical, business, social, etc.)
-*   **Language detection** (10+ languages)
-*   **Sentiment analysis** (positive/negative/neutral)
-*   **NSFW detection** (text-based)
-*   **Topic extraction** (hashtags, keywords)
+- **Category detection** (technical, business, social, etc.)
+- **Language detection** (10+ languages)
+- **Sentiment analysis** (positive/negative/neutral)
+- **NSFW detection** (text-based)
+- **Topic extraction** (hashtags, keywords)
 
 **Categories:**
 
-*   General, Technical, Business, Social
-*   Support, Announcement, Question
-*   Feedback, Complaint, Praise
-*   Warning categories (inappropriate, harassment, spam)
+- General, Technical, Business, Social
+- Support, Announcement, Question
+- Feedback, Complaint, Praise
+- Warning categories (inappropriate, harassment, spam)
 
 #### 5. Moderation Actions (`src/lib/moderation/actions.ts`)
 
-*   **Comprehensive action types** (flag, hide, delete, warn, mute, ban)
-*   **Bulk operations** for efficient moderation
-*   **Action audit trail** with reversibility tracking
-*   **Temporary actions** with duration support
-*   **User warning system**
+- **Comprehensive action types** (flag, hide, delete, warn, mute, ban)
+- **Bulk operations** for efficient moderation
+- **Action audit trail** with reversibility tracking
+- **Temporary actions** with duration support
+- **User warning system**
 
 **Available Actions:**
 
-*   Flag: Mark for manual review
-*   Hide: Hide content from users
-*   Delete: Permanently remove content
-*   Warn: Issue user warning
-*   Mute: Temporarily restrict user (with duration)
-*   Unmute: Remove mute restriction
-*   Ban: Permanently or temporarily ban user
-*   Unban: Remove ban
-*   Approve: Approve flagged content
-*   Reject: Reject and delete flagged content
+- Flag: Mark for manual review
+- Hide: Hide content from users
+- Delete: Permanently remove content
+- Warn: Issue user warning
+- Mute: Temporarily restrict user (with duration)
+- Unmute: Remove mute restriction
+- Ban: Permanently or temporarily ban user
+- Unban: Remove ban
+- Approve: Approve flagged content
+- Reject: Reject and delete flagged content
 
 ### API Routes
 
 #### `/api/moderation/analyze` (POST, GET, PUT)
 
-*   **POST**: Analyze content with AI moderation
-*   **GET**: Get current moderation policy
-*   **PUT**: Update moderation policy
+- **POST**: Analyze content with AI moderation
+- **GET**: Get current moderation policy
+- **PUT**: Update moderation policy
 
 Request Example:
 
@@ -191,8 +191,8 @@ Response:
 
 #### `/api/moderation/actions` (POST, GET)
 
-*   **POST**: Take moderation action (single or bulk)
-*   **GET**: Get action audit log
+- **POST**: Take moderation action (single or bulk)
+- **GET**: Get action audit log
 
 Single Action:
 
@@ -240,9 +240,9 @@ Get analytics and statistics
 
 Query Parameters:
 
-*   `period`: 1d, 7d, 30d, 90d, all
-*   `startDate`: Custom start date
-*   `endDate`: Custom end date
+- `period`: 1d, 7d, 30d, 90d, all
+- `startDate`: Custom start date
+- `endDate`: Custom end date
 
 Response:
 
@@ -269,73 +269,73 @@ Response:
 
 #### ModerationDashboard
 
-*   **Location**: `src/components/admin/moderation/ModerationDashboard.tsx`
-*   Real-time analytics with charts
-*   Key metrics display
-*   Violation trends
-*   Top violators list
-*   Automation effectiveness metrics
+- **Location**: `src/components/admin/moderation/ModerationDashboard.tsx`
+- Real-time analytics with charts
+- Key metrics display
+- Violation trends
+- Top violators list
+- Automation effectiveness metrics
 
 **Features:**
 
-*   Period selection (24h, 7d, 30d, 90d)
-*   Queue status distribution (pie chart)
-*   Priority distribution (bar chart)
-*   Actions by type (horizontal bar chart)
-*   AI moderation performance metrics
+- Period selection (24h, 7d, 30d, 90d)
+- Queue status distribution (pie chart)
+- Priority distribution (bar chart)
+- Actions by type (horizontal bar chart)
+- AI moderation performance metrics
 
 #### ModerationQueue
 
-*   **Location**: `src/components/admin/moderation/ModerationQueue.tsx`
-*   Displays flagged content for review
-*   Filterable by status and priority
-*   One-click actions
-*   Detailed item analysis
+- **Location**: `src/components/admin/moderation/ModerationQueue.tsx`
+- Displays flagged content for review
+- Filterable by status and priority
+- One-click actions
+- Detailed item analysis
 
 **Filters:**
 
-*   Pending items
-*   High priority items
-*   All items
+- Pending items
+- High priority items
+- All items
 
 **Actions per item:**
 
-*   Approve
-*   Delete
-*   Warn User
-*   Hide
+- Approve
+- Delete
+- Warn User
+- Hide
 
 **Displayed Information:**
 
-*   Priority level (low, medium, high, critical)
-*   Status (pending, reviewing, approved, rejected)
-*   Content type
-*   AI flags and detections
-*   Toxicity, spam, NSFW scores
-*   Profanity words
-*   Auto action taken
-*   Confidence score
+- Priority level (low, medium, high, critical)
+- Status (pending, reviewing, approved, rejected)
+- Content type
+- AI flags and detections
+- Toxicity, spam, NSFW scores
+- Profanity words
+- Auto action taken
+- Confidence score
 
 #### ModerationSettings
 
-*   **Location**: `src/components/admin/moderation/ModerationSettings.tsx`
-*   Configure AI detection features
-*   Adjust thresholds
-*   Enable/disable auto-actions
-*   Manage custom word lists
+- **Location**: `src/components/admin/moderation/ModerationSettings.tsx`
+- Configure AI detection features
+- Adjust thresholds
+- Enable/disable auto-actions
+- Manage custom word lists
 
 **Settings Tabs:**
 
-1.  **Detection**: Enable/disable AI features
-2.  **Thresholds**: Adjust sensitivity (0-100%)
-3.  **Auto Actions**: Configure automated responses
-4.  **Custom Words**: Blocked and allowed word lists
+1. **Detection**: Enable/disable AI features
+2. **Thresholds**: Adjust sensitivity (0-100%)
+3. **Auto Actions**: Configure automated responses
+4. **Custom Words**: Blocked and allowed word lists
 
 ### Database Schema
 
 #### Tables
 
-**nchat\_moderation\_queue**
+**nchat_moderation_queue**
 
 ```sql
 CREATE TABLE nchat_moderation_queue (
@@ -371,7 +371,7 @@ CREATE TABLE nchat_moderation_queue (
 );
 ```
 
-**nchat\_moderation\_actions**
+**nchat_moderation_actions**
 
 ```sql
 CREATE TABLE nchat_moderation_actions (
@@ -396,7 +396,7 @@ CREATE TABLE nchat_moderation_actions (
 );
 ```
 
-**nchat\_user\_moderation\_history**
+**nchat_user_moderation_history**
 
 ```sql
 CREATE TABLE nchat_user_moderation_history (
@@ -421,7 +421,7 @@ CREATE TABLE nchat_user_moderation_history (
 );
 ```
 
-**nchat\_user\_warnings**
+**nchat_user_warnings**
 
 ```sql
 CREATE TABLE nchat_user_warnings (
@@ -548,42 +548,42 @@ const response = await fetch('/api/moderation/actions', {
 
 ## Performance
 
-*   **Average analysis time**: <500ms per message
-*   **Batch processing**: Up to 100 items in <10s
-*   **Cache hit rate**: ~70% for repeated content
-*   **False positive rate**: <5% with tuned thresholds
+- **Average analysis time**: <500ms per message
+- **Batch processing**: Up to 100 items in <10s
+- **Cache hit rate**: ~70% for repeated content
+- **False positive rate**: <5% with tuned thresholds
 
 ## Best Practices
 
-1.  **Start Conservative**: Begin with higher thresholds (0.8-0.9) and lower as needed
-2.  **Review Regularly**: Check flagged content weekly to tune thresholds
-3.  **Use Whitelists**: Add trusted users to whitelist to reduce false positives
-4.  **Enable Learning**: Turn on false positive learning for continuous improvement
-5.  **Monitor Analytics**: Track automation effectiveness and adjust policies
-6.  **Combine Methods**: Use both AI and rule-based detection for best results
-7.  **Gradual Enforcement**: Start with flags, then warnings, before auto-bans
+1. **Start Conservative**: Begin with higher thresholds (0.8-0.9) and lower as needed
+2. **Review Regularly**: Check flagged content weekly to tune thresholds
+3. **Use Whitelists**: Add trusted users to whitelist to reduce false positives
+4. **Enable Learning**: Turn on false positive learning for continuous improvement
+5. **Monitor Analytics**: Track automation effectiveness and adjust policies
+6. **Combine Methods**: Use both AI and rule-based detection for best results
+7. **Gradual Enforcement**: Start with flags, then warnings, before auto-bans
 
 ## Roadmap
 
 ### v0.8.0 Enhancements
 
-*   \[ ] Advanced ML models (BERT, GPT-based)
-*   \[ ] Image NSFW detection (NSFW.js integration)
-*   \[ ] Video content moderation
-*   \[ ] Multi-language support (50+ languages)
-*   \[ ] Context-aware moderation (thread analysis)
-*   \[ ] User appeal system UI
-*   \[ ] Moderator collaboration tools
-*   \[ ] Advanced analytics (ROC curves, precision/recall)
+- [ ] Advanced ML models (BERT, GPT-based)
+- [ ] Image NSFW detection (NSFW.js integration)
+- [ ] Video content moderation
+- [ ] Multi-language support (50+ languages)
+- [ ] Context-aware moderation (thread analysis)
+- [ ] User appeal system UI
+- [ ] Moderator collaboration tools
+- [ ] Advanced analytics (ROC curves, precision/recall)
 
 ### Future Features
 
-*   \[ ] Federated moderation (cross-server)
-*   \[ ] Community moderation voting
-*   \[ ] AI training dashboard
-*   \[ ] Custom ML model upload
-*   \[ ] Real-time WebSocket notifications
-*   \[ ] Mobile moderation app
+- [ ] Federated moderation (cross-server)
+- [ ] Community moderation voting
+- [ ] AI training dashboard
+- [ ] Custom ML model upload
+- [ ] Real-time WebSocket notifications
+- [ ] Mobile moderation app
 
 ## License
 
@@ -593,6 +593,6 @@ MIT License - See LICENSE file for details
 
 For issues, questions, or feature requests:
 
-*   GitHub Issues: [nself-chat/issues](https://github.com/nself/nself-chat/issues)
-*   Documentation: [docs/](../docs/)
-*   Community: [Discord](https://discord.gg/nself)
+- GitHub Issues: [nself-chat/issues](https://github.com/nself/nself-chat/issues)
+- Documentation: [docs/](../docs/)
+- Community: [Discord](https://discord.gg/nself)

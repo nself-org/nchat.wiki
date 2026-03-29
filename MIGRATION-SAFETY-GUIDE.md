@@ -6,69 +6,69 @@
 
 This guide provides comprehensive procedures for safely executing database migrations in production environments. All migrations must be tested, reviewed, and executed following these protocols.
 
-***
+---
 
 ## Table of Contents
 
-1.  [Pre-Migration Checklist](#pre-migration-checklist)
-2.  [Migration Execution Procedure](#migration-execution-procedure)
-3.  [Rollback Procedures](#rollback-procedures)
-4.  [Zero-Downtime Migrations](#zero-downtime-migrations)
-5.  [Data Integrity Verification](#data-integrity-verification)
-6.  [Emergency Procedures](#emergency-procedures)
-7.  [Post-Migration Checklist](#post-migration-checklist)
+1. [Pre-Migration Checklist](#pre-migration-checklist)
+2. [Migration Execution Procedure](#migration-execution-procedure)
+3. [Rollback Procedures](#rollback-procedures)
+4. [Zero-Downtime Migrations](#zero-downtime-migrations)
+5. [Data Integrity Verification](#data-integrity-verification)
+6. [Emergency Procedures](#emergency-procedures)
+7. [Post-Migration Checklist](#post-migration-checklist)
 
-***
+---
 
 ## Pre-Migration Checklist
 
 ### 1. Development Testing
 
-*   \[ ] Migration tested in local development environment
-*   \[ ] Unit tests pass for affected database interactions
-*   \[ ] Integration tests pass
-*   \[ ] Rollback script generated and tested
-*   \[ ] Performance impact assessed
+- [ ] Migration tested in local development environment
+- [ ] Unit tests pass for affected database interactions
+- [ ] Integration tests pass
+- [ ] Rollback script generated and tested
+- [ ] Performance impact assessed
 
 ### 2. Staging Environment Testing
 
-*   \[ ] Migration applied to staging environment
-*   \[ ] Application functions correctly after migration
-*   \[ ] Rollback tested successfully in staging
-*   \[ ] Data integrity verified post-migration
-*   \[ ] Performance metrics collected
+- [ ] Migration applied to staging environment
+- [ ] Application functions correctly after migration
+- [ ] Rollback tested successfully in staging
+- [ ] Data integrity verified post-migration
+- [ ] Performance metrics collected
 
 ### 3. Risk Assessment
 
-*   \[ ] Migration complexity assessed (Low/Medium/High)
-*   \[ ] Breaking changes identified
-*   \[ ] Affected tables and relationships documented
-*   \[ ] Downtime requirement estimated
-*   \[ ] Rollback plan documented
+- [ ] Migration complexity assessed (Low/Medium/High)
+- [ ] Breaking changes identified
+- [ ] Affected tables and relationships documented
+- [ ] Downtime requirement estimated
+- [ ] Rollback plan documented
 
 ### 4. Communication
 
-*   \[ ] Stakeholders notified of planned migration
-*   \[ ] Maintenance window scheduled (if needed)
-*   \[ ] Rollback decision tree prepared
-*   \[ ] Support team briefed
+- [ ] Stakeholders notified of planned migration
+- [ ] Maintenance window scheduled (if needed)
+- [ ] Rollback decision tree prepared
+- [ ] Support team briefed
 
 ### 5. Backup & Recovery
 
-*   \[ ] Full database backup completed
-*   \[ ] Backup integrity verified
-*   \[ ] Backup restoration tested
-*   \[ ] Backup retention policy confirmed
-*   \[ ] Point-in-time recovery (PITR) enabled
+- [ ] Full database backup completed
+- [ ] Backup integrity verified
+- [ ] Backup restoration tested
+- [ ] Backup retention policy confirmed
+- [ ] Point-in-time recovery (PITR) enabled
 
 ### 6. Code Deployment
 
-*   \[ ] Application code compatible with old schema (if zero-downtime)
-*   \[ ] Application code compatible with new schema
-*   \[ ] Feature flags configured (if needed)
-*   \[ ] Deployment order documented
+- [ ] Application code compatible with old schema (if zero-downtime)
+- [ ] Application code compatible with new schema
+- [ ] Feature flags configured (if needed)
+- [ ] Deployment order documented
 
-***
+---
 
 ## Migration Execution Procedure
 
@@ -156,7 +156,7 @@ ALTER TABLE users DROP COLUMN legacy_field;
 DROP INDEX idx_users_legacy_field;
 ```
 
-***
+---
 
 ## Rollback Procedures
 
@@ -164,11 +164,11 @@ DROP INDEX idx_users_legacy_field;
 
 Execute rollback immediately if:
 
-*   Migration fails with errors
-*   Application health checks fail after migration
-*   Data integrity checks fail
-*   Error rate exceeds 5% in first 10 minutes
-*   Performance degrades by >50%
+- Migration fails with errors
+- Application health checks fail after migration
+- Data integrity checks fail
+- Error rate exceeds 5% in first 10 minutes
+- Performance degrades by >50%
 
 ### Rollback Execution
 
@@ -197,24 +197,26 @@ kubectl logs -f deployment/nself-chat
 
 ### Rollback Decision Tree
 
-    Migration Applied
-        ├─ Errors during migration?
-        │   └─ YES → Rollback immediately
-        └─ NO → Continue
-            ├─ Application starts successfully?
-            │   ├─ NO → Rollback immediately
-            │   └─ YES → Continue
-            │       ├─ Health checks passing?
-            │       │   ├─ NO → Rollback immediately
-            │       │   └─ YES → Continue
-            │       │       ├─ Error rate < 5%?
-            │       │       │   ├─ NO → Rollback immediately
-            │       │       │   └─ YES → Continue
-            │       │       │       └─ Monitor for 1 hour
-            │       │       │           ├─ Issues detected? → Rollback
-            │       │       │           └─ All clear → Success!
+```
+Migration Applied
+    ├─ Errors during migration?
+    │   └─ YES → Rollback immediately
+    └─ NO → Continue
+        ├─ Application starts successfully?
+        │   ├─ NO → Rollback immediately
+        │   └─ YES → Continue
+        │       ├─ Health checks passing?
+        │       │   ├─ NO → Rollback immediately
+        │       │   └─ YES → Continue
+        │       │       ├─ Error rate < 5%?
+        │       │       │   ├─ NO → Rollback immediately
+        │       │       │   └─ YES → Continue
+        │       │       │       └─ Monitor for 1 hour
+        │       │       │           ├─ Issues detected? → Rollback
+        │       │       │           └─ All clear → Success!
+```
 
-***
+---
 
 ## Zero-Downtime Migrations
 
@@ -222,11 +224,11 @@ kubectl logs -f deployment/nself-chat
 
 **Safe Changes (Zero Downtime)**
 
-*   Adding nullable columns
-*   Creating new tables
-*   Creating new indexes (CONCURRENTLY)
-*   Adding CHECK constraints (NOT VALID, then VALIDATE)
-*   Adding foreign keys (NOT VALID, then VALIDATE)
+- Adding nullable columns
+- Creating new tables
+- Creating new indexes (CONCURRENTLY)
+- Adding CHECK constraints (NOT VALID, then VALIDATE)
+- Adding foreign keys (NOT VALID, then VALIDATE)
 
 **Example: Adding a Column**
 
@@ -265,11 +267,11 @@ ALTER TABLE messages VALIDATE CONSTRAINT fk_messages_user_id;
 
 **Requires Downtime or Multi-Phase**
 
-*   Dropping columns (unless unused)
-*   Renaming columns
-*   Changing column types
-*   Adding NOT NULL constraints to existing columns
-*   Dropping tables
+- Dropping columns (unless unused)
+- Renaming columns
+- Changing column types
+- Adding NOT NULL constraints to existing columns
+- Dropping tables
 
 **Multi-Phase Approach for Renaming**
 
@@ -290,7 +292,7 @@ UPDATE users SET display_name = full_name WHERE display_name IS NULL;
 ALTER TABLE users DROP COLUMN full_name;
 ```
 
-***
+---
 
 ## Data Integrity Verification
 
@@ -365,17 +367,16 @@ psql -c "SELECT 'users' AS table, COUNT(*) FROM nchat.nchat_users
          SELECT 'channels', COUNT(*) FROM nchat.nchat_channels;"
 ```
 
-***
+---
 
 ## Emergency Procedures
 
 ### Critical Migration Failure
 
 **Symptoms:**
-
-*   Database errors preventing application startup
-*   Data corruption detected
-*   Complete service outage
+- Database errors preventing application startup
+- Data corruption detected
+- Complete service outage
 
 **Response:**
 
@@ -409,10 +410,9 @@ kubectl scale deployment nself-chat --replicas=3
 ### Partial Migration Failure
 
 **Symptoms:**
-
-*   Some tables/indexes created, others failed
-*   Application partially functional
-*   Some features broken
+- Some tables/indexes created, others failed
+- Application partially functional
+- Some features broken
 
 **Response:**
 
@@ -434,48 +434,48 @@ psql nself_production < custom_rollback.sql
 npm run migration:verify
 ```
 
-***
+---
 
 ## Post-Migration Checklist
 
 ### Immediate (0-1 hour)
 
-*   \[ ] Application health checks passing
-*   \[ ] Error rate within normal range (<1%)
-*   \[ ] Response times within SLA
-*   \[ ] Database connection pool stable
-*   \[ ] No deadlocks or lock timeouts
-*   \[ ] Critical user flows tested manually
+- [ ] Application health checks passing
+- [ ] Error rate within normal range (<1%)
+- [ ] Response times within SLA
+- [ ] Database connection pool stable
+- [ ] No deadlocks or lock timeouts
+- [ ] Critical user flows tested manually
 
 ### Short-term (1-24 hours)
 
-*   \[ ] Performance metrics compared to baseline
-*   \[ ] Database size/growth monitored
-*   \[ ] Query performance analyzed
-*   \[ ] User-reported issues tracked
-*   \[ ] Automated tests passing
-*   \[ ] Backup schedule resumed
+- [ ] Performance metrics compared to baseline
+- [ ] Database size/growth monitored
+- [ ] Query performance analyzed
+- [ ] User-reported issues tracked
+- [ ] Automated tests passing
+- [ ] Backup schedule resumed
 
 ### Long-term (1-7 days)
 
-*   \[ ] No regression detected in analytics
-*   \[ ] Resource utilization stable
-*   \[ ] Cost impact assessed
-*   \[ ] Documentation updated
-*   \[ ] Lessons learned documented
-*   \[ ] Rollback scripts archived
+- [ ] No regression detected in analytics
+- [ ] Resource utilization stable
+- [ ] Cost impact assessed
+- [ ] Documentation updated
+- [ ] Lessons learned documented
+- [ ] Rollback scripts archived
 
-***
+---
 
 ## Migration Complexity Matrix
 
 ### Low Complexity (Safe for any time)
 
-*   Adding nullable columns
-*   Creating new tables (unused initially)
-*   Creating indexes on small tables (<1M rows)
-*   Adding comments
-*   Creating views
+- Adding nullable columns
+- Creating new tables (unused initially)
+- Creating indexes on small tables (<1M rows)
+- Adding comments
+- Creating views
 
 **Risk Level:** 🟢 Low
 **Downtime:** None
@@ -483,11 +483,11 @@ npm run migration:verify
 
 ### Medium Complexity (Maintenance window recommended)
 
-*   Adding NOT NULL columns with defaults
-*   Creating indexes on large tables (>1M rows)
-*   Adding foreign keys
-*   Modifying non-critical functions
-*   Batch data updates
+- Adding NOT NULL columns with defaults
+- Creating indexes on large tables (>1M rows)
+- Adding foreign keys
+- Modifying non-critical functions
+- Batch data updates
 
 **Risk Level:** 🟡 Medium
 **Downtime:** 0-5 minutes
@@ -495,18 +495,18 @@ npm run migration:verify
 
 ### High Complexity (Planned maintenance window required)
 
-*   Dropping columns with data
-*   Renaming columns
-*   Changing column types
-*   Dropping tables
-*   Major schema restructuring
-*   Large data migrations
+- Dropping columns with data
+- Renaming columns
+- Changing column types
+- Dropping tables
+- Major schema restructuring
+- Large data migrations
 
 **Risk Level:** 🔴 High
 **Downtime:** 5-60 minutes
 **Testing Required:** Development + Staging + Load testing + Rehearsal
 
-***
+---
 
 ## Monitoring During Migration
 
@@ -558,7 +558,7 @@ kubectl logs -l app=nself-chat --tail=1000 | grep -i error | wc -l
 kubectl logs -l app=nself-chat --tail=1000 | grep "response_time" | awk '{sum+=$NF; count++} END {print sum/count}'
 ```
 
-***
+---
 
 ## Testing Framework
 
@@ -580,16 +580,16 @@ npm run migration:test:perf
 
 ### Test Coverage Requirements
 
-*   \[ ] Forward migration succeeds
-*   \[ ] Rollback migration succeeds
-*   \[ ] Data integrity maintained
-*   \[ ] Application functions with new schema
-*   \[ ] Application functions after rollback
-*   \[ ] Performance acceptable (<30s for migration)
-*   \[ ] No orphaned data
-*   \[ ] All constraints valid
+- [ ] Forward migration succeeds
+- [ ] Rollback migration succeeds
+- [ ] Data integrity maintained
+- [ ] Application functions with new schema
+- [ ] Application functions after rollback
+- [ ] Performance acceptable (<30s for migration)
+- [ ] No orphaned data
+- [ ] All constraints valid
 
-***
+---
 
 ## Common Migration Patterns
 
@@ -636,7 +636,7 @@ FROM pg_stat_user_indexes
 WHERE indexname = 'idx_messages_created_at';
 ```
 
-***
+---
 
 ## Rollback Script Template
 
@@ -686,51 +686,51 @@ COMMIT;
 -- 3. Monitor error rates
 ```
 
-***
+---
 
 ## Migration Approval Process
 
 ### Development Environment
 
-*   **Approval Required:** No
-*   **Review Required:** No
-*   **Documentation:** Optional
+- **Approval Required:** No
+- **Review Required:** No
+- **Documentation:** Optional
 
 ### Staging Environment
 
-*   **Approval Required:** Technical Lead
-*   **Review Required:** Peer review
-*   **Documentation:** Migration plan
+- **Approval Required:** Technical Lead
+- **Review Required:** Peer review
+- **Documentation:** Migration plan
 
 ### Production Environment
 
 #### Low Complexity
 
-*   **Approval Required:** Technical Lead
-*   **Review Required:** Peer review + QA
-*   **Documentation:** Migration plan + rollback script
+- **Approval Required:** Technical Lead
+- **Review Required:** Peer review + QA
+- **Documentation:** Migration plan + rollback script
 
 #### Medium Complexity
 
-*   **Approval Required:** Technical Lead + Product Owner
-*   **Review Required:** Peer review + QA + Load testing
-*   **Documentation:** Full migration playbook
+- **Approval Required:** Technical Lead + Product Owner
+- **Review Required:** Peer review + QA + Load testing
+- **Documentation:** Full migration playbook
 
 #### High Complexity
 
-*   **Approval Required:** Technical Lead + Product Owner + CTO
-*   **Review Required:** Architecture review + Security review
-*   **Documentation:** Full migration playbook + rehearsal report + stakeholder communication
+- **Approval Required:** Technical Lead + Product Owner + CTO
+- **Review Required:** Architecture review + Security review
+- **Documentation:** Full migration playbook + rehearsal report + stakeholder communication
 
-***
+---
 
 ## Tools and Scripts
 
 ### Migration Testing
 
-*   `scripts/test-migrations.ts` - Automated migration testing framework
-*   `scripts/generate-rollbacks.ts` - Automatic rollback script generation
-*   `scripts/verify-integrity.ts` - Database integrity verification
+- `scripts/test-migrations.ts` - Automated migration testing framework
+- `scripts/generate-rollbacks.ts` - Automatic rollback script generation
+- `scripts/verify-integrity.ts` - Database integrity verification
 
 ### Execution
 
@@ -748,45 +748,41 @@ npm run migration:verify
 npm run migration:test:perf
 ```
 
-***
+---
 
 ## Incident Response
 
 ### Severity Levels
 
 **P0 - Critical**
-
-*   Complete service outage
-*   Data corruption
-*   Security breach
-*   **Response Time:** Immediate
-*   **Rollback Decision:** Automatic
+- Complete service outage
+- Data corruption
+- Security breach
+- **Response Time:** Immediate
+- **Rollback Decision:** Automatic
 
 **P1 - High**
-
-*   Major feature broken
-*   Performance degradation >50%
-*   Error rate >10%
-*   **Response Time:** 15 minutes
-*   **Rollback Decision:** After 30 min assessment
+- Major feature broken
+- Performance degradation >50%
+- Error rate >10%
+- **Response Time:** 15 minutes
+- **Rollback Decision:** After 30 min assessment
 
 **P2 - Medium**
-
-*   Minor feature broken
-*   Performance degradation 25-50%
-*   Error rate 5-10%
-*   **Response Time:** 1 hour
-*   **Rollback Decision:** After 2 hour assessment
+- Minor feature broken
+- Performance degradation 25-50%
+- Error rate 5-10%
+- **Response Time:** 1 hour
+- **Rollback Decision:** After 2 hour assessment
 
 **P3 - Low**
+- Cosmetic issues
+- Performance degradation <25%
+- Error rate <5%
+- **Response Time:** Next business day
+- **Rollback Decision:** Not required
 
-*   Cosmetic issues
-*   Performance degradation <25%
-*   Error rate <5%
-*   **Response Time:** Next business day
-*   **Rollback Decision:** Not required
-
-***
+---
 
 ## Best Practices
 
@@ -816,23 +812,23 @@ npm run migration:test:perf
 ❌ Rush through post-migration verification
 ❌ Skip the rollback rehearsal
 
-***
+---
 
 ## Contact and Escalation
 
 ### Migration Issues
 
-*   **Technical Lead:** \[Contact info]
-*   **DevOps Team:** \[Contact info]
-*   **On-Call Engineer:** \[On-call rotation]
+- **Technical Lead:** [Contact info]
+- **DevOps Team:** [Contact info]
+- **On-Call Engineer:** [On-call rotation]
 
 ### Emergency Escalation
 
-1.  On-Call Engineer (immediate)
-2.  Technical Lead (if unresolved in 15 min)
-3.  CTO (if unresolved in 1 hour)
+1. On-Call Engineer (immediate)
+2. Technical Lead (if unresolved in 15 min)
+3. CTO (if unresolved in 1 hour)
 
-***
+---
 
 ## Appendix
 
@@ -888,18 +884,18 @@ DROP TABLE IF EXISTS nchat.nchat_message_bookmarks CASCADE;
 COMMIT;
 ```
 
-***
+---
 
 ## Version History
 
-*   **v1.0.0** (2026-02-09): Initial version
-*   Task 139: Data migration and rollback rehearsals
+- **v1.0.0** (2026-02-09): Initial version
+- Task 139: Data migration and rollback rehearsals
 
-***
+---
 
 ## References
 
-*   PostgreSQL Documentation: https://www.postgresql.org/docs/
-*   Zero-Downtime Migrations: https://fly.io/ruby-dispatch/zero-downtime-postgres-migrations/
-*   nself CLI Documentation: ~/Sites/nself/README.md
-*   Project Database Schema: .backend/migrations/
+- PostgreSQL Documentation: https://www.postgresql.org/docs/
+- Zero-Downtime Migrations: https://fly.io/ruby-dispatch/zero-downtime-postgres-migrations/
+- nself CLI Documentation: ~/Sites/nself/README.md
+- Project Database Schema: .backend/migrations/

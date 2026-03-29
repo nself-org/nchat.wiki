@@ -14,50 +14,50 @@ The nself-chat moderation system provides comprehensive, AI-powered content mode
 
 #### Toxic Content Detection
 
-*   **AI Model:** TensorFlow.js Toxicity Model
-*   **Accuracy:** 80%+ on standard benchmarks
-*   **Categories:**
-    *   Identity attacks
-    *   Insults
-    *   Obscene language
-    *   Severe toxicity
-    *   Threats
-    *   General toxicity
-*   **Threshold:** Configurable (default 70%)
+- **AI Model:** TensorFlow.js Toxicity Model
+- **Accuracy:** 80%+ on standard benchmarks
+- **Categories:**
+  - Identity attacks
+  - Insults
+  - Obscene language
+  - Severe toxicity
+  - Threats
+  - General toxicity
+- **Threshold:** Configurable (default 70%)
 
 #### NSFW Image Detection
 
-*   **Implementation:** NSFWJS (planned)
-*   **Categories:**
-    *   Pornography
-    *   Sexy content
-    *   Hentai
-    *   Neutral content
-    *   Drawings
-*   **Threshold:** Configurable (default 70%)
+- **Implementation:** NSFWJS (planned)
+- **Categories:**
+  - Pornography
+  - Sexy content
+  - Hentai
+  - Neutral content
+  - Drawings
+- **Threshold:** Configurable (default 70%)
 
 #### Spam Detection
 
-*   **Method:** Rule-based algorithm
-*   **Detects:**
-    *   Excessive capitalization
-    *   Repetitive characters
-    *   Excessive punctuation
-    *   Shortened URLs (bit.ly, tinyurl, etc.)
-    *   High message frequency
-    *   Common spam phrases
-*   **Threshold:** Configurable (default 60%)
+- **Method:** Rule-based algorithm
+- **Detects:**
+  - Excessive capitalization
+  - Repetitive characters
+  - Excessive punctuation
+  - Shortened URLs (bit.ly, tinyurl, etc.)
+  - High message frequency
+  - Common spam phrases
+- **Threshold:** Configurable (default 60%)
 
 #### Profanity Filter
 
-*   **Method:** Pattern matching with obfuscation detection
-*   **Features:**
-    *   Default profanity word list
-    *   Custom blocked words
-    *   Custom allowed words (whitelist)
-    *   Obfuscation detection (l33t speak, etc.)
-    *   Severity scoring
-*   **Threshold:** Configurable (default 50%)
+- **Method:** Pattern matching with obfuscation detection
+- **Features:**
+  - Default profanity word list
+  - Custom blocked words
+  - Custom allowed words (whitelist)
+  - Obfuscation detection (l33t speak, etc.)
+  - Severity scoring
+- **Threshold:** Configurable (default 50%)
 
 ### 2. Automated Actions
 
@@ -75,38 +75,38 @@ The system can automatically take actions based on detection scores:
 
 All flagged content is added to a queue for human review:
 
-*   **Priority Levels:** Low, Medium, High, Critical
-*   **Status Tracking:** Pending, Reviewing, Approved, Rejected
-*   **Bulk Actions:** Approve/reject multiple items
-*   **Moderator Notes:** Add context to decisions
+- **Priority Levels:** Low, Medium, High, Critical
+- **Status Tracking:** Pending, Reviewing, Approved, Rejected
+- **Bulk Actions:** Approve/reject multiple items
+- **Moderator Notes:** Add context to decisions
 
 ### 4. User Moderation History
 
 Tracks per-user violation history:
 
-*   Total violations count
-*   Violations by type (toxic, NSFW, spam, profanity)
-*   Warnings, mutes, and bans received
-*   **Trust Score:** 0-100 (higher is better)
-*   Current status (muted/banned)
+- Total violations count
+- Violations by type (toxic, NSFW, spam, profanity)
+- Warnings, mutes, and bans received
+- **Trust Score:** 0-100 (higher is better)
+- Current status (muted/banned)
 
 ### 5. Appeal System
 
 Users can appeal moderation decisions:
 
-*   Submit appeal with explanation
-*   Moderator review
-*   Appeal approval/rejection
-*   Appeal notes and history
+- Submit appeal with explanation
+- Moderator review
+- Appeal approval/rejection
+- Appeal notes and history
 
 ### 6. AI Training & Feedback Loop
 
 Improve model accuracy over time:
 
-*   Moderator decisions used as training data
-*   Track AI vs. human agreement
-*   Custom model training per workspace
-*   Confidence scoring
+- Moderator decisions used as training data
+- Track AI vs. human agreement
+- Custom model training per workspace
+- Confidence scoring
 
 ## Architecture
 
@@ -161,21 +161,23 @@ nchat_moderation_stats
 
 ### Service Architecture
 
-    ┌─────────────────────────────────────────┐
-    │         Moderation Service              │
-    │  (orchestrates all detection modules)   │
-    └─────────────────┬───────────────────────┘
-                      │
-            ┌─────────┴─────────┐
-            │                   │
-    ┌───────▼────────┐  ┌──────▼────────┐
-    │  AI Detector   │  │  Profanity    │
-    │                │  │  Filter       │
-    │ - TensorFlow   │  │               │
-    │ - Toxicity     │  │ - Word Lists  │
-    │ - NSFW (TODO)  │  │ - Obfuscation │
-    │ - Spam Rules   │  │ - Filtering   │
-    └────────────────┘  └───────────────┘
+```
+┌─────────────────────────────────────────┐
+│         Moderation Service              │
+│  (orchestrates all detection modules)   │
+└─────────────────┬───────────────────────┘
+                  │
+        ┌─────────┴─────────┐
+        │                   │
+┌───────▼────────┐  ┌──────▼────────┐
+│  AI Detector   │  │  Profanity    │
+│                │  │  Filter       │
+│ - TensorFlow   │  │               │
+│ - Toxicity     │  │ - Word Lists  │
+│ - NSFW (TODO)  │  │ - Obfuscation │
+│ - Spam Rules   │  │ - Filtering   │
+└────────────────┘  └───────────────┘
+```
 
 ## Usage
 
@@ -313,10 +315,10 @@ Get moderation queue items.
 
 **Query Parameters:**
 
-*   `status`: pending | reviewing | approved | rejected
-*   `priority`: low | medium | high | critical
-*   `limit`: number (default 50)
-*   `offset`: number (default 0)
+- `status`: pending | reviewing | approved | rejected
+- `priority`: low | medium | high | critical
+- `limit`: number (default 50)
+- `offset`: number (default 0)
 
 **Response:**
 
@@ -357,10 +359,10 @@ Take moderation action.
 
 **Actions:**
 
-*   `approve`: Approve content
-*   `reject`: Reject and delete content
-*   `warn`: Warn user
-*   `appeal`: Submit appeal
+- `approve`: Approve content
+- `reject`: Reject and delete content
+- `warn`: Warn user
+- `appeal`: Submit appeal
 
 ## UI Components
 
@@ -392,11 +394,11 @@ import { ModerationSettings } from '@/components/admin/moderation-settings'
 
 ### Optimization Tips
 
-1.  **Initialize once**: Call `moderationService.initialize()` at app startup
-2.  **Batch scanning**: Process multiple items in parallel
-3.  **Cache results**: Use Redis for frequently scanned content
-4.  **Async processing**: Move heavy scans to background jobs
-5.  **Rate limiting**: Limit scans per user/channel
+1. **Initialize once**: Call `moderationService.initialize()` at app startup
+2. **Batch scanning**: Process multiple items in parallel
+3. **Cache results**: Use Redis for frequently scanned content
+4. **Async processing**: Move heavy scans to background jobs
+5. **Rate limiting**: Limit scans per user/channel
 
 ## Accuracy
 
@@ -411,27 +413,27 @@ import { ModerationSettings } from '@/components/admin/moderation-settings'
 
 ### Improving Accuracy
 
-1.  **Adjust thresholds**: Lower for stricter, higher for lenient
-2.  **Custom word lists**: Add domain-specific words
-3.  **Training data**: Use moderator decisions to train
-4.  **Multiple models**: Combine AI + rules for best results
-5.  **Human review**: Always have human moderators for edge cases
+1. **Adjust thresholds**: Lower for stricter, higher for lenient
+2. **Custom word lists**: Add domain-specific words
+3. **Training data**: Use moderator decisions to train
+4. **Multiple models**: Combine AI + rules for best results
+5. **Human review**: Always have human moderators for edge cases
 
 ## Security
 
 ### Permissions
 
-*   **View queue**: Admin, Moderator roles
-*   **Take actions**: Admin, Moderator roles
-*   **Configure settings**: Owner, Admin roles
-*   **View own history**: All users
+- **View queue**: Admin, Moderator roles
+- **Take actions**: Admin, Moderator roles
+- **Configure settings**: Owner, Admin roles
+- **View own history**: All users
 
 ### Data Privacy
 
-*   Content is stored encrypted
-*   PII is redacted in training data
-*   User IDs are hashed in analytics
-*   Audit logs track all moderation actions
+- Content is stored encrypted
+- PII is redacted in training data
+- User IDs are hashed in analytics
+- Audit logs track all moderation actions
 
 ## Troubleshooting
 
@@ -449,50 +451,50 @@ await tf.ready()
 
 ### High false positive rate
 
-1.  Increase detection thresholds
-2.  Add allowed words to whitelist
-3.  Review and tune custom rules
-4.  Check for language/cultural differences
+1. Increase detection thresholds
+2. Add allowed words to whitelist
+3. Review and tune custom rules
+4. Check for language/cultural differences
 
 ### Low accuracy
 
-1.  Decrease detection thresholds
-2.  Update blocked word lists
-3.  Retrain models with more data
-4.  Enable all detection modules
+1. Decrease detection thresholds
+2. Update blocked word lists
+3. Retrain models with more data
+4. Enable all detection modules
 
 ## Future Enhancements
 
 ### Planned Features
 
-*   \[ ] Real NSFW image detection with nsfwjs
-*   \[ ] Multi-language support
-*   \[ ] Context-aware detection
-*   \[ ] User reputation system
-*   \[ ] Automated banning for repeat offenders
-*   \[ ] Advanced ML models (BERT, GPT-based)
-*   \[ ] Real-time scanning dashboard
-*   \[ ] Integration with external services (Perspective API, etc.)
+- [ ] Real NSFW image detection with nsfwjs
+- [ ] Multi-language support
+- [ ] Context-aware detection
+- [ ] User reputation system
+- [ ] Automated banning for repeat offenders
+- [ ] Advanced ML models (BERT, GPT-based)
+- [ ] Real-time scanning dashboard
+- [ ] Integration with external services (Perspective API, etc.)
 
 ### Model Improvements
 
-*   \[ ] Fine-tune on domain-specific data
-*   \[ ] Add sentiment analysis
-*   \[ ] Detect sarcasm and context
-*   \[ ] Identify coordinated attacks
-*   \[ ] Detect image manipulation
+- [ ] Fine-tune on domain-specific data
+- [ ] Add sentiment analysis
+- [ ] Detect sarcasm and context
+- [ ] Identify coordinated attacks
+- [ ] Detect image manipulation
 
 ## Resources
 
-*   [TensorFlow.js Toxicity Model](https://github.com/tensorflow/tfjs-models/tree/master/toxicity)
-*   [NSFWJS](https://github.com/infinitered/nsfwjs)
-*   [Perspective API](https://www.perspectiveapi.com/)
-*   [Content Moderation Best Practices](https://www.perspectiveapi.com/research/)
+- [TensorFlow.js Toxicity Model](https://github.com/tensorflow/tfjs-models/tree/master/toxicity)
+- [NSFWJS](https://github.com/infinitered/nsfwjs)
+- [Perspective API](https://www.perspectiveapi.com/)
+- [Content Moderation Best Practices](https://www.perspectiveapi.com/research/)
 
 ## Support
 
 For issues or questions:
 
-*   GitHub Issues: https://github.com/nself/nself-chat/issues
-*   Email: support@nself.org
-*   Documentation: https://nself.org/docs
+- GitHub Issues: https://github.com/nself/nself-chat/issues
+- Email: support@nself.org
+- Documentation: https://nself.org/docs

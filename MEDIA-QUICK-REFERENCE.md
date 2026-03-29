@@ -260,56 +260,56 @@ result.canRequest // true if can request permission
 
 ### Images
 
-*   ✅ JPEG, JPG
-*   ✅ PNG
-*   ✅ WebP (where supported)
-*   ✅ HEIC/HEIF (iOS)
-*   ✅ GIF
-*   ✅ BMP
+- ✅ JPEG, JPG
+- ✅ PNG
+- ✅ WebP (where supported)
+- ✅ HEIC/HEIF (iOS)
+- ✅ GIF
+- ✅ BMP
 
 ### Videos
 
-*   ✅ MP4
-*   ✅ MOV (QuickTime)
-*   ✅ WebM
-*   ⚠️ AVI (limited)
-*   ⚠️ MKV (limited)
+- ✅ MP4
+- ✅ MOV (QuickTime)
+- ✅ WebM
+- ⚠️ AVI (limited)
+- ⚠️ MKV (limited)
 
 ### Audio
 
-*   ✅ WebM Opus (best compression)
-*   ✅ Ogg Opus
-*   ✅ MP4 AAC
+- ✅ WebM Opus (best compression)
+- ✅ Ogg Opus
+- ✅ MP4 AAC
 
 ## Performance Tips
 
 ### Images
 
-1.  **Always compress**: Use `smartCompress()` for automatic optimization
-2.  **Batch wisely**: Limit to 3 concurrent compressions
-3.  **Target size**: Use `targetSizeKB` for predictable sizes
-4.  **Check WebP**: Use `supportsWebP()` before converting
+1. **Always compress**: Use `smartCompress()` for automatic optimization
+2. **Batch wisely**: Limit to 3 concurrent compressions
+3. **Target size**: Use `targetSizeKB` for predictable sizes
+4. **Check WebP**: Use `supportsWebP()` before converting
 
 ### Videos
 
-1.  **Validate early**: Check duration/size before loading
-2.  **Generate thumbnails**: Always create for video messages
-3.  **Limit duration**: Enforce 5-minute max
-4.  **Consider server trimming**: Web trimming is CPU-intensive
+1. **Validate early**: Check duration/size before loading
+2. **Generate thumbnails**: Always create for video messages
+3. **Limit duration**: Enforce 5-minute max
+4. **Consider server trimming**: Web trimming is CPU-intensive
 
 ### Voice Notes
 
-1.  **Use Opus**: Best compression ratio
-2.  **Medium quality**: 64kbps is enough for voice
-3.  **Show waveform**: Significantly improves UX
-4.  **Enable pause/resume**: Users appreciate this
+1. **Use Opus**: Best compression ratio
+2. **Medium quality**: 64kbps is enough for voice
+3. **Show waveform**: Significantly improves UX
+4. **Enable pause/resume**: Users appreciate this
 
 ### Lazy Loading
 
-1.  **Generate LQIP server-side**: Don't generate client-side
-2.  **Progressive loading**: Use for better perceived performance
-3.  **50-100px margin**: Preload just before scroll
-4.  **Clean up**: Disconnect observers on unmount
+1. **Generate LQIP server-side**: Don't generate client-side
+2. **Progressive loading**: Use for better perceived performance
+3. **50-100px margin**: Preload just before scroll
+4. **Clean up**: Disconnect observers on unmount
 
 ## Error Handling
 
@@ -340,53 +340,53 @@ if (!validation.valid) {
 
 ### Web
 
-*   Camera requires HTTPS
-*   Multi-select works natively
-*   Video trimming uses MediaRecorder
-*   Voice recording uses Web Audio API
+- Camera requires HTTPS
+- Multi-select works natively
+- Video trimming uses MediaRecorder
+- Voice recording uses Web Audio API
 
 ### iOS
 
-*   Native camera integration
-*   Multi-select requires plugin
-*   HEIC format support
-*   Native video trimming requires plugin
+- Native camera integration
+- Multi-select requires plugin
+- HEIC format support
+- Native video trimming requires plugin
 
 ### Android
 
-*   Native camera integration
-*   Multi-select requires plugin
-*   All formats supported
-*   Native video trimming requires plugin
+- Native camera integration
+- Multi-select requires plugin
+- All formats supported
+- Native video trimming requires plugin
 
 ## File Locations
 
 ### Libraries
 
-*   `src/lib/media/image-compression.ts`
-*   `src/lib/capacitor/video.ts`
-*   `src/lib/capacitor/voice-recording.ts`
-*   `src/lib/media/lazy-loading.ts`
-*   `src/lib/capacitor/permissions.ts`
+- `src/lib/media/image-compression.ts`
+- `src/lib/capacitor/video.ts`
+- `src/lib/capacitor/voice-recording.ts`
+- `src/lib/media/lazy-loading.ts`
+- `src/lib/capacitor/permissions.ts`
 
 ### Components
 
-*   `src/components/media/ImagePicker.tsx`
-*   `src/components/media/VideoPicker.tsx`
-*   `src/components/media/VoiceRecorder.tsx`
-*   `src/components/media/ImageEditor.tsx`
-*   `src/components/chat/ImageLazy.tsx`
+- `src/components/media/ImagePicker.tsx`
+- `src/components/media/VideoPicker.tsx`
+- `src/components/media/VoiceRecorder.tsx`
+- `src/components/media/ImageEditor.tsx`
+- `src/components/chat/ImageLazy.tsx`
 
 ### Documentation
 
-*   `docs/Media-Features-v0.8.0.md` - Full guide
-*   `docs/examples/media-usage-examples.tsx` - Complete examples
-*   `.claude/implementation/media-features-summary.md` - Implementation summary
+- `docs/Media-Features-v0.8.0.md` - Full guide
+- `docs/examples/media-usage-examples.tsx` - Complete examples
+- `.claude/implementation/media-features-summary.md` - Implementation summary
 
-***
+---
 
 **Quick Links**:
 
-*   [Full Documentation](./Media-Features-v0.8.0)
-*   [Usage Examples](./examples/media-usage-examples.tsx)
-*   [Implementation Summary](../.claude/implementation/media-features-summary.md)
+- [Full Documentation](./Media-Features-v0.8.0.md)
+- [Usage Examples](./examples/media-usage-examples.tsx)
+- [Implementation Summary](../.claude/implementation/media-features-summary.md)
