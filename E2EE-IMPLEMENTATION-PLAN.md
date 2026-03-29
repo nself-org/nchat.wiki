@@ -5,7 +5,7 @@
 **Status**: Implementation Plan
 **Related Tasks**: TODO.md Tasks 78-85 (Phase 9 - Security & E2EE)
 
----
+***
 
 ## Executive Summary
 
@@ -13,182 +13,176 @@ This document provides a comprehensive implementation plan for achieving Signal-
 
 **Current Status**: nChat v0.9.0 has a foundational E2EE implementation. This plan addresses remaining gaps to achieve TODO.md compliance for tasks 78-85.
 
----
+***
 
 ## Table of Contents
 
-1. [Architecture Overview](#1-architecture-overview)
-2. [Required API Endpoints](#2-required-api-endpoints)
-3. [Database Schema](#3-database-schema)
-4. [Client Implementation](#4-client-implementation)
-5. [Device Lock Policies](#5-device-lock-policies)
-6. [Security Considerations](#6-security-considerations)
-7. [Library Recommendations](#7-library-recommendations)
-8. [Test Plan](#8-test-plan)
-9. [Implementation Phases](#9-implementation-phases)
+1.  [Architecture Overview](#1-architecture-overview)
+2.  [Required API Endpoints](#2-required-api-endpoints)
+3.  [Database Schema](#3-database-schema)
+4.  [Client Implementation](#4-client-implementation)
+5.  [Device Lock Policies](#5-device-lock-policies)
+6.  [Security Considerations](#6-security-considerations)
+7.  [Library Recommendations](#7-library-recommendations)
+8.  [Test Plan](#8-test-plan)
+9.  [Implementation Phases](#9-implementation-phases)
 10. [Gap Analysis](#10-gap-analysis)
 
----
+***
 
 ## 1. Architecture Overview
 
 ### 1.1 Key Hierarchy Diagram
 
-```
-                    ┌─────────────────────────────────────┐
-                    │         User Password/PIN           │
-                    │    (Never stored, never transmitted) │
-                    └─────────────────┬───────────────────┘
+                        ┌─────────────────────────────────────┐
+                        │         User Password/PIN           │
+                        │    (Never stored, never transmitted) │
+                        └─────────────────┬───────────────────┘
+                                          │
+                                          ▼
+                        ┌─────────────────────────────────────┐
+                        │        Master Key (256-bit)         │
+                        │  PBKDF2-SHA256 (100,000 iterations) │
+                        │        Salt: 32 random bytes         │
+                        └─────────────────┬───────────────────┘
+                                          │
+            ┌─────────────────────────────┼─────────────────────────────┐
+            │                             │                             │
+            ▼                             ▼                             ▼
+    ┌───────────────────┐   ┌───────────────────┐   ┌───────────────────┐
+    │   Recovery Key    │   │   Device Keys     │   │   Session Keys    │
+    │ 12-word mnemonic  │   │  (per device)     │   │ (per conversation)│
+    │   derives backup  │   │                   │   │                   │
+    │   encryption key  │   │                   │   │                   │
+    └───────────────────┘   └─────────┬─────────┘   └───────────────────┘
                                       │
-                                      ▼
-                    ┌─────────────────────────────────────┐
-                    │        Master Key (256-bit)         │
-                    │  PBKDF2-SHA256 (100,000 iterations) │
-                    │        Salt: 32 random bytes         │
-                    └─────────────────┬───────────────────┘
-                                      │
-        ┌─────────────────────────────┼─────────────────────────────┐
-        │                             │                             │
-        ▼                             ▼                             ▼
-┌───────────────────┐   ┌───────────────────┐   ┌───────────────────┐
-│   Recovery Key    │   │   Device Keys     │   │   Session Keys    │
-│ 12-word mnemonic  │   │  (per device)     │   │ (per conversation)│
-│   derives backup  │   │                   │   │                   │
-│   encryption key  │   │                   │   │                   │
-└───────────────────┘   └─────────┬─────────┘   └───────────────────┘
-                                  │
-        ┌─────────────────────────┼─────────────────────────┐
-        │                         │                         │
-        ▼                         ▼                         ▼
-┌───────────────┐   ┌───────────────────┐   ┌───────────────────────┐
-│ Identity Key  │   │  Signed PreKey    │   │  One-Time PreKeys     │
-│    Pair       │   │    (weekly)       │   │    (100 per device)   │
-│  (long-term)  │   │                   │   │                       │
-│  Curve25519   │   │    Ed25519 sig    │   │   Consumed on X3DH    │
-└───────────────┘   └───────────────────┘   └───────────────────────┘
-```
+            ┌─────────────────────────┼─────────────────────────┐
+            │                         │                         │
+            ▼                         ▼                         ▼
+    ┌───────────────┐   ┌───────────────────┐   ┌───────────────────────┐
+    │ Identity Key  │   │  Signed PreKey    │   │  One-Time PreKeys     │
+    │    Pair       │   │    (weekly)       │   │    (100 per device)   │
+    │  (long-term)  │   │                   │   │                       │
+    │  Curve25519   │   │    Ed25519 sig    │   │   Consumed on X3DH    │
+    └───────────────┘   └───────────────────┘   └───────────────────────┘
 
 ### 1.2 Protocol Flow Diagram
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                        X3DH Key Exchange (First Message)                     │
-├─────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
-│  Alice (Initiator)                              Bob (Recipient)              │
-│  ═══════════════════                           ═══════════════════           │
-│                                                                              │
-│  1. Generate ephemeral key pair (EK_A)                                       │
-│                                                                              │
-│  2. Fetch Bob's PreKey Bundle:         ←────── Server stores:               │
-│     • Identity Key (IK_B)                       • IK_B (public)              │
-│     • Signed PreKey (SPK_B)                     • SPK_B (public + sig)       │
-│     • One-Time PreKey (OPK_B)                   • OPK_B (public, consumed)   │
-│                                                                              │
-│  3. Perform DH calculations:                                                 │
-│     DH1 = DH(IK_A, SPK_B)    ─────── Authentication                         │
-│     DH2 = DH(EK_A, IK_B)     ─────── Forward secrecy                        │
-│     DH3 = DH(EK_A, SPK_B)    ─────── Forward secrecy                        │
-│     DH4 = DH(EK_A, OPK_B)    ─────── One-time forward secrecy               │
-│                                                                              │
-│  4. Derive shared secret:                                                    │
-│     SK = KDF(DH1 || DH2 || DH3 || DH4)                                      │
-│                                                                              │
-│  5. Initialize Double Ratchet with SK                                        │
-│                                                                              │
-│  6. Send PreKey message:              ─────►  Receive & process:            │
-│     • IK_A (public)                           • Verify signature on SPK_B    │
-│     • EK_A (public)                           • Perform same DH calculations │
-│     • OPK_B key ID (consumed)                 • Derive same SK              │
-│     • Encrypted message                       • Initialize Double Ratchet    │
-│                                               • Decrypt message              │
-│                                                                              │
-└─────────────────────────────────────────────────────────────────────────────┘
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │                        X3DH Key Exchange (First Message)                     │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │                                                                              │
+    │  Alice (Initiator)                              Bob (Recipient)              │
+    │  ═══════════════════                           ═══════════════════           │
+    │                                                                              │
+    │  1. Generate ephemeral key pair (EK_A)                                       │
+    │                                                                              │
+    │  2. Fetch Bob's PreKey Bundle:         ←────── Server stores:               │
+    │     • Identity Key (IK_B)                       • IK_B (public)              │
+    │     • Signed PreKey (SPK_B)                     • SPK_B (public + sig)       │
+    │     • One-Time PreKey (OPK_B)                   • OPK_B (public, consumed)   │
+    │                                                                              │
+    │  3. Perform DH calculations:                                                 │
+    │     DH1 = DH(IK_A, SPK_B)    ─────── Authentication                         │
+    │     DH2 = DH(EK_A, IK_B)     ─────── Forward secrecy                        │
+    │     DH3 = DH(EK_A, SPK_B)    ─────── Forward secrecy                        │
+    │     DH4 = DH(EK_A, OPK_B)    ─────── One-time forward secrecy               │
+    │                                                                              │
+    │  4. Derive shared secret:                                                    │
+    │     SK = KDF(DH1 || DH2 || DH3 || DH4)                                      │
+    │                                                                              │
+    │  5. Initialize Double Ratchet with SK                                        │
+    │                                                                              │
+    │  6. Send PreKey message:              ─────►  Receive & process:            │
+    │     • IK_A (public)                           • Verify signature on SPK_B    │
+    │     • EK_A (public)                           • Perform same DH calculations │
+    │     • OPK_B key ID (consumed)                 • Derive same SK              │
+    │     • Encrypted message                       • Initialize Double Ratchet    │
+    │                                               • Decrypt message              │
+    │                                                                              │
+    └─────────────────────────────────────────────────────────────────────────────┘
 
 
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                      Double Ratchet (Subsequent Messages)                    │
-├─────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
-│  ┌─────────────────────────────────────────────────────────────────────┐    │
-│  │                        ROOT KEY RATCHET                              │    │
-│  │   Root Key ──► KDF(Root Key, DH Output) ──► New Root Key            │    │
-│  │                                          ╲                           │    │
-│  │                                           ╲──► Chain Key             │    │
-│  └─────────────────────────────────────────────────────────────────────┘    │
-│                                 │                                            │
-│                                 ▼                                            │
-│  ┌─────────────────────────────────────────────────────────────────────┐    │
-│  │                       CHAIN KEY RATCHET                              │    │
-│  │   Chain Key ──► KDF(Chain Key) ──► New Chain Key                    │    │
-│  │               ╲                                                      │    │
-│  │                ╲──► Message Key (unique per message)                │    │
-│  └─────────────────────────────────────────────────────────────────────┘    │
-│                                 │                                            │
-│                                 ▼                                            │
-│  ┌─────────────────────────────────────────────────────────────────────┐    │
-│  │                      MESSAGE ENCRYPTION                              │    │
-│  │   Plaintext ──► AES-256-GCM(Message Key) ──► Ciphertext            │    │
-│  │   + Associated Data (header, counter)                               │    │
-│  └─────────────────────────────────────────────────────────────────────┘    │
-│                                                                              │
-│  SECURITY PROPERTIES:                                                        │
-│  ✓ Forward Secrecy: Past messages secure if current keys compromised        │
-│  ✓ Future Secrecy: Future messages secure after compromise (healing)        │
-│  ✓ Deniability: No cryptographic proof of sender identity                   │
-│  ✓ Authentication: Only intended recipient can decrypt                      │
-│                                                                              │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │                      Double Ratchet (Subsequent Messages)                    │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │                                                                              │
+    │  ┌─────────────────────────────────────────────────────────────────────┐    │
+    │  │                        ROOT KEY RATCHET                              │    │
+    │  │   Root Key ──► KDF(Root Key, DH Output) ──► New Root Key            │    │
+    │  │                                          ╲                           │    │
+    │  │                                           ╲──► Chain Key             │    │
+    │  └─────────────────────────────────────────────────────────────────────┘    │
+    │                                 │                                            │
+    │                                 ▼                                            │
+    │  ┌─────────────────────────────────────────────────────────────────────┐    │
+    │  │                       CHAIN KEY RATCHET                              │    │
+    │  │   Chain Key ──► KDF(Chain Key) ──► New Chain Key                    │    │
+    │  │               ╲                                                      │    │
+    │  │                ╲──► Message Key (unique per message)                │    │
+    │  └─────────────────────────────────────────────────────────────────────┘    │
+    │                                 │                                            │
+    │                                 ▼                                            │
+    │  ┌─────────────────────────────────────────────────────────────────────┐    │
+    │  │                      MESSAGE ENCRYPTION                              │    │
+    │  │   Plaintext ──► AES-256-GCM(Message Key) ──► Ciphertext            │    │
+    │  │   + Associated Data (header, counter)                               │    │
+    │  └─────────────────────────────────────────────────────────────────────┘    │
+    │                                                                              │
+    │  SECURITY PROPERTIES:                                                        │
+    │  ✓ Forward Secrecy: Past messages secure if current keys compromised        │
+    │  ✓ Future Secrecy: Future messages secure after compromise (healing)        │
+    │  ✓ Deniability: No cryptographic proof of sender identity                   │
+    │  ✓ Authentication: Only intended recipient can decrypt                      │
+    │                                                                              │
+    └─────────────────────────────────────────────────────────────────────────────┘
 
 ### 1.3 Component Interactions
 
-```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                              CLIENT (Browser/Mobile)                          │
-├──────────────────────────────────────────────────────────────────────────────┤
-│                                                                               │
-│  ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐        │
-│  │   UI Layer      │     │   E2EE Context  │     │  Secure Storage │        │
-│  │  (React/Native) │ ◄──►│   (Zustand)     │ ◄──►│  (IndexedDB/    │        │
-│  │                 │     │                 │     │   SecureStore)  │        │
-│  └────────┬────────┘     └────────┬────────┘     └─────────────────┘        │
-│           │                       │                                          │
-│           ▼                       ▼                                          │
-│  ┌─────────────────────────────────────────────────────────────────┐        │
-│  │                        E2EE Manager                               │        │
-│  │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐              │        │
-│  │  │Key Manager  │  │Session Mgr  │  │Message Enc  │              │        │
-│  │  └─────────────┘  └─────────────┘  └─────────────┘              │        │
-│  └────────────────────────────┬────────────────────────────────────┘        │
-│                               │                                              │
-│                               ▼                                              │
-│  ┌─────────────────────────────────────────────────────────────────┐        │
-│  │              @signalapp/libsignal-client                         │        │
-│  │         (Rust implementation with TypeScript bindings)           │        │
-│  └────────────────────────────┬────────────────────────────────────┘        │
-│                               │                                              │
-└───────────────────────────────┼──────────────────────────────────────────────┘
-                                │
-                                ▼ (HTTPS/GraphQL)
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                                 SERVER                                        │
-├──────────────────────────────────────────────────────────────────────────────┤
-│  ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐        │
-│  │  API Routes     │ ◄──►│  Hasura/GraphQL │ ◄──►│  PostgreSQL     │        │
-│  │  (Next.js)      │     │                 │     │  (RLS enforced) │        │
-│  └─────────────────┘     └─────────────────┘     └─────────────────┘        │
-│                                                                               │
-│  Server CANNOT:                        Server CAN:                           │
-│  ✗ Decrypt messages                   ✓ Store encrypted payloads            │
-│  ✗ Access private keys                ✓ Store public keys                   │
-│  ✗ Read plaintext content             ✓ Route encrypted messages            │
-│  ✗ Forge safety numbers               ✓ Log metadata (audit trail)          │
-│                                                                               │
-└──────────────────────────────────────────────────────────────────────────────┘
-```
+    ┌──────────────────────────────────────────────────────────────────────────────┐
+    │                              CLIENT (Browser/Mobile)                          │
+    ├──────────────────────────────────────────────────────────────────────────────┤
+    │                                                                               │
+    │  ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐        │
+    │  │   UI Layer      │     │   E2EE Context  │     │  Secure Storage │        │
+    │  │  (React/Native) │ ◄──►│   (Zustand)     │ ◄──►│  (IndexedDB/    │        │
+    │  │                 │     │                 │     │   SecureStore)  │        │
+    │  └────────┬────────┘     └────────┬────────┘     └─────────────────┘        │
+    │           │                       │                                          │
+    │           ▼                       ▼                                          │
+    │  ┌─────────────────────────────────────────────────────────────────┐        │
+    │  │                        E2EE Manager                               │        │
+    │  │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐              │        │
+    │  │  │Key Manager  │  │Session Mgr  │  │Message Enc  │              │        │
+    │  │  └─────────────┘  └─────────────┘  └─────────────┘              │        │
+    │  └────────────────────────────┬────────────────────────────────────┘        │
+    │                               │                                              │
+    │                               ▼                                              │
+    │  ┌─────────────────────────────────────────────────────────────────┐        │
+    │  │              @signalapp/libsignal-client                         │        │
+    │  │         (Rust implementation with TypeScript bindings)           │        │
+    │  └────────────────────────────┬────────────────────────────────────┘        │
+    │                               │                                              │
+    └───────────────────────────────┼──────────────────────────────────────────────┘
+                                    │
+                                    ▼ (HTTPS/GraphQL)
+    ┌──────────────────────────────────────────────────────────────────────────────┐
+    │                                 SERVER                                        │
+    ├──────────────────────────────────────────────────────────────────────────────┤
+    │  ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐        │
+    │  │  API Routes     │ ◄──►│  Hasura/GraphQL │ ◄──►│  PostgreSQL     │        │
+    │  │  (Next.js)      │     │                 │     │  (RLS enforced) │        │
+    │  └─────────────────┘     └─────────────────┘     └─────────────────┘        │
+    │                                                                               │
+    │  Server CANNOT:                        Server CAN:                           │
+    │  ✗ Decrypt messages                   ✓ Store encrypted payloads            │
+    │  ✗ Access private keys                ✓ Store public keys                   │
+    │  ✗ Read plaintext content             ✓ Route encrypted messages            │
+    │  ✗ Forge safety numbers               ✓ Log metadata (audit trail)          │
+    │                                                                               │
+    └──────────────────────────────────────────────────────────────────────────────┘
 
----
+***
 
 ## 2. Required API Endpoints
 
@@ -200,10 +194,10 @@ This document provides a comprehensive implementation plan for achieving Signal-
 
 **Required Changes**:
 
-- Enable the route (rename from `.disabled`)
-- Add device lock policy initialization
-- Add PIN/biometric enrollment hooks
-- Add rate limiting
+*   Enable the route (rename from `.disabled`)
+*   Add device lock policy initialization
+*   Add PIN/biometric enrollment hooks
+*   Add rate limiting
 
 **Request**:
 
@@ -302,7 +296,7 @@ export async function POST(request: NextRequest) {
 }
 ```
 
----
+***
 
 ### 2.2 POST /api/e2ee/keys/replenish
 
@@ -312,9 +306,9 @@ export async function POST(request: NextRequest) {
 
 **Required Changes**:
 
-- Enable the route
-- Add automatic trigger when prekeys < 20
-- Add monitoring/alerting
+*   Enable the route
+*   Add automatic trigger when prekeys < 20
+*   Add monitoring/alerting
 
 **Request**:
 
@@ -336,7 +330,7 @@ interface ReplenishResponse {
 }
 ```
 
----
+***
 
 ### 2.3 POST /api/e2ee/recover
 
@@ -346,10 +340,10 @@ interface ReplenishResponse {
 
 **Required Changes**:
 
-- Enable the route
-- Add security verification (email confirmation)
-- Add device re-enrollment flow
-- Rate limiting (3 attempts per hour)
+*   Enable the route
+*   Add security verification (email confirmation)
+*   Add device re-enrollment flow
+*   Rate limiting (3 attempts per hour)
 
 **Request**:
 
@@ -373,7 +367,7 @@ interface RecoverResponse {
 }
 ```
 
----
+***
 
 ### 2.4 GET /api/e2ee/safety-number/:userId
 
@@ -383,10 +377,10 @@ interface RecoverResponse {
 
 **Required Changes**:
 
-- Enable the route
-- Add route parameter for userId
-- Add QR code generation
-- Add verification status
+*   Enable the route
+*   Add route parameter for userId
+*   Add QR code generation
+*   Add verification status
 
 **Request**:
 
@@ -415,7 +409,7 @@ interface SafetyNumberResponse {
 }
 ```
 
----
+***
 
 ### 2.5 POST /api/e2ee/device-lock/verify
 
@@ -446,7 +440,7 @@ interface DeviceLockVerifyResponse {
 }
 ```
 
----
+***
 
 ### 2.6 POST /api/e2ee/device-lock/configure
 
@@ -481,7 +475,7 @@ interface DeviceLockConfigureResponse {
 }
 ```
 
----
+***
 
 ### 2.7 POST /api/e2ee/device-lock/wipe
 
@@ -510,7 +504,7 @@ interface DeviceLockWipeResponse {
 }
 ```
 
----
+***
 
 ## 3. Database Schema
 
@@ -767,7 +761,7 @@ CREATE INDEX idx_user_devices_user ON nchat_user_devices(user_id) WHERE is_activ
 CREATE INDEX idx_device_linking_pending ON nchat_device_linking_requests(user_id, status) WHERE status = 'pending';
 ```
 
----
+***
 
 ## 4. Client Implementation
 
@@ -1117,7 +1111,7 @@ export class SecureKeyStorage {
 export const secureKeyStorage = new SecureKeyStorage()
 ```
 
----
+***
 
 ## 5. Device Lock Policies
 
@@ -1388,61 +1382,59 @@ export const deviceLockManager = new DeviceLockManager()
 
 ### 5.3 PIN Required After Timeout Flow
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                        Device Lock Flow                                      │
-├─────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
-│  ┌────────────────┐                                                         │
-│  │  App Opens /   │                                                         │
-│  │  Resumes       │                                                         │
-│  └───────┬────────┘                                                         │
-│          │                                                                   │
-│          ▼                                                                   │
-│  ┌────────────────┐      No       ┌────────────────┐                       │
-│  │ Device Lock    │ ────────────► │ Allow Access   │                       │
-│  │ Configured?    │               └────────────────┘                       │
-│  └───────┬────────┘                                                         │
-│          │ Yes                                                               │
-│          ▼                                                                   │
-│  ┌────────────────┐      Yes      ┌────────────────┐                       │
-│  │ Valid Session? │ ────────────► │ Allow Access   │                       │
-│  └───────┬────────┘               └────────────────┘                       │
-│          │ No                                                                │
-│          ▼                                                                   │
-│  ┌────────────────┐      No       ┌────────────────┐                       │
-│  │ PIN Required   │ ────────────► │ Biometric Only │                       │
-│  │ (interval)?    │               │ Verification   │                       │
-│  └───────┬────────┘               └───────┬────────┘                       │
-│          │ Yes                            │                                  │
-│          ▼                                ▼                                  │
-│  ┌────────────────┐              ┌────────────────┐                        │
-│  │ Show PIN       │              │ Verify         │                        │
-│  │ Entry Screen   │              │ Biometric      │                        │
-│  └───────┬────────┘              └───────┬────────┘                        │
-│          │                               │                                   │
-│          ▼                               ▼                                   │
-│  ┌────────────────┐              ┌────────────────┐                        │
-│  │ Verify PIN     │ ───Failed──► │ Increment      │                        │
-│  │                │              │ Failed Count   │                        │
-│  └───────┬────────┘              └───────┬────────┘                        │
-│          │ Success                       │                                   │
-│          ▼                               ▼                                   │
-│  ┌────────────────┐              ┌────────────────┐   ┌────────────────┐  │
-│  │ Create Session │              │ Count >=       │──►│ WIPE ALL DATA  │  │
-│  │ Token          │              │ Max Attempts?  │   └────────────────┘  │
-│  └───────┬────────┘              └───────┬────────┘                        │
-│          │                               │ No                                │
-│          ▼                               ▼                                   │
-│  ┌────────────────┐              ┌────────────────┐                        │
-│  │ Allow Access   │              │ Show Error +   │                        │
-│  │ to E2EE Data   │              │ Retry          │                        │
-│  └────────────────┘              └────────────────┘                        │
-│                                                                              │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │                        Device Lock Flow                                      │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │                                                                              │
+    │  ┌────────────────┐                                                         │
+    │  │  App Opens /   │                                                         │
+    │  │  Resumes       │                                                         │
+    │  └───────┬────────┘                                                         │
+    │          │                                                                   │
+    │          ▼                                                                   │
+    │  ┌────────────────┐      No       ┌────────────────┐                       │
+    │  │ Device Lock    │ ────────────► │ Allow Access   │                       │
+    │  │ Configured?    │               └────────────────┘                       │
+    │  └───────┬────────┘                                                         │
+    │          │ Yes                                                               │
+    │          ▼                                                                   │
+    │  ┌────────────────┐      Yes      ┌────────────────┐                       │
+    │  │ Valid Session? │ ────────────► │ Allow Access   │                       │
+    │  └───────┬────────┘               └────────────────┘                       │
+    │          │ No                                                                │
+    │          ▼                                                                   │
+    │  ┌────────────────┐      No       ┌────────────────┐                       │
+    │  │ PIN Required   │ ────────────► │ Biometric Only │                       │
+    │  │ (interval)?    │               │ Verification   │                       │
+    │  └───────┬────────┘               └───────┬────────┘                       │
+    │          │ Yes                            │                                  │
+    │          ▼                                ▼                                  │
+    │  ┌────────────────┐              ┌────────────────┐                        │
+    │  │ Show PIN       │              │ Verify         │                        │
+    │  │ Entry Screen   │              │ Biometric      │                        │
+    │  └───────┬────────┘              └───────┬────────┘                        │
+    │          │                               │                                   │
+    │          ▼                               ▼                                   │
+    │  ┌────────────────┐              ┌────────────────┐                        │
+    │  │ Verify PIN     │ ───Failed──► │ Increment      │                        │
+    │  │                │              │ Failed Count   │                        │
+    │  └───────┬────────┘              └───────┬────────┘                        │
+    │          │ Success                       │                                   │
+    │          ▼                               ▼                                   │
+    │  ┌────────────────┐              ┌────────────────┐   ┌────────────────┐  │
+    │  │ Create Session │              │ Count >=       │──►│ WIPE ALL DATA  │  │
+    │  │ Token          │              │ Max Attempts?  │   └────────────────┘  │
+    │  └───────┬────────┘              └───────┬────────┘                        │
+    │          │                               │ No                                │
+    │          ▼                               ▼                                   │
+    │  ┌────────────────┐              ┌────────────────┐                        │
+    │  │ Allow Access   │              │ Show Error +   │                        │
+    │  │ to E2EE Data   │              │ Retry          │                        │
+    │  └────────────────┘              └────────────────┘                        │
+    │                                                                              │
+    └─────────────────────────────────────────────────────────────────────────────┘
 
----
+***
 
 ## 6. Security Considerations
 
@@ -1532,20 +1524,20 @@ async function sendToAllDevices(
 
 **Protected Against**:
 
-- Server compromise (encrypted messages, encrypted private keys)
-- Network eavesdropping (TLS + E2EE)
-- Database breach (all sensitive data encrypted)
-- Message interception (only recipient can decrypt)
-- Key logging attacks (keys derived client-side)
+*   Server compromise (encrypted messages, encrypted private keys)
+*   Network eavesdropping (TLS + E2EE)
+*   Database breach (all sensitive data encrypted)
+*   Message interception (only recipient can decrypt)
+*   Key logging attacks (keys derived client-side)
 
 **NOT Protected Against** (user responsibility):
 
-- Device compromise (root/jailbreak)
-- Weak passwords/PINs
-- Lost recovery codes
-- Social engineering
-- Screenshot/screen recording
-- Physical device access without lock
+*   Device compromise (root/jailbreak)
+*   Weak passwords/PINs
+*   Lost recovery codes
+*   Social engineering
+*   Screenshot/screen recording
+*   Physical device access without lock
 
 ### 6.5 Audit Logging
 
@@ -1579,7 +1571,7 @@ interface E2EEAuditEvent {
 }
 ```
 
----
+***
 
 ## 7. Library Recommendations
 
@@ -1589,16 +1581,16 @@ interface E2EEAuditEvent {
 
 **Pros**:
 
-- Official Signal implementation
-- Rust-based (performance, security)
-- TypeScript bindings
-- Actively maintained
-- Production-proven
+*   Official Signal implementation
+*   Rust-based (performance, security)
+*   TypeScript bindings
+*   Actively maintained
+*   Production-proven
 
 **Cons**:
 
-- Native bindings require platform-specific builds
-- Larger bundle size than pure JS
+*   Native bindings require platform-specific builds
+*   Larger bundle size than pure JS
 
 **Recommendation**: Continue using for all platforms.
 
@@ -1612,8 +1604,8 @@ interface E2EEAuditEvent {
 
 Already in use (keep these):
 
-- `@noble/hashes` - SHA, PBKDF2, HKDF
-- `@noble/curves` - Curve25519, Ed25519
+*   `@noble/hashes` - SHA, PBKDF2, HKDF
+*   `@noble/curves` - Curve25519, Ed25519
 
 ### 7.4 Platform-Specific Libraries
 
@@ -1708,7 +1700,7 @@ export class NativeCrypto {
 }
 ```
 
----
+***
 
 ## 8. Test Plan
 
@@ -2026,7 +2018,7 @@ test.describe('E2EE Message Flow', () => {
 | API routes             | 90%              | High     |
 | React components       | 80%              | Medium   |
 
----
+***
 
 ## 9. Implementation Phases
 
@@ -2034,90 +2026,90 @@ test.describe('E2EE Message Flow', () => {
 
 **Tasks**:
 
-1. Enable disabled API routes
-2. Add comprehensive error handling
-3. Add rate limiting
-4. Write missing unit tests
-5. Verify database schema
+1.  Enable disabled API routes
+2.  Add comprehensive error handling
+3.  Add rate limiting
+4.  Write missing unit tests
+5.  Verify database schema
 
 **Deliverables**:
 
-- `/api/e2ee/initialize` enabled and tested
-- `/api/e2ee/keys/replenish` enabled and tested
-- `/api/e2ee/recover` enabled and tested
-- `/api/e2ee/safety-number` enabled and tested
-- 100% unit test coverage for crypto operations
+*   `/api/e2ee/initialize` enabled and tested
+*   `/api/e2ee/keys/replenish` enabled and tested
+*   `/api/e2ee/recover` enabled and tested
+*   `/api/e2ee/safety-number` enabled and tested
+*   100% unit test coverage for crypto operations
 
 ### Phase 2: Device Lock Implementation (2 weeks)
 
 **Tasks**:
 
-1. Create database schema for device lock
-2. Implement DeviceLockManager
-3. Implement PIN verification flow
-4. Implement biometric verification (Capacitor)
-5. Implement wipe-on-failure logic
-6. Create device lock UI components
+1.  Create database schema for device lock
+2.  Implement DeviceLockManager
+3.  Implement PIN verification flow
+4.  Implement biometric verification (Capacitor)
+5.  Implement wipe-on-failure logic
+6.  Create device lock UI components
 
 **Deliverables**:
 
-- `/api/e2ee/device-lock/verify` endpoint
-- `/api/e2ee/device-lock/configure` endpoint
-- `/api/e2ee/device-lock/wipe` endpoint
-- Device lock React components
-- 100% test coverage for device lock
+*   `/api/e2ee/device-lock/verify` endpoint
+*   `/api/e2ee/device-lock/configure` endpoint
+*   `/api/e2ee/device-lock/wipe` endpoint
+*   Device lock React components
+*   100% test coverage for device lock
 
 ### Phase 3: Multi-Device Support (1 week)
 
 **Tasks**:
 
-1. Implement device registry
-2. Implement multi-device message encryption
-3. Implement device linking flow
-4. Add device management UI
+1.  Implement device registry
+2.  Implement multi-device message encryption
+3.  Implement device linking flow
+4.  Add device management UI
 
 **Deliverables**:
 
-- Device registry in database
-- Multi-device encryption working
-- Device linking via QR code
-- Device management settings page
+*   Device registry in database
+*   Multi-device encryption working
+*   Device linking via QR code
+*   Device management settings page
 
 ### Phase 4: Safety Number Verification (1 week)
 
 **Tasks**:
 
-1. Implement QR code generation/scanning
-2. Implement manual verification flow
-3. Add verification status to chat UI
-4. Add safety number change notifications
+1.  Implement QR code generation/scanning
+2.  Implement manual verification flow
+3.  Add verification status to chat UI
+4.  Add safety number change notifications
 
 **Deliverables**:
 
-- QR code verification working
-- Manual comparison verification working
-- Verification badges in UI
-- Change notifications
+*   QR code verification working
+*   Manual comparison verification working
+*   Verification badges in UI
+*   Change notifications
 
 ### Phase 5: Security Hardening & Documentation (1 week)
 
 **Tasks**:
 
-1. Security audit of implementation
-2. Document threat model
-3. Document privacy guarantees
-4. Performance optimization
-5. Finalize documentation
+1.  Security audit of implementation
+2.  Document threat model
+3.  Document privacy guarantees
+4.  Performance optimization
+5.  Finalize documentation
 
 **Deliverables**:
 
-- Security audit report
-- Threat model documentation
-- Privacy guarantees documentation
-- Performance benchmarks
-- Complete documentation
+*   Security audit report
+*   Threat model documentation
+*   Privacy guarantees documentation
+*   Performance benchmarks
+*   Complete documentation
 
----
+***
 
 ## 10. Gap Analysis
 
@@ -2138,42 +2130,42 @@ test.describe('E2EE Message Flow', () => {
 
 **Enable (rename from `.disabled`)**:
 
-- `src/app/api/e2ee/initialize/route.ts`
-- `src/app/api/e2ee/keys/replenish/route.ts`
-- `src/app/api/e2ee/recover/route.ts`
-- `src/app/api/e2ee/safety-number/route.ts`
+*   `src/app/api/e2ee/initialize/route.ts`
+*   `src/app/api/e2ee/keys/replenish/route.ts`
+*   `src/app/api/e2ee/recover/route.ts`
+*   `src/app/api/e2ee/safety-number/route.ts`
 
 **Create**:
 
-- `src/app/api/e2ee/device-lock/verify/route.ts`
-- `src/app/api/e2ee/device-lock/configure/route.ts`
-- `src/app/api/e2ee/device-lock/wipe/route.ts`
-- `src/lib/e2ee/device-lock/device-lock-manager.ts`
-- `src/lib/e2ee/storage/secure-key-storage.ts`
-- `src/components/e2ee/DeviceLockScreen.tsx`
-- `src/components/e2ee/PinEntry.tsx`
-- `src/hooks/use-device-lock.ts`
-- `.backend/migrations/XXX_device_lock.sql`
+*   `src/app/api/e2ee/device-lock/verify/route.ts`
+*   `src/app/api/e2ee/device-lock/configure/route.ts`
+*   `src/app/api/e2ee/device-lock/wipe/route.ts`
+*   `src/lib/e2ee/device-lock/device-lock-manager.ts`
+*   `src/lib/e2ee/storage/secure-key-storage.ts`
+*   `src/components/e2ee/DeviceLockScreen.tsx`
+*   `src/components/e2ee/PinEntry.tsx`
+*   `src/hooks/use-device-lock.ts`
+*   `.backend/migrations/XXX_device_lock.sql`
 
 **Modify**:
 
-- `src/lib/e2ee/index.ts` - Add device lock integration
-- `src/lib/e2ee/key-manager.ts` - Enhance with secure storage
-- `src/components/e2ee/SafetyNumberDisplay.tsx` - Add QR scanning
-- `src/config/app-config.ts` - Add device lock settings
+*   `src/lib/e2ee/index.ts` - Add device lock integration
+*   `src/lib/e2ee/key-manager.ts` - Enhance with secure storage
+*   `src/components/e2ee/SafetyNumberDisplay.tsx` - Add QR scanning
+*   `src/config/app-config.ts` - Add device lock settings
 
----
+***
 
 ## References
 
-- [Signal Protocol Specification](https://signal.org/docs/)
-- [The Double Ratchet Algorithm](https://signal.org/docs/specifications/doubleratchet/)
-- [The X3DH Key Agreement Protocol](https://signal.org/docs/specifications/x3dh/)
-- [@signalapp/libsignal-client GitHub](https://github.com/signalapp/libsignal)
-- [@privacyresearch/libsignal-protocol-typescript](https://github.com/privacyresearchgroup/libsignal-protocol-typescript)
-- [libsignal-protocol-javascript (deprecated)](https://github.com/signalapp/libsignal-protocol-javascript)
+*   [Signal Protocol Specification](https://signal.org/docs/)
+*   [The Double Ratchet Algorithm](https://signal.org/docs/specifications/doubleratchet/)
+*   [The X3DH Key Agreement Protocol](https://signal.org/docs/specifications/x3dh/)
+*   [@signalapp/libsignal-client GitHub](https://github.com/signalapp/libsignal)
+*   [@privacyresearch/libsignal-protocol-typescript](https://github.com/privacyresearchgroup/libsignal-protocol-typescript)
+*   [libsignal-protocol-javascript (deprecated)](https://github.com/signalapp/libsignal-protocol-javascript)
 
----
+***
 
 **Document Version**: 1.0.0
 **Last Updated**: February 3, 2026
