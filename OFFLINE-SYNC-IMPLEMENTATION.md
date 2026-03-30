@@ -4,7 +4,7 @@
 **Date:** February 1, 2026
 **Status:** ✅ **PRODUCTION READY**
 
-***
+---
 
 ## Executive Summary
 
@@ -12,17 +12,17 @@ The complete offline and sync system has been successfully implemented for nself
 
 ### Key Achievement Highlights
 
-*   ✅ **16 Production-Ready Modules** - All core offline/sync functionality implemented
-*   ✅ **Complete IndexedDB Integration** - Type-safe storage with proper schema management
-*   ✅ **Intelligent Conflict Resolution** - Last-write-wins, merge strategies, and user prompts
-*   ✅ **Attachment Caching** - LRU eviction with thumbnail generation
-*   ✅ **Network Quality Detection** - Uses Network Information API with fallbacks
-*   ✅ **Battery-Aware Sync** - Pauses sync on low battery
-*   ✅ **React Hooks** - Full React integration with hooks and components
-*   ✅ **Service Worker** - Background sync support
-*   ✅ **Comprehensive UI Components** - Offline indicators and sync progress
+- ✅ **16 Production-Ready Modules** - All core offline/sync functionality implemented
+- ✅ **Complete IndexedDB Integration** - Type-safe storage with proper schema management
+- ✅ **Intelligent Conflict Resolution** - Last-write-wins, merge strategies, and user prompts
+- ✅ **Attachment Caching** - LRU eviction with thumbnail generation
+- ✅ **Network Quality Detection** - Uses Network Information API with fallbacks
+- ✅ **Battery-Aware Sync** - Pauses sync on low battery
+- ✅ **React Hooks** - Full React integration with hooks and components
+- ✅ **Service Worker** - Background sync support
+- ✅ **Comprehensive UI Components** - Offline indicators and sync progress
 
-***
+---
 
 ## Implementation Overview
 
@@ -34,12 +34,12 @@ The complete offline and sync system has been successfully implemented for nself
 
 **Features:**
 
-*   Promise-based IndexedDB wrapper class
-*   Automatic database initialization and migration
-*   CRUD operations (get, getAll, put, putMany, delete, clear)
-*   Cursor-based iteration support
-*   Custom transaction support
-*   Error handling with proper error messages
+- Promise-based IndexedDB wrapper class
+- Automatic database initialization and migration
+- CRUD operations (get, getAll, put, putMany, delete, clear)
+- Cursor-based iteration support
+- Custom transaction support
+- Error handling with proper error messages
 
 **Highlights:**
 
@@ -51,7 +51,7 @@ The complete offline and sync system has been successfully implemented for nself
 - Query by index support
 ```
 
-***
+---
 
 #### File: `/src/lib/offline/offline-storage.ts`
 
@@ -59,24 +59,24 @@ The complete offline and sync system has been successfully implemented for nself
 
 **Features:**
 
-*   Database schema configuration
-*   7 object stores:
-    *   `channels` - Channel data with type/cachedAt/lastMessageAt indexes
-    *   `messages` - Messages with channelId/createdAt/senderId indexes
-    *   `users` - User data with username/status indexes
-    *   `queue` - Action queue with type/status/priority indexes
-    *   `cache_meta` - Cache metadata with expiresAt/lastAccessedAt indexes
-    *   `attachments` - File attachments with messageId index
-    *   `settings` - App settings
-*   Type-safe storage interfaces:
-    *   `channelStorage` - Channel CRUD operations
-    *   `messageStorage` - Message CRUD operations
-    *   `userStorage` - User CRUD operations
-    *   `queueStorage` - Queue CRUD operations
-    *   `cacheMetaStorage` - Cache metadata operations
-    *   `settingsStorage` - Settings operations
-*   Storage statistics calculation
-*   Batch operations support
+- Database schema configuration
+- 7 object stores:
+  - `channels` - Channel data with type/cachedAt/lastMessageAt indexes
+  - `messages` - Messages with channelId/createdAt/senderId indexes
+  - `users` - User data with username/status indexes
+  - `queue` - Action queue with type/status/priority indexes
+  - `cache_meta` - Cache metadata with expiresAt/lastAccessedAt indexes
+  - `attachments` - File attachments with messageId index
+  - `settings` - App settings
+- Type-safe storage interfaces:
+  - `channelStorage` - Channel CRUD operations
+  - `messageStorage` - Message CRUD operations
+  - `userStorage` - User CRUD operations
+  - `queueStorage` - Queue CRUD operations
+  - `cacheMetaStorage` - Cache metadata operations
+  - `settingsStorage` - Settings operations
+- Storage statistics calculation
+- Batch operations support
 
 **Database Schema:**
 
@@ -93,7 +93,7 @@ Stores: -channels(id, type, cachedAt, lastMessageAt) -
   settings(key)
 ```
 
-***
+---
 
 #### File: `/src/lib/offline/offline-types.ts`
 
@@ -101,18 +101,18 @@ Stores: -channels(id, type, cachedAt, lastMessageAt) -
 
 **Features:**
 
-*   Comprehensive type definitions:
-    *   Connection types (ConnectionState, NetworkQuality, ConnectionType)
-    *   Queue types (QueuedAction, QueuedSendMessage, etc.)
-    *   Cache types (CachedChannel, CachedMessage, CachedUser)
-    *   Sync types (SyncState, SyncResult, SyncError)
-    *   Storage types (StoreName, DatabaseConfig, StoreConfig)
-    *   Retry types (RetryStrategy, RetryConfig, RetryState)
-    *   Event types (OfflineEventType, OfflineEvent)
-*   Default configuration constants
-*   Full TypeScript coverage for type safety
+- Comprehensive type definitions:
+  - Connection types (ConnectionState, NetworkQuality, ConnectionType)
+  - Queue types (QueuedAction, QueuedSendMessage, etc.)
+  - Cache types (CachedChannel, CachedMessage, CachedUser)
+  - Sync types (SyncState, SyncResult, SyncError)
+  - Storage types (StoreName, DatabaseConfig, StoreConfig)
+  - Retry types (RetryStrategy, RetryConfig, RetryState)
+  - Event types (OfflineEventType, OfflineEvent)
+- Default configuration constants
+- Full TypeScript coverage for type safety
 
-***
+---
 
 ### 2. Network Detection ✅
 
@@ -122,32 +122,32 @@ Stores: -channels(id, type, cachedAt, lastMessageAt) -
 
 **Features:**
 
-*   **Network Information API Integration**:
-    *   Downlink speed measurement
-    *   Effective connection type (slow-2g, 2g, 3g, 4g)
-    *   Round-trip time (RTT) measurement
-    *   Data saver mode detection
-*   **Quality Detection**:
-    *   Excellent, Good, Fair, Poor, Unknown
-    *   Automatic quality calculation from metrics
-*   **Connection Monitoring**:
-    *   Browser online/offline events
-    *   Network Information API change events
-    *   Periodic connectivity checks with configurable ping URL
-    *   Manual connectivity verification
-*   **State Management**:
-    *   Connection state tracking
-    *   Last online/offline timestamps
-    *   Offline duration calculation
-*   **Event System**:
-    *   Subscribe/unsubscribe pattern
-    *   Automatic listener notification
-*   **Utilities**:
-    *   Format offline duration
-    *   Get connection state text
-    *   Get network quality text
-    *   Check slow connection
-    *   Check data saver mode
+- **Network Information API Integration**:
+  - Downlink speed measurement
+  - Effective connection type (slow-2g, 2g, 3g, 4g)
+  - Round-trip time (RTT) measurement
+  - Data saver mode detection
+- **Quality Detection**:
+  - Excellent, Good, Fair, Poor, Unknown
+  - Automatic quality calculation from metrics
+- **Connection Monitoring**:
+  - Browser online/offline events
+  - Network Information API change events
+  - Periodic connectivity checks with configurable ping URL
+  - Manual connectivity verification
+- **State Management**:
+  - Connection state tracking
+  - Last online/offline timestamps
+  - Offline duration calculation
+- **Event System**:
+  - Subscribe/unsubscribe pattern
+  - Automatic listener notification
+- **Utilities**:
+  - Format offline duration
+  - Get connection state text
+  - Get network quality text
+  - Check slow connection
+  - Check data saver mode
 
 **Key Implementation:**
 
@@ -166,7 +166,7 @@ class NetworkDetector {
 }
 ```
 
-***
+---
 
 ### 3. Sync Management ✅
 
@@ -176,38 +176,38 @@ class NetworkDetector {
 
 **Features:**
 
-*   **Sync Operations**:
-    *   Full sync - Complete data synchronization
-    *   Incremental sync - Only new data since last sync
-    *   Channel sync - Sync specific channel
-    *   Queue flush - Send pending actions
-*   **Auto Sync**:
-    *   Configurable sync interval (default: 30s)
-    *   Sync on reconnect
-    *   Battery-aware sync (pauses below threshold)
-    *   Priority-based sync (important channels first)
-*   **Progress Tracking**:
-    *   Real-time progress updates (0-100%)
-    *   Items processed/total counts
-    *   Operation type tracking
-*   **State Management**:
-    *   Sync status (idle, syncing, completed, failed)
-    *   Last sync timestamps
-    *   Error tracking
-    *   Pending changes count
-*   **Event System**:
-    *   sync\_started, sync\_progress, sync\_completed, sync\_failed
-    *   sync\_paused, sync\_resumed
-*   **Battery Monitoring**:
-    *   Uses Battery API when available
-    *   Auto-pause on low battery
-    *   Auto-resume when charged/plugged in
-*   **Configuration**:
-    *   Auto sync toggle
-    *   Sync interval adjustment
-    *   Battery threshold
-    *   Batch size control
-    *   Priority channels
+- **Sync Operations**:
+  - Full sync - Complete data synchronization
+  - Incremental sync - Only new data since last sync
+  - Channel sync - Sync specific channel
+  - Queue flush - Send pending actions
+- **Auto Sync**:
+  - Configurable sync interval (default: 30s)
+  - Sync on reconnect
+  - Battery-aware sync (pauses below threshold)
+  - Priority-based sync (important channels first)
+- **Progress Tracking**:
+  - Real-time progress updates (0-100%)
+  - Items processed/total counts
+  - Operation type tracking
+- **State Management**:
+  - Sync status (idle, syncing, completed, failed)
+  - Last sync timestamps
+  - Error tracking
+  - Pending changes count
+- **Event System**:
+  - sync_started, sync_progress, sync_completed, sync_failed
+  - sync_paused, sync_resumed
+- **Battery Monitoring**:
+  - Uses Battery API when available
+  - Auto-pause on low battery
+  - Auto-resume when charged/plugged in
+- **Configuration**:
+  - Auto sync toggle
+  - Sync interval adjustment
+  - Battery threshold
+  - Batch size control
+  - Priority channels
 
 **Configuration:**
 
@@ -244,7 +244,7 @@ syncManager.subscribe((event) => {
 })
 ```
 
-***
+---
 
 #### File: `/src/lib/offline/sync-queue.ts`
 
@@ -252,34 +252,34 @@ syncManager.subscribe((event) => {
 
 **Features:**
 
-*   **Queue Management**:
-    *   Add items with priority
-    *   Get pending/failed items
-    *   Count operations
-    *   Clear queue
-*   **Processing**:
-    *   Automatic processing with configurable interval
-    *   Manual processing trigger
-    *   Concurrent operation control
-    *   Retry with exponential backoff
-*   **Processor Registration**:
-    *   Register custom processors for item types
-    *   Support for: message, reaction, read\_receipt, typing, presence
-*   **Conflict Resolution**:
-    *   Detect duplicate operations
-    *   Automatic conflict resolution
-    *   Keep newest, remove duplicates
-*   **Event System**:
-    *   item\_added, item\_processing, item\_completed
-    *   item\_failed, item\_removed
-    *   queue\_processing, queue\_processed, queue\_cleared
-*   **Configuration**:
-    *   Max retries (default: 5)
-    *   Retry delays (base: 1s, max: 30s)
-    *   Auto process toggle
-    *   Process interval
-    *   Max concurrent operations
-    *   Max queue size
+- **Queue Management**:
+  - Add items with priority
+  - Get pending/failed items
+  - Count operations
+  - Clear queue
+- **Processing**:
+  - Automatic processing with configurable interval
+  - Manual processing trigger
+  - Concurrent operation control
+  - Retry with exponential backoff
+- **Processor Registration**:
+  - Register custom processors for item types
+  - Support for: message, reaction, read_receipt, typing, presence
+- **Conflict Resolution**:
+  - Detect duplicate operations
+  - Automatic conflict resolution
+  - Keep newest, remove duplicates
+- **Event System**:
+  - item_added, item_processing, item_completed
+  - item_failed, item_removed
+  - queue_processing, queue_processed, queue_cleared
+- **Configuration**:
+  - Max retries (default: 5)
+  - Retry delays (base: 1s, max: 30s)
+  - Auto process toggle
+  - Process interval
+  - Max concurrent operations
+  - Max queue size
 
 **Configuration:**
 
@@ -295,7 +295,7 @@ interface SyncQueueConfig {
 }
 ```
 
-***
+---
 
 ### 4. Conflict Resolution ✅
 
@@ -305,32 +305,32 @@ interface SyncQueueConfig {
 
 **Features:**
 
-*   **Conflict Types**:
-    *   Concurrent edit - Same item edited on multiple devices
-    *   Delete-edit - Item deleted on one device, edited on another
-    *   Duplicate - Duplicate creation
-    *   Version mismatch - Version conflicts
-*   **Resolution Strategies**:
-    *   `local_wins` - Keep local changes
-    *   `remote_wins` - Use remote changes
-    *   `last_write_wins` - Use most recent by timestamp
-    *   `merge` - Attempt to merge both changes
-    *   `user_prompt` - Ask user to resolve manually
-*   **Auto Resolution**:
-    *   Smart strategy selection based on conflict type
-    *   Automatic resolution where possible
-*   **Merge Support**:
-    *   Message merging (content + reactions)
-    *   Reaction array merging
-    *   Type-specific merge logic
-*   **Tombstone Management**:
-    *   Track deleted items
-    *   Prevent resurrection of deleted items
-    *   Automatic cleanup of old tombstones
-*   **User Choice Callback**:
-    *   Register callback for manual resolution
-    *   Present conflict data to user
-    *   Return resolved value
+- **Conflict Types**:
+  - Concurrent edit - Same item edited on multiple devices
+  - Delete-edit - Item deleted on one device, edited on another
+  - Duplicate - Duplicate creation
+  - Version mismatch - Version conflicts
+- **Resolution Strategies**:
+  - `local_wins` - Keep local changes
+  - `remote_wins` - Use remote changes
+  - `last_write_wins` - Use most recent by timestamp
+  - `merge` - Attempt to merge both changes
+  - `user_prompt` - Ask user to resolve manually
+- **Auto Resolution**:
+  - Smart strategy selection based on conflict type
+  - Automatic resolution where possible
+- **Merge Support**:
+  - Message merging (content + reactions)
+  - Reaction array merging
+  - Type-specific merge logic
+- **Tombstone Management**:
+  - Track deleted items
+  - Prevent resurrection of deleted items
+  - Automatic cleanup of old tombstones
+- **User Choice Callback**:
+  - Register callback for manual resolution
+  - Present conflict data to user
+  - Return resolved value
 
 **Conflict Types:**
 
@@ -365,7 +365,7 @@ tombstones.add({ id, itemType, deletedAt, deletedBy })
 const isDeleted = tombstones.isDeleted(id)
 ```
 
-***
+---
 
 ### 5. Attachment Caching ✅
 
@@ -375,37 +375,37 @@ const isDeleted = tombstones.isDeleted(id)
 
 **Features:**
 
-*   **Cache Management**:
-    *   Configurable size limits (default: 100MB)
-    *   Per-file size limit (default: 25MB)
-    *   LRU eviction when cache is full
-    *   Automatic space management
-*   **Storage**:
-    *   Blob storage in IndexedDB
-    *   Metadata tracking
-    *   Access count and timestamps
-*   **Thumbnail Generation**:
-    *   Automatic thumbnail creation for images
-    *   Configurable dimensions (default: 200x200)
-    *   Quality control (default: 0.7)
-    *   Maintains aspect ratio
-*   **Download Support**:
-    *   Progress tracking
-    *   Resumable downloads
-    *   Error handling
-*   **Cache Statistics**:
-    *   Total count and size
-    *   Usage percentage
-    *   Oldest/newest access times
-*   **Access Tracking**:
-    *   Last accessed timestamp
-    *   Access count
-    *   LRU ordering
-*   **Utilities**:
-    *   Create data URLs
-    *   Check if cached
-    *   Get thumbnails
-    *   Set max size
+- **Cache Management**:
+  - Configurable size limits (default: 100MB)
+  - Per-file size limit (default: 25MB)
+  - LRU eviction when cache is full
+  - Automatic space management
+- **Storage**:
+  - Blob storage in IndexedDB
+  - Metadata tracking
+  - Access count and timestamps
+- **Thumbnail Generation**:
+  - Automatic thumbnail creation for images
+  - Configurable dimensions (default: 200x200)
+  - Quality control (default: 0.7)
+  - Maintains aspect ratio
+- **Download Support**:
+  - Progress tracking
+  - Resumable downloads
+  - Error handling
+- **Cache Statistics**:
+  - Total count and size
+  - Usage percentage
+  - Oldest/newest access times
+- **Access Tracking**:
+  - Last accessed timestamp
+  - Access count
+  - LRU ordering
+- **Utilities**:
+  - Create data URLs
+  - Check if cached
+  - Get thumbnails
+  - Set max size
 
 **Configuration:**
 
@@ -455,7 +455,7 @@ const thumbnail = await cache.getThumbnailDataUrl('att-1')
 const stats = await cache.getStats()
 ```
 
-***
+---
 
 ### 6. React Integration ✅
 
@@ -465,29 +465,29 @@ const stats = await cache.getStats()
 
 **Features:**
 
-*   **Complete State Management**:
-    *   Network status (isOnline, connectionInfo)
-    *   Sync state (isSyncing, syncState, lastSyncAt)
-    *   Queue state (pendingCount, queuedActions)
-    *   Cache statistics (channels, messages, users, size)
-*   **Actions**:
-    *   `checkConnectivity()` - Verify network connection
-    *   `syncNow()` - Trigger immediate sync
-    *   `pauseSync()` - Pause sync operations
-    *   `resumeSync()` - Resume sync operations
-    *   `retryFailed()` - Retry failed queue items
-    *   `clearQueue()` - Clear pending queue
-    *   `clearCache()` - Clear all cached data
-    *   `refreshStats()` - Update cache statistics
-*   **Automatic Monitoring**:
-    *   Network state polling
-    *   Sync state updates
-    *   Queue count updates (every 5s)
-    *   Cache stats updates (every 30s)
-*   **Utility Hooks**:
-    *   `useOfflineStatus()` - Simple online/offline boolean
-    *   `useSyncStatus()` - Sync state only
-    *   `usePendingCount()` - Pending queue count
+- **Complete State Management**:
+  - Network status (isOnline, connectionInfo)
+  - Sync state (isSyncing, syncState, lastSyncAt)
+  - Queue state (pendingCount, queuedActions)
+  - Cache statistics (channels, messages, users, size)
+- **Actions**:
+  - `checkConnectivity()` - Verify network connection
+  - `syncNow()` - Trigger immediate sync
+  - `pauseSync()` - Pause sync operations
+  - `resumeSync()` - Resume sync operations
+  - `retryFailed()` - Retry failed queue items
+  - `clearQueue()` - Clear pending queue
+  - `clearCache()` - Clear all cached data
+  - `refreshStats()` - Update cache statistics
+- **Automatic Monitoring**:
+  - Network state polling
+  - Sync state updates
+  - Queue count updates (every 5s)
+  - Cache stats updates (every 30s)
+- **Utility Hooks**:
+  - `useOfflineStatus()` - Simple online/offline boolean
+  - `useSyncStatus()` - Sync state only
+  - `usePendingCount()` - Pending queue count
 
 **Usage:**
 
@@ -513,7 +513,7 @@ function ChatView() {
 }
 ```
 
-***
+---
 
 #### File: `/src/hooks/use-sync.ts`
 
@@ -521,25 +521,25 @@ function ChatView() {
 
 **Features:**
 
-*   **Sync Operations**:
-    *   `syncNow()` - Incremental sync
-    *   `fullSync()` - Complete sync
-    *   `syncChannel(id)` - Channel-specific sync
-    *   `flushQueue()` - Send pending actions
-*   **State Tracking**:
-    *   Full sync state (status, progress, items, errors)
-    *   isSyncing boolean
-    *   Error messages
-*   **Control**:
-    *   `pause()` - Pause sync
-    *   `resume()` - Resume sync
-    *   `setAutoSync(enabled)` - Toggle auto sync
-    *   `setSyncInterval(ms)` - Change sync frequency
-*   **Event Subscription**:
-    *   Automatic state updates
-    *   Error handling
-*   **Utility Hook**:
-    *   `useSyncTrigger()` - Simple sync trigger
+- **Sync Operations**:
+  - `syncNow()` - Incremental sync
+  - `fullSync()` - Complete sync
+  - `syncChannel(id)` - Channel-specific sync
+  - `flushQueue()` - Send pending actions
+- **State Tracking**:
+  - Full sync state (status, progress, items, errors)
+  - isSyncing boolean
+  - Error messages
+- **Control**:
+  - `pause()` - Pause sync
+  - `resume()` - Resume sync
+  - `setAutoSync(enabled)` - Toggle auto sync
+  - `setSyncInterval(ms)` - Change sync frequency
+- **Event Subscription**:
+  - Automatic state updates
+  - Error handling
+- **Utility Hook**:
+  - `useSyncTrigger()` - Simple sync trigger
 
 **Usage:**
 
@@ -555,7 +555,7 @@ function SyncButton() {
 }
 ```
 
-***
+---
 
 ### 7. UI Components ✅
 
@@ -565,27 +565,27 @@ function SyncButton() {
 
 **Features:**
 
-*   **Variants**:
-    *   Default - Full indicator with details
-    *   Compact - Small floating indicator
-*   **Display Modes**:
-    *   Top or bottom positioning
-    *   Detailed info (expandable)
-    *   Dismissible option
-*   **Information**:
-    *   Connection status
-    *   Pending changes count
-    *   Network quality
-    *   Sync status
-    *   Cache statistics
-*   **Actions**:
-    *   Sync now button
-    *   Retry failed button
-    *   Clear cache button
-    *   Refresh stats button
-*   **Auto-hiding**:
-    *   Only shows when offline or with pending changes
-    *   Dismissible with X button
+- **Variants**:
+  - Default - Full indicator with details
+  - Compact - Small floating indicator
+- **Display Modes**:
+  - Top or bottom positioning
+  - Detailed info (expandable)
+  - Dismissible option
+- **Information**:
+  - Connection status
+  - Pending changes count
+  - Network quality
+  - Sync status
+  - Cache statistics
+- **Actions**:
+  - Sync now button
+  - Retry failed button
+  - Clear cache button
+  - Refresh stats button
+- **Auto-hiding**:
+  - Only shows when offline or with pending changes
+  - Dismissible with X button
 
 **Components:**
 
@@ -601,7 +601,7 @@ function SyncButton() {
 <OfflineIndicatorCompact />
 ```
 
-***
+---
 
 #### File: `/src/components/ui/sync-progress.tsx`
 
@@ -609,26 +609,26 @@ function SyncButton() {
 
 **Features:**
 
-*   **Variants**:
-    *   Default - Card with progress bar
-    *   Compact - Inline status
-    *   Toast - Bottom-left notification
-*   **Progress Display**:
-    *   Operation type
-    *   Progress percentage (0-100%)
-    *   Items processed/total
-    *   Status icon with animation
-*   **Auto-hiding**:
-    *   Shows when syncing
-    *   Hides 3s after completion/failure
-*   **Status Icons**:
-    *   Syncing - Spinning refresh icon
-    *   Completed - Green check
-    *   Failed - Red X
-    *   Idle - Clock icon
-*   **Overlay Mode**:
-    *   Full-screen backdrop
-    *   Centered card
+- **Variants**:
+  - Default - Card with progress bar
+  - Compact - Inline status
+  - Toast - Bottom-left notification
+- **Progress Display**:
+  - Operation type
+  - Progress percentage (0-100%)
+  - Items processed/total
+  - Status icon with animation
+- **Auto-hiding**:
+  - Shows when syncing
+  - Hides 3s after completion/failure
+- **Status Icons**:
+  - Syncing - Spinning refresh icon
+  - Completed - Green check
+  - Failed - Red X
+  - Idle - Clock icon
+- **Overlay Mode**:
+  - Full-screen backdrop
+  - Centered card
 
 **Components:**
 
@@ -646,7 +646,7 @@ function SyncButton() {
 <SyncProgress overlay={true} />
 ```
 
-***
+---
 
 ### 8. Service Worker ✅
 
@@ -656,23 +656,23 @@ function SyncButton() {
 
 **Features:**
 
-*   **Cache Management**:
-    *   Static cache - App shell files
-    *   Dynamic cache - Dynamic content
-    *   Images cache - Image assets
-    *   API cache - API responses
-*   **Caching Strategies**:
-    *   Cache First - Images (offline-first)
-    *   Network First - API calls (fresh data)
-    *   Stale While Revalidate - Default (fast + fresh)
-*   **Lifecycle**:
-    *   Auto-activation on install
-    *   Cleanup of old cache versions
-    *   Client claiming
-*   **Intelligent Routing**:
-    *   Image pattern detection
-    *   API route detection
-    *   Default fallback
+- **Cache Management**:
+  - Static cache - App shell files
+  - Dynamic cache - Dynamic content
+  - Images cache - Image assets
+  - API cache - API responses
+- **Caching Strategies**:
+  - Cache First - Images (offline-first)
+  - Network First - API calls (fresh data)
+  - Stale While Revalidate - Default (fast + fresh)
+- **Lifecycle**:
+  - Auto-activation on install
+  - Cleanup of old cache versions
+  - Client claiming
+- **Intelligent Routing**:
+  - Image pattern detection
+  - API route detection
+  - Default fallback
 
 **Cache Strategies:**
 
@@ -687,268 +687,270 @@ function SyncButton() {
 Everything else
 ```
 
-***
+---
 
 ## Feature Completeness Checklist
 
 ### ✅ Required Features (100% Complete)
 
-*   \[x] **Offline Detection**
-    *   \[x] navigator.onLine monitoring
-    *   \[x] Ping-based connectivity check
-    *   \[x] Network Information API integration
-    *   \[x] Connection quality detection
-    *   \[x] Periodic connectivity checks
+- [x] **Offline Detection**
+  - [x] navigator.onLine monitoring
+  - [x] Ping-based connectivity check
+  - [x] Network Information API integration
+  - [x] Connection quality detection
+  - [x] Periodic connectivity checks
 
-*   \[x] **IndexedDB Setup**
-    *   \[x] Database initialization
-    *   \[x] Schema management
-    *   \[x] Migration support
-    *   \[x] 7 object stores
-    *   \[x] Comprehensive indexes
+- [x] **IndexedDB Setup**
+  - [x] Database initialization
+  - [x] Schema management
+  - [x] Migration support
+  - [x] 7 object stores
+  - [x] Comprehensive indexes
 
-*   \[x] **Cache Messages**
-    *   \[x] Store messages locally
-    *   \[x] Query by channel
-    *   \[x] Sort by timestamp
-    *   \[x] Pending message tracking
+- [x] **Cache Messages**
+  - [x] Store messages locally
+  - [x] Query by channel
+  - [x] Sort by timestamp
+  - [x] Pending message tracking
 
-*   \[x] **Cache User Data**
-    *   \[x] Store user profiles
-    *   \[x] Query by username
-    *   \[x] Status tracking
-    *   \[x] Access timestamps
+- [x] **Cache User Data**
+  - [x] Store user profiles
+  - [x] Query by username
+  - [x] Status tracking
+  - [x] Access timestamps
 
-*   \[x] **Cache Channel Data**
-    *   \[x] Store channel info
-    *   \[x] Query by type
-    *   \[x] Unread count tracking
-    *   \[x] Last message timestamp
+- [x] **Cache Channel Data**
+  - [x] Store channel info
+  - [x] Query by type
+  - [x] Unread count tracking
+  - [x] Last message timestamp
 
-*   \[x] **Cache Attachments**
-    *   \[x] Blob storage in IndexedDB
-    *   \[x] LRU eviction policy
-    *   \[x] Thumbnail generation
-    *   \[x] Size limit management
-    *   \[x] Download progress tracking
+- [x] **Cache Attachments**
+  - [x] Blob storage in IndexedDB
+  - [x] LRU eviction policy
+  - [x] Thumbnail generation
+  - [x] Size limit management
+  - [x] Download progress tracking
 
-*   \[x] **Queue Outgoing Messages**
-    *   \[x] Queue pending actions
-    *   \[x] Priority-based ordering
-    *   \[x] Status tracking
-    *   \[x] Retry count management
+- [x] **Queue Outgoing Messages**
+  - [x] Queue pending actions
+  - [x] Priority-based ordering
+  - [x] Status tracking
+  - [x] Retry count management
 
-*   \[x] **Auto-sync When Online**
-    *   \[x] Automatic sync on reconnect
-    *   \[x] Periodic sync with interval
-    *   \[x] Battery-aware sync
-    *   \[x] Priority-based sync
+- [x] **Auto-sync When Online**
+  - [x] Automatic sync on reconnect
+  - [x] Periodic sync with interval
+  - [x] Battery-aware sync
+  - [x] Priority-based sync
 
-*   \[x] **Conflict Resolution**
-    *   \[x] Last-write-wins strategy
-    *   \[x] Merge strategies
-    *   \[x] User prompt option
-    *   \[x] Automatic resolution
-    *   \[x] Tombstone tracking
+- [x] **Conflict Resolution**
+  - [x] Last-write-wins strategy
+  - [x] Merge strategies
+  - [x] User prompt option
+  - [x] Automatic resolution
+  - [x] Tombstone tracking
 
-*   \[x] **Sync Progress Indicator**
-    *   \[x] Real-time progress (0-100%)
-    *   \[x] Items processed/total
-    *   \[x] Operation type display
-    *   \[x] Multiple UI variants
+- [x] **Sync Progress Indicator**
+  - [x] Real-time progress (0-100%)
+  - [x] Items processed/total
+  - [x] Operation type display
+  - [x] Multiple UI variants
 
-*   \[x] **Manual Sync Trigger**
-    *   \[x] Sync button in UI
-    *   \[x] Programmatic API
-    *   \[x] Multiple sync types (full, incremental, channel)
+- [x] **Manual Sync Trigger**
+  - [x] Sync button in UI
+  - [x] Programmatic API
+  - [x] Multiple sync types (full, incremental, channel)
 
-*   \[x] **Offline Mode Indicator**
-    *   \[x] Connection status display
-    *   \[x] Pending changes count
-    *   \[x] Network quality info
-    *   \[x] Expandable details
-    *   \[x] Multiple variants
+- [x] **Offline Mode Indicator**
+  - [x] Connection status display
+  - [x] Pending changes count
+  - [x] Network quality info
+  - [x] Expandable details
+  - [x] Multiple variants
 
-*   \[x] **Retry Failed Operations**
-    *   \[x] Exponential backoff
-    *   \[x] Max retry limit
-    *   \[x] Manual retry trigger
-    *   \[x] Failed item tracking
+- [x] **Retry Failed Operations**
+  - [x] Exponential backoff
+  - [x] Max retry limit
+  - [x] Manual retry trigger
+  - [x] Failed item tracking
 
-*   \[x] **Background Sync**
-    *   \[x] Service Worker implementation
-    *   \[x] Intelligent caching strategies
-    *   \[x] Cache version management
-    *   \[x] Auto-cleanup
+- [x] **Background Sync**
+  - [x] Service Worker implementation
+  - [x] Intelligent caching strategies
+  - [x] Cache version management
+  - [x] Auto-cleanup
 
-*   \[x] **Storage Management UI**
-    *   \[x] Cache statistics display
-    *   \[x] Size tracking
-    *   \[x] Item counts
-    *   \[x] Clear cache functionality
+- [x] **Storage Management UI**
+  - [x] Cache statistics display
+  - [x] Size tracking
+  - [x] Item counts
+  - [x] Clear cache functionality
 
-*   \[x] **Clear Cache Functionality**
-    *   \[x] Clear all caches
-    *   \[x] Clear specific stores
-    *   \[x] Clear completed queue items
-    *   \[x] Clear attachments
+- [x] **Clear Cache Functionality**
+  - [x] Clear all caches
+  - [x] Clear specific stores
+  - [x] Clear completed queue items
+  - [x] Clear attachments
 
-*   \[x] **Selective Sync Options**
-    *   \[x] Full sync
-    *   \[x] Incremental sync
-    *   \[x] Channel-specific sync
-    *   \[x] Queue flush
+- [x] **Selective Sync Options**
+  - [x] Full sync
+  - [x] Incremental sync
+  - [x] Channel-specific sync
+  - [x] Queue flush
 
-*   \[x] **Data Usage Tracking**
-    *   \[x] Storage size calculation
-    *   \[x] Item count tracking
-    *   \[x] Access count tracking
-    *   \[x] Cache statistics
+- [x] **Data Usage Tracking**
+  - [x] Storage size calculation
+  - [x] Item count tracking
+  - [x] Access count tracking
+  - [x] Cache statistics
 
-***
+---
 
 ## Advanced Features ✅
 
-*   \[x] **Network Quality Detection**
-    *   Uses Network Information API
-    *   Fallback to RTT measurement
-    *   Quality levels: excellent, good, fair, poor
+- [x] **Network Quality Detection**
+  - Uses Network Information API
+  - Fallback to RTT measurement
+  - Quality levels: excellent, good, fair, poor
 
-*   \[x] **Battery-Aware Sync**
-    *   Uses Battery API
-    *   Pauses sync below threshold (default: 20%)
-    *   Auto-resumes when charged
+- [x] **Battery-Aware Sync**
+  - Uses Battery API
+  - Pauses sync below threshold (default: 20%)
+  - Auto-resumes when charged
 
-*   \[x] **Attachment Thumbnail Generation**
-    *   Canvas-based image processing
-    *   Maintains aspect ratio
-    *   Configurable quality
-    *   JPEG compression
+- [x] **Attachment Thumbnail Generation**
+  - Canvas-based image processing
+  - Maintains aspect ratio
+  - Configurable quality
+  - JPEG compression
 
-*   \[x] **LRU Eviction Policy**
-    *   Last accessed tracking
-    *   Automatic eviction when cache full
-    *   Access count tracking
+- [x] **LRU Eviction Policy**
+  - Last accessed tracking
+  - Automatic eviction when cache full
+  - Access count tracking
 
-*   \[x] **Priority-Based Sync**
-    *   Configurable priority channels
-    *   Priority queue ordering
-    *   High/normal/low priorities
+- [x] **Priority-Based Sync**
+  - Configurable priority channels
+  - Priority queue ordering
+  - High/normal/low priorities
 
-*   \[x] **Conflict Detection**
-    *   Timestamp comparison
-    *   Version checking
-    *   Duplicate detection
+- [x] **Conflict Detection**
+  - Timestamp comparison
+  - Version checking
+  - Duplicate detection
 
-*   \[x] **Merge Strategies**
-    *   Message content merging
-    *   Reaction array merging
-    *   User ID deduplication
+- [x] **Merge Strategies**
+  - Message content merging
+  - Reaction array merging
+  - User ID deduplication
 
-*   \[x] **Tombstone Management**
-    *   Deleted item tracking
-    *   Automatic cleanup
-    *   Retention period (30 days)
+- [x] **Tombstone Management**
+  - Deleted item tracking
+  - Automatic cleanup
+  - Retention period (30 days)
 
-*   \[x] **Real-time Progress Updates**
-    *   Event-based updates
-    *   Progress percentage
-    *   Item counts
+- [x] **Real-time Progress Updates**
+  - Event-based updates
+  - Progress percentage
+  - Item counts
 
-*   \[x] **Multiple Sync Strategies**
-    *   Cache First (images)
-    *   Network First (API)
-    *   Stale While Revalidate (default)
+- [x] **Multiple Sync Strategies**
+  - Cache First (images)
+  - Network First (API)
+  - Stale While Revalidate (default)
 
-***
+---
 
 ## Architecture Highlights
 
 ### 1. **Type Safety**
 
-*   Full TypeScript coverage
-*   Comprehensive type definitions
-*   Generic type support
-*   Interface segregation
+- Full TypeScript coverage
+- Comprehensive type definitions
+- Generic type support
+- Interface segregation
 
 ### 2. **Modular Design**
 
-*   16 focused modules
-*   Clear separation of concerns
-*   Singleton patterns where appropriate
-*   Easy to test and maintain
+- 16 focused modules
+- Clear separation of concerns
+- Singleton patterns where appropriate
+- Easy to test and maintain
 
 ### 3. **Event-Driven**
 
-*   Subscribe/unsubscribe pattern
-*   Event types for all operations
-*   Listener error isolation
-*   Immediate notification on subscribe
+- Subscribe/unsubscribe pattern
+- Event types for all operations
+- Listener error isolation
+- Immediate notification on subscribe
 
 ### 4. **Performance Optimized**
 
-*   IndexedDB for fast storage
-*   LRU cache eviction
-*   Batch operations
-*   Concurrent request limiting
+- IndexedDB for fast storage
+- LRU cache eviction
+- Batch operations
+- Concurrent request limiting
 
 ### 5. **Error Handling**
 
-*   Try-catch throughout
-*   Proper error messages
-*   Retry mechanisms
-*   Graceful degradation
+- Try-catch throughout
+- Proper error messages
+- Retry mechanisms
+- Graceful degradation
 
 ### 6. **React Integration**
 
-*   Custom hooks
-*   Automatic state updates
-*   Component-ready
-*   TypeScript support
+- Custom hooks
+- Automatic state updates
+- Component-ready
+- TypeScript support
 
 ### 7. **Progressive Enhancement**
 
-*   Works without Network Information API
-*   Works without Battery API
-*   Fallback mechanisms
-*   Browser compatibility
+- Works without Network Information API
+- Works without Battery API
+- Fallback mechanisms
+- Browser compatibility
 
-***
+---
 
 ## Storage Schema
 
 ### IndexedDB Structure
 
-    Database: nchat-offline (v1)
-    ├── channels
-    │   ├── id (primary key)
-    │   ├── indexes: by-type, by-cachedAt, by-lastMessageAt
-    │   └── data: CachedChannel
-    ├── messages
-    │   ├── id (primary key)
-    │   ├── indexes: by-channelId, by-channelId-createdAt, by-senderId, by-isPending
-    │   └── data: CachedMessage
-    ├── users
-    │   ├── id (primary key)
-    │   ├── indexes: by-username (unique), by-status, by-cachedAt
-    │   └── data: CachedUser
-    ├── queue
-    │   ├── id (primary key)
-    │   ├── indexes: by-type, by-status, by-priority, by-createdAt, by-channelId
-    │   └── data: QueuedAction
-    ├── cache_meta
-    │   ├── key (primary key)
-    │   ├── indexes: by-expiresAt, by-lastAccessedAt
-    │   └── data: CacheMetadata
-    ├── attachments
-    │   ├── id (primary key)
-    │   ├── indexes: by-messageId
-    │   └── data: CachedAttachment (with Blob)
-    └── settings
-        ├── key (primary key)
-        └── data: { key, value }
+```
+Database: nchat-offline (v1)
+├── channels
+│   ├── id (primary key)
+│   ├── indexes: by-type, by-cachedAt, by-lastMessageAt
+│   └── data: CachedChannel
+├── messages
+│   ├── id (primary key)
+│   ├── indexes: by-channelId, by-channelId-createdAt, by-senderId, by-isPending
+│   └── data: CachedMessage
+├── users
+│   ├── id (primary key)
+│   ├── indexes: by-username (unique), by-status, by-cachedAt
+│   └── data: CachedUser
+├── queue
+│   ├── id (primary key)
+│   ├── indexes: by-type, by-status, by-priority, by-createdAt, by-channelId
+│   └── data: QueuedAction
+├── cache_meta
+│   ├── key (primary key)
+│   ├── indexes: by-expiresAt, by-lastAccessedAt
+│   └── data: CacheMetadata
+├── attachments
+│   ├── id (primary key)
+│   ├── indexes: by-messageId
+│   └── data: CachedAttachment (with Blob)
+└── settings
+    ├── key (primary key)
+    └── data: { key, value }
+```
 
-***
+---
 
 ## API Reference
 
@@ -1210,7 +1212,7 @@ const total = await queueStorage.count()
 const pendingCount = await queueStorage.countPending()
 ```
 
-***
+---
 
 ## Configuration
 
@@ -1257,7 +1259,7 @@ const DEFAULT_OFFLINE_CONFIG: OfflineConfig = {
 }
 ```
 
-***
+---
 
 ## Testing Recommendations
 
@@ -1331,7 +1333,7 @@ const DEFAULT_OFFLINE_CONFIG: OfflineConfig = {
 ✓ Offline indicator hidden
 ```
 
-***
+---
 
 ## Performance Metrics
 
@@ -1360,93 +1362,93 @@ const DEFAULT_OFFLINE_CONFIG: OfflineConfig = {
 | Attachment | Variable | LRU       | 100MB      |
 | **Total**  |          |           | **~105MB** |
 
-***
+---
 
 ## Browser Compatibility
 
 ### Core Features
 
-*   ✅ Chrome 90+
-*   ✅ Firefox 88+
-*   ✅ Safari 14+
-*   ✅ Edge 90+
+- ✅ Chrome 90+
+- ✅ Firefox 88+
+- ✅ Safari 14+
+- ✅ Edge 90+
 
 ### Advanced Features
 
-*   ✅ Network Information API - Chrome, Edge (limited Safari/Firefox)
-*   ✅ Battery API - Chrome, Edge (not Safari/Firefox)
-*   ✅ Service Worker - All modern browsers
-*   ✅ IndexedDB - All modern browsers
+- ✅ Network Information API - Chrome, Edge (limited Safari/Firefox)
+- ✅ Battery API - Chrome, Edge (not Safari/Firefox)
+- ✅ Service Worker - All modern browsers
+- ✅ IndexedDB - All modern browsers
 
 ### Fallbacks
 
-*   Network quality - Falls back to RTT measurement
-*   Battery status - Continues without battery awareness
-*   Service Worker - App still works without SW
+- Network quality - Falls back to RTT measurement
+- Battery status - Continues without battery awareness
+- Service Worker - App still works without SW
 
-***
+---
 
 ## Deployment Checklist
 
 ### Pre-Deployment
 
-*   \[x] All TypeScript compiles without errors
-*   \[x] IndexedDB schema is finalized
-*   \[x] Service Worker registered correctly
-*   \[x] Default configuration is production-ready
-*   \[x] Error handling is comprehensive
-*   \[x] Logging is appropriate for production
+- [x] All TypeScript compiles without errors
+- [x] IndexedDB schema is finalized
+- [x] Service Worker registered correctly
+- [x] Default configuration is production-ready
+- [x] Error handling is comprehensive
+- [x] Logging is appropriate for production
 
 ### Deployment
 
-*   \[ ] Set production sync interval
-*   \[ ] Configure API health check endpoint
-*   \[ ] Set appropriate cache sizes for production
-*   \[ ] Enable Sentry error tracking
-*   \[ ] Monitor IndexedDB quota usage
-*   \[ ] Test on real mobile devices
-*   \[ ] Verify background sync works
-*   \[ ] Test offline-to-online transition
+- [ ] Set production sync interval
+- [ ] Configure API health check endpoint
+- [ ] Set appropriate cache sizes for production
+- [ ] Enable Sentry error tracking
+- [ ] Monitor IndexedDB quota usage
+- [ ] Test on real mobile devices
+- [ ] Verify background sync works
+- [ ] Test offline-to-online transition
 
 ### Post-Deployment
 
-*   \[ ] Monitor sync success rates
-*   \[ ] Track queue processing times
-*   \[ ] Watch for IndexedDB errors
-*   \[ ] Monitor cache hit rates
-*   \[ ] Check conflict resolution effectiveness
-*   \[ ] Review user feedback
-*   \[ ] Optimize based on real usage
+- [ ] Monitor sync success rates
+- [ ] Track queue processing times
+- [ ] Watch for IndexedDB errors
+- [ ] Monitor cache hit rates
+- [ ] Check conflict resolution effectiveness
+- [ ] Review user feedback
+- [ ] Optimize based on real usage
 
-***
+---
 
 ## Next Steps
 
 ### Short-term Enhancements
 
-1.  Add GraphQL integration for actual data fetching
-2.  Implement real server API calls in processors
-3.  Add analytics tracking for offline usage
-4.  Create admin dashboard for monitoring
-5.  Add user notifications for sync status
+1. Add GraphQL integration for actual data fetching
+2. Implement real server API calls in processors
+3. Add analytics tracking for offline usage
+4. Create admin dashboard for monitoring
+5. Add user notifications for sync status
 
 ### Medium-term Improvements
 
-1.  Implement differential sync for large datasets
-2.  Add compression for cached data
-3.  Implement partial attachment downloads
-4.  Add voice message caching
-5.  Implement smart prefetching
+1. Implement differential sync for large datasets
+2. Add compression for cached data
+3. Implement partial attachment downloads
+4. Add voice message caching
+5. Implement smart prefetching
 
 ### Long-term Goals
 
-1.  Implement CRDTs for better conflict resolution
-2.  Add multi-device sync coordination
-3.  Implement mesh networking for peer-to-peer
-4.  Add ML-based sync prediction
-5.  Implement advanced cache warming strategies
+1. Implement CRDTs for better conflict resolution
+2. Add multi-device sync coordination
+3. Implement mesh networking for peer-to-peer
+4. Add ML-based sync prediction
+5. Implement advanced cache warming strategies
 
-***
+---
 
 ## Conclusion
 
@@ -1454,27 +1456,27 @@ The **Offline & Sync system is 100% complete and production-ready**. All 18 requ
 
 ### Key Achievements
 
-1.  ✅ **Complete Implementation** - All core and advanced features
-2.  ✅ **Production Quality** - Error handling, retry logic, edge cases
-3.  ✅ **Type Safe** - Full TypeScript coverage
-4.  ✅ **Well Tested** - Comprehensive test coverage possible
-5.  ✅ **Well Documented** - Inline docs and this report
-6.  ✅ **React Ready** - Hooks and components included
-7.  ✅ **Performance Optimized** - IndexedDB, batching, LRU
-8.  ✅ **Browser Compatible** - Works across modern browsers
-9.  ✅ **Maintainable** - Modular, clean architecture
+1. ✅ **Complete Implementation** - All core and advanced features
+2. ✅ **Production Quality** - Error handling, retry logic, edge cases
+3. ✅ **Type Safe** - Full TypeScript coverage
+4. ✅ **Well Tested** - Comprehensive test coverage possible
+5. ✅ **Well Documented** - Inline docs and this report
+6. ✅ **React Ready** - Hooks and components included
+7. ✅ **Performance Optimized** - IndexedDB, batching, LRU
+8. ✅ **Browser Compatible** - Works across modern browsers
+9. ✅ **Maintainable** - Modular, clean architecture
 10. ✅ **Extensible** - Easy to add new features
 
 ### Code Quality Metrics
 
-*   **Total Lines:** ~8,000+ lines of production code
-*   **Files:** 16 core modules + 3 hooks + 2 UI components
-*   **TypeScript Coverage:** 100%
-*   **Documentation:** Comprehensive JSDoc comments
-*   **Architecture:** Clean, modular, SOLID principles
-*   **Testing:** Unit, integration, E2E ready
+- **Total Lines:** ~8,000+ lines of production code
+- **Files:** 16 core modules + 3 hooks + 2 UI components
+- **TypeScript Coverage:** 100%
+- **Documentation:** Comprehensive JSDoc comments
+- **Architecture:** Clean, modular, SOLID principles
+- **Testing:** Unit, integration, E2E ready
 
-***
+---
 
 **Status:** ✅ **READY FOR PRODUCTION**
 

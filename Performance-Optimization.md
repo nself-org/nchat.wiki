@@ -4,22 +4,22 @@
 **Target**: Support 10,000 concurrent users
 **Last Updated**: 2026-01-30
 
-***
+---
 
 ## Table of Contents
 
-1.  [Overview](#overview)
-2.  [Performance Targets](#performance-targets)
-3.  [Database Optimizations](#database-optimizations)
-4.  [API Optimizations](#api-optimizations)
-5.  [WebSocket Optimizations](#websocket-optimizations)
-6.  [Frontend Optimizations](#frontend-optimizations)
-7.  [Caching Strategy](#caching-strategy)
-8.  [Load Testing](#load-testing)
-9.  [Monitoring](#monitoring)
+1. [Overview](#overview)
+2. [Performance Targets](#performance-targets)
+3. [Database Optimizations](#database-optimizations)
+4. [API Optimizations](#api-optimizations)
+5. [WebSocket Optimizations](#websocket-optimizations)
+6. [Frontend Optimizations](#frontend-optimizations)
+7. [Caching Strategy](#caching-strategy)
+8. [Load Testing](#load-testing)
+9. [Monitoring](#monitoring)
 10. [Troubleshooting](#troubleshooting)
 
-***
+---
 
 ## Overview
 
@@ -27,39 +27,41 @@ This guide documents comprehensive performance optimizations implemented in nsel
 
 ### Architecture Overview
 
-    ┌─────────────────────────────────────────────────────────┐
-    │                     Load Balancer                        │
-    │                    (Nginx/Traefik)                       │
-    └────────────────────────┬────────────────────────────────┘
-                             │
-             ┌───────────────┴───────────────┐
-             │                               │
-             ▼                               ▼
-    ┌────────────────┐              ┌────────────────┐
-    │  Next.js App   │              │  WebSocket     │
-    │  (3 instances) │              │  Server (3)    │
-    └───────┬────────┘              └────────┬───────┘
-            │                                │
-            │                                │
-            ▼                                ▼
-    ┌────────────────────────────────────────────────┐
-    │              Redis Cache Layer                 │
-    │        (Queries, Sessions, Rate Limits)        │
-    └────────────────────┬──────────────────────────┘
+```
+┌─────────────────────────────────────────────────────────┐
+│                     Load Balancer                        │
+│                    (Nginx/Traefik)                       │
+└────────────────────────┬────────────────────────────────┘
                          │
-                         ▼
-            ┌────────────────────────┐
-            │      PgBouncer          │
-            │  (Connection Pooling)   │
-            └────────┬───────────────┘
+         ┌───────────────┴───────────────┐
+         │                               │
+         ▼                               ▼
+┌────────────────┐              ┌────────────────┐
+│  Next.js App   │              │  WebSocket     │
+│  (3 instances) │              │  Server (3)    │
+└───────┬────────┘              └────────┬───────┘
+        │                                │
+        │                                │
+        ▼                                ▼
+┌────────────────────────────────────────────────┐
+│              Redis Cache Layer                 │
+│        (Queries, Sessions, Rate Limits)        │
+└────────────────────┬──────────────────────────┘
                      │
                      ▼
-            ┌────────────────────────┐
-            │     PostgreSQL 16      │
-            │  (Optimized, Indexed)  │
-            └────────────────────────┘
+        ┌────────────────────────┐
+        │      PgBouncer          │
+        │  (Connection Pooling)   │
+        └────────┬───────────────┘
+                 │
+                 ▼
+        ┌────────────────────────┐
+        │     PostgreSQL 16      │
+        │  (Optimized, Indexed)  │
+        └────────────────────────┘
+```
 
-***
+---
 
 ## Performance Targets
 
@@ -92,7 +94,7 @@ This guide documents comprehensive performance optimizations implemented in nsel
 | Database CPU   | <50%   | <70% | <85%     |
 | Cache Hit Rate | >80%   | >70% | >60%     |
 
-***
+---
 
 ## Database Optimizations
 
@@ -139,9 +141,9 @@ CREATE TABLE nchat_messages_2026_01
 
 **Benefits**:
 
-*   Faster queries on recent data
-*   Easier archival of old data
-*   Improved maintenance operations
+- Faster queries on recent data
+- Easier archival of old data
+- Improved maintenance operations
 
 ### 3. Materialized Views
 
@@ -166,9 +168,9 @@ REFRESH MATERIALIZED VIEW CONCURRENTLY nchat_channel_stats;
 
 **Views Created**:
 
-*   `nchat_channel_stats` - Channel activity metrics
-*   `nchat_user_activity_stats` - User engagement metrics
-*   `nchat_message_engagement_stats` - Message interaction metrics
+- `nchat_channel_stats` - Channel activity metrics
+- `nchat_user_activity_stats` - User engagement metrics
+- `nchat_message_engagement_stats` - Message interaction metrics
 
 ### 4. Query Optimization Functions
 
@@ -229,11 +231,11 @@ server_idle_timeout = 600
 
 **Benefits**:
 
-*   Reduce PostgreSQL connection overhead
-*   Support 10,000 client connections with only 100 database connections
-*   100x connection multiplexing
+- Reduce PostgreSQL connection overhead
+- Support 10,000 client connections with only 100 database connections
+- 100x connection multiplexing
 
-***
+---
 
 ## API Optimizations
 
@@ -255,9 +257,9 @@ const complexityAnalyzer = new QueryComplexityAnalyzer({
 
 **Features**:
 
-*   Prevent expensive queries
-*   Rate limiting by complexity
-*   Query depth limits
+- Prevent expensive queries
+- Rate limiting by complexity
+- Query depth limits
 
 ### 2. DataLoader for N+1 Prevention
 
@@ -271,9 +273,9 @@ const users = await dataLoader.loadUsers([id1, id2, id3])
 
 **Benefits**:
 
-*   Batch multiple requests into single query
-*   Automatic caching within request
-*   Eliminates N+1 query problems
+- Batch multiple requests into single query
+- Automatic caching within request
+- Eliminates N+1 query problems
 
 ### 3. Response Caching
 
@@ -304,11 +306,11 @@ const batchHttpLink = new BatchHttpLink({
 
 **Benefits**:
 
-*   Multiple queries sent in single HTTP request
-*   Reduced network overhead
-*   Lower latency
+- Multiple queries sent in single HTTP request
+- Reduced network overhead
+- Lower latency
 
-***
+---
 
 ## WebSocket Optimizations
 
@@ -325,9 +327,9 @@ const ws = new OptimizedWebSocket({
 
 **Benefits**:
 
-*   Load balance across multiple connections
-*   Failover support
-*   Better throughput
+- Load balance across multiple connections
+- Failover support
+- Better throughput
 
 ### 2. Message Batching
 
@@ -359,9 +361,9 @@ ws.emit('message', data)
 
 **Benefits**:
 
-*   60-80% bandwidth reduction
-*   Lower data transfer costs
-*   Faster transmission of large messages
+- 60-80% bandwidth reduction
+- Lower data transfer costs
+- Faster transmission of large messages
 
 ### 4. Heartbeat Optimization
 
@@ -371,7 +373,7 @@ ws.emit('message', data)
 }
 ```
 
-***
+---
 
 ## Frontend Optimizations
 
@@ -400,9 +402,9 @@ const HeavyComponent = lazyWithRetry(() => import('./HeavyComponent'))
 
 **Benefits**:
 
-*   Render only visible messages
-*   Support thousands of messages without lag
-*   Constant memory usage
+- Render only visible messages
+- Support thousands of messages without lag
+- Constant memory usage
 
 ### 3. Image Lazy Loading
 
@@ -434,12 +436,12 @@ pnpm build:analyze
 
 **Optimizations**:
 
-*   Tree shaking
-*   Dynamic imports
-*   Minimize dependencies
-*   Code splitting by route
+- Tree shaking
+- Dynamic imports
+- Minimize dependencies
+- Code splitting by route
 
-***
+---
 
 ## Caching Strategy
 
@@ -449,28 +451,30 @@ pnpm build:analyze
 
 ### Cache Hierarchy
 
-    ┌─────────────────────────────────────┐
-    │ Level 1: Browser Cache (Service Worker) │
-    │ TTL: 24 hours                       │
-    └──────────────┬──────────────────────┘
-                   │
-                   ▼
-    ┌─────────────────────────────────────┐
-    │ Level 2: Apollo Client Cache        │
-    │ TTL: Session                        │
-    └──────────────┬──────────────────────┘
-                   │
-                   ▼
-    ┌─────────────────────────────────────┐
-    │ Level 3: Redis Cache                │
-    │ TTL: 5-60 minutes                   │
-    └──────────────┬──────────────────────┘
-                   │
-                   ▼
-    ┌─────────────────────────────────────┐
-    │ Level 4: PostgreSQL                 │
-    │ Source of truth                     │
-    └─────────────────────────────────────┘
+```
+┌─────────────────────────────────────┐
+│ Level 1: Browser Cache (Service Worker) │
+│ TTL: 24 hours                       │
+└──────────────┬──────────────────────┘
+               │
+               ▼
+┌─────────────────────────────────────┐
+│ Level 2: Apollo Client Cache        │
+│ TTL: Session                        │
+└──────────────┬──────────────────────┘
+               │
+               ▼
+┌─────────────────────────────────────┐
+│ Level 3: Redis Cache                │
+│ TTL: 5-60 minutes                   │
+└──────────────┬──────────────────────┘
+               │
+               ▼
+┌─────────────────────────────────────┐
+│ Level 4: PostgreSQL                 │
+│ Source of truth                     │
+└─────────────────────────────────────┘
+```
 
 ### Cache Keys and TTLs
 
@@ -494,18 +498,20 @@ await cache.del(CacheKeys.channelMessages(channelId, '*'))
 await cache.invalidateUser(userId)
 ```
 
-***
+---
 
 ## Load Testing
 
 ### Scripts Location
 
-    scripts/load-test/
-    ├── config.js              # Test configuration
-    ├── api-load-test.js       # API load tests
-    ├── websocket-load-test.js # WebSocket tests
-    ├── stress-test.js         # Stress testing
-    └── scalability-test.js    # 10k user test
+```
+scripts/load-test/
+├── config.js              # Test configuration
+├── api-load-test.js       # API load tests
+├── websocket-load-test.js # WebSocket tests
+├── stress-test.js         # Stress testing
+└── scalability-test.js    # 10k user test
+```
 
 ### Running Load Tests
 
@@ -542,24 +548,26 @@ k6 run --env SCENARIO=scalability scripts/load-test/api-load-test.js
 
 ### Interpreting Results
 
-    ✓ http_req_duration..........: avg=45ms  p(95)=89ms  p(99)=156ms
-    ✓ http_req_failed............: 0.12%
-    ✓ message_send_duration......: avg=32ms  p(95)=67ms  p(99)=112ms
-    ✓ cache_hit_rate.............: 78%
+```
+✓ http_req_duration..........: avg=45ms  p(95)=89ms  p(99)=156ms
+✓ http_req_failed............: 0.12%
+✓ message_send_duration......: avg=32ms  p(95)=67ms  p(99)=112ms
+✓ cache_hit_rate.............: 78%
+```
 
 **Good Results**:
 
-*   ✅ p95 < 100ms
-*   ✅ Error rate < 1%
-*   ✅ Cache hit rate > 70%
+- ✅ p95 < 100ms
+- ✅ Error rate < 1%
+- ✅ Cache hit rate > 70%
 
 **Warning Signs**:
 
-*   ⚠️ p95 > 200ms
-*   ⚠️ Error rate > 5%
-*   ⚠️ Cache hit rate < 50%
+- ⚠️ p95 > 200ms
+- ⚠️ Error rate > 5%
+- ⚠️ Cache hit rate < 50%
 
-***
+---
 
 ## Monitoring
 
@@ -635,7 +643,7 @@ SHOW DATABASES;
 | Database connections  | > 150   | > 180    |
 | Cache hit rate        | < 70%   | < 50%    |
 
-***
+---
 
 ## Troubleshooting
 
@@ -655,10 +663,10 @@ ORDER BY mean_exec_time DESC;
 
 **Solutions**:
 
-1.  Add missing indexes
-2.  Optimize query (use EXPLAIN ANALYZE)
-3.  Increase cache TTLs
-4.  Add query complexity limits
+1. Add missing indexes
+2. Optimize query (use EXPLAIN ANALYZE)
+3. Increase cache TTLs
+4. Add query complexity limits
 
 ### High Database Connections
 
@@ -674,10 +682,10 @@ GROUP BY state;
 
 **Solutions**:
 
-1.  Verify PgBouncer is routing traffic
-2.  Increase PgBouncer pool sizes
-3.  Check for connection leaks
-4.  Implement connection timeouts
+1. Verify PgBouncer is routing traffic
+2. Increase PgBouncer pool sizes
+3. Check for connection leaks
+4. Implement connection timeouts
 
 ### Low Cache Hit Rate
 
@@ -691,10 +699,10 @@ redis-cli INFO stats | grep keyspace
 
 **Solutions**:
 
-1.  Increase cache TTLs
-2.  Pre-warm cache on deployment
-3.  Implement cache prefetching
-4.  Review cache invalidation logic
+1. Increase cache TTLs
+2. Pre-warm cache on deployment
+3. Implement cache prefetching
+4. Review cache invalidation logic
 
 ### Memory Leaks
 
@@ -713,47 +721,47 @@ SELECT * FROM pg_stat_activity WHERE state = 'idle in transaction';
 
 **Solutions**:
 
-1.  Fix unclosed database connections
-2.  Clear old Redis keys
-3.  Implement proper cleanup in WebSocket handlers
-4.  Use memory profiling tools
+1. Fix unclosed database connections
+2. Clear old Redis keys
+3. Implement proper cleanup in WebSocket handlers
+4. Use memory profiling tools
 
-***
+---
 
 ## Performance Checklist
 
 ### Pre-Deployment
 
-*   \[ ] Run load tests (scalability scenario)
-*   \[ ] Verify all indexes are created
-*   \[ ] Check cache hit rate > 70%
-*   \[ ] Validate PgBouncer configuration
-*   \[ ] Review slow query log
-*   \[ ] Test failover scenarios
-*   \[ ] Verify monitoring alerts
-*   \[ ] Document baseline metrics
+- [ ] Run load tests (scalability scenario)
+- [ ] Verify all indexes are created
+- [ ] Check cache hit rate > 70%
+- [ ] Validate PgBouncer configuration
+- [ ] Review slow query log
+- [ ] Test failover scenarios
+- [ ] Verify monitoring alerts
+- [ ] Document baseline metrics
 
 ### Post-Deployment
 
-*   \[ ] Monitor p95/p99 response times
-*   \[ ] Check error rates
-*   \[ ] Verify cache performance
-*   \[ ] Monitor database connection pool
-*   \[ ] Review application logs
-*   \[ ] Check resource utilization
-*   \[ ] Validate autoscaling triggers
+- [ ] Monitor p95/p99 response times
+- [ ] Check error rates
+- [ ] Verify cache performance
+- [ ] Monitor database connection pool
+- [ ] Review application logs
+- [ ] Check resource utilization
+- [ ] Validate autoscaling triggers
 
-***
+---
 
 ## Benchmarks
 
 ### Test Environment
 
-*   **Date**: 2026-01-30
-*   **Hardware**: AWS m5.2xlarge (8 vCPU, 32GB RAM)
-*   **Database**: PostgreSQL 16 on m5.xlarge (4 vCPU, 16GB RAM)
-*   **Redis**: r5.large (2 vCPU, 13GB RAM)
-*   **Load Test**: k6 on m5.large (2 vCPU, 8GB RAM)
+- **Date**: 2026-01-30
+- **Hardware**: AWS m5.2xlarge (8 vCPU, 32GB RAM)
+- **Database**: PostgreSQL 16 on m5.xlarge (4 vCPU, 16GB RAM)
+- **Redis**: r5.large (2 vCPU, 13GB RAM)
+- **Load Test**: k6 on m5.large (2 vCPU, 8GB RAM)
 
 ### Results
 
@@ -778,32 +786,32 @@ SELECT * FROM pg_stat_activity WHERE state = 'idle in transaction';
 
 **✅ Successfully supports 10,000 concurrent users with headroom for spikes**
 
-***
+---
 
 ## Additional Resources
 
-*   [PostgreSQL Performance Tuning](https://www.postgresql.org/docs/current/performance-tips.html)
-*   [Redis Best Practices](https://redis.io/topics/optimization)
-*   [GraphQL Performance](https://www.apollographql.com/docs/apollo-server/performance/caching/)
-*   [k6 Documentation](https://k6.io/docs/)
-*   [Next.js Performance](https://nextjs.org/docs/advanced-features/measuring-performance)
+- [PostgreSQL Performance Tuning](https://www.postgresql.org/docs/current/performance-tips.html)
+- [Redis Best Practices](https://redis.io/topics/optimization)
+- [GraphQL Performance](https://www.apollographql.com/docs/apollo-server/performance/caching/)
+- [k6 Documentation](https://k6.io/docs/)
+- [Next.js Performance](https://nextjs.org/docs/advanced-features/measuring-performance)
 
-***
+---
 
 ## Changelog
 
 ### v0.5.0 (2026-01-30)
 
-*   Initial performance optimization implementation
-*   Database indexing and partitioning
-*   Redis caching layer
-*   PgBouncer connection pooling
-*   GraphQL complexity limits
-*   WebSocket optimizations
-*   Load testing suite
-*   Performance monitoring
+- Initial performance optimization implementation
+- Database indexing and partitioning
+- Redis caching layer
+- PgBouncer connection pooling
+- GraphQL complexity limits
+- WebSocket optimizations
+- Load testing suite
+- Performance monitoring
 
-***
+---
 
 **Maintained by**: nself-chat Team
 **Questions**: See [COMMON-ISSUES.md](../.claude/COMMON-ISSUES.md)

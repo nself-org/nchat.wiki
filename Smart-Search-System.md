@@ -6,79 +6,81 @@ Complete semantic search implementation with OpenAI embeddings and pgvector.
 
 The Smart Search System provides powerful semantic search capabilities using:
 
-*   **OpenAI text-embedding-3-small** for generating vector embeddings
-*   **pgvector** PostgreSQL extension for vector similarity search
-*   **Hybrid search** combining semantic and keyword-based approaches
-*   **Advanced filtering** by date, user, channel, content type, etc.
-*   **Search analytics** with history and saved searches
-*   **Background workers** for asynchronous embedding generation
+- **OpenAI text-embedding-3-small** for generating vector embeddings
+- **pgvector** PostgreSQL extension for vector similarity search
+- **Hybrid search** combining semantic and keyword-based approaches
+- **Advanced filtering** by date, user, channel, content type, etc.
+- **Search analytics** with history and saved searches
+- **Background workers** for asynchronous embedding generation
 
 ## Architecture
 
-    ┌─────────────────────────────────────────────────────────────┐
-    │                      Frontend Layer                          │
-    ├─────────────────────────────────────────────────────────────┤
-    │  SmartSearch.tsx  │  SearchFilters.tsx  │  SavedSearches.tsx│
-    └────────────┬────────────────────┬──────────────┬────────────┘
-                 │                    │              │
-                 ▼                    ▼              ▼
-    ┌─────────────────────────────────────────────────────────────┐
-    │                       API Layer                              │
-    ├─────────────────────────────────────────────────────────────┤
-    │ /api/ai/search     │ /api/ai/embed    │ /api/search/        │
-    │ /api/workers/embeddings          │ /api/search/suggestions  │
-    └────────────┬────────────────────┬──────────────┬────────────┘
-                 │                    │              │
-                 ▼                    ▼              ▼
-    ┌─────────────────────────────────────────────────────────────┐
-    │                      Service Layer                           │
-    ├─────────────────────────────────────────────────────────────┤
-    │ smart-search.ts │ embeddings.ts │ vector-store.ts │ filters.ts│
-    └────────────┬────────────────────┬──────────────┬────────────┘
-                 │                    │              │
-                 ▼                    ▼              ▼
-    ┌─────────────────────────────────────────────────────────────┐
-    │                     Database Layer                           │
-    ├─────────────────────────────────────────────────────────────┤
-    │  PostgreSQL + pgvector  │  Messages  │  Embeddings  │  Queue │
-    └─────────────────────────────────────────────────────────────┘
+```
+┌─────────────────────────────────────────────────────────────┐
+│                      Frontend Layer                          │
+├─────────────────────────────────────────────────────────────┤
+│  SmartSearch.tsx  │  SearchFilters.tsx  │  SavedSearches.tsx│
+└────────────┬────────────────────┬──────────────┬────────────┘
+             │                    │              │
+             ▼                    ▼              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                       API Layer                              │
+├─────────────────────────────────────────────────────────────┤
+│ /api/ai/search     │ /api/ai/embed    │ /api/search/        │
+│ /api/workers/embeddings          │ /api/search/suggestions  │
+└────────────┬────────────────────┬──────────────┬────────────┘
+             │                    │              │
+             ▼                    ▼              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                      Service Layer                           │
+├─────────────────────────────────────────────────────────────┤
+│ smart-search.ts │ embeddings.ts │ vector-store.ts │ filters.ts│
+└────────────┬────────────────────┬──────────────┬────────────┘
+             │                    │              │
+             ▼                    ▼              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                     Database Layer                           │
+├─────────────────────────────────────────────────────────────┤
+│  PostgreSQL + pgvector  │  Messages  │  Embeddings  │  Queue │
+└─────────────────────────────────────────────────────────────┘
+```
 
 ## Components
 
-### 1. Database Schema (028\_pgvector\_semantic\_search.sql)
+### 1. Database Schema (028_pgvector_semantic_search.sql)
 
 **Tables:**
 
-*   `nchat_messages.embedding` - Vector embeddings (1536 dimensions)
-*   `nchat_embedding_cache` - Cache for generated embeddings
-*   `nchat_embedding_queue` - Queue for background processing
-*   `nchat_search_history` - User search history
-*   `nchat_saved_searches` - Saved search queries
+- `nchat_messages.embedding` - Vector embeddings (1536 dimensions)
+- `nchat_embedding_cache` - Cache for generated embeddings
+- `nchat_embedding_queue` - Queue for background processing
+- `nchat_search_history` - User search history
+- `nchat_saved_searches` - Saved search queries
 
 **Indexes:**
 
-*   HNSW index on embeddings for fast similarity search
-*   Composite indexes for filtered searches
-*   Full-text search indexes for hybrid search
+- HNSW index on embeddings for fast similarity search
+- Composite indexes for filtered searches
+- Full-text search indexes for hybrid search
 
 **Functions:**
 
-*   `nchat_search_messages_semantic()` - Semantic similarity search
-*   `nchat_find_similar_messages()` - Find related messages
-*   `nchat_queue_embedding()` - Queue message for embedding
-*   `nchat_embedding_queue_stats()` - Queue statistics
-*   `nchat_clean_embedding_cache()` - Cache cleanup
+- `nchat_search_messages_semantic()` - Semantic similarity search
+- `nchat_find_similar_messages()` - Find related messages
+- `nchat_queue_embedding()` - Queue message for embedding
+- `nchat_embedding_queue_stats()` - Queue statistics
+- `nchat_clean_embedding_cache()` - Cache cleanup
 
 ### 2. Embeddings Service (src/lib/ai/embeddings.ts)
 
 **Features:**
 
-*   OpenAI API integration
-*   Batch embedding generation
-*   LRU cache with automatic eviction
-*   Token usage tracking
-*   Cost estimation
-*   Error handling and retry logic
+- OpenAI API integration
+- Batch embedding generation
+- LRU cache with automatic eviction
+- Token usage tracking
+- Cost estimation
+- Error handling and retry logic
 
 **Usage:**
 
@@ -107,11 +109,11 @@ console.log(`Total cost: $${stats.totalCost}`)
 
 **Features:**
 
-*   PostgreSQL connection pooling
-*   Vector similarity search
-*   Embedding CRUD operations
-*   Queue management
-*   Coverage statistics
+- PostgreSQL connection pooling
+- Vector similarity search
+- Embedding CRUD operations
+- Queue management
+- Coverage statistics
 
 **Usage:**
 
@@ -142,10 +144,10 @@ await vectorStore.storeEmbedding('message-id', embedding, 'text-embedding-3-smal
 
 **Features:**
 
-*   Fluent API for building search filters
-*   SQL generation with parameterization
-*   Filter validation
-*   Support for complex queries
+- Fluent API for building search filters
+- SQL generation with parameterization
+- Filter validation
+- Support for complex queries
 
 **Usage:**
 
@@ -170,11 +172,11 @@ const { sql, params } = builder.buildQuery()
 
 **Features:**
 
-*   Background processing of embedding queue
-*   Configurable batch size and polling interval
-*   Automatic retry on failures
-*   Statistics tracking
-*   Graceful shutdown
+- Background processing of embedding queue
+- Configurable batch size and polling interval
+- Automatic retry on failures
+- Statistics tracking
+- Graceful shutdown
 
 **Usage:**
 
@@ -279,7 +281,9 @@ Get search suggestions based on history.
 
 **Request:**
 
-    GET /api/search/suggestions?q=deploy&limit=10&userId=user-123
+```
+GET /api/search/suggestions?q=deploy&limit=10&userId=user-123
+```
 
 **Response:**
 
@@ -405,42 +409,44 @@ With 10,000 messages and text-embedding-3-small:
 
 ### Optimization Tips
 
-1.  **Use batch operations** - Process embeddings in batches of 50-100
-2.  **Enable caching** - Reduces API calls by 70-90%
-3.  **Use HNSW index** - Faster than IVFFlat for most workloads
-4.  **Filter before searching** - Reduces vector comparison overhead
-5.  **Adjust similarity threshold** - Higher = faster but fewer results
+1. **Use batch operations** - Process embeddings in batches of 50-100
+2. **Enable caching** - Reduces API calls by 70-90%
+3. **Use HNSW index** - Faster than IVFFlat for most workloads
+4. **Filter before searching** - Reduces vector comparison overhead
+5. **Adjust similarity threshold** - Higher = faster but fewer results
 
 ### Scaling
 
-*   **Horizontal scaling**: Run multiple worker instances with different configs
-*   **Vertical scaling**: Increase batch size and worker concurrency
-*   **Database scaling**: Use connection pooling (configured for 20 connections)
-*   **Cost control**: Set daily spending limits in OpenAI dashboard
+- **Horizontal scaling**: Run multiple worker instances with different configs
+- **Vertical scaling**: Increase batch size and worker concurrency
+- **Database scaling**: Use connection pooling (configured for 20 connections)
+- **Cost control**: Set daily spending limits in OpenAI dashboard
 
 ## Search Query Syntax
 
 The smart search supports advanced query syntax:
 
-    # Basic text search
-    deployment issues
+```
+# Basic text search
+deployment issues
 
-    # Filter by user
-    from:john deployment
+# Filter by user
+from:john deployment
 
-    # Filter by channel
-    in:general announcement
+# Filter by channel
+in:general announcement
 
-    # Date range
-    after:2024-01-01 before:2024-12-31 release
+# Date range
+after:2024-01-01 before:2024-12-31 release
 
-    # Content type filters
-    has:link documentation
-    has:file has:image screenshots
-    is:pinned important
+# Content type filters
+has:link documentation
+has:file has:image screenshots
+is:pinned important
 
-    # Combine filters
-    from:alice in:engineering has:code after:2024-01-01
+# Combine filters
+from:alice in:engineering has:code after:2024-01-01
+```
 
 ## Monitoring
 
@@ -546,21 +552,21 @@ const worker = startEmbeddingWorker({
 
 ## Future Enhancements
 
-*   \[ ] Support for multiple embedding models
-*   \[ ] Cross-lingual search with multilingual models
-*   \[ ] Document/file content search
-*   \[ ] Voice message transcription and search
-*   \[ ] Search result clustering
-*   \[ ] Personalized search ranking
-*   \[ ] A/B testing framework for search quality
-*   \[ ] Search analytics dashboard
+- [ ] Support for multiple embedding models
+- [ ] Cross-lingual search with multilingual models
+- [ ] Document/file content search
+- [ ] Voice message transcription and search
+- [ ] Search result clustering
+- [ ] Personalized search ranking
+- [ ] A/B testing framework for search quality
+- [ ] Search analytics dashboard
 
 ## References
 
-*   [OpenAI Embeddings Guide](https://platform.openai.com/docs/guides/embeddings)
-*   [pgvector Documentation](https://github.com/pgvector/pgvector)
-*   [HNSW Algorithm](https://arxiv.org/abs/1603.09320)
-*   [Semantic Search Best Practices](https://www.pinecone.io/learn/semantic-search/)
+- [OpenAI Embeddings Guide](https://platform.openai.com/docs/guides/embeddings)
+- [pgvector Documentation](https://github.com/pgvector/pgvector)
+- [HNSW Algorithm](https://arxiv.org/abs/1603.09320)
+- [Semantic Search Best Practices](https://www.pinecone.io/learn/semantic-search/)
 
 ## License
 

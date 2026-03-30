@@ -3,7 +3,7 @@
 **Version**: 0.9.1
 **Last Updated**: February 3, 2026
 
-***
+---
 
 ## Overview
 
@@ -39,13 +39,15 @@ All major world languages are supported with template files. See `src/locales/RE
 
 Translations are organized into 6 namespaces:
 
-    src/locales/{lang}/
-    ├── common.json    (~150 keys) - General UI, buttons, navigation
-    ├── chat.json      (~180 keys) - Messages, channels, threads
-    ├── settings.json  (~140 keys) - User preferences, profile
-    ├── admin.json     (~160 keys) - Admin dashboard, moderation
-    ├── auth.json      (~120 keys) - Authentication flows
-    └── errors.json    (~100 keys) - Error messages, validation
+```
+src/locales/{lang}/
+├── common.json    (~150 keys) - General UI, buttons, navigation
+├── chat.json      (~180 keys) - Messages, channels, threads
+├── settings.json  (~140 keys) - User preferences, profile
+├── admin.json     (~160 keys) - Admin dashboard, moderation
+├── auth.json      (~120 keys) - Authentication flows
+└── errors.json    (~100 keys) - Error messages, validation
+```
 
 ### File Format
 
@@ -76,16 +78,16 @@ Translations are organized into 6 namespaces:
 
 **DO**:
 
-*   Translate only the **values**, never the **keys**
-*   Preserve the JSON structure exactly
-*   Keep placeholder variables like `{{name}}`, `{{count}}`
-*   Maintain formatting tags like `<strong>`, `<em>`
+- Translate only the **values**, never the **keys**
+- Preserve the JSON structure exactly
+- Keep placeholder variables like `{{name}}`, `{{count}}`
+- Maintain formatting tags like `<strong>`, `<em>`
 
 **DON'T**:
 
-*   Change key names (e.g., `"save": "Guardar"` not `"guardar": "Guardar"`)
-*   Remove placeholders or brackets
-*   Add or remove nesting levels
+- Change key names (e.g., `"save": "Guardar"` not `"guardar": "Guardar"`)
+- Remove placeholders or brackets
+- Add or remove nesting levels
 
 ### 2. Placeholders
 
@@ -100,9 +102,9 @@ Placeholders are dynamic values that get replaced at runtime:
 
 **Rules**:
 
-*   Keep placeholders exactly as they appear
-*   Translate around them, not the placeholder itself
-*   Common placeholders: `{{name}}`, `{{count}}`, `{{email}}`, `{{date}}`
+- Keep placeholders exactly as they appear
+- Translate around them, not the placeholder itself
+- Common placeholders: `{{name}}`, `{{count}}`, `{{email}}`, `{{date}}`
 
 ### 3. Pluralization
 
@@ -174,39 +176,39 @@ Adapt idioms and expressions:
 
 Match the tone of the original:
 
-*   **Informal**: Used for buttons, short actions ("Save", "Delete")
-*   **Professional**: Used for settings, admin areas
-*   **Friendly**: Used for welcome messages, tips
+- **Informal**: Used for buttons, short actions ("Save", "Delete")
+- **Professional**: Used for settings, admin areas
+- **Friendly**: Used for welcome messages, tips
 
 Consider cultural norms:
 
-*   German and French may prefer formal "Sie" / "vous" in professional contexts
-*   Spanish may use "tú" for general UI (varies by region)
-*   Japanese has multiple politeness levels
+- German and French may prefer formal "Sie" / "vous" in professional contexts
+- Spanish may use "tú" for general UI (varies by region)
+- Japanese has multiple politeness levels
 
 ### 7. RTL (Right-to-Left) Languages
 
 For Arabic, Hebrew, Persian, Urdu:
 
-*   Text direction is handled automatically by the system
-*   Numbers and English names stay LTR within RTL text
-*   Test your translations with RTL layout enabled
-*   Icons and UI elements are automatically mirrored
+- Text direction is handled automatically by the system
+- Numbers and English names stay LTR within RTL text
+- Test your translations with RTL layout enabled
+- Icons and UI elements are automatically mirrored
 
 ### 8. Length Considerations
 
 Translations can be longer or shorter than English:
 
-*   German words tend to be longer
-*   Chinese characters are more compact
-*   Test that translations fit in UI elements
+- German words tend to be longer
+- Chinese characters are more compact
+- Test that translations fit in UI elements
 
 **Examples**:
 
-*   English: "Search" (6 chars)
-*   German: "Suchen" (6 chars) - same
-*   Spanish: "Buscar" (6 chars) - same
-*   French: "Rechercher" (10 chars) - longer!
+- English: "Search" (6 chars)
+- German: "Suchen" (6 chars) - same
+- Spanish: "Buscar" (6 chars) - same
+- French: "Rechercher" (10 chars) - longer!
 
 ### 9. Terminology Consistency
 
@@ -225,13 +227,13 @@ Create a glossary for your language and share it with other translators.
 
 Before submitting:
 
-*   ✅ **Native speaker review**: Have another native speaker review
-*   ✅ **Contextual accuracy**: Understand what each string is used for
-*   ✅ **Natural language**: Sounds natural, not machine-translated
-*   ✅ **Professional tone**: Appropriate for business communication
-*   ✅ **Tested in app**: View your translations in the actual UI
-*   ✅ **No grammatical errors**: Spell-check and grammar-check
-*   ✅ **Consistent terminology**: Use the same terms throughout
+- ✅ **Native speaker review**: Have another native speaker review
+- ✅ **Contextual accuracy**: Understand what each string is used for
+- ✅ **Natural language**: Sounds natural, not machine-translated
+- ✅ **Professional tone**: Appropriate for business communication
+- ✅ **Tested in app**: View your translations in the actual UI
+- ✅ **No grammatical errors**: Spell-check and grammar-check
+- ✅ **Consistent terminology**: Use the same terms throughout
 
 ## Contributing Translations
 
@@ -293,9 +295,9 @@ git push origin main
 
 Create a pull request on GitHub:
 
-1.  Title: `feat(i18n): [Language] translations`
-2.  Description: List what you translated
-3.  Request review from a native speaker if possible
+1. Title: `feat(i18n): [Language] translations`
+2. Description: List what you translated
+3. Request review from a native speaker if possible
 
 ## Translation Tools
 
@@ -326,18 +328,18 @@ pnpm tsx scripts/generate-translations.ts
 
 Translation validation runs automatically on:
 
-*   Every pull request
-*   Every push to main/develop
-*   Nightly builds
+- Every pull request
+- Every push to main/develop
+- Nightly builds
 
 ## Translation Memory
 
 For professional translators, we provide:
 
-1.  **TMX Export**: Export to Translation Memory Exchange format
-2.  **XLIFF Support**: Import/export for CAT tools
-3.  **Context Screenshots**: UI screenshots for context
-4.  **Terminology Database**: Glossary of terms
+1. **TMX Export**: Export to Translation Memory Exchange format
+2. **XLIFF Support**: Import/export for CAT tools
+3. **Context Screenshots**: UI screenshots for context
+4. **Terminology Database**: Glossary of terms
 
 Contact the maintainers for access to translation memory files.
 
@@ -345,13 +347,13 @@ Contact the maintainers for access to translation memory files.
 
 ### Testing RTL Layouts
 
-1.  Enable RTL in settings
-2.  Check these areas:
-    *   Sidebar positioning
-    *   Message alignment
-    *   Icon directions
-    *   Form layouts
-    *   Navigation menus
+1. Enable RTL in settings
+2. Check these areas:
+   - Sidebar positioning
+   - Message alignment
+   - Icon directions
+   - Form layouts
+   - Navigation menus
 
 ### CSS for RTL
 
@@ -377,27 +379,27 @@ Icons are automatically mirrored for RTL languages.
 
 ### Questions?
 
-*   Open an issue on GitHub
-*   Join our Discord: [nself.chat/discord](https://nself.chat/discord)
-*   Email: translations@nself.chat
+- Open an issue on GitHub
+- Join our Discord: [nself.chat/discord](https://nself.chat/discord)
+- Email: translations@nself.chat
 
 ### Resources
 
-*   [i18next Documentation](https://www.i18next.com/)
-*   [CLDR Plural Rules](http://cldr.unicode.org/index/cldr-spec/plural-rules)
-*   [Unicode CLDR](http://cldr.unicode.org/)
-*   [W3C Internationalization](https://www.w3.org/International/)
+- [i18next Documentation](https://www.i18next.com/)
+- [CLDR Plural Rules](http://cldr.unicode.org/index/cldr-spec/plural-rules)
+- [Unicode CLDR](http://cldr.unicode.org/)
+- [W3C Internationalization](https://www.w3.org/International/)
 
 ## Translation Credits
 
 Translations are maintained by the community. Thank you to all contributors!
 
-View the full list of translators: [TRANSLATORS.md](./TRANSLATORS)
+View the full list of translators: [TRANSLATORS.md](./TRANSLATORS.md)
 
 ## License
 
 Translations are licensed under the same license as the main project (MIT).
 
-***
+---
 
 **Questions?** Open an issue or contact translations@nself.chat

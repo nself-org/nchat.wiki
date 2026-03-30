@@ -4,47 +4,49 @@ Complete guide to the performance monitoring system in nself-chat.
 
 ## Table of Contents
 
-1.  [Overview](#overview)
-2.  [Web Vitals Tracking](#web-vitals-tracking)
-3.  [Custom Metrics](#custom-metrics)
-4.  [Performance Hooks](#performance-hooks)
-5.  [Admin Dashboard](#admin-dashboard)
-6.  [API Integration](#api-integration)
-7.  [Best Practices](#best-practices)
+1. [Overview](#overview)
+2. [Web Vitals Tracking](#web-vitals-tracking)
+3. [Custom Metrics](#custom-metrics)
+4. [Performance Hooks](#performance-hooks)
+5. [Admin Dashboard](#admin-dashboard)
+6. [API Integration](#api-integration)
+7. [Best Practices](#best-practices)
 
-***
+---
 
 ## Overview
 
 The performance monitoring system provides comprehensive tracking of:
 
-*   **Web Vitals**: LCP, CLS, TTFB, FCP, INP (FID deprecated)
-*   **Custom Metrics**: API response times, WebSocket latency, render times, memory usage
-*   **Warnings**: Automatic detection of performance issues
-*   **Analytics**: Statistical analysis and trend detection
-*   **Sentry Integration**: Metrics sent to Sentry for long-term tracking
+- **Web Vitals**: LCP, CLS, TTFB, FCP, INP (FID deprecated)
+- **Custom Metrics**: API response times, WebSocket latency, render times, memory usage
+- **Warnings**: Automatic detection of performance issues
+- **Analytics**: Statistical analysis and trend detection
+- **Sentry Integration**: Metrics sent to Sentry for long-term tracking
 
 ### Architecture
 
-    ┌─────────────────────────────────────────────────────────────┐
-    │                    Performance Monitor                       │
-    │  - Web Vitals Collection                                     │
-    │  - Custom Metrics Recording                                  │
-    │  - Warning Detection                                         │
-    │  - LocalStorage Persistence                                  │
-    └─────────────────────────────────────────────────────────────┘
-                                │
-                                │
-             ┌──────────────────┼──────────────────┐
-             │                  │                  │
-             ▼                  ▼                  ▼
-    ┌────────────────┐  ┌──────────────┐  ┌──────────────┐
-    │  React Hooks   │  │    Sentry    │  │ Admin Panel  │
-    │  - usePerf...  │  │  - Metrics   │  │  - Dashboard │
-    │  - useRender   │  │  - Tracking  │  │  - Charts    │
-    └────────────────┘  └──────────────┘  └──────────────┘
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    Performance Monitor                       │
+│  - Web Vitals Collection                                     │
+│  - Custom Metrics Recording                                  │
+│  - Warning Detection                                         │
+│  - LocalStorage Persistence                                  │
+└─────────────────────────────────────────────────────────────┘
+                            │
+                            │
+         ┌──────────────────┼──────────────────┐
+         │                  │                  │
+         ▼                  ▼                  ▼
+┌────────────────┐  ┌──────────────┐  ┌──────────────┐
+│  React Hooks   │  │    Sentry    │  │ Admin Panel  │
+│  - usePerf...  │  │  - Metrics   │  │  - Dashboard │
+│  - useRender   │  │  - Tracking  │  │  - Charts    │
+└────────────────┘  └──────────────┘  └──────────────┘
+```
 
-***
+---
 
 ## Web Vitals Tracking
 
@@ -77,11 +79,11 @@ Web Vitals are automatically collected on every page load:
 
 Each metric receives a rating:
 
-*   **Good**: Green, score 90-100
-*   **Needs Improvement**: Yellow, score 50-89
-*   **Poor**: Red, score 0-49
+- **Good**: Green, score 90-100
+- **Needs Improvement**: Yellow, score 50-89
+- **Poor**: Red, score 0-49
 
-***
+---
 
 ## Custom Metrics
 
@@ -166,7 +168,7 @@ function MyComponent() {
 // No manual code required
 ```
 
-***
+---
 
 ## Performance Hooks
 
@@ -258,7 +260,7 @@ function PerformanceChart() {
 }
 ```
 
-***
+---
 
 ## Admin Dashboard
 
@@ -278,36 +280,36 @@ export default function AdminPerformancePage() {
 
 ### Features
 
-1.  **Performance Score**
-    *   Overall score (0-100)
-    *   Category scores (Web Vitals, API, Rendering, Memory, Errors)
-    *   Circular progress indicators
+1. **Performance Score**
+   - Overall score (0-100)
+   - Category scores (Web Vitals, API, Rendering, Memory, Errors)
+   - Circular progress indicators
 
-2.  **Web Vitals Cards**
-    *   Individual cards for each vital
-    *   Color-coded ratings
-    *   Threshold indicators
+2. **Web Vitals Cards**
+   - Individual cards for each vital
+   - Color-coded ratings
+   - Threshold indicators
 
-3.  **Custom Metrics**
-    *   Statistical analysis (min, max, avg, median, P75, P95, P99)
-    *   Trend indicators (improving, stable, degrading)
-    *   Comparison with previous hour
+3. **Custom Metrics**
+   - Statistical analysis (min, max, avg, median, P75, P95, P99)
+   - Trend indicators (improving, stable, degrading)
+   - Comparison with previous hour
 
-4.  **Warnings Panel**
-    *   Critical and warning alerts
-    *   Dismiss individual warnings
-    *   Clear all warnings
+4. **Warnings Panel**
+   - Critical and warning alerts
+   - Dismiss individual warnings
+   - Clear all warnings
 
-5.  **Recent Activity**
-    *   Web Vitals table
-    *   Custom metrics table
-    *   Timestamp tracking
+5. **Recent Activity**
+   - Web Vitals table
+   - Custom metrics table
+   - Timestamp tracking
 
-6.  **Export**
-    *   Export to CSV
-    *   Export to JSON
+6. **Export**
+   - Export to CSV
+   - Export to JSON
 
-***
+---
 
 ## API Integration
 
@@ -367,7 +369,7 @@ const performanceLink = new ApolloLink((operation, forward) => {
 })
 ```
 
-***
+---
 
 ## Best Practices
 
@@ -513,7 +515,7 @@ function App() {
 }
 ```
 
-***
+---
 
 ## Performance Budget
 
@@ -531,46 +533,46 @@ Recommended targets for production:
 | Memory Usage      | <50%          | >80%            |
 | Error Rate        | <1%           | >5%             |
 
-***
+---
 
 ## Troubleshooting
 
 ### High LCP
 
-*   Optimize images (use Next.js Image)
-*   Preload critical resources
-*   Reduce server response time
-*   Use CDN for static assets
+- Optimize images (use Next.js Image)
+- Preload critical resources
+- Reduce server response time
+- Use CDN for static assets
 
 ### Poor FID
 
-*   Break up long tasks
-*   Use web workers for heavy computations
-*   Defer non-critical JavaScript
-*   Optimize event handlers
+- Break up long tasks
+- Use web workers for heavy computations
+- Defer non-critical JavaScript
+- Optimize event handlers
 
 ### High CLS
 
-*   Set dimensions on images and videos
-*   Avoid inserting content above existing content
-*   Use CSS containment
-*   Reserve space for ads and embeds
+- Set dimensions on images and videos
+- Avoid inserting content above existing content
+- Use CSS containment
+- Reserve space for ads and embeds
 
 ### Slow API Responses
 
-*   Add database indexes
-*   Implement caching (Redis)
-*   Use connection pooling
-*   Optimize queries
+- Add database indexes
+- Implement caching (Redis)
+- Use connection pooling
+- Optimize queries
 
 ### Memory Leaks
 
-*   Clean up event listeners
-*   Cancel pending requests
-*   Unsubscribe from observables
-*   Clear timeouts/intervals
+- Clean up event listeners
+- Cancel pending requests
+- Unsubscribe from observables
+- Clear timeouts/intervals
 
-***
+---
 
 ## Monitoring in Production
 
@@ -585,21 +587,21 @@ NEXT_PUBLIC_SENTRY_DSN=https://...
 
 ### Viewing Metrics
 
-1.  **Sentry Dashboard**: View trends and alerts
-2.  **Admin Panel**: Real-time monitoring
-3.  **Browser DevTools**: Performance tab
-4.  **Lighthouse**: Audit reports
+1. **Sentry Dashboard**: View trends and alerts
+2. **Admin Panel**: Real-time monitoring
+3. **Browser DevTools**: Performance tab
+4. **Lighthouse**: Audit reports
 
 ### Alerts
 
 Configure Sentry alerts for:
 
-*   Poor Web Vitals (score < 50)
-*   High error rate (>5%)
-*   Slow API responses (>2s)
-*   Memory warnings
+- Poor Web Vitals (score < 50)
+- High error rate (>5%)
+- Slow API responses (>2s)
+- Memory warnings
 
-***
+---
 
 ## FAQ
 
@@ -618,10 +620,10 @@ A: All modern browsers. Gracefully degrades on older browsers.
 **Q: How do I export data?**
 A: Use the Export buttons in the Admin Panel or call `exportToCSV(metrics)`.
 
-***
+---
 
 ## Related Documentation
 
-*   [Sentry Setup](./Sentry-Setup)
-*   [Architecture](../ARCHITECTURE-DECISIONS.md)
-*   [Performance Best Practices](https://web.dev/vitals/)
+- [Sentry Setup](./Sentry-Setup.md)
+- [Architecture](../ARCHITECTURE-DECISIONS.md)
+- [Performance Best Practices](https://web.dev/vitals/)
