@@ -6,40 +6,38 @@ Complete documentation for the nself-chat rate limiting and API protection syste
 
 The application implements a comprehensive multi-layered security approach:
 
-1. **IP Blocking** - Whitelist/blacklist management with automatic abuse detection
-2. **Rate Limiting** - Sliding window algorithm with Redis support
-3. **CSRF Protection** - Double-submit cookie pattern
-4. **Authentication** - JWT-based auth with role-based access control
+1.  **IP Blocking** - Whitelist/blacklist management with automatic abuse detection
+2.  **Rate Limiting** - Sliding window algorithm with Redis support
+3.  **CSRF Protection** - Double-submit cookie pattern
+4.  **Authentication** - JWT-based auth with role-based access control
 
 ## Architecture
 
-```
-Request Flow:
-┌─────────────────────────────────────────────────────────────────┐
-│                         Client Request                          │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│              Layer 1: Next.js Middleware (Edge)                 │
-│  • IP Blocking Check (whitelist/blacklist)                      │
-│  • Penalty Box Check (temporary blocks)                         │
-│  • Rate Limiting (edge-compatible)                              │
-│  • Security Headers (CSP, HSTS)                                 │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│           Layer 2: API Route Middleware (Server)                │
-│  • Error Handling (withErrorHandler)                            │
-│  • Logging (withLogging)                                        │
-│  • CSRF Protection (withCsrfProtection)                         │
-│  • Authentication (withAuth)                                    │
-│  • Rate Limiting (withRateLimit)                                │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│                     Business Logic Handler                      │
-└─────────────────────────────────────────────────────────────────┘
-```
+    Request Flow:
+    ┌─────────────────────────────────────────────────────────────────┐
+    │                         Client Request                          │
+    └─────────────────────────────────────────────────────────────────┘
+                                  ↓
+    ┌─────────────────────────────────────────────────────────────────┐
+    │              Layer 1: Next.js Middleware (Edge)                 │
+    │  • IP Blocking Check (whitelist/blacklist)                      │
+    │  • Penalty Box Check (temporary blocks)                         │
+    │  • Rate Limiting (edge-compatible)                              │
+    │  • Security Headers (CSP, HSTS)                                 │
+    └─────────────────────────────────────────────────────────────────┘
+                                  ↓
+    ┌─────────────────────────────────────────────────────────────────┐
+    │           Layer 2: API Route Middleware (Server)                │
+    │  • Error Handling (withErrorHandler)                            │
+    │  • Logging (withLogging)                                        │
+    │  • CSRF Protection (withCsrfProtection)                         │
+    │  • Authentication (withAuth)                                    │
+    │  • Rate Limiting (withRateLimit)                                │
+    └─────────────────────────────────────────────────────────────────┘
+                                  ↓
+    ┌─────────────────────────────────────────────────────────────────┐
+    │                     Business Logic Handler                      │
+    └─────────────────────────────────────────────────────────────────┘
 
 ## Rate Limiting
 
@@ -71,10 +69,10 @@ if (!result.allowed) {
 
 **How it works:**
 
-- Stores timestamp for each request in a sorted set (Redis) or array (in-memory)
-- Removes requests outside the time window
-- Counts remaining requests in the current window
-- Smooth rate limiting without sudden resets
+*   Stores timestamp for each request in a sorted set (Redis) or array (in-memory)
+*   Removes requests outside the time window
+*   Counts remaining requests in the current window
+*   Smooth rate limiting without sudden resets
 
 #### 2. Token Bucket
 
@@ -90,10 +88,10 @@ const result = await rateLimiter.checkTokenBucket('user:123', {
 
 **How it works:**
 
-- Tokens refill at a constant rate
-- Each request consumes 1 token
-- Allows bursts when tokens are available
-- Better UX for bursty traffic patterns
+*   Tokens refill at a constant rate
+*   Each request consumes 1 token
+*   Allows bursts when tokens are available
+*   Better UX for bursty traffic patterns
 
 ### Rate Limit Presets
 
@@ -208,17 +206,17 @@ UPSTASH_REDIS_URL=rediss://...
 
 **Redis Benefits:**
 
-- Distributed rate limiting across multiple servers
-- Persistent rate limits (survive server restarts)
-- Better performance for high-traffic scenarios
-- Atomic operations with Lua scripts
+*   Distributed rate limiting across multiple servers
+*   Persistent rate limits (survive server restarts)
+*   Better performance for high-traffic scenarios
+*   Atomic operations with Lua scripts
 
 **In-Memory Benefits:**
 
-- No external dependencies
-- Zero latency
-- Good for development and low-traffic scenarios
-- Automatic cleanup
+*   No external dependencies
+*   Zero latency
+*   Good for development and low-traffic scenarios
+*   Automatic cleanup
 
 ## CSRF Protection
 
@@ -272,11 +270,11 @@ SKIP_CSRF=true
 
 ### Token Lifecycle
 
-- **Generation**: Random 32-byte token, HMAC-signed
-- **Storage**: HTTP-only cookie (secure in production)
-- **Validation**: Header token must match cookie token
-- **Expiry**: 24 hours
-- **Refresh**: Call `/api/csrf` to get new token
+*   **Generation**: Random 32-byte token, HMAC-signed
+*   **Storage**: HTTP-only cookie (secure in production)
+*   **Validation**: Header token must match cookie token
+*   **Expiry**: 24 hours
+*   **Refresh**: Call `/api/csrf` to get new token
 
 ## IP Blocking
 
@@ -394,24 +392,20 @@ removeFromPenaltyBox('192.168.1.1')
 
 All rate-limited responses include:
 
-```
-X-RateLimit-Limit: 100          // Max requests in window
-X-RateLimit-Remaining: 95       // Remaining requests
-X-RateLimit-Reset: 1640000000   // Unix timestamp when limit resets
-Retry-After: 60                 // Seconds to wait (if rate limited)
-```
+    X-RateLimit-Limit: 100          // Max requests in window
+    X-RateLimit-Remaining: 95       // Remaining requests
+    X-RateLimit-Reset: 1640000000   // Unix timestamp when limit resets
+    Retry-After: 60                 // Seconds to wait (if rate limited)
 
 ### Security Headers
 
 Applied by middleware:
 
-```
-Content-Security-Policy: ...
-X-Frame-Options: DENY
-X-Content-Type-Options: nosniff
-Referrer-Policy: strict-origin-when-cross-origin
-Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
-```
+    Content-Security-Policy: ...
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: strict-origin-when-cross-origin
+    Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 
 ## Error Responses
 
@@ -468,10 +462,10 @@ export const POST = compose(
 
 ### 2. Use Appropriate Rate Limits
 
-- **Auth endpoints**: Very strict (3-5/min)
-- **Read operations**: Lenient (100/min)
-- **Write operations**: Moderate (10-20/min)
-- **Expensive operations**: Strict (5/min)
+*   **Auth endpoints**: Very strict (3-5/min)
+*   **Read operations**: Lenient (100/min)
+*   **Write operations**: Moderate (10-20/min)
+*   **Expensive operations**: Strict (5/min)
 
 ### 3. Provide Clear Error Messages
 
@@ -608,48 +602,48 @@ See `/src/app/api/example-protected/route.ts` for a complete example implementin
 
 ### Rate Limit Not Working
 
-1. Check Redis connection:
+1.  Check Redis connection:
 
-   ```bash
-   # Test Redis connection
-   redis-cli ping
-   ```
+    ```bash
+    # Test Redis connection
+    redis-cli ping
+    ```
 
-2. Check logs for errors:
+2.  Check logs for errors:
 
-   ```bash
-   # Look for [RateLimiter] errors
-   ```
+    ```bash
+    # Look for [RateLimiter] errors
+    ```
 
-3. Verify environment variables
+3.  Verify environment variables
 
 ### False Positives
 
 If legitimate users are being blocked:
 
-1. Adjust rate limit thresholds
-2. Add to whitelist:
-   ```typescript
-   await ipBlocker.addToWhitelist('trusted-ip')
-   ```
-3. Review block rules
+1.  Adjust rate limit thresholds
+2.  Add to whitelist:
+    ```typescript
+    await ipBlocker.addToWhitelist('trusted-ip')
+    ```
+3.  Review block rules
 
 ### Performance Issues
 
-1. Use Redis for distributed systems
-2. Adjust cleanup intervals
-3. Consider using edge middleware only
-4. Monitor Redis memory usage
+1.  Use Redis for distributed systems
+2.  Adjust cleanup intervals
+3.  Consider using edge middleware only
+4.  Monitor Redis memory usage
 
 ## Security Considerations
 
-1. **Always use HTTPS in production** - Required for secure cookies
-2. **Set strong CSRF_SECRET** - Minimum 32 characters
-3. **Monitor rate limit violations** - Alert on suspicious patterns
-4. **Regularly review blocked IPs** - Clean up expired blocks
-5. **Test your limits** - Ensure they work as expected
-6. **Use whitelisting carefully** - Only for trusted IPs
-7. **Log security events** - For audit and forensics
+1.  **Always use HTTPS in production** - Required for secure cookies
+2.  **Set strong CSRF\_SECRET** - Minimum 32 characters
+3.  **Monitor rate limit violations** - Alert on suspicious patterns
+4.  **Regularly review blocked IPs** - Clean up expired blocks
+5.  **Test your limits** - Ensure they work as expected
+6.  **Use whitelisting carefully** - Only for trusted IPs
+7.  **Log security events** - For audit and forensics
 
 ## Migration Guide
 
@@ -676,6 +670,6 @@ export const POST = compose(
 
 ## Related Documentation
 
-- [Next.js Middleware](https://nextjs.org/docs/app/building-your-application/routing/middleware)
-- [OWASP Rate Limiting](https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html)
-- [CSRF Protection](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
+*   [Next.js Middleware](https://nextjs.org/docs/app/building-your-application/routing/middleware)
+*   [OWASP Rate Limiting](https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html)
+*   [CSRF Protection](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)

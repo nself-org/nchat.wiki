@@ -3,7 +3,7 @@
 **Last Updated**: 2026-02-05
 **Status**: MVP Implementation Complete
 
----
+***
 
 ## Overview
 
@@ -17,7 +17,7 @@
 | AI Orchestration | 3109 | ✅ MVP | 7         |
 | Workflows        | 3110 | ✅ MVP | 9         |
 
----
+***
 
 ## Quick Start (All Plugins)
 
@@ -75,7 +75,7 @@ curl http://localhost:3110/api/workflows/health
 # {"status":"healthy","version":"1.0.0","service":"<plugin-name>"}
 ```
 
----
+***
 
 ## Individual Plugin Guides
 
@@ -114,12 +114,12 @@ curl -X POST http://localhost:3106/api/analytics/track \
 
 #### Use Cases
 
-- Dashboard metrics (active users, messages, channels)
-- User engagement tracking
-- Channel activity monitoring
-- Custom event tracking
+*   Dashboard metrics (active users, messages, channels)
+*   User engagement tracking
+*   Channel activity monitoring
+*   Custom event tracking
 
----
+***
 
 ### Advanced Search Plugin (Port 3107)
 
@@ -159,24 +159,22 @@ curl "http://localhost:3107/api/search/history?userId=user-123&limit=10"
 
 #### Search Syntax
 
-```
-# Basic search
-hello world
+    # Basic search
+    hello world
 
-# User filter
-from:alice
+    # User filter
+    from:alice
 
-# Channel filter
-in:general
+    # Channel filter
+    in:general
 
-# Date filter
-after:2026-01-01
+    # Date filter
+    after:2026-01-01
 
-# Attachment filter
-has:file
-```
+    # Attachment filter
+    has:file
 
----
+***
 
 ### Media Pipeline Plugin (Port 3108)
 
@@ -212,11 +210,11 @@ curl "http://localhost:3108/api/media/image-123/metadata?filePath=/uploads/image
 
 #### Supported Formats
 
-- **Input**: JPEG, PNG, GIF, WebP, AVIF
-- **Output**: WebP (default), JPEG, PNG
-- **Thumbnails**: 200x200 WebP
+*   **Input**: JPEG, PNG, GIF, WebP, AVIF
+*   **Output**: WebP (default), JPEG, PNG
+*   **Thumbnails**: 200x200 WebP
 
----
+***
 
 ### AI Orchestration Plugin (Port 3109)
 
@@ -282,11 +280,11 @@ curl -X POST http://localhost:3109/api/ai/budget \
 
 #### Cost Estimates
 
-- **GPT-4o-mini**: ~$0.15-$0.60 per 1M tokens
-- **Embeddings**: ~$0.02 per 1M tokens
-- **Moderation**: Free
+*   **GPT-4o-mini**: ~$0.15-$0.60 per 1M tokens
+*   **Embeddings**: ~$0.02 per 1M tokens
+*   **Moderation**: Free
 
----
+***
 
 ### Workflows Plugin (Port 3110)
 
@@ -336,11 +334,11 @@ curl http://localhost:3110/api/workflows/workflows/wf_123/executions
 
 #### Pre-built Templates
 
-1. **Welcome New Users** - Auto-onboard new users
-2. **Daily Standup Reminder** - Send reminders at 9 AM
-3. **Archive Inactive Channels** - Auto-archive after 30 days
+1.  **Welcome New Users** - Auto-onboard new users
+2.  **Daily Standup Reminder** - Send reminders at 9 AM
+3.  **Archive Inactive Channels** - Auto-archive after 30 days
 
----
+***
 
 ## Docker Deployment
 
@@ -439,7 +437,7 @@ volumes:
   media-uploads:
 ```
 
----
+***
 
 ## Troubleshooting
 
@@ -477,7 +475,7 @@ grep OPENAI_API_KEY .backend/services/ai-orchestration/.env
 # Plugin will automatically use mock data if OPENAI_API_KEY is not set
 ```
 
----
+***
 
 ## Development Tips
 
@@ -511,39 +509,39 @@ npm run test:watch
 npm run test:coverage
 ```
 
----
+***
 
 ## Next Steps
 
-1. **Add Database Schema**
-   - Create PostgreSQL tables for each plugin
-   - Add migration files
-   - Implement data persistence
+1.  **Add Database Schema**
+    *   Create PostgreSQL tables for each plugin
+    *   Add migration files
+    *   Implement data persistence
 
-2. **Add Authentication**
-   - Implement API key validation
-   - Add rate limiting
-   - Set up CORS properly
+2.  **Add Authentication**
+    *   Implement API key validation
+    *   Add rate limiting
+    *   Set up CORS properly
 
-3. **Write Tests**
-   - Add unit tests for all services
-   - Add integration tests
-   - Set up CI/CD
+3.  **Write Tests**
+    *   Add unit tests for all services
+    *   Add integration tests
+    *   Set up CI/CD
 
-4. **Complete Features**
-   - Implement advanced features from docs
-   - Add caching layers
-   - Optimize performance
+4.  **Complete Features**
+    *   Implement advanced features from docs
+    *   Add caching layers
+    *   Optimize performance
 
----
+***
 
 ## Resources
 
-- **Full Documentation**: `/docs/plugins/`
-- **Implementation Report**: `/docs/PHASE-22-MVP-IMPLEMENTATION-REPORT.md`
-- **Individual READMEs**: `.backend/services/{plugin}/README.md`
+*   **Full Documentation**: `/docs/plugins/`
+*   **Implementation Report**: `/docs/PHASE-22-MVP-IMPLEMENTATION-REPORT.md`
+*   **Individual READMEs**: `.backend/services/{plugin}/README.md`
 
----
+***
 
 **Status**: ✅ All plugins functional (MVP level)
 **Next Milestone**: Database integration + comprehensive testing
