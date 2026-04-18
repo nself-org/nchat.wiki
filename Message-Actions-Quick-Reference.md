@@ -281,18 +281,18 @@ import type { Message, MessageAction, MessageActionPermissions } from '@/types/m
 
 ## ⚠️ Common Pitfalls
 
-1. **Don't forget to check permissions** before showing actions
-2. **Always provide onClose** for mobile variant
-3. **Use selection.exitSelectionMode()** after bulk operations
-4. **Wrap with MessageContextMenu** for right-click support
-5. **Handle loading states** for async actions
+1.  **Don't forget to check permissions** before showing actions
+2.  **Always provide onClose** for mobile variant
+3.  **Use selection.exitSelectionMode()** after bulk operations
+4.  **Wrap with MessageContextMenu** for right-click support
+5.  **Handle loading states** for async actions
 
 ## 📚 Full Documentation
 
-- [Complete Usage Guide](Message-Actions-Usage.md)
-- [Implementation Details](../implementation/Message-Actions-Implementation.md)
-- [Examples](/src/components/chat/MessageItemWithActions.example.tsx)
+*   [Complete Usage Guide](Message-Actions-Usage)
+*   [Implementation Details](../implementation/Message-Actions-Implementation.md)
+*   [Examples](/src/components/chat/MessageItemWithActions.example.tsx)
 
----
+***
 
 **Last Updated**: February 1, 2026
