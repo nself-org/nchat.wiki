@@ -4,7 +4,7 @@
 
 **Version**: 1.0.0 | **Last Updated**: April 17, 2026
 
-***
+---
 
 ## 🎯 Executive Summary
 
@@ -12,128 +12,132 @@ nself-chat is a production-ready, white-label team communication platform built 
 
 **Key Design Principles:**
 
-*   **Separation of Concerns**: Backend (nself CLI) and Frontend (React) are independent
-*   **Code Reuse**: Shared packages across all platform apps
-*   **Type Safety**: 100% TypeScript with zero errors
-*   **Production Ready**: Zero compromises on quality, security, or performance
+- **Separation of Concerns**: Backend (nself CLI) and Frontend (React) are independent
+- **Code Reuse**: Shared packages across all platform apps
+- **Type Safety**: 100% TypeScript with zero errors
+- **Production Ready**: Zero compromises on quality, security, or performance
 
-***
+---
 
 ## 🏗️ System Architecture
 
-    ┌─────────────────────────────────────────────────────────────────┐
-    │                        nself-chat v1.0.0                        │
-    │                    Multi-Platform Chat System                   │
-    └─────────────────────────────────────────────────────────────────┘
-                                  ▲
-                                  │
-            ┌─────────────────────┴─────────────────────┐
-            │                                           │
-    ┌───────▼────────┐                         ┌────────▼────────┐
-    │    Frontend    │                         │     Backend     │
-    │   (React 19)   │◄────────────────────────┤  (nself CLI)    │
-    │                │     GraphQL/WebSocket   │                 │
-    └────────────────┘                         └─────────────────┘
-            │                                           │
-            │                                           │
-    ┌───────▼────────────────────────────┐    ┌────────▼─────────────────┐
-    │     Platform Apps                  │    │   Backend Services       │
-    ├────────────────────────────────────┤    ├──────────────────────────┤
-    │ • Web (Next.js 15)                 │    │ • PostgreSQL (database)  │
-    │ • iOS (Capacitor 6)                │    │ • Hasura (GraphQL)       │
-    │ • Android (Capacitor 6)            │    │ • Auth (Nhost)           │
-    │ • Windows (Electron 33)            │    │ • MinIO (storage)        │
-    │ • macOS (Electron 33)              │    │ • Redis (cache)          │
-    │ • Linux (Electron 33)              │    │ • MeiliSearch (search)   │
-    └────────────────────────────────────┘    │ • Mailpit (email dev)    │
-                                              │ • Nginx (proxy)          │
-                                              └──────────────────────────┘
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                        nself-chat v1.0.0                        │
+│                    Multi-Platform Chat System                   │
+└─────────────────────────────────────────────────────────────────┘
+                              ▲
+                              │
+        ┌─────────────────────┴─────────────────────┐
+        │                                           │
+┌───────▼────────┐                         ┌────────▼────────┐
+│    Frontend    │                         │     Backend     │
+│   (React 19)   │◄────────────────────────┤  (nself CLI)    │
+│                │     GraphQL/WebSocket   │                 │
+└────────────────┘                         └─────────────────┘
+        │                                           │
+        │                                           │
+┌───────▼────────────────────────────┐    ┌────────▼─────────────────┐
+│     Platform Apps                  │    │   Backend Services       │
+├────────────────────────────────────┤    ├──────────────────────────┤
+│ • Web (Next.js 15)                 │    │ • PostgreSQL (database)  │
+│ • iOS (Capacitor 6)                │    │ • Hasura (GraphQL)       │
+│ • Android (Capacitor 6)            │    │ • Auth (Nhost)           │
+│ • Windows (Electron 33)            │    │ • MinIO (storage)        │
+│ • macOS (Electron 33)              │    │ • Redis (cache)          │
+│ • Linux (Electron 33)              │    │ • MeiliSearch (search)   │
+└────────────────────────────────────┘    │ • Mailpit (email dev)    │
+                                          │ • Nginx (proxy)          │
+                                          └──────────────────────────┘
+```
 
-***
+---
 
 ## 📁 Monorepo Structure
 
 ### Project Layout
 
-    nself-chat/
-    ├── backend/                  # Backend infrastructure (nself CLI)
-    │   ├── migrations/          # SQL migrations (222 tables)
-    │   ├── hasura/             # GraphQL metadata and permissions
-    │   ├── nginx/              # Reverse proxy configuration
-    │   ├── postgres/           # PostgreSQL init scripts
-    │   ├── auth/               # Auth service configuration
-    │   ├── schema.dbml         # Database schema (DBML format)
-    │   ├── docker-compose.yml  # Generated by nself build
-    │   ├── .env                # Local environment config
-    │   └── README.md           # Backend documentation
-    │
-    ├── frontend/                # Frontend monorepo (all platforms)
-    │   ├── apps/
-    │   │   ├── web/            # Next.js 15 web application
-    │   │   │   ├── src/        # Source code
-    │   │   │   │   ├── app/    # Next.js App Router
-    │   │   │   │   ├── components/
-    │   │   │   │   ├── hooks/
-    │   │   │   │   ├── lib/
-    │   │   │   │   └── services/
-    │   │   │   ├── public/     # Static assets
-    │   │   │   ├── package.json
-    │   │   │   └── README.md
-    │   │   │
-    │   │   ├── mobile/         # Capacitor mobile app
-    │   │   │   ├── src/        # React source code
-    │   │   │   ├── android/    # Native Android project
-    │   │   │   ├── ios/        # Native iOS project
-    │   │   │   ├── capacitor.config.json
-    │   │   │   └── README.md
-    │   │   │
-    │   │   └── desktop/        # Electron desktop app
-    │   │       ├── src/
-    │   │       │   ├── main/   # Main process (Node.js)
-    │   │       │   ├── preload/# Preload scripts
-    │   │       │   ├── renderer/# Renderer process (React)
-    │   │       │   └── adapters/# Platform adapters
-    │   │       ├── build/      # Build resources (icons)
-    │   │       ├── electron-builder.json
-    │   │       └── README.md
-    │   │
-    │   ├── packages/           # Shared packages (code reuse)
-    │   │   ├── ui/            # Radix UI components
-    │   │   ├── config/        # Configuration types
-    │   │   ├── lib/           # Utility functions
-    │   │   ├── graphql/       # GraphQL client & queries
-    │   │   ├── auth/          # Authentication logic
-    │   │   ├── state/         # State management (Zustand)
-    │   │   └── types/         # TypeScript types
-    │   │
-    │   ├── tooling/           # Development tooling
-    │   │   └── eslint/        # Shared ESLint config
-    │   │
-    │   ├── package.json       # Root workspace config
-    │   ├── pnpm-workspace.yaml
-    │   └── README.md
-    │
-    ├── .wiki/                 # Complete documentation (228 files)
-    │   ├── Home.md           # Documentation home
-    │   ├── getting-started/
-    │   ├── features/
-    │   ├── guides/
-    │   ├── api/
-    │   ├── deployment/
-    │   └── ...
-    │
-    ├── .github/              # GitHub Actions CI/CD
-    │   └── workflows/        # 19 workflow files
-    │
-    ├── .claude/              # Claude Code context (gitignored)
-    │   └── v092/            # Current version tracking
-    │
-    ├── scripts/              # Build and utility scripts
-    ├── package.json          # Root package.json
-    ├── README.md            # Project overview
-    └── LICENSE              # MIT License
+```
+nself-chat/
+├── backend/                  # Backend infrastructure (nself CLI)
+│   ├── migrations/          # SQL migrations (222 tables)
+│   ├── hasura/             # GraphQL metadata and permissions
+│   ├── nginx/              # Reverse proxy configuration
+│   ├── postgres/           # PostgreSQL init scripts
+│   ├── auth/               # Auth service configuration
+│   ├── schema.dbml         # Database schema (DBML format)
+│   ├── docker-compose.yml  # Generated by nself build
+│   ├── .env                # Local environment config
+│   └── README.md           # Backend documentation
+│
+├── frontend/                # Frontend monorepo (all platforms)
+│   ├── apps/
+│   │   ├── web/            # Next.js 15 web application
+│   │   │   ├── src/        # Source code
+│   │   │   │   ├── app/    # Next.js App Router
+│   │   │   │   ├── components/
+│   │   │   │   ├── hooks/
+│   │   │   │   ├── lib/
+│   │   │   │   └── services/
+│   │   │   ├── public/     # Static assets
+│   │   │   ├── package.json
+│   │   │   └── README.md
+│   │   │
+│   │   ├── mobile/         # Capacitor mobile app
+│   │   │   ├── src/        # React source code
+│   │   │   ├── android/    # Native Android project
+│   │   │   ├── ios/        # Native iOS project
+│   │   │   ├── capacitor.config.json
+│   │   │   └── README.md
+│   │   │
+│   │   └── desktop/        # Electron desktop app
+│   │       ├── src/
+│   │       │   ├── main/   # Main process (Node.js)
+│   │       │   ├── preload/# Preload scripts
+│   │       │   ├── renderer/# Renderer process (React)
+│   │       │   └── adapters/# Platform adapters
+│   │       ├── build/      # Build resources (icons)
+│   │       ├── electron-builder.json
+│   │       └── README.md
+│   │
+│   ├── packages/           # Shared packages (code reuse)
+│   │   ├── ui/            # Radix UI components
+│   │   ├── config/        # Configuration types
+│   │   ├── lib/           # Utility functions
+│   │   ├── graphql/       # GraphQL client & queries
+│   │   ├── auth/          # Authentication logic
+│   │   ├── state/         # State management (Zustand)
+│   │   └── types/         # TypeScript types
+│   │
+│   ├── tooling/           # Development tooling
+│   │   └── eslint/        # Shared ESLint config
+│   │
+│   ├── package.json       # Root workspace config
+│   ├── pnpm-workspace.yaml
+│   └── README.md
+│
+├── .wiki/                 # Complete documentation (228 files)
+│   ├── Home.md           # Documentation home
+│   ├── getting-started/
+│   ├── features/
+│   ├── guides/
+│   ├── api/
+│   ├── deployment/
+│   └── ...
+│
+├── .github/              # GitHub Actions CI/CD
+│   └── workflows/        # 19 workflow files
+│
+├── .claude/              # Claude Code context (gitignored)
+│   └── v092/            # Current version tracking
+│
+├── scripts/              # Build and utility scripts
+├── package.json          # Root package.json
+├── README.md            # Project overview
+└── LICENSE              # MIT License
+```
 
-***
+---
 
 ## 🔧 Backend Architecture
 
@@ -143,30 +147,30 @@ The backend uses [nself CLI](https://nself.org) v1.0.6 for a complete BaaS (Back
 
 **Core Services** (required):
 
-1.  **PostgreSQL 16** - Primary database with 60+ extensions
-2.  **Hasura 2.x** - GraphQL Engine with permissions
-3.  **Auth** - Nhost Authentication service
-4.  **Nginx** - Reverse proxy + SSL termination
+1. **PostgreSQL 16** - Primary database with 60+ extensions
+2. **Hasura 2.x** - GraphQL Engine with permissions
+3. **Auth** - Nhost Authentication service
+4. **Nginx** - Reverse proxy + SSL termination
 
 **Optional Services** (configurable via `.env`):
 
-*   **nself-admin** - Admin UI (port 3021)
-*   **MinIO** - S3-compatible object storage
-*   **Redis** - Cache and session storage
-*   **MeiliSearch** - Full-text search engine
-*   **Mailpit** - Email testing (dev only)
-*   **Monitoring Stack** - Grafana, Prometheus, Loki, etc.
+- **nself-admin** - Admin UI (port 3021)
+- **MinIO** - S3-compatible object storage
+- **Redis** - Cache and session storage
+- **MeiliSearch** - Full-text search engine
+- **Mailpit** - Email testing (dev only)
+- **Monitoring Stack** - Grafana, Prometheus, Loki, etc.
 
 ### Database Schema
 
 **222 tables** organized by feature:
 
-*   **Core Tables**: users, profiles, channels, messages, threads
-*   **RBAC**: roles, permissions, user\_roles
-*   **Features**: reactions, bookmarks, pins, attachments
-*   **Advanced**: guilds, categories, broadcasts, bots
-*   **Multi-Tenancy**: workspaces, subscriptions, billing
-*   **Analytics**: events, metrics, audit\_logs
+- **Core Tables**: users, profiles, channels, messages, threads
+- **RBAC**: roles, permissions, user_roles
+- **Features**: reactions, bookmarks, pins, attachments
+- **Advanced**: guilds, categories, broadcasts, bots
+- **Multi-Tenancy**: workspaces, subscriptions, billing
+- **Analytics**: events, metrics, audit_logs
 
 **Schema Format**: DBML (Database Markup Language) in `backend/schema.dbml`
 
@@ -174,19 +178,19 @@ The backend uses [nself CLI](https://nself.org) v1.0.6 for a complete BaaS (Back
 
 **Hasura** provides:
 
-*   Auto-generated GraphQL API from PostgreSQL schema
-*   Real-time subscriptions via WebSocket
-*   Role-based permissions (RBAC)
-*   Remote schemas for custom business logic
-*   Actions for REST API integration
+- Auto-generated GraphQL API from PostgreSQL schema
+- Real-time subscriptions via WebSocket
+- Role-based permissions (RBAC)
+- Remote schemas for custom business logic
+- Actions for REST API integration
 
 **API Endpoints**:
 
-*   GraphQL: `/v1/graphql`
-*   WebSocket: `/v1/graphql` (ws://)
-*   Admin Console: `/console`
+- GraphQL: `/v1/graphql`
+- WebSocket: `/v1/graphql` (ws://)
+- Admin Console: `/console`
 
-***
+---
 
 ## 💻 Frontend Architecture
 
@@ -217,10 +221,10 @@ import { logger } from '@nself-chat/lib'
 
 **Benefits**:
 
-*   ✅ Single source of truth for types
-*   ✅ Consistent UI across all platforms
-*   ✅ Shared business logic
-*   ✅ Easier testing and maintenance
+- ✅ Single source of truth for types
+- ✅ Consistent UI across all platforms
+- ✅ Shared business logic
+- ✅ Easier testing and maintenance
 
 ### Platform Adapters
 
@@ -228,19 +232,19 @@ Each platform has **adapters** for native features:
 
 **Mobile Adapters** (`frontend/apps/mobile/src/adapters/`):
 
-*   `storage/` - AsyncStorage → LocalStorage interface
-*   `auth/` - Biometric authentication (Face ID, Touch ID)
-*   `notifications/` - Push notifications (FCM/APNS)
-*   `camera/` - Photo capture and gallery access
-*   `network/` - Connectivity monitoring
+- `storage/` - AsyncStorage → LocalStorage interface
+- `auth/` - Biometric authentication (Face ID, Touch ID)
+- `notifications/` - Push notifications (FCM/APNS)
+- `camera/` - Photo capture and gallery access
+- `network/` - Connectivity monitoring
 
 **Desktop Adapters** (`frontend/apps/desktop/src/adapters/`):
 
-*   `storage/` - electron-store → LocalStorage interface
-*   `notifications/` - Native desktop notifications
-*   `clipboard/` - System clipboard access
-*   `filesystem/` - File system operations
-*   `window/` - Window management
+- `storage/` - electron-store → LocalStorage interface
+- `notifications/` - Native desktop notifications
+- `clipboard/` - System clipboard access
+- `filesystem/` - File system operations
+- `window/` - Window management
 
 ### State Management
 
@@ -270,45 +274,47 @@ const { data, loading } = useQuery(GET_MESSAGES, {
 
 **Radix UI** primitives + **Tailwind CSS** styling:
 
-*   Accessible (WCAG 2.1 AA compliant)
-*   Unstyled primitives (full control)
-*   Dark/light mode support
-*   Consistent across all platforms
+- Accessible (WCAG 2.1 AA compliant)
+- Unstyled primitives (full control)
+- Dark/light mode support
+- Consistent across all platforms
 
-***
+---
 
 ## 🔐 Security Architecture
 
 ### Authentication Flow
 
-    ┌──────────┐      ┌──────────┐      ┌──────────┐
-    │  Client  │─────▶│   Auth   │─────▶│ Hasura   │
-    │ (Browser)│      │ Service  │      │ GraphQL  │
-    └──────────┘      └──────────┘      └──────────┘
-         │                  │                  │
-         │                  │                  │
-         ▼                  ▼                  ▼
-      JWT Token      JWT Secret         JWT Validation
-      (httpOnly      (HMAC-SHA256)      (x-hasura-* claims)
-       cookie)
+```
+┌──────────┐      ┌──────────┐      ┌──────────┐
+│  Client  │─────▶│   Auth   │─────▶│ Hasura   │
+│ (Browser)│      │ Service  │      │ GraphQL  │
+└──────────┘      └──────────┘      └──────────┘
+     │                  │                  │
+     │                  │                  │
+     ▼                  ▼                  ▼
+  JWT Token      JWT Secret         JWT Validation
+  (httpOnly      (HMAC-SHA256)      (x-hasura-* claims)
+   cookie)
+```
 
 **Auth Methods**:
 
-*   Email + Password
-*   Magic Links (passwordless)
-*   11 OAuth Providers (Google, GitHub, Apple, etc.)
-*   2FA/TOTP (optional)
-*   Biometric (mobile)
+- Email + Password
+- Magic Links (passwordless)
+- 11 OAuth Providers (Google, GitHub, Apple, etc.)
+- 2FA/TOTP (optional)
+- Biometric (mobile)
 
 ### Authorization (RBAC)
 
 **5 built-in roles** with granular permissions:
 
-1.  **Owner** - Full access to everything
-2.  **Admin** - User and channel management
-3.  **Moderator** - Content moderation
-4.  **Member** - Standard user
-5.  **Guest** - Limited read-only access
+1. **Owner** - Full access to everything
+2. **Admin** - User and channel management
+3. **Moderator** - Content moderation
+4. **Member** - Standard user
+5. **Guest** - Limited read-only access
 
 **Permission Examples**:
 
@@ -328,45 +334,49 @@ const { data, loading } = useQuery(GET_MESSAGES, {
 
 ### Data Security
 
-*   **End-to-End Encryption**: Signal Protocol (Double Ratchet)
-*   **Transport Security**: HTTPS/TLS 1.3
-*   **Database Encryption**: At-rest encryption (optional)
-*   **Secrets Management**: Environment variables + vault
-*   **Input Sanitization**: DOMPurify for XSS prevention
-*   **CSRF Protection**: SameSite cookies
-*   **Rate Limiting**: Redis-based rate limiting
+- **End-to-End Encryption**: Signal Protocol (Double Ratchet)
+- **Transport Security**: HTTPS/TLS 1.3
+- **Database Encryption**: At-rest encryption (optional)
+- **Secrets Management**: Environment variables + vault
+- **Input Sanitization**: DOMPurify for XSS prevention
+- **CSRF Protection**: SameSite cookies
+- **Rate Limiting**: Redis-based rate limiting
 
-***
+---
 
 ## 🚀 Deployment Architecture
 
 ### Development Environment
 
-    Developer Machine
-    ├── Backend (Docker)
-    │   └── 8 services running via nself CLI
-    └── Frontend (Node.js)
-        └── pnpm dev (port 3000)
+```
+Developer Machine
+├── Backend (Docker)
+│   └── 8 services running via nself CLI
+└── Frontend (Node.js)
+    └── pnpm dev (port 3000)
+```
 
 ### Production Architecture (Recommended)
 
-    ┌─────────────────────────────────────────────┐
-    │              Load Balancer                  │
-    │         (nginx, Cloudflare, etc.)           │
-    └─────────────┬───────────────────────────────┘
-                  │
-        ┌─────────┴─────────┐
-        │                   │
-    ┌───▼────┐         ┌────▼────┐
-    │  Web   │         │ Backend │
-    │ Nodes  │         │ Cluster │
-    │ (Next) │         │(Hasura) │
-    └────────┘         └─────────┘
-        │                   │
-        │              ┌────▼────┐
-        │              │   DB    │
-        └──────────────▶(Postgres)
-                       └─────────┘
+```
+┌─────────────────────────────────────────────┐
+│              Load Balancer                  │
+│         (nginx, Cloudflare, etc.)           │
+└─────────────┬───────────────────────────────┘
+              │
+    ┌─────────┴─────────┐
+    │                   │
+┌───▼────┐         ┌────▼────┐
+│  Web   │         │ Backend │
+│ Nodes  │         │ Cluster │
+│ (Next) │         │(Hasura) │
+└────────┘         └─────────┘
+    │                   │
+    │              ┌────▼────┐
+    │              │   DB    │
+    └──────────────▶(Postgres)
+                   └─────────┘
+```
 
 ### Deployment Options
 
@@ -377,148 +387,158 @@ const { data, loading } = useQuery(GET_MESSAGES, {
 | **Kubernetes** | Enterprise scale | High |
 | **AWS/GCP/Azure** | Full control | High |
 
-***
+---
 
 ## 📊 Data Flow
 
 ### Real-Time Messaging
 
-    User A                    Server                    User B
-      │                         │                         │
-      │─────(1) Send Msg───────▶│                         │
-      │      (GraphQL)          │                         │
-      │                         │                         │
-      │◀────(2) Confirm ────────│                         │
-      │      (200 OK)           │                         │
-      │                         │                         │
-      │                         │──(3) Push Msg──────────▶│
-      │                         │   (WebSocket)           │
-      │                         │                         │
-      │                         │◀────(4) Ack─────────────│
-      │                         │                         │
+```
+User A                    Server                    User B
+  │                         │                         │
+  │─────(1) Send Msg───────▶│                         │
+  │      (GraphQL)          │                         │
+  │                         │                         │
+  │◀────(2) Confirm ────────│                         │
+  │      (200 OK)           │                         │
+  │                         │                         │
+  │                         │──(3) Push Msg──────────▶│
+  │                         │   (WebSocket)           │
+  │                         │                         │
+  │                         │◀────(4) Ack─────────────│
+  │                         │                         │
+```
 
 **Steps**:
 
-1.  User A sends message via GraphQL mutation
-2.  Server validates, saves to DB, returns confirmation
-3.  Server pushes message to User B via WebSocket subscription
-4.  User B acknowledges receipt
+1. User A sends message via GraphQL mutation
+2. Server validates, saves to DB, returns confirmation
+3. Server pushes message to User B via WebSocket subscription
+4. User B acknowledges receipt
 
 ### File Upload Flow
 
-    Client                 Frontend              MinIO            Database
-      │                       │                    │                 │
-      │─(1) Select File──────▶│                    │                 │
-      │                       │                    │                 │
-      │                       │─(2) Get Upload URL─▶│                │
-      │                       │                    │                 │
-      │                       │◀─(3) Signed URL────│                 │
-      │                       │                    │                 │
-      │◀─(4) Upload Direct────┼────────────────────▶│                │
-      │                       │                    │                 │
-      │                       │─(5) Save Metadata──┼────────────────▶│
-      │                       │                    │                 │
-      │◀─(6) Success──────────│                    │                 │
+```
+Client                 Frontend              MinIO            Database
+  │                       │                    │                 │
+  │─(1) Select File──────▶│                    │                 │
+  │                       │                    │                 │
+  │                       │─(2) Get Upload URL─▶│                │
+  │                       │                    │                 │
+  │                       │◀─(3) Signed URL────│                 │
+  │                       │                    │                 │
+  │◀─(4) Upload Direct────┼────────────────────▶│                │
+  │                       │                    │                 │
+  │                       │─(5) Save Metadata──┼────────────────▶│
+  │                       │                    │                 │
+  │◀─(6) Success──────────│                    │                 │
+```
 
 **Benefits**:
 
-*   Direct upload to S3 (faster)
-*   No frontend server load
-*   Scalable file storage
+- Direct upload to S3 (faster)
+- No frontend server load
+- Scalable file storage
 
-***
+---
 
 ## 🔄 Development Workflow
 
 ### Git Branch Strategy
 
-    main (production)
-      │
-      └── develop (staging)
-            │
-            ├── feature/new-feature
-            ├── fix/bug-fix
-            └── refactor/code-cleanup
+```
+main (production)
+  │
+  └── develop (staging)
+        │
+        ├── feature/new-feature
+        ├── fix/bug-fix
+        └── refactor/code-cleanup
+```
 
 ### CI/CD Pipeline
 
-    ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-    │   Commit    │────▶│  CI Checks  │────▶│   Deploy    │
-    │  (GitHub)   │     │  (Actions)  │     │ (Vercel)    │
-    └─────────────┘     └─────────────┘     └─────────────┘
-                               │
-                        ┌──────┴──────┐
-                        │             │
-                  ┌─────▼────┐  ┌─────▼────┐
-                  │   Lint   │  │   Test   │
-                  │   Type   │  │   Build  │
-                  └──────────┘  └──────────┘
+```
+┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+│   Commit    │────▶│  CI Checks  │────▶│   Deploy    │
+│  (GitHub)   │     │  (Actions)  │     │ (Vercel)    │
+└─────────────┘     └─────────────┘     └─────────────┘
+                           │
+                    ┌──────┴──────┐
+                    │             │
+              ┌─────▼────┐  ┌─────▼────┐
+              │   Lint   │  │   Test   │
+              │   Type   │  │   Build  │
+              └──────────┘  └──────────┘
+```
 
 **CI Checks**:
 
-*   ✅ Linting (ESLint)
-*   ✅ Type checking (TypeScript)
-*   ✅ Unit tests (Jest)
-*   ✅ Integration tests
-*   ✅ E2E tests (Playwright)
-*   ✅ Security scans (TruffleHog)
-*   ✅ Build verification
+- ✅ Linting (ESLint)
+- ✅ Type checking (TypeScript)
+- ✅ Unit tests (Jest)
+- ✅ Integration tests
+- ✅ E2E tests (Playwright)
+- ✅ Security scans (TruffleHog)
+- ✅ Build verification
 
-***
+---
 
 ## 📈 Performance Optimizations
 
 ### Frontend
 
-*   **Code Splitting**: Dynamic imports, route-based splitting
-*   **Image Optimization**: Next.js Image component, Sharp.js
-*   **Bundle Analysis**: Webpack Bundle Analyzer
-*   **Lazy Loading**: React.lazy for heavy components
-*   **Memoization**: React.memo, useMemo, useCallback
-*   **Virtual Scrolling**: For long message lists
+- **Code Splitting**: Dynamic imports, route-based splitting
+- **Image Optimization**: Next.js Image component, Sharp.js
+- **Bundle Analysis**: Webpack Bundle Analyzer
+- **Lazy Loading**: React.lazy for heavy components
+- **Memoization**: React.memo, useMemo, useCallback
+- **Virtual Scrolling**: For long message lists
 
 ### Backend
 
-*   **Database Indexes**: Optimized indexes for common queries
-*   **Connection Pooling**: PgBouncer for PostgreSQL
-*   **Caching**: Redis for frequently accessed data
-*   **Query Optimization**: Hasura performance hints
-*   **CDN**: Static assets on CDN (Cloudflare, etc.)
+- **Database Indexes**: Optimized indexes for common queries
+- **Connection Pooling**: PgBouncer for PostgreSQL
+- **Caching**: Redis for frequently accessed data
+- **Query Optimization**: Hasura performance hints
+- **CDN**: Static assets on CDN (Cloudflare, etc.)
 
 ### Monitoring
 
-*   **Sentry**: Error tracking and performance monitoring
-*   **Grafana**: Metrics dashboards
-*   **Prometheus**: Metrics collection
-*   **Loki**: Log aggregation
+- **Sentry**: Error tracking and performance monitoring
+- **Grafana**: Metrics dashboards
+- **Prometheus**: Metrics collection
+- **Loki**: Log aggregation
 
-***
+---
 
 ## 🧪 Testing Strategy
 
 ### Test Pyramid
 
-               ┌─────────────┐
-               │  E2E Tests  │  (Playwright)
-               │    ~150     │
-               └─────────────┘
-              ┌───────────────┐
-              │Integration    │  (Jest)
-              │   Tests       │
-              │    ~250       │
-              └───────────────┘
-           ┌────────────────────┐
-           │   Unit Tests       │  (Jest)
-           │     ~600           │
-           └────────────────────┘
+```
+           ┌─────────────┐
+           │  E2E Tests  │  (Playwright)
+           │    ~150     │
+           └─────────────┘
+          ┌───────────────┐
+          │Integration    │  (Jest)
+          │   Tests       │
+          │    ~250       │
+          └───────────────┘
+       ┌────────────────────┐
+       │   Unit Tests       │  (Jest)
+       │     ~600           │
+       └────────────────────┘
+```
 
 **Coverage Goals**:
 
-*   Unit Tests: >80%
-*   Integration Tests: Critical paths
-*   E2E Tests: User journeys
+- Unit Tests: >80%
+- Integration Tests: Critical paths
+- E2E Tests: User journeys
 
-***
+---
 
 ## 📚 Technology Stack Summary
 
@@ -567,16 +587,16 @@ const { data, loading } = useQuery(GET_MESSAGES, {
 | Metrics | Prometheus | Metrics collection |
 | Dashboards | Grafana | Visualization |
 
-***
+---
 
 ## 🔗 Additional Resources
 
-*   [Backend README](../backend/README.md) - Backend setup and services
-*   [Frontend README](../frontend/README.md) - Frontend monorepo details
-*   [Database Schema](Schema-Complete) - Complete schema documentation
-*   [API Reference](api/API) - GraphQL API documentation
-*   [Deployment Guide](deployment/DEPLOYMENT-GUIDE) - Production deployment
+- [Backend README](../backend/README.md) - Backend setup and services
+- [Frontend README](../frontend/README.md) - Frontend monorepo details
+- [Database Schema](Schema-Complete.md) - Complete schema documentation
+- [API Reference](api/API.md) - GraphQL API documentation
+- [Deployment Guide](DEPLOYMENT-GUIDE.md) - Production deployment
 
-***
+---
 
-**Next Steps**: [Quick Start](getting-started/Quick-Start) | [Installation](getting-started/Installation) | [Deployment](deployment/DEPLOYMENT-GUIDE)
+**Next Steps**: [Quick Start](nself-cli/Quick-Start.md) | [Installation](getting-started/Installation.md) | [Deployment](DEPLOYMENT-GUIDE.md)

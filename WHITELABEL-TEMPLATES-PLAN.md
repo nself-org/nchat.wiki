@@ -5,43 +5,43 @@
 **Status**: Planning
 **Tasks**: 109-113 from TODO.md (Phase 15)
 
-***
+---
 
 ## Table of Contents
 
-1.  [Executive Summary](#executive-summary)
-2.  [Current State Analysis](#current-state-analysis)
-3.  [Task 109: Tenant Branding](#task-109-tenant-branding)
-4.  [Task 110: Theme Editor](#task-110-theme-editor)
-5.  [Task 111: Application Templates](#task-111-application-templates)
-6.  [Task 112: Template Feature Flags](#task-112-template-feature-flags)
-7.  [Task 113: nChat Default Theme](#task-113-nchat-default-theme)
-8.  [Database Schema](#database-schema)
-9.  [Implementation Phases](#implementation-phases)
+1. [Executive Summary](#executive-summary)
+2. [Current State Analysis](#current-state-analysis)
+3. [Task 109: Tenant Branding](#task-109-tenant-branding)
+4. [Task 110: Theme Editor](#task-110-theme-editor)
+5. [Task 111: Application Templates](#task-111-application-templates)
+6. [Task 112: Template Feature Flags](#task-112-template-feature-flags)
+7. [Task 113: nChat Default Theme](#task-113-nchat-default-theme)
+8. [Database Schema](#database-schema)
+9. [Implementation Phases](#implementation-phases)
 10. [API Specifications](#api-specifications)
 11. [Testing Strategy](#testing-strategy)
 12. [Migration Plan](#migration-plan)
 
-***
+---
 
 ## Executive Summary
 
 This document outlines the complete implementation plan for white-label and template functionality in nChat (Tasks 109-113). The system will enable:
 
-*   **Multi-tenant branding** with complete customization per organization
-*   **Live theme editor** with real-time preview and import/export
-*   **Application templates** that mimic WhatsApp, Telegram, Slack, and Discord UX
-*   **Feature flag mapping** to ensure each template exposes only relevant features
-*   **nChat default template** showcasing all platform capabilities
+- **Multi-tenant branding** with complete customization per organization
+- **Live theme editor** with real-time preview and import/export
+- **Application templates** that mimic WhatsApp, Telegram, Slack, and Discord UX
+- **Feature flag mapping** to ensure each template exposes only relevant features
+- **nChat default template** showcasing all platform capabilities
 
 ### Key Decisions
 
-1.  **Template-First Architecture**: Templates define complete app experiences (theme + features + terminology + layout)
-2.  **Layered Configuration**: Default -> Template -> Tenant -> User preferences
-3.  **Database-Backed Persistence**: All customizations stored in PostgreSQL with audit history
-4.  **CSS Variables + Tailwind**: Runtime theme switching via CSS custom properties
+1. **Template-First Architecture**: Templates define complete app experiences (theme + features + terminology + layout)
+2. **Layered Configuration**: Default -> Template -> Tenant -> User preferences
+3. **Database-Backed Persistence**: All customizations stored in PostgreSQL with audit history
+4. **CSS Variables + Tailwind**: Runtime theme switching via CSS custom properties
 
-***
+---
 
 ## Current State Analysis
 
@@ -59,14 +59,14 @@ This document outlines the complete implementation plan for white-label and temp
 
 ### Gaps to Address
 
-1.  **Theme Editor UI** - No live editor component exists
-2.  **Template Selection** - No UI to switch between templates
-3.  **Custom Domain Routing** - Backend support needed
-4.  **Email Template Branding** - Not implemented
-5.  **Theme Import/Export** - Basic JSON only, need versioning
-6.  **Tenant Isolation** - RLS policies not applied
+1. **Theme Editor UI** - No live editor component exists
+2. **Template Selection** - No UI to switch between templates
+3. **Custom Domain Routing** - Backend support needed
+4. **Email Template Branding** - Not implemented
+5. **Theme Import/Export** - Basic JSON only, need versioning
+6. **Tenant Isolation** - RLS policies not applied
 
-***
+---
 
 ## Task 109: Tenant Branding
 
@@ -196,22 +196,22 @@ interface EmailTemplate {
 
 **Implementation Steps**:
 
-1.  **Domain Verification**
-    *   User adds CNAME record pointing to `custom.nchat.app`
-    *   Background job verifies DNS propagation
-    *   Mark domain as verified
+1. **Domain Verification**
+   - User adds CNAME record pointing to `custom.nchat.app`
+   - Background job verifies DNS propagation
+   - Mark domain as verified
 
-2.  **SSL Certificate Provisioning**
-    *   Use Let's Encrypt via Caddy/Traefik
-    *   Automatic renewal
-    *   Store certificate references in tenant config
+2. **SSL Certificate Provisioning**
+   - Use Let's Encrypt via Caddy/Traefik
+   - Automatic renewal
+   - Store certificate references in tenant config
 
-3.  **Request Routing**
-    *   Middleware extracts tenant from:
-        1.  Custom domain lookup
-        2.  Subdomain extraction
-        3.  Header injection (for development)
-    *   Inject tenant context into all requests
+3. **Request Routing**
+   - Middleware extracts tenant from:
+     1. Custom domain lookup
+     2. Subdomain extraction
+     3. Header injection (for development)
+   - Inject tenant context into all requests
 
 ```typescript
 // Middleware pseudocode
@@ -241,14 +241,16 @@ async function tenantMiddleware(req: Request) {
 
 ### Branding API Endpoints
 
-    GET  /api/tenants/:id/branding          # Get branding config
-    PUT  /api/tenants/:id/branding          # Update branding
-    POST /api/tenants/:id/branding/logo     # Upload logo (multipart)
-    POST /api/tenants/:id/branding/favicon  # Generate favicon suite
-    POST /api/tenants/:id/domain/verify     # Verify custom domain
-    POST /api/tenants/:id/domain/ssl        # Provision SSL
+```
+GET  /api/tenants/:id/branding          # Get branding config
+PUT  /api/tenants/:id/branding          # Update branding
+POST /api/tenants/:id/branding/logo     # Upload logo (multipart)
+POST /api/tenants/:id/branding/favicon  # Generate favicon suite
+POST /api/tenants/:id/domain/verify     # Verify custom domain
+POST /api/tenants/:id/domain/ssl        # Provision SSL
+```
 
-***
+---
 
 ## Task 110: Theme Editor
 
@@ -288,13 +290,13 @@ function ThemePreview({ theme, layout, mode }: ThemePreviewProps) {
 
 **Preview Sections**:
 
-*   Header with logo and navigation
-*   Sidebar with channels list
-*   Main content area with messages
-*   Message input with formatting toolbar
-*   Modal preview (dialogs, toasts)
-*   Button states (primary, secondary, disabled)
-*   Status colors (success, warning, error, info)
+- Header with logo and navigation
+- Sidebar with channels list
+- Main content area with messages
+- Message input with formatting toolbar
+- Modal preview (dialogs, toasts)
+- Button states (primary, secondary, disabled)
+- Status colors (success, warning, error, info)
 
 #### 2. Color Picker Component
 
@@ -326,9 +328,9 @@ function ColorPicker({ label, value, onChange, contrastCheck }: ColorPickerProps
 
 **Accessibility Features**:
 
-*   WCAG contrast ratio display
-*   Suggested accessible alternatives
-*   Color blindness simulation preview
+- WCAG contrast ratio display
+- Suggested accessible alternatives
+- Color blindness simulation preview
 
 #### 3. Font Selection
 
@@ -405,10 +407,10 @@ function CSSEditor({ value, onChange, variables }: CSSEditorProps) {
 
 **CSS Injection Safety**:
 
-*   Sanitize CSS to prevent XSS
-*   Scope to `.tenant-styles` class
-*   Validate property whitelist
-*   Strip potentially harmful properties (`position: fixed`, `z-index > 9999`)
+- Sanitize CSS to prevent XSS
+- Scope to `.tenant-styles` class
+- Validate property whitelist
+- Strip potentially harmful properties (`position: fixed`, `z-index > 9999`)
 
 #### 5. Theme Import/Export
 
@@ -481,49 +483,51 @@ function importTheme(pkg: ThemePackage): ValidationResult {
 
 ### Theme Editor UI Layout
 
-    +------------------------------------------------------------------+
-    |  Theme Editor                                    [Save] [Preview] |
-    +------------------------------------------------------------------+
-    |                              |                                    |
-    |  +------------------------+  |  +-----------------------------+   |
-    |  | Preset Themes          |  |  |                             |   |
-    |  | [nself] [slack] [disc] |  |  |     Live Preview Panel      |   |
-    |  +------------------------+  |  |                             |   |
-    |                              |  |  +-- Header with Logo -----+ |   |
-    |  +------------------------+  |  |  |                         | |   |
-    |  | Base Colors            |  |  |  +-------------------------+ |   |
-    |  | Primary:    [#00D4FF]  |  |  |  +- Sidebar -+  +- Main --+ |   |
-    |  | Secondary:  [#0EA5E9]  |  |  |  |           |  |         | |   |
-    |  | Accent:     [#38BDF8]  |  |  |  | Channels  |  | Messages| |   |
-    |  +------------------------+  |  |  |           |  |         | |   |
-    |                              |  |  +- - - - - -+  +- - - - -+ |   |
-    |  +------------------------+  |  |  +-------------------------+ |   |
-    |  | Surface Colors         |  |  |  | Message Input           | |   |
-    |  | Background: [#18181B]  |  |  |  +-------------------------+ |   |
-    |  | Surface:    [#27272A]  |  |  |                             |   |
-    |  | Border:     [#3F3F46]  |  |  +-----------------------------+   |
-    |  +------------------------+  |                                    |
-    |                              |  [Light Mode] [Dark Mode] [System] |
-    |  +------------------------+  |                                    |
-    |  | Button Colors          |  |  +-----------------------------+   |
-    |  | Primary BG:  [#00D4FF] |  |  | Status Indicators           |   |
-    |  | Primary Text:[#18181B] |  |  | [Success] [Warning] [Error] |   |
-    |  | Secondary... [#3F3F46] |  |  +-----------------------------+   |
-    |  +------------------------+  |                                    |
-    |                              |  +-----------------------------+   |
-    |  +------------------------+  |  | Import/Export               |   |
-    |  | Typography             |  |  | [Import JSON] [Export JSON] |   |
-    |  | Font: [Inter v]        |  |  | [Copy CSS Variables]        |   |
-    |  | Size: [16px]           |  |  +-----------------------------+   |
-    |  +------------------------+  |                                    |
-    |                              |                                    |
-    |  +------------------------+  |                                    |
-    |  | Custom CSS             |  |                                    |
-    |  | [Code Editor]          |  |                                    |
-    |  +------------------------+  |                                    |
-    +------------------------------------------------------------------+
+```
++------------------------------------------------------------------+
+|  Theme Editor                                    [Save] [Preview] |
++------------------------------------------------------------------+
+|                              |                                    |
+|  +------------------------+  |  +-----------------------------+   |
+|  | Preset Themes          |  |  |                             |   |
+|  | [nself] [slack] [disc] |  |  |     Live Preview Panel      |   |
+|  +------------------------+  |  |                             |   |
+|                              |  |  +-- Header with Logo -----+ |   |
+|  +------------------------+  |  |  |                         | |   |
+|  | Base Colors            |  |  |  +-------------------------+ |   |
+|  | Primary:    [#00D4FF]  |  |  |  +- Sidebar -+  +- Main --+ |   |
+|  | Secondary:  [#0EA5E9]  |  |  |  |           |  |         | |   |
+|  | Accent:     [#38BDF8]  |  |  |  | Channels  |  | Messages| |   |
+|  +------------------------+  |  |  |           |  |         | |   |
+|                              |  |  +- - - - - -+  +- - - - -+ |   |
+|  +------------------------+  |  |  +-------------------------+ |   |
+|  | Surface Colors         |  |  |  | Message Input           | |   |
+|  | Background: [#18181B]  |  |  |  +-------------------------+ |   |
+|  | Surface:    [#27272A]  |  |  |                             |   |
+|  | Border:     [#3F3F46]  |  |  +-----------------------------+   |
+|  +------------------------+  |                                    |
+|                              |  [Light Mode] [Dark Mode] [System] |
+|  +------------------------+  |                                    |
+|  | Button Colors          |  |  +-----------------------------+   |
+|  | Primary BG:  [#00D4FF] |  |  | Status Indicators           |   |
+|  | Primary Text:[#18181B] |  |  | [Success] [Warning] [Error] |   |
+|  | Secondary... [#3F3F46] |  |  +-----------------------------+   |
+|  +------------------------+  |                                    |
+|                              |  +-----------------------------+   |
+|  +------------------------+  |  | Import/Export               |   |
+|  | Typography             |  |  | [Import JSON] [Export JSON] |   |
+|  | Font: [Inter v]        |  |  | [Copy CSS Variables]        |   |
+|  | Size: [16px]           |  |  +-----------------------------+   |
+|  +------------------------+  |                                    |
+|                              |                                    |
+|  +------------------------+  |                                    |
+|  | Custom CSS             |  |                                    |
+|  | [Code Editor]          |  |                                    |
+|  +------------------------+  |                                    |
++------------------------------------------------------------------+
+```
 
-***
+---
 
 ## Task 111: Application Templates
 
@@ -1187,7 +1191,7 @@ const discordTemplate: PlatformTemplate = {
 }
 ```
 
-***
+---
 
 ## Task 112: Template Feature Flags
 
@@ -1385,7 +1389,7 @@ function applyTemplateFeatures(templateId: TemplateId): void {
 }
 ```
 
-***
+---
 
 ## Task 113: nChat Default Theme
 
@@ -1495,25 +1499,25 @@ const nchatTemplate: PlatformTemplate = {
 
 The nChat default theme should prominently showcase:
 
-1.  **Modern Design Language**
-    *   Glassmorphism effects
-    *   Smooth animations (Framer Motion)
-    *   Responsive layout
+1. **Modern Design Language**
+   - Glassmorphism effects
+   - Smooth animations (Framer Motion)
+   - Responsive layout
 
-2.  **All Feature Categories**
-    *   Real-time collaboration
-    *   Voice/video calls
-    *   E2E encryption
-    *   AI moderation
-    *   Advanced search
-    *   Integrations
+2. **All Feature Categories**
+   - Real-time collaboration
+   - Voice/video calls
+   - E2E encryption
+   - AI moderation
+   - Advanced search
+   - Integrations
 
-3.  **Premium Feel**
-    *   High-quality iconography (Lucide)
-    *   Refined typography (Inter)
-    *   Attention to detail
+3. **Premium Feel**
+   - High-quality iconography (Lucide)
+   - Refined typography (Inter)
+   - Attention to detail
 
-***
+---
 
 ## Database Schema
 
@@ -1730,7 +1734,7 @@ CREATE INDEX idx_branding_audit_user_id ON branding_audit_log(user_id);
 CREATE INDEX idx_branding_audit_created_at ON branding_audit_log(created_at);
 ```
 
-***
+---
 
 ## Implementation Phases
 
@@ -1738,86 +1742,86 @@ CREATE INDEX idx_branding_audit_created_at ON branding_audit_log(created_at);
 
 **Tasks**:
 
-1.  Create database tables with migrations
-2.  Implement tenant branding CRUD API
-3.  Build base theme editor component
-4.  Add color picker with accessibility features
+1. Create database tables with migrations
+2. Implement tenant branding CRUD API
+3. Build base theme editor component
+4. Add color picker with accessibility features
 
 **Deliverables**:
 
-*   Database schema applied
-*   `/api/tenants/:id/branding` endpoints
-*   `<ThemeEditor />` component shell
-*   `<ColorPicker />` component
+- Database schema applied
+- `/api/tenants/:id/branding` endpoints
+- `<ThemeEditor />` component shell
+- `<ColorPicker />` component
 
 ### Phase 2: Theme Editor (Week 3-4)
 
 **Tasks**:
 
-1.  Complete theme editor UI
-2.  Implement live preview panel
-3.  Add font selection
-4.  Add CSS customization editor
-5.  Implement import/export
+1. Complete theme editor UI
+2. Implement live preview panel
+3. Add font selection
+4. Add CSS customization editor
+5. Implement import/export
 
 **Deliverables**:
 
-*   Full theme editor with all sections
-*   Real-time preview working
-*   Theme import/export functional
-*   CSS injection working safely
+- Full theme editor with all sections
+- Real-time preview working
+- Theme import/export functional
+- CSS injection working safely
 
 ### Phase 3: Templates (Week 5-6)
 
 **Tasks**:
 
-1.  Finalize WhatsApp template
-2.  Finalize Telegram template
-3.  Finalize Slack template
-4.  Finalize Discord template
-5.  Create nChat default template
+1. Finalize WhatsApp template
+2. Finalize Telegram template
+3. Finalize Slack template
+4. Finalize Discord template
+5. Create nChat default template
 
 **Deliverables**:
 
-*   All 5 templates complete with:
-    *   Theme colors (light/dark)
-    *   Layout configuration
-    *   Feature flags
-    *   Terminology mapping
+- All 5 templates complete with:
+  - Theme colors (light/dark)
+  - Layout configuration
+  - Feature flags
+  - Terminology mapping
 
 ### Phase 4: Feature Flags (Week 7)
 
 **Tasks**:
 
-1.  Map features to templates
-2.  Implement template switching
-3.  Test feature enforcement
-4.  Create parity matrix documentation
+1. Map features to templates
+2. Implement template switching
+3. Test feature enforcement
+4. Create parity matrix documentation
 
 **Deliverables**:
 
-*   Template feature presets
-*   Feature enforcement working
-*   Parity matrix in docs
+- Template feature presets
+- Feature enforcement working
+- Parity matrix in docs
 
 ### Phase 5: Integration (Week 8)
 
 **Tasks**:
 
-1.  Integrate with setup wizard
-2.  Add template selection step
-3.  Implement custom domain routing
-4.  Add email template branding
-5.  Write tests
+1. Integrate with setup wizard
+2. Add template selection step
+3. Implement custom domain routing
+4. Add email template branding
+5. Write tests
 
 **Deliverables**:
 
-*   Setup wizard integration
-*   Custom domain working
-*   Email templates branded
-*   100% test coverage
+- Setup wizard integration
+- Custom domain working
+- Email templates branded
+- 100% test coverage
 
-***
+---
 
 ## API Specifications
 
@@ -1932,7 +1936,7 @@ interface UpdateTemplateRequest {
 }
 ```
 
-***
+---
 
 ## Testing Strategy
 
@@ -2052,53 +2056,53 @@ describe('Theme Editor', () => {
 })
 ```
 
-***
+---
 
 ## Migration Plan
 
 ### From Current State
 
-1.  **Data Migration**
-    *   Export existing theme presets to new format
-    *   Migrate localStorage configs to database
-    *   Generate audit history for existing tenants
+1. **Data Migration**
+   - Export existing theme presets to new format
+   - Migrate localStorage configs to database
+   - Generate audit history for existing tenants
 
-2.  **API Migration**
-    *   Keep `/api/config` working during transition
-    *   Add deprecation notices
-    *   Redirect to new endpoints
+2. **API Migration**
+   - Keep `/api/config` working during transition
+   - Add deprecation notices
+   - Redirect to new endpoints
 
-3.  **UI Migration**
-    *   Add template selector to setup wizard
-    *   Migrate existing theme step to new editor
-    *   Preserve user preferences
+3. **UI Migration**
+   - Add template selector to setup wizard
+   - Migrate existing theme step to new editor
+   - Preserve user preferences
 
 ### Rollback Strategy
 
-1.  Keep old API endpoints for 2 releases
-2.  Store migration state in tenant metadata
-3.  Provide CLI tool for rollback:
-    ```bash
-    nself tenant branding rollback --tenant-id=xxx
-    ```
+1. Keep old API endpoints for 2 releases
+2. Store migration state in tenant metadata
+3. Provide CLI tool for rollback:
+   ```bash
+   nself tenant branding rollback --tenant-id=xxx
+   ```
 
-***
+---
 
 ## Summary
 
 This implementation plan covers Tasks 109-113 from the TODO.md with:
 
-*   **Task 109**: Complete tenant branding system with logos, colors, domains, and email templates
-*   **Task 110**: Comprehensive theme editor with live preview, color pickers, fonts, CSS, and import/export
-*   **Task 111**: Full templates for WhatsApp, Telegram, Slack, Discord with accurate UX replication
-*   **Task 112**: Feature flag mapping ensuring each template exposes appropriate features
-*   **Task 113**: nChat default template showcasing all platform capabilities
+- **Task 109**: Complete tenant branding system with logos, colors, domains, and email templates
+- **Task 110**: Comprehensive theme editor with live preview, color pickers, fonts, CSS, and import/export
+- **Task 111**: Full templates for WhatsApp, Telegram, Slack, Discord with accurate UX replication
+- **Task 112**: Feature flag mapping ensuring each template exposes appropriate features
+- **Task 113**: nChat default template showcasing all platform capabilities
 
 **Total Estimated Effort**: 8 weeks
 **Dependencies**: Database migrations, file storage for assets, DNS verification service
 
-***
+---
 
-*Document Version: 1.0.0*
-*Last Updated: 2026-02-03*
-*Author: Claude Code*
+_Document Version: 1.0.0_
+_Last Updated: 2026-02-03_
+_Author: Claude Code_

@@ -2,7 +2,7 @@
 
 Quick guide for integrating the offline and sync system into nself-chat.
 
-***
+---
 
 ## Quick Start
 
@@ -63,7 +63,7 @@ export function RootLayout({ children }) {
 }
 ```
 
-***
+---
 
 ## 2. Add UI Components
 
@@ -103,7 +103,7 @@ export default function ChatPage() {
 }
 ```
 
-***
+---
 
 ## 3. Use Offline Hook
 
@@ -145,7 +145,7 @@ export function ChatView() {
 }
 ```
 
-***
+---
 
 ## 4. Queue Messages While Offline
 
@@ -206,7 +206,7 @@ export function MessageInput({ channelId }: { channelId: string }) {
 }
 ```
 
-***
+---
 
 ## 5. Register Queue Processors
 
@@ -268,7 +268,7 @@ export function registerSyncProcessors() {
 registerSyncProcessors()
 ```
 
-***
+---
 
 ## 6. Load Cached Data
 
@@ -320,7 +320,7 @@ export function useMessages(channelId: string) {
 }
 ```
 
-***
+---
 
 ## 7. Handle Attachments
 
@@ -381,7 +381,7 @@ export function useAttachment(attachmentId: string, url: string) {
 }
 ```
 
-***
+---
 
 ## 8. Settings Page Integration
 
@@ -477,7 +477,7 @@ export default function OfflineSettingsPage() {
 }
 ```
 
-***
+---
 
 ## 9. Conflict Resolution UI
 
@@ -562,7 +562,7 @@ function registerConflictHandler() {
 }
 ```
 
-***
+---
 
 ## 10. Service Worker Registration
 
@@ -598,16 +598,16 @@ export function registerServiceWorker() {
 registerServiceWorker()
 ```
 
-***
+---
 
 ## Testing Offline Functionality
 
 ### Chrome DevTools
 
-1.  Open DevTools (F12)
-2.  Go to Network tab
-3.  Check "Offline" checkbox
-4.  Or use "Slow 3G" / "Fast 3G" throttling
+1. Open DevTools (F12)
+2. Go to Network tab
+3. Check "Offline" checkbox
+4. Or use "Slow 3G" / "Fast 3G" throttling
 
 ### Manual Testing
 
@@ -632,7 +632,7 @@ const pending = await queueStorage.getPending()
 console.log('Pending actions:', pending)
 ```
 
-***
+---
 
 ## Common Patterns
 
@@ -708,53 +708,53 @@ function ChatComponent() {
 }
 ```
 
-***
+---
 
 ## Best Practices
 
 ### 1. Always Cache Critical Data
 
-*   User profile
-*   Recent messages
-*   Active channels
-*   Contact list
+- User profile
+- Recent messages
+- Active channels
+- Contact list
 
 ### 2. Queue Important Actions
 
-*   Message sending
-*   Reactions
-*   Read receipts
-*   Status updates
+- Message sending
+- Reactions
+- Read receipts
+- Status updates
 
 ### 3. Handle Edge Cases
 
-*   Queue full → Show warning
-*   Cache full → Auto-cleanup
-*   Sync conflict → User choice
-*   Network timeout → Retry
+- Queue full → Show warning
+- Cache full → Auto-cleanup
+- Sync conflict → User choice
+- Network timeout → Retry
 
 ### 4. Provide Feedback
 
-*   Show offline indicator
-*   Display sync progress
-*   Indicate pending messages
-*   Show cache statistics
+- Show offline indicator
+- Display sync progress
+- Indicate pending messages
+- Show cache statistics
 
 ### 5. Optimize Performance
 
-*   Batch operations
-*   Limit concurrent syncs
-*   Use indexes for queries
-*   Implement pagination
+- Batch operations
+- Limit concurrent syncs
+- Use indexes for queries
+- Implement pagination
 
 ### 6. Monitor & Debug
 
-*   Log sync operations
-*   Track error rates
-*   Monitor cache size
-*   Measure sync times
+- Log sync operations
+- Track error rates
+- Monitor cache size
+- Measure sync times
 
-***
+---
 
 ## Troubleshooting
 
@@ -800,32 +800,32 @@ console.log('Config:', config)
 await queue.process()
 ```
 
-***
+---
 
 ## Performance Tips
 
-1.  **Limit Cache Size**: Don't cache everything
-2.  **Use Indexes**: Query by indexed fields
-3.  **Batch Operations**: Use `putMany` instead of multiple `put` calls
-4.  **Lazy Load**: Load data as needed
-5.  **Throttle Sync**: Don't sync too frequently
-6.  **Monitor Memory**: Watch for memory leaks
-7.  **Clean Up**: Remove old data periodically
+1. **Limit Cache Size**: Don't cache everything
+2. **Use Indexes**: Query by indexed fields
+3. **Batch Operations**: Use `putMany` instead of multiple `put` calls
+4. **Lazy Load**: Load data as needed
+5. **Throttle Sync**: Don't sync too frequently
+6. **Monitor Memory**: Watch for memory leaks
+7. **Clean Up**: Remove old data periodically
 
-***
+---
 
 ## Summary
 
 The offline system is now fully integrated into your app. Key points:
 
-*   ✅ Initialize system on app start
-*   ✅ Add UI components for visibility
-*   ✅ Use hooks in components
-*   ✅ Queue actions when offline
-*   ✅ Register processors for sync
-*   ✅ Load cached data as fallback
-*   ✅ Handle conflicts gracefully
-*   ✅ Provide user feedback
-*   ✅ Monitor and debug
+- ✅ Initialize system on app start
+- ✅ Add UI components for visibility
+- ✅ Use hooks in components
+- ✅ Queue actions when offline
+- ✅ Register processors for sync
+- ✅ Load cached data as fallback
+- ✅ Handle conflicts gracefully
+- ✅ Provide user feedback
+- ✅ Monitor and debug
 
 Your app now works seamlessly online and offline!
