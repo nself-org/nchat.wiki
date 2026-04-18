@@ -4,35 +4,35 @@ Complete guide to the email service in ɳChat v0.9.1.
 
 ## Table of Contents
 
-1. [Overview](#overview)
-2. [Architecture](#architecture)
-3. [Configuration](#configuration)
-4. [Email Templates](#email-templates)
-5. [Usage Examples](#usage-examples)
-6. [Development with Mailpit](#development-with-mailpit)
-7. [Production with SendGrid](#production-with-sendgrid)
-8. [Troubleshooting](#troubleshooting)
+1.  [Overview](#overview)
+2.  [Architecture](#architecture)
+3.  [Configuration](#configuration)
+4.  [Email Templates](#email-templates)
+5.  [Usage Examples](#usage-examples)
+6.  [Development with Mailpit](#development-with-mailpit)
+7.  [Production with SendGrid](#production-with-sendgrid)
+8.  [Troubleshooting](#troubleshooting)
 
----
+***
 
 ## Overview
 
 ɳChat includes a unified email service that supports multiple providers:
 
-- **Console** (Development): Logs emails to console for testing
-- **SMTP** (Development): Mailpit for local email testing
-- **SendGrid** (Production): Transactional email delivery
+*   **Console** (Development): Logs emails to console for testing
+*   **SMTP** (Development): Mailpit for local email testing
+*   **SendGrid** (Production): Transactional email delivery
 
 ### Features
 
-- Automatic provider selection based on environment
-- React Email templates for beautiful emails
-- Welcome emails, password resets, email verification, 2FA codes
-- Login notifications and security alerts
-- Sensitive data filtering
-- Error handling and retry logic
+*   Automatic provider selection based on environment
+*   React Email templates for beautiful emails
+*   Welcome emails, password resets, email verification, 2FA codes
+*   Login notifications and security alerts
+*   Sensitive data filtering
+*   Error handling and retry logic
 
----
+***
 
 ## Architecture
 
@@ -80,7 +80,7 @@ constructor() {
 }
 ```
 
----
+***
 
 ## Configuration
 
@@ -123,7 +123,7 @@ SMTP_PASSWORD=
 
 Mailpit is a local email testing tool that captures all emails:
 
-1. Install Mailpit:
+1.  Install Mailpit:
 
 ```bash
 # macOS
@@ -137,18 +137,18 @@ docker run -d \
   axllent/mailpit
 ```
 
-2. Start Mailpit:
+2.  Start Mailpit:
 
 ```bash
 mailpit
 ```
 
-3. View emails:
+3.  View emails:
 
-- Web UI: http://localhost:8025
-- SMTP server: localhost:1025
+*   Web UI: http://localhost:8025
+*   SMTP server: localhost:1025
 
-4. Configure ɳChat:
+4.  Configure ɳChat:
 
 ```bash
 # .env.local
@@ -158,14 +158,14 @@ SMTP_PORT=1025
 
 ### Production Setup (SendGrid)
 
-1. Create SendGrid account: https://sendgrid.com
+1.  Create SendGrid account: https://sendgrid.com
 
-2. Generate API key:
-   - Go to Settings → API Keys
-   - Create API Key with "Mail Send" permissions
-   - Copy the API key
+2.  Generate API key:
+    *   Go to Settings → API Keys
+    *   Create API Key with "Mail Send" permissions
+    *   Copy the API key
 
-3. Configure ɳChat:
+3.  Configure ɳChat:
 
 ```bash
 # .env.local
@@ -174,11 +174,11 @@ EMAIL_FROM=noreply@yourdomain.com
 EMAIL_FROM_NAME=Your App Name
 ```
 
-4. Verify sender domain:
-   - Go to Settings → Sender Authentication
-   - Verify your domain or single sender email
+4.  Verify sender domain:
+    *   Go to Settings → Sender Authentication
+    *   Verify your domain or single sender email
 
----
+***
 
 ## Email Templates
 
@@ -295,7 +295,7 @@ await emailService.sendPasswordChangedNotification({
 })
 ```
 
----
+***
 
 ## Usage Examples
 
@@ -387,71 +387,71 @@ await emailService.send({
 })
 ```
 
----
+***
 
 ## Development with Mailpit
 
 ### Benefits
 
-- **No API keys required**: Works locally without external services
-- **Email testing**: View all sent emails in web UI
-- **Fast development**: Instant email delivery
-- **Email debugging**: Inspect HTML, headers, attachments
-- **Link testing**: Click links directly from emails
+*   **No API keys required**: Works locally without external services
+*   **Email testing**: View all sent emails in web UI
+*   **Fast development**: Instant email delivery
+*   **Email debugging**: Inspect HTML, headers, attachments
+*   **Link testing**: Click links directly from emails
 
 ### Accessing Mailpit
 
-1. Start Mailpit: `mailpit`
-2. Open web UI: http://localhost:8025
-3. Send emails from ɳChat
-4. View emails in real-time
+1.  Start Mailpit: `mailpit`
+2.  Open web UI: http://localhost:8025
+3.  Send emails from ɳChat
+4.  View emails in real-time
 
 ### Features
 
-- **Inbox**: View all captured emails
-- **Search**: Search by subject, recipient, date
-- **Raw view**: View raw email source
-- **HTML view**: Render HTML emails
-- **Plain text view**: View plain text version
-- **Headers**: Inspect email headers
-- **Download**: Download email as .eml file
+*   **Inbox**: View all captured emails
+*   **Search**: Search by subject, recipient, date
+*   **Raw view**: View raw email source
+*   **HTML view**: Render HTML emails
+*   **Plain text view**: View plain text version
+*   **Headers**: Inspect email headers
+*   **Download**: Download email as .eml file
 
----
+***
 
 ## Production with SendGrid
 
 ### Setup Checklist
 
-- [ ] Create SendGrid account
-- [ ] Generate API key with "Mail Send" permissions
-- [ ] Add API key to `.env.local`
-- [ ] Verify sender domain or email
-- [ ] Test email sending
-- [ ] Monitor email delivery in SendGrid dashboard
+*   \[ ] Create SendGrid account
+*   \[ ] Generate API key with "Mail Send" permissions
+*   \[ ] Add API key to `.env.local`
+*   \[ ] Verify sender domain or email
+*   \[ ] Test email sending
+*   \[ ] Monitor email delivery in SendGrid dashboard
 
 ### Best Practices
 
-1. **Domain Verification**: Verify your domain for better deliverability
-2. **SPF/DKIM**: Set up SPF and DKIM records
-3. **Suppression Lists**: Manage bounces and unsubscribes
-4. **Rate Limiting**: Respect SendGrid's rate limits
-5. **Monitoring**: Monitor delivery rates in dashboard
-6. **Templates**: Use SendGrid templates for consistent branding
+1.  **Domain Verification**: Verify your domain for better deliverability
+2.  **SPF/DKIM**: Set up SPF and DKIM records
+3.  **Suppression Lists**: Manage bounces and unsubscribes
+4.  **Rate Limiting**: Respect SendGrid's rate limits
+5.  **Monitoring**: Monitor delivery rates in dashboard
+6.  **Templates**: Use SendGrid templates for consistent branding
 
 ### SendGrid Dashboard
 
-- **Activity**: View sent emails and delivery status
-- **Stats**: Email delivery metrics
-- **Suppressions**: Manage bounces, blocks, spam reports
-- **Settings**: Configure sender authentication, webhooks
+*   **Activity**: View sent emails and delivery status
+*   **Stats**: Email delivery metrics
+*   **Suppressions**: Manage bounces, blocks, spam reports
+*   **Settings**: Configure sender authentication, webhooks
 
 ### Cost
 
-- **Free tier**: 100 emails/day
-- **Essentials**: $19.95/month for 40,000 emails
-- **Pro**: $89.95/month for 100,000 emails
+*   **Free tier**: 100 emails/day
+*   **Essentials**: $19.95/month for 40,000 emails
+*   **Pro**: $89.95/month for 100,000 emails
 
----
+***
 
 ## Troubleshooting
 
@@ -459,35 +459,35 @@ await emailService.send({
 
 **1. "Email not sent"**
 
-- Check provider is configured correctly
-- Verify environment variables are set
-- Check email service logs: `logger.info('[Email]')`
-- Test with console provider first
+*   Check provider is configured correctly
+*   Verify environment variables are set
+*   Check email service logs: `logger.info('[Email]')`
+*   Test with console provider first
 
 **2. "SendGrid authentication failed"**
 
-- Verify `SENDGRID_API_KEY` is correct
-- Check API key permissions (needs "Mail Send")
-- Ensure API key hasn't expired
+*   Verify `SENDGRID_API_KEY` is correct
+*   Check API key permissions (needs "Mail Send")
+*   Ensure API key hasn't expired
 
 **3. "Emails going to spam"**
 
-- Verify sender domain in SendGrid
-- Set up SPF and DKIM records
-- Avoid spam trigger words in subject
-- Include unsubscribe link
+*   Verify sender domain in SendGrid
+*   Set up SPF and DKIM records
+*   Avoid spam trigger words in subject
+*   Include unsubscribe link
 
 **4. "SMTP connection failed"**
 
-- Check Mailpit is running: `ps aux | grep mailpit`
-- Verify SMTP_HOST and SMTP_PORT
-- Check firewall rules
+*   Check Mailpit is running: `ps aux | grep mailpit`
+*   Verify SMTP\_HOST and SMTP\_PORT
+*   Check firewall rules
 
 **5. "Template rendering error"**
 
-- Ensure React Email is installed: `@react-email/render`
-- Check template file exists
-- Verify template props match interface
+*   Ensure React Email is installed: `@react-email/render`
+*   Check template file exists
+*   Verify template props match interface
 
 ### Debug Mode
 
@@ -522,21 +522,21 @@ await emailService.send({
 // Should see: [Email] Console mode - Email would be sent
 ```
 
----
+***
 
 ## Additional Resources
 
-- **SendGrid Docs**: https://docs.sendgrid.com
-- **Mailpit GitHub**: https://github.com/axllent/mailpit
-- **React Email**: https://react.email
-- **Email Best Practices**: https://sendgrid.com/blog/email-best-practices
+*   **SendGrid Docs**: https://docs.sendgrid.com
+*   **Mailpit GitHub**: https://github.com/axllent/mailpit
+*   **React Email**: https://react.email
+*   **Email Best Practices**: https://sendgrid.com/blog/email-best-practices
 
----
+***
 
 ## Support
 
 For issues or questions:
 
-- GitHub Issues: https://github.com/nself-org/nself-chat/issues
-- Discord: https://discord.gg/nself
-- Email: support@nself.org
+*   GitHub Issues: https://github.com/nself-org/nself-chat/issues
+*   Discord: https://discord.gg/nself
+*   Email: support@nself.org
