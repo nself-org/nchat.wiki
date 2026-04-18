@@ -6,125 +6,127 @@ nChat v0.5.0 introduces a comprehensive analytics and telemetry system for track
 
 ## Table of Contents
 
-1.  [Architecture](#architecture)
-2.  [Features](#features)
-3.  [Database Schema](#database-schema)
-4.  [Configuration](#configuration)
-5.  [Usage](#usage)
-6.  [API Endpoints](#api-endpoints)
-7.  [Dashboard](#dashboard)
-8.  [Privacy & Compliance](#privacy--compliance)
-9.  [Performance](#performance)
+1. [Architecture](#architecture)
+2. [Features](#features)
+3. [Database Schema](#database-schema)
+4. [Configuration](#configuration)
+5. [Usage](#usage)
+6. [API Endpoints](#api-endpoints)
+7. [Dashboard](#dashboard)
+8. [Privacy & Compliance](#privacy--compliance)
+9. [Performance](#performance)
 10. [Troubleshooting](#troubleshooting)
 
-***
+---
 
 ## Architecture
 
 ### Components
 
-    ┌─────────────────┐
-    │  React Client   │ ──track()──▶ Analytics Client
-    └─────────────────┘                     │
-                                            │ batch
-                                            ▼
-                                ┌────────────────────┐
-                                │  Analytics API     │
-                                │  /api/analytics/*  │
-                                └────────────────────┘
-                                            │
-                                            ▼
-                                ┌────────────────────┐
-                                │  PostgreSQL +      │
-                                │  TimescaleDB       │
-                                │  (Hypertables)     │
-                                └────────────────────┘
-                                            │
-                                            ▼
-                                ┌────────────────────┐
-                                │  Hasura GraphQL    │
-                                │  (Queries/Subs)    │
-                                └────────────────────┘
-                                            │
-                                            ▼
-                                ┌────────────────────┐
-                                │  Analytics         │
-                                │  Dashboard         │
-                                └────────────────────┘
+```
+┌─────────────────┐
+│  React Client   │ ──track()──▶ Analytics Client
+└─────────────────┘                     │
+                                        │ batch
+                                        ▼
+                            ┌────────────────────┐
+                            │  Analytics API     │
+                            │  /api/analytics/*  │
+                            └────────────────────┘
+                                        │
+                                        ▼
+                            ┌────────────────────┐
+                            │  PostgreSQL +      │
+                            │  TimescaleDB       │
+                            │  (Hypertables)     │
+                            └────────────────────┘
+                                        │
+                                        ▼
+                            ┌────────────────────┐
+                            │  Hasura GraphQL    │
+                            │  (Queries/Subs)    │
+                            └────────────────────┘
+                                        │
+                                        ▼
+                            ┌────────────────────┐
+                            │  Analytics         │
+                            │  Dashboard         │
+                            └────────────────────┘
+```
 
 ### Technology Stack
 
-*   **Database**: PostgreSQL 15+ with TimescaleDB extension
-*   **Time-Series Storage**: TimescaleDB hypertables with automatic partitioning
-*   **API**: Next.js API routes
-*   **GraphQL**: Hasura for real-time queries and subscriptions
-*   **Client**: React hooks + Zustand for state management
-*   **Visualization**: Recharts (lightweight, customizable)
-*   **Export**: CSV, JSON, PDF support
+- **Database**: PostgreSQL 15+ with TimescaleDB extension
+- **Time-Series Storage**: TimescaleDB hypertables with automatic partitioning
+- **API**: Next.js API routes
+- **GraphQL**: Hasura for real-time queries and subscriptions
+- **Client**: React hooks + Zustand for state management
+- **Visualization**: Recharts (lightweight, customizable)
+- **Export**: CSV, JSON, PDF support
 
-***
+---
 
 ## Features
 
 ### 1. Usage Analytics
 
-*   **User Activity**
-    *   Daily/Weekly/Monthly Active Users (DAU/WAU/MAU)
-    *   User retention cohorts
-    *   Session duration tracking
-    *   Feature adoption rates
+- **User Activity**
+  - Daily/Weekly/Monthly Active Users (DAU/WAU/MAU)
+  - User retention cohorts
+  - Session duration tracking
+  - Feature adoption rates
 
-*   **Message Analytics**
-    *   Message volume by channel/user/time
-    *   Average message length
-    *   Attachments vs text-only
-    *   Thread participation rates
+- **Message Analytics**
+  - Message volume by channel/user/time
+  - Average message length
+  - Attachments vs text-only
+  - Thread participation rates
 
-*   **Channel Analytics**
-    *   Channel growth over time
-    *   Active vs inactive channels
-    *   Engagement rates by channel
-    *   Member participation
+- **Channel Analytics**
+  - Channel growth over time
+  - Active vs inactive channels
+  - Engagement rates by channel
+  - Member participation
 
 ### 2. Performance Analytics
 
-*   **API Performance**
-    *   Response times (p50/p95/p99)
-    *   Error rates by endpoint
-    *   Request volume by endpoint
-    *   Database query performance
+- **API Performance**
+  - Response times (p50/p95/p99)
+  - Error rates by endpoint
+  - Request volume by endpoint
+  - Database query performance
 
-*   **WebSocket Metrics**
-    *   Connection health
-    *   Message latency
-    *   Packet loss rates
-    *   Concurrent connections
+- **WebSocket Metrics**
+  - Connection health
+  - Message latency
+  - Packet loss rates
+  - Concurrent connections
 
 ### 3. Engagement Metrics
 
-*   **Reaction Analytics**
-    *   Most used reactions
-    *   Reaction diversity
-    *   Top reactors
+- **Reaction Analytics**
+  - Most used reactions
+  - Reaction diversity
+  - Top reactors
 
-*   **File Analytics**
-    *   Upload volume and size
-    *   File type breakdown
-    *   Storage usage per user
+- **File Analytics**
+  - Upload volume and size
+  - File type breakdown
+  - Storage usage per user
 
-*   **Search Analytics**
-    *   Popular search queries
-    *   No-results searches
-    *   Click-through rates
+- **Search Analytics**
+  - Popular search queries
+  - No-results searches
+  - Click-through rates
 
 ### 4. Business Metrics
 
-*   User growth rate
-*   Storage usage trends
-*   Feature usage by tier
-*   API call volume
+- User growth rate
+- Storage usage trends
+- Feature usage by tier
+- API call volume
 
-***
+---
 
 ## Database Schema
 
@@ -233,7 +235,7 @@ CREATE FUNCTION nchat_analytics_calculate_engagement_score(
 RETURNS FLOAT;
 ```
 
-***
+---
 
 ## Configuration
 
@@ -271,7 +273,7 @@ ANALYTICS_BATCH_SIZE=10
 ANALYTICS_FLUSH_INTERVAL=30000
 ```
 
-***
+---
 
 ## Usage
 
@@ -416,66 +418,74 @@ setRange(new Date('2025-01-01'), new Date('2025-01-31'))
 useRealtimeAnalytics(30000)
 ```
 
-***
+---
 
 ## API Endpoints
 
 ### 1. Track Events
 
-    POST /api/analytics/track
-    Content-Type: application/json
+```
+POST /api/analytics/track
+Content-Type: application/json
 
-    [
-      {
-        "name": "message_sent",
-        "category": "messaging",
-        "properties": {
-          "channelId": "uuid",
-          "messageLength": 42
-        }
-      }
-    ]
+[
+  {
+    "name": "message_sent",
+    "category": "messaging",
+    "properties": {
+      "channelId": "uuid",
+      "messageLength": 42
+    }
+  }
+]
 
-    Response: { success: true, tracked: 1 }
+Response: { success: true, tracked: 1 }
+```
 
 ### 2. Get Dashboard Data
 
-    GET /api/analytics/dashboard?start=2025-01-01&end=2025-01-31&granularity=day
+```
+GET /api/analytics/dashboard?start=2025-01-01&end=2025-01-31&granularity=day
 
-    Response: {
-      success: true,
-      data: {
-        summary: { ... },
-        messageVolume: [...],
-        userActivity: [...],
-        ...
-      }
-    }
+Response: {
+  success: true,
+  data: {
+    summary: { ... },
+    messageVolume: [...],
+    userActivity: [...],
+    ...
+  }
+}
+```
 
 ### 3. Get Section Data
 
-    GET /api/analytics/messages
-    GET /api/analytics/users
-    GET /api/analytics/channels
-    GET /api/analytics/reactions
+```
+GET /api/analytics/messages
+GET /api/analytics/users
+GET /api/analytics/channels
+GET /api/analytics/reactions
+```
 
 ### 4. Export Data
 
-    POST /api/analytics/export
-    Content-Type: application/json
+```
+POST /api/analytics/export
+Content-Type: application/json
 
-    {
-      "format": "csv",
-      "sections": ["summary", "messages", "users"],
-      "dateRange": { "start": "2025-01-01", "end": "2025-01-31" }
-    }
+{
+  "format": "csv",
+  "sections": ["summary", "messages", "users"],
+  "dateRange": { "start": "2025-01-01", "end": "2025-01-31" }
+}
 
-    Response: {
-      success: true,
-      downloadUrl: "/api/analytics/download/export-123.csv"
-    }
+Response: {
+  success: true,
+  downloadUrl: "/api/analytics/download/export-123.csv"
+}
+```
 
-***
+---
 
 ## Dashboard
 
@@ -485,50 +495,50 @@ Navigate to `/admin/analytics` (admin/owner only).
 
 ### Views
 
-1.  **Overview** - High-level metrics and trends
-2.  **Messages** - Message volume, top messages, patterns
-3.  **Users** - User activity, growth, retention
-4.  **Channels** - Channel engagement, top channels
-5.  **Reactions** - Reaction analytics, top emojis
-6.  **Files** - File uploads, storage usage
-7.  **Search** - Search queries, no-results searches
-8.  **Reports** - Scheduled reports, export history
+1. **Overview** - High-level metrics and trends
+2. **Messages** - Message volume, top messages, patterns
+3. **Users** - User activity, growth, retention
+4. **Channels** - Channel engagement, top channels
+5. **Reactions** - Reaction analytics, top emojis
+6. **Files** - File uploads, storage usage
+7. **Search** - Search queries, no-results searches
+8. **Reports** - Scheduled reports, export history
 
 ### Filters
 
-*   **Date Range**: Today, Yesterday, Last 7/30/90 days, Custom
-*   **Granularity**: Hour, Day, Week, Month, Year
-*   **Channels**: Filter by specific channels
-*   **Users**: Filter by specific users
-*   **Include Bots**: Toggle bot inclusion
+- **Date Range**: Today, Yesterday, Last 7/30/90 days, Custom
+- **Granularity**: Hour, Day, Week, Month, Year
+- **Channels**: Filter by specific channels
+- **Users**: Filter by specific users
+- **Include Bots**: Toggle bot inclusion
 
 ### Exports
 
 Supported formats:
 
-*   **CSV**: Spreadsheet-friendly
-*   **JSON**: API-friendly
-*   **PDF**: Report-ready (with charts)
-*   **XLSX**: Excel-compatible
+- **CSV**: Spreadsheet-friendly
+- **JSON**: API-friendly
+- **PDF**: Report-ready (with charts)
+- **XLSX**: Excel-compatible
 
-***
+---
 
 ## Privacy & Compliance
 
 ### GDPR Compliance
 
-*   **Data Minimization**: Only collect necessary data
-*   **Anonymization**: Option to anonymize user data
-*   **Right to Access**: Users can export their data
-*   **Right to Erasure**: Users can request deletion
-*   **Consent Management**: Opt-in/opt-out support
+- **Data Minimization**: Only collect necessary data
+- **Anonymization**: Option to anonymize user data
+- **Right to Access**: Users can export their data
+- **Right to Erasure**: Users can request deletion
+- **Consent Management**: Opt-in/opt-out support
 
 ### Data Retention
 
-*   **Raw Events**: 90 days (configurable)
-*   **Aggregated Data**: 365 days
-*   **Continuous Aggregates**: Permanent (summary only)
-*   **Automatic Cleanup**: TimescaleDB retention policies
+- **Raw Events**: 90 days (configurable)
+- **Aggregated Data**: 365 days
+- **Continuous Aggregates**: Permanent (summary only)
+- **Automatic Cleanup**: TimescaleDB retention policies
 
 ### User Opt-Out
 
@@ -538,32 +548,32 @@ const { reset } = useAnalytics()
 reset() // Clears user identity and stops tracking
 ```
 
-***
+---
 
 ## Performance
 
 ### Optimizations
 
-1.  **Client-Side Batching**: Events batched and sent every 30 seconds
-2.  **Server-Side Caching**: Dashboard data cached for 5 minutes
-3.  **Continuous Aggregates**: Pre-computed summaries for fast queries
-4.  **TimescaleDB Compression**: Automatic compression of old data
-5.  **Index Optimization**: Strategic indexes on high-traffic queries
+1. **Client-Side Batching**: Events batched and sent every 30 seconds
+2. **Server-Side Caching**: Dashboard data cached for 5 minutes
+3. **Continuous Aggregates**: Pre-computed summaries for fast queries
+4. **TimescaleDB Compression**: Automatic compression of old data
+5. **Index Optimization**: Strategic indexes on high-traffic queries
 
 ### Query Performance
 
-*   DAU/MAU queries: <100ms
-*   Dashboard load: <500ms
-*   Event insertion: <10ms (batched)
-*   Export generation: <5s for 30 days
+- DAU/MAU queries: <100ms
+- Dashboard load: <500ms
+- Event insertion: <10ms (batched)
+- Export generation: <5s for 30 days
 
 ### Scalability
 
-*   **10M+ events/day**: Tested and optimized
-*   **100k+ concurrent users**: Supported
-*   **10TB+ data**: TimescaleDB handles efficiently
+- **10M+ events/day**: Tested and optimized
+- **100k+ concurrent users**: Supported
+- **10TB+ data**: TimescaleDB handles efficiently
 
-***
+---
 
 ## Troubleshooting
 
@@ -571,119 +581,119 @@ reset() // Clears user identity and stops tracking
 
 **Solution:**
 
-1.  Check `analytics.enabled` in AppConfig
-2.  Verify `NEXT_PUBLIC_ANALYTICS_ENABLED=true`
-3.  Check browser console for errors
-4.  Verify analytics client initialized
+1. Check `analytics.enabled` in AppConfig
+2. Verify `NEXT_PUBLIC_ANALYTICS_ENABLED=true`
+3. Check browser console for errors
+4. Verify analytics client initialized
 
 ### Issue: Dashboard Slow
 
 **Solution:**
 
-1.  Reduce date range
-2.  Increase cache TTL
-3.  Check TimescaleDB compression status
-4.  Verify continuous aggregates are refreshing
+1. Reduce date range
+2. Increase cache TTL
+3. Check TimescaleDB compression status
+4. Verify continuous aggregates are refreshing
 
 ### Issue: High Database Load
 
 **Solution:**
 
-1.  Enable continuous aggregates
-2.  Increase retention policy frequency
-3.  Check for missing indexes
-4.  Enable TimescaleDB compression
+1. Enable continuous aggregates
+2. Increase retention policy frequency
+3. Check for missing indexes
+4. Enable TimescaleDB compression
 
 ### Issue: Missing Data
 
 **Solution:**
 
-1.  Check retention policies (data may be expired)
-2.  Verify hypertables are created
-3.  Check Hasura permissions
-4.  Verify cron jobs running (continuous aggregates)
+1. Check retention policies (data may be expired)
+2. Verify hypertables are created
+3. Check Hasura permissions
+4. Verify cron jobs running (continuous aggregates)
 
-***
+---
 
 ## Migration Guide
 
 ### From v0.4.0 to v0.5.0
 
-1.  **Enable TimescaleDB**:
+1. **Enable TimescaleDB**:
 
-    ```bash
-    cd .backend
-    nself db exec postgres "CREATE EXTENSION IF NOT EXISTS timescaledb CASCADE;"
-    ```
+   ```bash
+   cd .backend
+   nself db exec postgres "CREATE EXTENSION IF NOT EXISTS timescaledb CASCADE;"
+   ```
 
-2.  **Run Analytics Migration**:
+2. **Run Analytics Migration**:
 
-    ```bash
-    nself db migrate up
-    # Applies analytics schema from migrations/
-    ```
+   ```bash
+   nself db migrate up
+   # Applies analytics schema from migrations/
+   ```
 
-3.  **Update AppConfig**:
+3. **Update AppConfig**:
 
-    ```typescript
-    analytics: {
-      enabled: true,
-      trackingMode: 'full',
-      retentionDays: 90,
-      // ...
-    }
-    ```
+   ```typescript
+   analytics: {
+     enabled: true,
+     trackingMode: 'full',
+     retentionDays: 90,
+     // ...
+   }
+   ```
 
-4.  **Initialize Analytics Client**:
+4. **Initialize Analytics Client**:
 
-    ```typescript
-    // Add to _app.tsx or root layout
-    import { getAnalyticsClient } from '@/lib/analytics/analytics-client'
+   ```typescript
+   // Add to _app.tsx or root layout
+   import { getAnalyticsClient } from '@/lib/analytics/analytics-client'
 
-    useEffect(() => {
-      getAnalyticsClient().initialize()
-    }, [])
-    ```
+   useEffect(() => {
+     getAnalyticsClient().initialize()
+   }, [])
+   ```
 
-***
+---
 
 ## Best Practices
 
-1.  **Track Meaningful Events**: Don't over-track; focus on business-critical events
-2.  **Use Batching**: Batch events for better performance
-3.  **Respect Privacy**: Anonymize PII, honor opt-outs
-4.  **Monitor Performance**: Watch for slow queries
-5.  **Regular Exports**: Export data regularly for backup
-6.  **Dashboard Access**: Restrict to admins only
-7.  **Test Tracking**: Use test users excluded from stats
+1. **Track Meaningful Events**: Don't over-track; focus on business-critical events
+2. **Use Batching**: Batch events for better performance
+3. **Respect Privacy**: Anonymize PII, honor opt-outs
+4. **Monitor Performance**: Watch for slow queries
+5. **Regular Exports**: Export data regularly for backup
+6. **Dashboard Access**: Restrict to admins only
+7. **Test Tracking**: Use test users excluded from stats
 
-***
+---
 
 ## Roadmap
 
 ### v0.5.1
 
-*   \[ ] Enhanced PDF exports with charts
-*   \[ ] Email scheduled reports
-*   \[ ] Custom dashboard widgets
+- [ ] Enhanced PDF exports with charts
+- [ ] Email scheduled reports
+- [ ] Custom dashboard widgets
 
 ### v0.6.0
 
-*   \[ ] Machine learning insights
-*   \[ ] Anomaly detection
-*   \[ ] Predictive analytics
+- [ ] Machine learning insights
+- [ ] Anomaly detection
+- [ ] Predictive analytics
 
-***
+---
 
 ## Support
 
 For issues or questions:
 
-*   GitHub Issues: https://github.com/nself/nchat/issues
-*   Documentation: https://docs.nchat.io/analytics
-*   Email: support@nself.org
+- GitHub Issues: https://github.com/nself/nchat/issues
+- Documentation: https://docs.nchat.io/analytics
+- Email: support@nself.org
 
-***
+---
 
 **Version**: v0.5.0
 **Last Updated**: 2026-01-30

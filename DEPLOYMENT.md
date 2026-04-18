@@ -3,24 +3,24 @@
 **Version**: 1.0.0
 **Last Updated**: January 30, 2026
 
-***
+---
 
 ## Table of Contents
 
-1.  [Overview](#overview)
-2.  [Prerequisites](#prerequisites)
-3.  [Environment Configuration](#environment-configuration)
-4.  [Docker Deployment](#docker-deployment)
-5.  [Kubernetes Deployment](#kubernetes-deployment)
-6.  [Cloud Platform Deployments](#cloud-platform-deployments)
-7.  [SSL/TLS Setup](#ssltls-setup)
-8.  [Backend Configuration](#backend-configuration)
-9.  [Monitoring & Logging](#monitoring--logging)
+1. [Overview](#overview)
+2. [Prerequisites](#prerequisites)
+3. [Environment Configuration](#environment-configuration)
+4. [Docker Deployment](#docker-deployment)
+5. [Kubernetes Deployment](#kubernetes-deployment)
+6. [Cloud Platform Deployments](#cloud-platform-deployments)
+7. [SSL/TLS Setup](#ssltls-setup)
+8. [Backend Configuration](#backend-configuration)
+9. [Monitoring & Logging](#monitoring--logging)
 10. [Backup & Recovery](#backup--recovery)
 11. [Scaling Considerations](#scaling-considerations)
 12. [Troubleshooting](#troubleshooting)
 
-***
+---
 
 ## Overview
 
@@ -37,58 +37,60 @@ nself-chat supports multiple deployment strategies:
 
 ### Architecture Overview
 
-    ┌─────────────────┐
-    │   nself-chat    │  Next.js 15 Frontend (Port 3000)
-    │   (Frontend)    │
-    └────────┬────────┘
-             │
-             ├──────────────────────────────────────┐
-             │                                      │
-    ┌────────▼────────┐                  ┌─────────▼────────┐
-    │   Hasura API    │                  │   Nhost Auth     │
-    │   (Port 8080)   │                  │   (Port 4000)    │
-    └────────┬────────┘                  └─────────┬────────┘
-             │                                      │
-             └──────────────┬───────────────────────┘
-                            │
-                     ┌──────▼───────┐
-                     │  PostgreSQL  │
-                     │  (Port 5432) │
-                     └──────────────┘
+```
+┌─────────────────┐
+│   nself-chat    │  Next.js 15 Frontend (Port 3000)
+│   (Frontend)    │
+└────────┬────────┘
+         │
+         ├──────────────────────────────────────┐
+         │                                      │
+┌────────▼────────┐                  ┌─────────▼────────┐
+│   Hasura API    │                  │   Nhost Auth     │
+│   (Port 8080)   │                  │   (Port 4000)    │
+└────────┬────────┘                  └─────────┬────────┘
+         │                                      │
+         └──────────────┬───────────────────────┘
+                        │
+                 ┌──────▼───────┐
+                 │  PostgreSQL  │
+                 │  (Port 5432) │
+                 └──────────────┘
+```
 
-***
+---
 
 ## Prerequisites
 
 ### Required Software
 
-*   **Docker**: 24.0+ and Docker Compose 2.20+
-*   **Node.js**: 20.0+ (for local builds)
-*   **pnpm**: 9.15.4+
-*   **Git**: 2.40+
+- **Docker**: 24.0+ and Docker Compose 2.20+
+- **Node.js**: 20.0+ (for local builds)
+- **pnpm**: 9.15.4+
+- **Git**: 2.40+
 
 ### For Kubernetes Deployments
 
-*   **kubectl**: 1.28+
-*   **Helm**: 3.12+ (optional, for Helm charts)
-*   **cert-manager**: For SSL/TLS certificates
+- **kubectl**: 1.28+
+- **Helm**: 3.12+ (optional, for Helm charts)
+- **cert-manager**: For SSL/TLS certificates
 
 ### Required Accounts
 
-*   **GitHub** (for image registry)
-*   **Cloud provider account** (AWS, GCP, Azure, or other)
-*   **Domain name** with DNS control
-*   **Sentry account** (optional, for error tracking)
+- **GitHub** (for image registry)
+- **Cloud provider account** (AWS, GCP, Azure, or other)
+- **Domain name** with DNS control
+- **Sentry account** (optional, for error tracking)
 
 ### Domain Setup
 
 Before deploying, ensure you have:
 
-1.  A registered domain (e.g., `chat.example.com`)
-2.  DNS access to create A/CNAME records
-3.  (Optional) Wildcard certificate for subdomains
+1. A registered domain (e.g., `chat.example.com`)
+2. DNS access to create A/CNAME records
+3. (Optional) Wildcard certificate for subdomains
 
-***
+---
 
 ## Environment Configuration
 
@@ -160,13 +162,13 @@ cp .env.example .env.production
 
 **Security Best Practices**:
 
-*   Never commit `.env.production` to git
-*   Use secrets management (AWS Secrets Manager, Vault, etc.)
-*   Rotate secrets regularly (every 90 days)
-*   Use different secrets for staging and production
-*   Enable audit logging for secret access
+- Never commit `.env.production` to git
+- Use secrets management (AWS Secrets Manager, Vault, etc.)
+- Rotate secrets regularly (every 90 days)
+- Use different secrets for staging and production
+- Enable audit logging for secret access
 
-***
+---
 
 ## Docker Deployment
 
@@ -343,16 +345,16 @@ sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-***
+---
 
 ## Kubernetes Deployment
 
 ### Prerequisites
 
-1.  **Kubernetes cluster** (1.28+)
-2.  **kubectl** configured
-3.  **Ingress controller** (nginx, traefik, or similar)
-4.  **cert-manager** for SSL certificates
+1. **Kubernetes cluster** (1.28+)
+2. **kubectl** configured
+3. **Ingress controller** (nginx, traefik, or similar)
+4. **cert-manager** for SSL certificates
 
 ### Quick Deploy
 
@@ -559,7 +561,7 @@ helm upgrade nself-chat ./deploy/helm/nself-chat \
 helm rollback nself-chat -n nself-chat
 ```
 
-***
+---
 
 ## Cloud Platform Deployments
 
@@ -567,20 +569,20 @@ helm rollback nself-chat -n nself-chat
 
 #### Manual Deployment
 
-1.  **Install Vercel CLI**:
+1. **Install Vercel CLI**:
 
 ```bash
 npm i -g vercel
 ```
 
-2.  **Login and Link Project**:
+2. **Login and Link Project**:
 
 ```bash
 vercel login
 vercel link
 ```
 
-3.  **Configure Environment Variables**:
+3. **Configure Environment Variables**:
 
 ```bash
 # Production
@@ -590,7 +592,7 @@ vercel env add NEXT_PUBLIC_STORAGE_URL production
 vercel env add NEXT_PUBLIC_SENTRY_DSN production
 ```
 
-4.  **Deploy**:
+4. **Deploy**:
 
 ```bash
 # Preview deployment
@@ -606,9 +608,9 @@ The workflow is already configured in `.github/workflows/deploy-vercel.yml`.
 
 Set secrets in GitHub repository:
 
-*   `VERCEL_TOKEN`
-*   `VERCEL_ORG_ID`
-*   `VERCEL_PROJECT_ID`
+- `VERCEL_TOKEN`
+- `VERCEL_ORG_ID`
+- `VERCEL_PROJECT_ID`
 
 Deploy via GitHub:
 
@@ -621,20 +623,20 @@ gh workflow run deploy-vercel.yml -f environment=production
 
 #### Manual Deployment
 
-1.  **Install Netlify CLI**:
+1. **Install Netlify CLI**:
 
 ```bash
 npm i -g netlify-cli
 ```
 
-2.  **Login and Initialize**:
+2. **Login and Initialize**:
 
 ```bash
 netlify login
 netlify init
 ```
 
-3.  **Configure Build Settings**:
+3. **Configure Build Settings**:
 
 Create `netlify.toml` (the `plugins` array below uses TOML array-of-tables syntax — double brackets are TOML, not wiki-links):
 
@@ -651,7 +653,7 @@ Create `netlify.toml` (the `plugins` array below uses TOML array-of-tables synta
   package = "@netlify/plugin-nextjs"
 ```
 
-4.  **Deploy**:
+4. **Deploy**:
 
 ```bash
 # Preview
@@ -776,7 +778,7 @@ gcloud run deploy nself-chat \
   --set-secrets NEXT_PUBLIC_GRAPHQL_URL=graphql-url:latest
 ```
 
-***
+---
 
 ## SSL/TLS Setup
 
@@ -874,7 +876,7 @@ spec:
 EOF
 ```
 
-***
+---
 
 ## Backend Configuration
 
@@ -992,7 +994,7 @@ S3_REGION=us-east-1
 S3_ENDPOINT=https://s3.us-east-1.amazonaws.com
 ```
 
-***
+---
 
 ## Monitoring & Logging
 
@@ -1000,9 +1002,9 @@ S3_ENDPOINT=https://s3.us-east-1.amazonaws.com
 
 #### Setup
 
-1.  **Create Sentry Project**: Go to https://sentry.io and create a new project
+1. **Create Sentry Project**: Go to https://sentry.io and create a new project
 
-2.  **Configure Environment Variables**:
+2. **Configure Environment Variables**:
 
 ```bash
 # .env.production
@@ -1013,7 +1015,7 @@ SENTRY_AUTH_TOKEN=your-auth-token
 NEXT_PUBLIC_RELEASE_VERSION=1.0.0
 ```
 
-3.  **Verify Setup**:
+3. **Verify Setup**:
 
 ```typescript
 // The instrumentation is automatic via:
@@ -1025,11 +1027,11 @@ NEXT_PUBLIC_RELEASE_VERSION=1.0.0
 
 #### Monitoring Features
 
-*   **Error Tracking**: Automatic capture of JavaScript errors
-*   **Performance Monitoring**: Transaction tracking for API routes
-*   **Session Replay**: User interaction replay for debugging
-*   **Breadcrumbs**: User actions, console logs, network requests
-*   **Release Tracking**: Associate errors with specific versions
+- **Error Tracking**: Automatic capture of JavaScript errors
+- **Performance Monitoring**: Transaction tracking for API routes
+- **Session Replay**: User interaction replay for debugging
+- **Breadcrumbs**: User actions, console logs, network requests
+- **Release Tracking**: Associate errors with specific versions
 
 ### Application Logging
 
@@ -1090,9 +1092,9 @@ stern nself-chat -n nself-chat
 
 #### Endpoints
 
-*   **Health**: `GET /api/health` - Basic health check
-*   **Readiness**: `GET /api/ready` - Ready to accept traffic
-*   **Metrics**: `GET /api/metrics` - Prometheus metrics (if enabled)
+- **Health**: `GET /api/health` - Basic health check
+- **Readiness**: `GET /api/ready` - Ready to accept traffic
+- **Metrics**: `GET /api/metrics` - Prometheus metrics (if enabled)
 
 #### Docker Health Check
 
@@ -1148,7 +1150,7 @@ kubectl port-forward -n nself-chat svc/grafana 3000:80
 # Default credentials: admin/admin
 ```
 
-***
+---
 
 ## Backup & Recovery
 
@@ -1230,7 +1232,7 @@ echo "Backup completed: $BACKUP_DIR"
 
 #### Recovery Steps
 
-1.  **Restore Database**:
+1. **Restore Database**:
 
 ```bash
 # Create new database
@@ -1241,21 +1243,21 @@ gunzip -c backup-20260130.sql.gz | \
   docker exec -i nchat-postgres psql -U postgres nchat
 ```
 
-2.  **Restore Storage**:
+2. **Restore Storage**:
 
 ```bash
 # Restore MinIO data
 docker exec nchat-storage mc mirror /backups/storage myminio/nchat-storage
 ```
 
-3.  **Restore Configuration**:
+3. **Restore Configuration**:
 
 ```bash
 cp backups/20260130/backend-env .backend/.env
 cp backups/20260130/frontend-env .env.production
 ```
 
-4.  **Restart Services**:
+4. **Restart Services**:
 
 ```bash
 # nSelf-First: use the CLI, not raw compose.
@@ -1266,16 +1268,16 @@ nself start
 
 #### Recovery Time Objective (RTO)
 
-*   **Database**: < 30 minutes
-*   **Storage**: < 1 hour (depends on size)
-*   **Application**: < 5 minutes
+- **Database**: < 30 minutes
+- **Storage**: < 1 hour (depends on size)
+- **Application**: < 5 minutes
 
 #### Recovery Point Objective (RPO)
 
-*   **Database**: Daily backups (24-hour RPO)
-*   **Storage**: Continuous replication (near-zero RPO with S3)
+- **Database**: Daily backups (24-hour RPO)
+- **Storage**: Continuous replication (near-zero RPO with S3)
 
-***
+---
 
 ## Scaling Considerations
 
@@ -1435,7 +1437,7 @@ export default function () {
 EOF
 ```
 
-***
+---
 
 ## Troubleshooting
 
@@ -1457,10 +1459,10 @@ docker inspect nself-chat --format='{{.State.ExitCode}}'
 
 **Solutions**:
 
-*   Verify environment variables are set
-*   Check port 3000 is not in use
-*   Ensure `.env.production` exists
-*   Verify image was built correctly
+- Verify environment variables are set
+- Check port 3000 is not in use
+- Ensure `.env.production` exists
+- Verify image was built correctly
 
 #### 2. Health Check Failures
 
@@ -1478,10 +1480,10 @@ docker inspect nself-chat --format='{{.State.Health.Status}}'
 
 **Solutions**:
 
-*   Verify backend services are running
-*   Check GRAPHQL\_URL is accessible
-*   Increase `initialDelaySeconds` in probe
-*   Review application logs
+- Verify backend services are running
+- Check GRAPHQL_URL is accessible
+- Increase `initialDelaySeconds` in probe
+- Review application logs
 
 #### 3. Database Connection Errors
 
@@ -1499,10 +1501,10 @@ docker network inspect nchat-network
 
 **Solutions**:
 
-*   Verify PostgreSQL is running
-*   Check credentials in secrets
-*   Ensure network connectivity
-*   Review firewall rules
+- Verify PostgreSQL is running
+- Check credentials in secrets
+- Ensure network connectivity
+- Review firewall rules
 
 #### 4. Out of Memory (OOM)
 
@@ -1520,10 +1522,10 @@ kubectl top pod -n nself-chat
 
 **Solutions**:
 
-*   Increase memory limit
-*   Optimize build (reduce dependencies)
-*   Enable swap (not recommended for production)
-*   Scale horizontally instead
+- Increase memory limit
+- Optimize build (reduce dependencies)
+- Enable swap (not recommended for production)
+- Scale horizontally instead
 
 #### 5. SSL Certificate Issues
 
@@ -1541,10 +1543,10 @@ kubectl describe certificate nself-chat-tls -n nself-chat
 
 **Solutions**:
 
-*   Verify DNS records point to correct IP
-*   Check cert-manager ClusterIssuer
-*   Ensure port 80/443 are open
-*   Review ingress annotations
+- Verify DNS records point to correct IP
+- Check cert-manager ClusterIssuer
+- Ensure port 80/443 are open
+- Review ingress annotations
 
 #### 6. Slow Performance
 
@@ -1562,11 +1564,11 @@ docker exec nchat-postgres psql -U postgres -c "SELECT * FROM pg_stat_activity;"
 
 **Solutions**:
 
-*   Enable caching (Redis)
-*   Optimize database queries
-*   Scale horizontally
-*   Use CDN for static assets
-*   Enable gzip compression
+- Enable caching (Redis)
+- Optimize database queries
+- Scale horizontally
+- Use CDN for static assets
+- Enable gzip compression
 
 ### Debugging Tools
 
@@ -1669,43 +1671,43 @@ location = /maintenance.html {
 
 ### Getting Help
 
-1.  **Check Documentation**:
-    *   `/Users/admin/Sites/nself-chat/docs/`
-    *   Project documentation in `docs/` directory
+1. **Check Documentation**:
+   - `/Users/admin/Sites/nself-chat/docs/`
+   - Project documentation in `docs/` directory
 
-2.  **Review Logs**:
-    *   Application logs (Sentry)
-    *   Container logs (Docker/Kubernetes)
-    *   Backend logs (nself CLI)
+2. **Review Logs**:
+   - Application logs (Sentry)
+   - Container logs (Docker/Kubernetes)
+   - Backend logs (nself CLI)
 
-3.  **Community Support**:
-    *   GitHub Issues
-    *   Discord community
-    *   Stack Overflow (`#nself-chat`)
+3. **Community Support**:
+   - GitHub Issues
+   - Discord community
+   - Stack Overflow (`#nself-chat`)
 
-4.  **Professional Support**:
-    *   Contact: support@nself.org
-    *   Enterprise support available
+4. **Professional Support**:
+   - Contact: support@nself.org
+   - Enterprise support available
 
-***
+---
 
 ## Appendix
 
 ### Deployment Checklist
 
-*   \[ ] Domain registered and DNS configured
-*   \[ ] SSL certificates obtained
-*   \[ ] Environment variables configured
-*   \[ ] Secrets generated (strong passwords)
-*   \[ ] Backend services running (nself CLI)
-*   \[ ] Database initialized and migrated
-*   \[ ] Application built and tested
-*   \[ ] Health checks passing
-*   \[ ] Monitoring configured (Sentry)
-*   \[ ] Backups scheduled
-*   \[ ] Load testing completed
-*   \[ ] Documentation updated
-*   \[ ] Rollback plan tested
+- [ ] Domain registered and DNS configured
+- [ ] SSL certificates obtained
+- [ ] Environment variables configured
+- [ ] Secrets generated (strong passwords)
+- [ ] Backend services running (nself CLI)
+- [ ] Database initialized and migrated
+- [ ] Application built and tested
+- [ ] Health checks passing
+- [ ] Monitoring configured (Sentry)
+- [ ] Backups scheduled
+- [ ] Load testing completed
+- [ ] Documentation updated
+- [ ] Rollback plan tested
 
 ### Performance Benchmarks
 
@@ -1722,51 +1724,51 @@ location = /maintenance.html {
 
 #### Small Deployment (< 1000 users)
 
-*   **Vercel/Netlify**: $0-20/month (free tier)
-*   **VPS (DigitalOcean)**: $12-24/month
-*   **Database (managed)**: $15-30/month
-*   **Storage (S3)**: $5-10/month
-*   **Monitoring (Sentry)**: $0-26/month
-*   **Total**: ~$32-110/month
+- **Vercel/Netlify**: $0-20/month (free tier)
+- **VPS (DigitalOcean)**: $12-24/month
+- **Database (managed)**: $15-30/month
+- **Storage (S3)**: $5-10/month
+- **Monitoring (Sentry)**: $0-26/month
+- **Total**: ~$32-110/month
 
 #### Medium Deployment (< 10,000 users)
 
-*   **Kubernetes (GKE/EKS)**: $100-200/month
-*   **Database (RDS/Cloud SQL)**: $50-100/month
-*   **Storage (S3)**: $20-50/month
-*   **CDN (Cloudflare)**: $20-50/month
-*   **Monitoring**: $50-100/month
-*   **Total**: ~$240-500/month
+- **Kubernetes (GKE/EKS)**: $100-200/month
+- **Database (RDS/Cloud SQL)**: $50-100/month
+- **Storage (S3)**: $20-50/month
+- **CDN (Cloudflare)**: $20-50/month
+- **Monitoring**: $50-100/month
+- **Total**: ~$240-500/month
 
 #### Large Deployment (> 10,000 users)
 
-*   **Kubernetes cluster**: $500-1000/month
-*   **Database cluster**: $200-500/month
-*   **Storage + CDN**: $100-300/month
-*   **Monitoring + Logging**: $100-300/month
-*   **Total**: ~$900-2100/month
+- **Kubernetes cluster**: $500-1000/month
+- **Database cluster**: $200-500/month
+- **Storage + CDN**: $100-300/month
+- **Monitoring + Logging**: $100-300/month
+- **Total**: ~$900-2100/month
 
 ### Security Hardening
 
-1.  **Enable firewall** (UFW, iptables)
-2.  **Disable root SSH** access
-3.  **Use SSH keys** instead of passwords
-4.  **Enable automatic security updates**
-5.  **Use secrets management** (Vault, AWS Secrets Manager)
-6.  **Enable audit logging**
-7.  **Implement rate limiting**
-8.  **Use Web Application Firewall** (Cloudflare, AWS WAF)
-9.  **Regular security scans** (Snyk, Trivy)
+1. **Enable firewall** (UFW, iptables)
+2. **Disable root SSH** access
+3. **Use SSH keys** instead of passwords
+4. **Enable automatic security updates**
+5. **Use secrets management** (Vault, AWS Secrets Manager)
+6. **Enable audit logging**
+7. **Implement rate limiting**
+8. **Use Web Application Firewall** (Cloudflare, AWS WAF)
+9. **Regular security scans** (Snyk, Trivy)
 10. **Penetration testing** (quarterly)
 
 ### Compliance Considerations
 
-*   **GDPR**: Data privacy, right to deletion
-*   **HIPAA**: PHI encryption, audit logs (if applicable)
-*   **SOC 2**: Security controls, monitoring
-*   **PCI DSS**: Payment card data security (if applicable)
+- **GDPR**: Data privacy, right to deletion
+- **HIPAA**: PHI encryption, audit logs (if applicable)
+- **SOC 2**: Security controls, monitoring
+- **PCI DSS**: Payment card data security (if applicable)
 
-***
+---
 
 **Document Version**: 1.0.0
 **Last Updated**: January 30, 2026

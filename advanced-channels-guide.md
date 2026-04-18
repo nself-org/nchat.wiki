@@ -4,14 +4,14 @@ Complete documentation for Discord guilds, Telegram communities, WhatsApp commun
 
 ## Table of Contents
 
-1.  [Discord Guild Components](#discord-guild-components)
-2.  [Telegram Supergroup Components](#telegram-supergroup-components)
-3.  [WhatsApp Community Components](#whatsapp-community-components)
-4.  [Broadcast List Components](#broadcast-list-components)
-5.  [Usage Examples](#usage-examples)
-6.  [Component Reference](#component-reference)
+1. [Discord Guild Components](#discord-guild-components)
+2. [Telegram Supergroup Components](#telegram-supergroup-components)
+3. [WhatsApp Community Components](#whatsapp-community-components)
+4. [Broadcast List Components](#broadcast-list-components)
+5. [Usage Examples](#usage-examples)
+6. [Component Reference](#component-reference)
 
-***
+---
 
 ## Discord Guild Components
 
@@ -21,13 +21,13 @@ Discord-style server/guild picker displayed in the left sidebar.
 
 **Features:**
 
-*   Server icon/initial display
-*   Active server indicator
-*   Unread notification badges
-*   Boost tier indicators
-*   Home button
-*   Add server and discover buttons
-*   Hover tooltips with server names
+- Server icon/initial display
+- Active server indicator
+- Unread notification badges
+- Boost tier indicators
+- Home button
+- Add server and discover buttons
+- Hover tooltips with server names
 
 **Usage:**
 
@@ -52,12 +52,12 @@ function Sidebar() {
 
 **Props:**
 
-*   `workspaces`: Array of workspace objects
-*   `currentWorkspaceId`: Currently selected workspace ID
-*   `onWorkspaceSelect`: Callback when workspace is selected
-*   `onAddWorkspace`: Callback to create new workspace
-*   `onDiscoverWorkspaces`: Callback to open discovery
-*   `showHome`: Show home/DM button at top
+- `workspaces`: Array of workspace objects
+- `currentWorkspaceId`: Currently selected workspace ID
+- `onWorkspaceSelect`: Callback when workspace is selected
+- `onAddWorkspace`: Callback to create new workspace
+- `onDiscoverWorkspaces`: Callback to open discovery
+- `showHome`: Show home/DM button at top
 
 ### GuildSettingsModal
 
@@ -65,9 +65,9 @@ Comprehensive server settings modal with tabbed interface.
 
 **Features:**
 
-*   Overview tab: name, icon, banner, vanity URL
-*   Moderation tab: verification level, content filter, system channels
-*   Boost status tab: current tier, perks, progress
+- Overview tab: name, icon, banner, vanity URL
+- Moderation tab: verification level, content filter, system channels
+- Boost status tab: current tier, perks, progress
 
 **Usage:**
 
@@ -96,12 +96,12 @@ function ServerHeader() {
 
 **Props:**
 
-*   `workspace`: Workspace object with guild enhancements
-*   `open`: Modal open state
-*   `onOpenChange`: Callback to control modal state
-*   `onSave`: Async callback to save changes
+- `workspace`: Workspace object with guild enhancements
+- `open`: Modal open state
+- `onOpenChange`: Callback to control modal state
+- `onSave`: Async callback to save changes
 
-***
+---
 
 ## Telegram Supergroup Components
 
@@ -111,13 +111,13 @@ Header for Telegram-style supergroups and channels.
 
 **Features:**
 
-*   Group/channel name and avatar
-*   Member/subscriber count with online status
-*   Supergroup/gigagroup badge
-*   Admin indicator
-*   Mute/unmute toggle
-*   Search, invite, share, and settings actions
-*   Topic/description display
+- Group/channel name and avatar
+- Member/subscriber count with online status
+- Supergroup/gigagroup badge
+- Admin indicator
+- Mute/unmute toggle
+- Search, invite, share, and settings actions
+- Topic/description display
 
 **Usage:**
 
@@ -143,15 +143,15 @@ function ChannelView() {
 
 **Props:**
 
-*   `channel`: Channel object
-*   `isAdmin`: Whether current user is admin
-*   `isMuted`: Whether channel is muted
-*   `onSearch`: Callback to open search
-*   `onInvite`: Callback to invite members
-*   `onShare`: Callback to share invite link
-*   `onSettings`: Callback to open settings
-*   `onToggleMute`: Callback to toggle mute
-*   `onToggleNotifications`: Callback to toggle notifications
+- `channel`: Channel object
+- `isAdmin`: Whether current user is admin
+- `isMuted`: Whether channel is muted
+- `onSearch`: Callback to open search
+- `onInvite`: Callback to invite members
+- `onShare`: Callback to share invite link
+- `onSettings`: Callback to open settings
+- `onToggleMute`: Callback to toggle mute
+- `onToggleNotifications`: Callback to toggle notifications
 
 ### ChannelPostComposer
 
@@ -159,13 +159,13 @@ Admin-only post composer for channels and gigagroups.
 
 **Features:**
 
-*   Rich text editor (4096 character limit)
-*   Media attachments
-*   Sign message with author name
-*   Disable comments option
-*   Silent post (no notifications)
-*   Schedule posting
-*   Character counter
+- Rich text editor (4096 character limit)
+- Media attachments
+- Sign message with author name
+- Disable comments option
+- Silent post (no notifications)
+- Schedule posting
+- Character counter
 
 **Usage:**
 
@@ -196,11 +196,11 @@ function ChannelComposer() {
 
 **Props:**
 
-*   `channel`: Channel object
-*   `onPost`: Async callback to post immediately
-*   `onSchedulePost`: Async callback to schedule post
+- `channel`: Channel object
+- `onPost`: Async callback to post immediately
+- `onSchedulePost`: Async callback to schedule post
 
-***
+---
 
 ## WhatsApp Community Components
 
@@ -210,13 +210,13 @@ WhatsApp-style community view with announcement channel and groups.
 
 **Features:**
 
-*   Community header with icon and description
-*   Announcement channel (read-only for members)
-*   List of sub-groups (up to 100)
-*   Group count and member count display
-*   Add group button (respects permissions)
-*   Community info panel
-*   Admin controls
+- Community header with icon and description
+- Announcement channel (read-only for members)
+- List of sub-groups (up to 100)
+- Group count and member count display
+- Add group button (respects permissions)
+- Community info panel
+- Admin controls
 
 **Usage:**
 
@@ -243,14 +243,14 @@ function CommunitySidebar() {
 
 **Props:**
 
-*   `community`: Community object with groups
-*   `isAdmin`: Whether current user is admin
-*   `onSelectChannel`: Callback when channel is selected
-*   `onAddGroup`: Callback to add new group
-*   `onInviteMembers`: Callback to invite members
-*   `onSettings`: Callback to open settings
-*   `onViewEvents`: Callback to view events
-*   `selectedChannelId`: Currently selected channel ID
+- `community`: Community object with groups
+- `isAdmin`: Whether current user is admin
+- `onSelectChannel`: Callback when channel is selected
+- `onAddGroup`: Callback to add new group
+- `onInviteMembers`: Callback to invite members
+- `onSettings`: Callback to open settings
+- `onViewEvents`: Callback to view events
+- `selectedChannelId`: Currently selected channel ID
 
 ### CommunitySettings
 
@@ -258,13 +258,13 @@ Community settings modal for admin configuration.
 
 **Features:**
 
-*   Community info editing (name, description, icon)
-*   Who can add groups (admin/member)
-*   Members can invite toggle
-*   Approval required toggle
-*   Events enabled toggle
-*   Max groups and members limits
-*   Delete community (danger zone)
+- Community info editing (name, description, icon)
+- Who can add groups (admin/member)
+- Members can invite toggle
+- Approval required toggle
+- Events enabled toggle
+- Max groups and members limits
+- Delete community (danger zone)
 
 **Usage:**
 
@@ -297,13 +297,13 @@ function CommunityControls() {
 
 **Props:**
 
-*   `community`: Community object
-*   `open`: Modal open state
-*   `onOpenChange`: Callback to control modal state
-*   `onSave`: Async callback to save changes
-*   `onDelete`: Async callback to delete community
+- `community`: Community object
+- `open`: Modal open state
+- `onOpenChange`: Callback to control modal state
+- `onSave`: Async callback to save changes
+- `onDelete`: Async callback to delete community
 
-***
+---
 
 ## Broadcast List Components
 
@@ -313,11 +313,11 @@ Three-step wizard to create new broadcast list.
 
 **Features:**
 
-*   Step 1: Basic info (name, description, icon, subscription mode, max subscribers)
-*   Step 2: Add subscribers (search, select up to max, visual selection)
-*   Step 3: Settings (allow replies, show sender name, track delivery/reads)
-*   Progress indicator
-*   Validation at each step
+- Step 1: Basic info (name, description, icon, subscription mode, max subscribers)
+- Step 2: Add subscribers (search, select up to max, visual selection)
+- Step 3: Settings (allow replies, show sender name, track delivery/reads)
+- Progress indicator
+- Validation at each step
 
 **Usage:**
 
@@ -347,10 +347,10 @@ function BroadcastsPage() {
 
 **Props:**
 
-*   `workspaceId`: Current workspace ID
-*   `open`: Modal open state
-*   `onOpenChange`: Callback to control modal state
-*   `onCreate`: Async callback to create list
+- `workspaceId`: Current workspace ID
+- `open`: Modal open state
+- `onOpenChange`: Callback to control modal state
+- `onCreate`: Async callback to create list
 
 ### BroadcastListManager
 
@@ -358,12 +358,12 @@ Main view to manage all broadcast lists.
 
 **Features:**
 
-*   List overview with stats (subscribers, messages sent, last broadcast)
-*   Search and filter
-*   Aggregate stats (total lists, subscribers, messages)
-*   Quick actions (send, manage, edit, delete)
-*   Empty state with create button
-*   Settings badges display
+- List overview with stats (subscribers, messages sent, last broadcast)
+- Search and filter
+- Aggregate stats (total lists, subscribers, messages)
+- Quick actions (send, manage, edit, delete)
+- Empty state with create button
+- Settings badges display
 
 **Usage:**
 
@@ -399,13 +399,13 @@ function BroadcastsPage() {
 
 **Props:**
 
-*   `workspaceId`: Current workspace ID
-*   `broadcastLists`: Array of broadcast list objects
-*   `onCreateList`: Callback to create new list
-*   `onSendBroadcast`: Callback to send broadcast
-*   `onEditList`: Callback to edit list settings
-*   `onDeleteList`: Async callback to delete list
-*   `onManageSubscribers`: Callback to manage subscribers
+- `workspaceId`: Current workspace ID
+- `broadcastLists`: Array of broadcast list objects
+- `onCreateList`: Callback to create new list
+- `onSendBroadcast`: Callback to send broadcast
+- `onEditList`: Callback to edit list settings
+- `onDeleteList`: Async callback to delete list
+- `onManageSubscribers`: Callback to manage subscribers
 
 ### BroadcastComposer
 
@@ -413,14 +413,14 @@ Compose and send broadcast messages.
 
 **Features:**
 
-*   Rich text editor (4096 character limit)
-*   Media attachments
-*   Silent mode toggle (no notifications)
-*   Schedule sending
-*   Broadcast settings preview
-*   Estimated delivery time
-*   Large broadcast warning
-*   Delivery tracking info
+- Rich text editor (4096 character limit)
+- Media attachments
+- Silent mode toggle (no notifications)
+- Schedule sending
+- Broadcast settings preview
+- Estimated delivery time
+- Large broadcast warning
+- Delivery tracking info
 
 **Usage:**
 
@@ -452,12 +452,12 @@ function SendBroadcast() {
 
 **Props:**
 
-*   `broadcastList`: Broadcast list object
-*   `open`: Modal open state
-*   `onOpenChange`: Callback to control modal state
-*   `onSend`: Async callback to send broadcast
+- `broadcastList`: Broadcast list object
+- `open`: Modal open state
+- `onOpenChange`: Callback to control modal state
+- `onSend`: Async callback to send broadcast
 
-***
+---
 
 ## Usage Examples
 
@@ -630,7 +630,7 @@ function BroadcastsPage() {
 }
 ```
 
-***
+---
 
 ## Component Reference
 
@@ -663,7 +663,7 @@ import type {
 
 ### Database Schema
 
-See `/Users/admin/Sites/nself-chat/backend/nself/migrations/20260203150000_advanced_channels.up.sql` for complete schema.
+See `/Users/admin/Sites/nself-nchat/backend/nself/migrations/20260203150000_advanced_channels.up.sql` for complete schema.
 
 ### API Types
 
@@ -671,26 +671,26 @@ See `/Users/admin/Sites/nself-chat/src/types/advanced-channels.ts` for complete 
 
 ### Related APIs
 
-*   `/api/communities` - Create and list communities
-*   `/api/communities/[id]` - Get, update, delete community
-*   `/api/communities/[id]/groups` - Manage community groups
-*   `/api/broadcasts` - Create and list broadcast lists
-*   `/api/broadcasts/[id]/send` - Send broadcast message
+- `/api/communities` - Create and list communities
+- `/api/communities/[id]` - Get, update, delete community
+- `/api/communities/[id]/groups` - Manage community groups
+- `/api/broadcasts` - Create and list broadcast lists
+- `/api/broadcasts/[id]/send` - Send broadcast message
 
-***
+---
 
 ## Best Practices
 
-1.  **Permission Checks**: Always verify user permissions before showing admin-only components
-2.  **Loading States**: Show loading indicators during async operations
-3.  **Error Handling**: Implement proper error handling and user feedback
-4.  **Optimistic Updates**: Update UI immediately, then sync with server
-5.  **Rate Limiting**: Implement rate limiting for broadcast sends
-6.  **Delivery Tracking**: Only enable if needed to reduce server load
-7.  **Validation**: Validate all inputs before submission
-8.  **Accessibility**: Ensure keyboard navigation and screen reader support
+1. **Permission Checks**: Always verify user permissions before showing admin-only components
+2. **Loading States**: Show loading indicators during async operations
+3. **Error Handling**: Implement proper error handling and user feedback
+4. **Optimistic Updates**: Update UI immediately, then sync with server
+5. **Rate Limiting**: Implement rate limiting for broadcast sends
+6. **Delivery Tracking**: Only enable if needed to reduce server load
+7. **Validation**: Validate all inputs before submission
+8. **Accessibility**: Ensure keyboard navigation and screen reader support
 
-***
+---
 
 ## Testing
 
@@ -716,7 +716,7 @@ describe('GuildPicker', () => {
 })
 ```
 
-***
+---
 
 ## Migration Guide
 
@@ -754,40 +754,40 @@ describe('GuildPicker', () => {
 />
 ```
 
-***
+---
 
 ## Troubleshooting
 
 ### Guild Picker Not Showing Servers
 
-1.  Check workspace data structure matches `Workspace` type
-2.  Verify `workspaces` array is not empty
-3.  Check console for React errors
+1. Check workspace data structure matches `Workspace` type
+2. Verify `workspaces` array is not empty
+3. Check console for React errors
 
 ### Broadcast Delivery Slow
 
-1.  Check subscriber count (>1000 may be slow)
-2.  Verify server has adequate resources
-3.  Consider implementing queue system
-4.  Use background jobs for large broadcasts
+1. Check subscriber count (>1000 may be slow)
+2. Verify server has adequate resources
+3. Consider implementing queue system
+4. Use background jobs for large broadcasts
 
 ### Community Groups Not Showing
 
-1.  Verify community has `groups` array populated
-2.  Check `includeGroups` parameter in API call
-3.  Verify foreign key relationships in database
+1. Verify community has `groups` array populated
+2. Check `includeGroups` parameter in API call
+3. Verify foreign key relationships in database
 
-***
+---
 
 ## Support
 
 For issues or questions:
 
-*   Check `/Users/admin/Sites/nself-chat/docs/COMMON-ISSUES.md`
-*   Review component source code for inline documentation
-*   Consult database schema for data structure
+- Check `/Users/admin/Sites/nself-chat/docs/COMMON-ISSUES.md`
+- Review component source code for inline documentation
+- Consult database schema for data structure
 
-***
+---
 
 **Version:** 1.0.0
 **Last Updated:** February 3, 2026
