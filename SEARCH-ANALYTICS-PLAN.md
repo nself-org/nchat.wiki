@@ -5,24 +5,24 @@
 **Status**: Planning
 **Tasks**: TODO.md Tasks 106-108 (Phase 14 - Search & Analytics)
 
-***
+---
 
 ## Table of Contents
 
-1.  [Executive Summary](#executive-summary)
-2.  [Current State Analysis](#current-state-analysis)
-3.  [MeiliSearch Integration (Task 106)](#meilisearch-integration-task-106)
-4.  [Search UI Components](#search-ui-components)
-5.  [Analytics Dashboards (Task 107)](#analytics-dashboards-task-107)
-6.  [Usage Tracking (Task 108)](#usage-tracking-task-108)
-7.  [Database Schema](#database-schema)
-8.  [API Endpoints](#api-endpoints)
-9.  [Real-time Analytics](#real-time-analytics)
+1. [Executive Summary](#executive-summary)
+2. [Current State Analysis](#current-state-analysis)
+3. [MeiliSearch Integration (Task 106)](#meilisearch-integration-task-106)
+4. [Search UI Components](#search-ui-components)
+5. [Analytics Dashboards (Task 107)](#analytics-dashboards-task-107)
+6. [Usage Tracking (Task 108)](#usage-tracking-task-108)
+7. [Database Schema](#database-schema)
+8. [API Endpoints](#api-endpoints)
+9. [Real-time Analytics](#real-time-analytics)
 10. [Implementation Phases](#implementation-phases)
 11. [Testing Strategy](#testing-strategy)
 12. [Security Considerations](#security-considerations)
 
-***
+---
 
 ## Executive Summary
 
@@ -30,9 +30,9 @@ This document outlines the comprehensive implementation plan for Search and Anal
 
 ### Key Objectives
 
-*   **Task 106**: Replace mock Search API with real MeiliSearch integration
-*   **Task 107**: Implement production-ready analytics dashboards with export capabilities
-*   **Task 108**: Implement usage tracking for billing enforcement
+- **Task 106**: Replace mock Search API with real MeiliSearch integration
+- **Task 107**: Implement production-ready analytics dashboards with export capabilities
+- **Task 108**: Implement usage tracking for billing enforcement
 
 ### Technology Stack
 
@@ -44,7 +44,7 @@ This document outlines the comprehensive implementation plan for Search and Anal
 | Real-time     | GraphQL Subscriptions + WebSocket | Available                       |
 | Export        | CSV/JSON/PDF                      | Partially implemented           |
 
-***
+---
 
 ## Current State Analysis
 
@@ -73,7 +73,7 @@ The codebase has substantial existing infrastructure that needs completion:
 | `/.backend/migrations/0005_analytics_system.sql` | Complete | TimescaleDB schema              |
 | `/src/app/api/analytics/*.ts`                    | Partial  | Routes exist, need real data    |
 
-***
+---
 
 ## MeiliSearch Integration (Task 106)
 
@@ -542,7 +542,7 @@ export async function GET(request: NextRequest) {
 }
 ```
 
-***
+---
 
 ## Search UI Components
 
@@ -820,27 +820,29 @@ export function AdvancedSearchBuilder({
 
 The existing search result components in `/src/components/search/` are well-structured:
 
-*   `SearchResultCard.tsx` - Generic result card
-*   `search-result-message.tsx` - Message result with highlighting
-*   `search-result-file.tsx` - File result with preview
-*   `search-result-user.tsx` - User result with avatar
-*   `search-result-channel.tsx` - Channel result with member count
+- `SearchResultCard.tsx` - Generic result card
+- `search-result-message.tsx` - Message result with highlighting
+- `search-result-file.tsx` - File result with preview
+- `search-result-user.tsx` - User result with avatar
+- `search-result-channel.tsx` - Channel result with member count
 
 **Enhancement needed**: Add pagination and virtualization for large result sets.
 
-***
+---
 
 ## Analytics Dashboards (Task 107)
 
 ### 1. Dashboard Architecture
 
-    /src/app/admin/analytics/
-      ├── page.tsx              # Main dashboard
-      ├── messages/page.tsx     # Message analytics detail
-      ├── users/page.tsx        # User analytics detail
-      ├── channels/page.tsx     # Channel analytics detail
-      ├── search/page.tsx       # Search analytics detail
-      └── export/page.tsx       # Export configuration
+```
+/src/app/admin/analytics/
+  ├── page.tsx              # Main dashboard
+  ├── messages/page.tsx     # Message analytics detail
+  ├── users/page.tsx        # User analytics detail
+  ├── channels/page.tsx     # Channel analytics detail
+  ├── search/page.tsx       # Search analytics detail
+  └── export/page.tsx       # Export configuration
+```
 
 ### 2. Dashboard Data Flow
 
@@ -1203,7 +1205,7 @@ export function ExportButton({ dateRange, sections }: ExportButtonProps) {
 }
 ```
 
-***
+---
 
 ## Usage Tracking (Task 108)
 
@@ -1690,7 +1692,7 @@ async function handleGetUsage(request: NextRequest): Promise<NextResponse> {
 export const GET = withAuth(handleGetUsage)
 ```
 
-***
+---
 
 ## API Endpoints Summary
 
@@ -1726,7 +1728,7 @@ export const GET = withAuth(handleGetUsage)
 | GET    | `/api/usage/limits`  | Plan limits           |
 | GET    | `/api/usage/alerts`  | Usage alerts          |
 
-***
+---
 
 ## Real-time Analytics
 
@@ -1851,90 +1853,90 @@ export function useRealtimeAnalytics(workspaceId: string) {
 }
 ```
 
-***
+---
 
 ## Implementation Phases
 
 ### Phase 1: MeiliSearch Production Integration (Week 1-2)
 
-1.  **Database Triggers Setup**
-    *   Create index queue table
-    *   Add triggers for messages, files, users, channels
-    *   Test trigger performance
+1. **Database Triggers Setup**
+   - Create index queue table
+   - Add triggers for messages, files, users, channels
+   - Test trigger performance
 
-2.  **Indexing Worker**
-    *   Implement queue processor
-    *   Add batch processing
-    *   Implement error handling and retry
+2. **Indexing Worker**
+   - Implement queue processor
+   - Add batch processing
+   - Implement error handling and retry
 
-3.  **Initial Data Migration**
-    *   Create bulk reindex script
-    *   Test with production data volumes
-    *   Implement progress tracking
+3. **Initial Data Migration**
+   - Create bulk reindex script
+   - Test with production data volumes
+   - Implement progress tracking
 
-4.  **Search API Hardening**
-    *   Remove mock data fallback
-    *   Add permission filtering
-    *   Implement search logging
+4. **Search API Hardening**
+   - Remove mock data fallback
+   - Add permission filtering
+   - Implement search logging
 
 ### Phase 2: Search UI Completion (Week 2-3)
 
-1.  **Global Search Bar**
-    *   Keyboard shortcuts (Cmd+K)
-    *   Suggestions dropdown
-    *   Recent searches
+1. **Global Search Bar**
+   - Keyboard shortcuts (Cmd+K)
+   - Suggestions dropdown
+   - Recent searches
 
-2.  **Advanced Search**
-    *   Filter builder UI
-    *   Date range picker
-    *   Channel/user autocomplete
+2. **Advanced Search**
+   - Filter builder UI
+   - Date range picker
+   - Channel/user autocomplete
 
-3.  **Search Results**
-    *   Result type tabs
-    *   Infinite scroll / pagination
-    *   Result highlighting
+3. **Search Results**
+   - Result type tabs
+   - Infinite scroll / pagination
+   - Result highlighting
 
 ### Phase 3: Analytics Dashboard (Week 3-4)
 
-1.  **Data Collection**
-    *   Replace mock collectors with real GraphQL queries
-    *   Implement continuous aggregates
-    *   Set up scheduled jobs for rollups
+1. **Data Collection**
+   - Replace mock collectors with real GraphQL queries
+   - Implement continuous aggregates
+   - Set up scheduled jobs for rollups
 
-2.  **Dashboard UI**
-    *   Summary cards
-    *   Time-series charts
-    *   Activity tables
+2. **Dashboard UI**
+   - Summary cards
+   - Time-series charts
+   - Activity tables
 
-3.  **Export**
-    *   CSV export
-    *   JSON export
-    *   PDF generation (optional)
-    *   Scheduled reports
+3. **Export**
+   - CSV export
+   - JSON export
+   - PDF generation (optional)
+   - Scheduled reports
 
 ### Phase 4: Usage Tracking (Week 4-5)
 
-1.  **Schema & Triggers**
-    *   Usage metrics tables
-    *   Feature usage logging
-    *   API usage logging
+1. **Schema & Triggers**
+   - Usage metrics tables
+   - Feature usage logging
+   - API usage logging
 
-2.  **Tracking Service**
-    *   Usage tracker class
-    *   Plan limits integration
-    *   Real-time usage checking
+2. **Tracking Service**
+   - Usage tracker class
+   - Plan limits integration
+   - Real-time usage checking
 
-3.  **Enforcement**
-    *   API middleware
-    *   Feature gating
-    *   Overage handling
+3. **Enforcement**
+   - API middleware
+   - Feature gating
+   - Overage handling
 
-4.  **Dashboard**
-    *   Usage display
-    *   Alerts configuration
-    *   Billing integration hooks
+4. **Dashboard**
+   - Usage display
+   - Alerts configuration
+   - Billing integration hooks
 
-***
+---
 
 ## Testing Strategy
 
@@ -2015,16 +2017,16 @@ test.describe('Search', () => {
 })
 ```
 
-***
+---
 
 ## Security Considerations
 
 ### 1. Search Permission Filtering
 
-*   All search queries MUST be filtered by user permissions
-*   Private channel content only visible to members
-*   DM content only visible to participants
-*   Deleted content excluded from search
+- All search queries MUST be filtered by user permissions
+- Private channel content only visible to members
+- DM content only visible to participants
+- Deleted content excluded from search
 
 ### 2. Rate Limiting
 
@@ -2038,26 +2040,26 @@ const SEARCH_RATE_LIMITS = {
 
 ### 3. Query Sanitization
 
-*   Escape special MeiliSearch characters
-*   Limit query length (200 chars)
-*   Validate date formats
-*   Prevent filter injection
+- Escape special MeiliSearch characters
+- Limit query length (200 chars)
+- Validate date formats
+- Prevent filter injection
 
 ### 4. Analytics Privacy
 
-*   Aggregate data only (no individual message content)
-*   Anonymize user data for non-admin views
-*   Respect user opt-out preferences
-*   GDPR-compliant data retention
+- Aggregate data only (no individual message content)
+- Anonymize user data for non-admin views
+- Respect user opt-out preferences
+- GDPR-compliant data retention
 
 ### 5. Usage Tracking Privacy
 
-*   No message content in usage logs
-*   Anonymized API endpoint tracking
-*   Configurable retention periods
-*   User consent for detailed tracking
+- No message content in usage logs
+- Anonymized API endpoint tracking
+- Configurable retention periods
+- User consent for detailed tracking
 
-***
+---
 
 ## Dependencies
 
@@ -2092,23 +2094,23 @@ USAGE_TRACKING_ENABLED=true
 USAGE_ALERT_THRESHOLD=0.8
 ```
 
-***
+---
 
 ## Conclusion
 
 This implementation plan provides a comprehensive roadmap for completing Tasks 106-108. The existing codebase has significant infrastructure in place, particularly:
 
-*   MeiliSearch client and indexer utilities
-*   Analytics types and aggregation logic
-*   Search UI components
-*   Database schema for analytics
+- MeiliSearch client and indexer utilities
+- Analytics types and aggregation logic
+- Search UI components
+- Database schema for analytics
 
 **Key remaining work:**
 
-1.  Replace mock data with real database queries
-2.  Implement real-time indexing via database triggers
-3.  Complete export functionality (PDF, XLSX)
-4.  Build usage tracking and enforcement system
-5.  Add comprehensive tests
+1. Replace mock data with real database queries
+2. Implement real-time indexing via database triggers
+3. Complete export functionality (PDF, XLSX)
+4. Build usage tracking and enforcement system
+5. Add comprehensive tests
 
 **Estimated effort:** 4-5 weeks for full implementation with testing.

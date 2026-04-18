@@ -93,21 +93,27 @@ In any chat channel, use the bot commands:
 
 **Reminder Bot:**
 
-    /remind 5m "Check the build"
-    /reminders
-    /cancelreminder rem_abc123
+```
+/remind 5m "Check the build"
+/reminders
+/cancelreminder rem_abc123
+```
 
 **FAQ Bot:**
 
-    /faq how to reset password
-    /addfaq "How to reset password?" "Go to Settings > Reset"
-    /listfaqs
+```
+/faq how to reset password
+/addfaq "How to reset password?" "Go to Settings > Reset"
+/listfaqs
+```
 
 **Scheduler Bot:**
 
-    /schedule 1h "Team meeting reminder"
-    /recurring 1d "Daily standup reminder"
-    /scheduled
+```
+/schedule 1h "Team meeting reminder"
+/recurring 1d "Daily standup reminder"
+/scheduled
+```
 
 ### 5. Manage Bots
 
@@ -157,17 +163,19 @@ Set reminders for yourself or your team.
 
 **Commands:**
 
-*   `/remind <time> "<message>"` - Set a reminder
-*   `/reminders` - List your reminders
-*   `/cancelreminder <id>` - Cancel a reminder
-*   `/snooze <id> [time]` - Snooze a reminder
-*   `/remindchannel <time> "<message>"` - Channel reminder
+- `/remind <time> "<message>"` - Set a reminder
+- `/reminders` - List your reminders
+- `/cancelreminder <id>` - Cancel a reminder
+- `/snooze <id> [time]` - Snooze a reminder
+- `/remindchannel <time> "<message>"` - Channel reminder
 
 **Example:**
 
-    /remind 30m "Check the deployment"
-    /remind 1h "Team standup meeting"
-    /remind 1d "Submit weekly report"
+```
+/remind 30m "Check the deployment"
+/remind 1h "Team standup meeting"
+/remind 1d "Submit weekly report"
+```
 
 ### 2. Welcome Bot
 
@@ -175,21 +183,23 @@ Automatically welcome new members.
 
 **Commands:**
 
-*   `/setwelcome "<message>"` - Set welcome message
-*   `/testwelcome` - Preview welcome message
-*   `/disablewelcome` - Disable welcomes
+- `/setwelcome "<message>"` - Set welcome message
+- `/testwelcome` - Preview welcome message
+- `/disablewelcome` - Disable welcomes
 
 **Variables:**
 
-*   `{user}` - Username
-*   `{channel}` - Channel name
-*   `{memberCount}` - Member number
-*   `{date}` - Current date
-*   `{time}` - Current time
+- `{user}` - Username
+- `{channel}` - Channel name
+- `{memberCount}` - Member number
+- `{date}` - Current date
+- `{time}` - Current time
 
 **Example:**
 
-    /setwelcome "Welcome {user}! You're member #{memberCount} 🎉"
+```
+/setwelcome "Welcome {user}! You're member #{memberCount} 🎉"
+```
 
 ### 3. Poll Bot
 
@@ -197,15 +207,17 @@ Create interactive polls and surveys.
 
 **Commands:**
 
-*   `/poll "<question>" "<options>"` - Create a poll
-*   `/quickpoll "<question>"` - Yes/no poll
-*   `/pollresults <id>` - Show results
-*   `/endpoll <id>` - End poll early
+- `/poll "<question>" "<options>"` - Create a poll
+- `/quickpoll "<question>"` - Yes/no poll
+- `/pollresults <id>` - Show results
+- `/endpoll <id>` - End poll early
 
 **Example:**
 
-    /poll "What's for lunch?" "Pizza | Tacos | Sushi"
-    /quickpoll "Should we have a team meeting today?"
+```
+/poll "What's for lunch?" "Pizza | Tacos | Sushi"
+/quickpoll "Should we have a team meeting today?"
+```
 
 ### 4. FAQ Bot
 
@@ -213,17 +225,19 @@ Answer frequently asked questions.
 
 **Commands:**
 
-*   `/faq <question>` - Search FAQ
-*   `/addfaq "<question>" "<answer>"` - Add FAQ
-*   `/removefaq <id>` - Remove FAQ
-*   `/editfaq <id>` - Edit FAQ
-*   `/listfaqs [category]` - List all FAQs
+- `/faq <question>` - Search FAQ
+- `/addfaq "<question>" "<answer>"` - Add FAQ
+- `/removefaq <id>` - Remove FAQ
+- `/editfaq <id>` - Edit FAQ
+- `/listfaqs [category]` - List all FAQs
 
 **Example:**
 
-    /addfaq "How to reset password?" "Go to Settings > Security > Reset Password"
-    /faq how to reset password
-    /listfaqs General
+```
+/addfaq "How to reset password?" "Go to Settings > Security > Reset Password"
+/faq how to reset password
+/listfaqs General
+```
 
 ### 5. Scheduler Bot
 
@@ -231,33 +245,37 @@ Schedule messages and recurring tasks.
 
 **Commands:**
 
-*   `/schedule <when> "<message>"` - Schedule a message
-*   `/scheduled` - List scheduled messages
-*   `/cancelschedule <id>` - Cancel schedule
-*   `/recurring <interval> "<message>"` - Create recurring task
-*   `/recurringtasks` - List recurring tasks
-*   `/cancelrecurring <id>` - Cancel recurring task
+- `/schedule <when> "<message>"` - Schedule a message
+- `/scheduled` - List scheduled messages
+- `/cancelschedule <id>` - Cancel schedule
+- `/recurring <interval> "<message>"` - Create recurring task
+- `/recurringtasks` - List recurring tasks
+- `/cancelrecurring <id>` - Cancel recurring task
 
 **Example:**
 
-    /schedule 1h "Meeting reminder!"
-    /recurring 1d "Daily standup reminder!"
-    /scheduled
+```
+/schedule 1h "Meeting reminder!"
+/recurring 1d "Daily standup reminder!"
+/scheduled
+```
 
 ## Admin UI
 
 Access the bot management UI at:
 
-    http://localhost:3000/admin/bots
+```
+http://localhost:3000/admin/bots
+```
 
 Features:
 
-*   View all installed and available bots
-*   Search and filter bots
-*   Enable/disable bots
-*   Configure bot settings
-*   View bot statistics
-*   View bot logs
+- View all installed and available bots
+- Search and filter bots
+- Enable/disable bots
+- Configure bot settings
+- View bot statistics
+- View bot logs
 
 ## Creating Your Own Bot
 
@@ -356,19 +374,19 @@ curl -X POST http://localhost:3000/api/bots \
 
 ### Bot not responding
 
-1.  Check if bot is enabled:
+1. Check if bot is enabled:
 
 ```bash
 curl http://localhost:3000/api/bots/reminder-bot
 ```
 
-2.  Check bot logs (if available):
+2. Check bot logs (if available):
 
 ```bash
 curl http://localhost:3000/api/bots/reminder-bot/logs
 ```
 
-3.  Check server logs:
+3. Check server logs:
 
 ```bash
 # Look for errors in terminal
@@ -376,40 +394,40 @@ curl http://localhost:3000/api/bots/reminder-bot/logs
 
 ### Commands not working
 
-1.  Verify command prefix (default is `/`)
-2.  Check if bot is in the channel
-3.  Verify bot permissions
-4.  Check for rate limiting
+1. Verify command prefix (default is `/`)
+2. Check if bot is in the channel
+3. Verify bot permissions
+4. Check for rate limiting
 
 ### Storage issues
 
-1.  Bots store data in memory by default
-2.  For persistent storage, implement database integration
-3.  Check bot settings for storage configuration
+1. Bots store data in memory by default
+2. For persistent storage, implement database integration
+3. Check bot settings for storage configuration
 
 ## Next Steps
 
-*   **Read the complete guide**: `/docs/Bot-Framework-Complete.md`
-*   **Explore bot examples**: `/src/bots/`
-*   **Check API documentation**: `/src/app/api-docs/bots/`
-*   **Join the community**: Get help and share your bots
+- **Read the complete guide**: `/docs/Bot-Framework-Complete.md`
+- **Explore bot examples**: `/src/bots/`
+- **Check API documentation**: `/src/app/api-docs/bots/`
+- **Join the community**: Get help and share your bots
 
 ## Resources
 
-*   **Documentation**: `/docs/Bot-Framework-Complete.md`
-*   **Bot SDK**: `/src/lib/bots/`
-*   **Example Bots**: `/src/bots/`
-*   **API Reference**: REST endpoints at `/api/bots`
+- **Documentation**: `/docs/Bot-Framework-Complete.md`
+- **Bot SDK**: `/src/lib/bots/`
+- **Example Bots**: `/src/bots/`
+- **API Reference**: REST endpoints at `/api/bots`
 
 ## Support
 
 For issues or questions:
 
-1.  Check the documentation
-2.  Review example bots
-3.  Test with API endpoints
-4.  Check server logs
+1. Check the documentation
+2. Review example bots
+3. Test with API endpoints
+4. Check server logs
 
-***
+---
 
 **Happy Bot Building! 🤖**

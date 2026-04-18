@@ -8,35 +8,35 @@ The vector search infrastructure enables semantic search across messages using O
 
 ### Components
 
-1.  **Database Layer** (pgvector)
-    *   Vector storage in PostgreSQL
-    *   HNSW index for fast similarity search
-    *   Automatic embedding triggers
+1. **Database Layer** (pgvector)
+   - Vector storage in PostgreSQL
+   - HNSW index for fast similarity search
+   - Automatic embedding triggers
 
-2.  **Embedding Service** (OpenAI)
-    *   Text-to-vector conversion
-    *   Batch processing support
-    *   Cost tracking and caching
+2. **Embedding Service** (OpenAI)
+   - Text-to-vector conversion
+   - Batch processing support
+   - Cost tracking and caching
 
-3.  **Vector Store** (TypeScript)
-    *   High-level API for vector operations
-    *   Similarity search functions
-    *   Batch operations
+3. **Vector Store** (TypeScript)
+   - High-level API for vector operations
+   - Similarity search functions
+   - Batch operations
 
-4.  **Embedding Pipeline**
-    *   Automatic embedding generation
-    *   Retry logic for failures
-    *   Progress tracking
+4. **Embedding Pipeline**
+   - Automatic embedding generation
+   - Retry logic for failures
+   - Progress tracking
 
-5.  **Background Workers**
-    *   Continuous queue processing
-    *   Periodic maintenance
-    *   Index optimization
+5. **Background Workers**
+   - Continuous queue processing
+   - Periodic maintenance
+   - Index optimization
 
-6.  **Admin Dashboard**
-    *   Monitoring and statistics
-    *   Job management
-    *   Performance metrics
+6. **Admin Dashboard**
+   - Monitoring and statistics
+   - Job management
+   - Performance metrics
 
 ## Installation
 
@@ -112,9 +112,9 @@ Three OpenAI models are supported:
 
 The HNSW index is optimized for performance:
 
-*   **Distance Metric**: Cosine (best for OpenAI embeddings)
-*   **Index Type**: HNSW (fast approximate nearest neighbor search)
-*   **Dimensions**: 1536 (for small/ada models)
+- **Distance Metric**: Cosine (best for OpenAI embeddings)
+- **Index Type**: HNSW (fast approximate nearest neighbor search)
+- **Dimensions**: 1536 (for small/ada models)
 
 To change index settings, modify the migration file before running.
 
@@ -169,15 +169,17 @@ pm2 startup
 
 Access the embeddings dashboard at:
 
-    http://localhost:3000/admin/embeddings
+```
+http://localhost:3000/admin/embeddings
+```
 
 Features:
 
-*   Coverage statistics
-*   Index health metrics
-*   Job management
-*   Performance monitoring
-*   Cost tracking
+- Coverage statistics
+- Index health metrics
+- Job management
+- Performance monitoring
+- Cost tracking
 
 ### API Endpoints
 
@@ -280,20 +282,20 @@ console.log(`Total cost: $${report.cost.totalCost}`)
 
 ### Key Metrics
 
-1.  **Coverage**: Percentage of messages with embeddings
-2.  **Cache Hit Rate**: Efficiency of embedding cache
-3.  **Success Rate**: Percentage of successful embeddings
-4.  **Average Duration**: Time to generate embeddings
-5.  **Total Cost**: Cumulative API costs
+1. **Coverage**: Percentage of messages with embeddings
+2. **Cache Hit Rate**: Efficiency of embedding cache
+3. **Success Rate**: Percentage of successful embeddings
+4. **Average Duration**: Time to generate embeddings
+5. **Total Cost**: Cumulative API costs
 
 ### Alerts
 
 The monitor automatically detects:
 
-*   Low success rate (< 95%)
-*   Slow performance (> 5s average)
-*   High low-quality rate (> 10%)
-*   Index efficiency issues
+- Low success rate (< 95%)
+- Slow performance (> 5s average)
+- High low-quality rate (> 10%)
+- Index efficiency issues
 
 ### Database Queries
 
@@ -322,9 +324,9 @@ SELECT COUNT(*) as processing FROM nchat.embedding_queue WHERE claimed_at IS NOT
 
 The maintenance worker automatically:
 
-1.  **Cleans queue** - Removes stale items (every hour)
-2.  **Cleans cache** - Removes unused entries (every hour)
-3.  **Optimizes index** - Rebuilds for performance (daily)
+1. **Cleans queue** - Removes stale items (every hour)
+2. **Cleans cache** - Removes unused entries (every hour)
+3. **Optimizes index** - Rebuilds for performance (daily)
 
 ### Manual Maintenance
 
@@ -346,9 +348,9 @@ VACUUM ANALYZE nchat.nchat_messages;
 
 **Vector data is large!** Consider:
 
-1.  **Selective backups**: Exclude embeddings from frequent backups
-2.  **Regeneration**: Embeddings can be regenerated from messages
-3.  **Cache backups**: Cache can be rebuilt, low priority
+1. **Selective backups**: Exclude embeddings from frequent backups
+2. **Regeneration**: Embeddings can be regenerated from messages
+3. **Cache backups**: Cache can be rebuilt, low priority
 
 ```bash
 # Backup without embeddings
@@ -361,69 +363,69 @@ pg_dump -U postgres -d nself_chat \
 
 ### Embeddings Not Generating
 
-1.  Check OpenAI API key:
+1. Check OpenAI API key:
 
-    ```bash
-    echo $OPENAI_API_KEY
-    ```
+   ```bash
+   echo $OPENAI_API_KEY
+   ```
 
-2.  Check worker status:
+2. Check worker status:
 
-    ```bash
-    ps aux | grep embedding-worker
-    ```
+   ```bash
+   ps aux | grep embedding-worker
+   ```
 
-3.  Check queue:
+3. Check queue:
 
-    ```sql
-    SELECT COUNT(*) FROM nchat.embedding_queue;
-    ```
+   ```sql
+   SELECT COUNT(*) FROM nchat.embedding_queue;
+   ```
 
-4.  Check errors:
-    ```sql
-    SELECT * FROM nchat.nchat_messages
-    WHERE embedding_error IS NOT NULL
-    ORDER BY updated_at DESC
-    LIMIT 5;
-    ```
+4. Check errors:
+   ```sql
+   SELECT * FROM nchat.nchat_messages
+   WHERE embedding_error IS NOT NULL
+   ORDER BY updated_at DESC
+   LIMIT 5;
+   ```
 
 ### Slow Search Performance
 
-1.  Check index usage:
+1. Check index usage:
 
-    ```sql
-    EXPLAIN ANALYZE
-    SELECT * FROM nchat.search_messages_by_embedding(
-      '[0.1, 0.2, ...]'::vector(1536),
-      0.7,
-      10
-    );
-    ```
+   ```sql
+   EXPLAIN ANALYZE
+   SELECT * FROM nchat.search_messages_by_embedding(
+     '[0.1, 0.2, ...]'::vector(1536),
+     0.7,
+     10
+   );
+   ```
 
-2.  Rebuild index:
+2. Rebuild index:
 
-    ```sql
-    SELECT nchat.optimize_embedding_index();
-    ```
+   ```sql
+   SELECT nchat.optimize_embedding_index();
+   ```
 
-3.  Check table statistics:
-    ```sql
-    ANALYZE nchat.nchat_messages;
-    ```
+3. Check table statistics:
+   ```sql
+   ANALYZE nchat.nchat_messages;
+   ```
 
 ### High API Costs
 
-1.  Check cache hit rate (target: > 80%)
-2.  Review duplicate messages
-3.  Consider batch sizes (larger = more efficient)
-4.  Monitor failed retries (avoid unnecessary API calls)
+1. Check cache hit rate (target: > 80%)
+2. Review duplicate messages
+3. Consider batch sizes (larger = more efficient)
+4. Monitor failed retries (avoid unnecessary API calls)
 
 ### Low Quality Embeddings
 
-1.  Check for very short messages
-2.  Review content preprocessing
-3.  Validate embedding dimensions
-4.  Check for system messages (should not be embedded)
+1. Check for very short messages
+2. Review content preprocessing
+3. Validate embedding dimensions
+4. Check for system messages (should not be embedded)
 
 ## Performance Optimization
 
@@ -465,22 +467,22 @@ const pipeline = new EmbeddingPipeline({
 
 ### API Key Protection
 
-*   Store in environment variables
-*   Never commit to version control
-*   Rotate regularly
-*   Use read-only keys if available
+- Store in environment variables
+- Never commit to version control
+- Rotate regularly
+- Use read-only keys if available
 
 ### Access Control
 
-*   Restrict admin endpoints to authenticated admins
-*   Validate user permissions before operations
-*   Audit embedding access logs
+- Restrict admin endpoints to authenticated admins
+- Validate user permissions before operations
+- Audit embedding access logs
 
 ### Data Privacy
 
-*   Embeddings contain semantic information
-*   Consider privacy implications of caching
-*   Implement data retention policies
+- Embeddings contain semantic information
+- Consider privacy implications of caching
+- Implement data retention policies
 
 ## Cost Management
 
@@ -488,37 +490,37 @@ const pipeline = new EmbeddingPipeline({
 
 For 1 million messages (avg 50 tokens each):
 
-*   **Small model**: 50M tokens × $0.02/1M = **$1.00**
-*   **Large model**: 50M tokens × $0.13/1M = **$6.50**
-*   **Ada model**: 50M tokens × $0.10/1M = **$5.00**
+- **Small model**: 50M tokens × $0.02/1M = **$1.00**
+- **Large model**: 50M tokens × $0.13/1M = **$6.50**
+- **Ada model**: 50M tokens × $0.10/1M = **$5.00**
 
 ### Cost Reduction
 
-1.  **Enable caching** (default)
-2.  **Use batch operations** (up to 2048 per request)
-3.  **Filter messages** (skip system messages, very short messages)
-4.  **Choose appropriate model** (small model sufficient for most cases)
-5.  **Avoid unnecessary regeneration**
+1. **Enable caching** (default)
+2. **Use batch operations** (up to 2048 per request)
+3. **Filter messages** (skip system messages, very short messages)
+4. **Choose appropriate model** (small model sufficient for most cases)
+5. **Avoid unnecessary regeneration**
 
 ## Next Steps
 
-1.  **Set up monitoring** - Configure alerts and dashboards
-2.  **Tune parameters** - Adjust thresholds and batch sizes
-3.  **Integrate with search** - Add semantic search to UI
-4.  **Scale workers** - Add more workers for large datasets
-5.  **Optimize costs** - Monitor and adjust based on usage
+1. **Set up monitoring** - Configure alerts and dashboards
+2. **Tune parameters** - Adjust thresholds and batch sizes
+3. **Integrate with search** - Add semantic search to UI
+4. **Scale workers** - Add more workers for large datasets
+5. **Optimize costs** - Monitor and adjust based on usage
 
 ## Support
 
 For issues or questions:
 
-*   Check logs: `pm2 logs embedding-worker`
-*   Review metrics: Admin dashboard
-*   Database health: `SELECT * FROM nchat.get_embedding_index_health();`
-*   Monitor API: OpenAI usage dashboard
+- Check logs: `pm2 logs embedding-worker`
+- Review metrics: Admin dashboard
+- Database health: `SELECT * FROM nchat.get_embedding_index_health();`
+- Monitor API: OpenAI usage dashboard
 
 ## References
 
-*   [pgvector Documentation](https://github.com/pgvector/pgvector)
-*   [OpenAI Embeddings Guide](https://platform.openai.com/docs/guides/embeddings)
-*   [HNSW Algorithm](https://arxiv.org/abs/1603.09320)
+- [pgvector Documentation](https://github.com/pgvector/pgvector)
+- [OpenAI Embeddings Guide](https://platform.openai.com/docs/guides/embeddings)
+- [HNSW Algorithm](https://arxiv.org/abs/1603.09320)

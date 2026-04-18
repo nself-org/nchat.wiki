@@ -6,11 +6,11 @@ This document describes the comprehensive animation system implemented in nself-
 
 The animation system provides:
 
-*   **Consistent UX**: Reusable animation variants for common patterns
-*   **Premium Feel**: Smooth, spring-based physics animations
-*   **Accessibility**: Respects user's motion preferences
-*   **Performance**: Optimized for 60fps rendering
-*   **Type Safety**: Full TypeScript support
+- **Consistent UX**: Reusable animation variants for common patterns
+- **Premium Feel**: Smooth, spring-based physics animations
+- **Accessibility**: Respects user's motion preferences
+- **Performance**: Optimized for 60fps rendering
+- **Type Safety**: Full TypeScript support
 
 ## Core Library
 
@@ -563,11 +563,11 @@ function ThemeToggle() {
 
 ## Performance Best Practices
 
-1.  **Use `layout` prop sparingly** - Only for necessary layout animations
-2.  **Prefer transforms over layout changes** - `x`, `y`, `scale`, `rotate`
-3.  **Use `AnimatePresence` for exit animations** - Ensures smooth removal
-4.  **Leverage `will-change` CSS** - Applied automatically by Framer Motion
-5.  **Reduce motion for accessibility** - Use `useReducedMotion` hook
+1. **Use `layout` prop sparingly** - Only for necessary layout animations
+2. **Prefer transforms over layout changes** - `x`, `y`, `scale`, `rotate`
+3. **Use `AnimatePresence` for exit animations** - Ensures smooth removal
+4. **Leverage `will-change` CSS** - Applied automatically by Framer Motion
+5. **Reduce motion for accessibility** - Use `useReducedMotion` hook
 
 ## Accessibility
 
@@ -673,9 +673,9 @@ function FormField({ value, error, isValid }) {
 
 When adding new animations:
 
-1.  Add variant to `/src/lib/animations.ts`
-2.  Use semantic naming (describe what it does, not how)
-3.  Include TypeScript types
-4.  Add documentation to this file
-5.  Ensure accessibility compliance
-6.  Test on multiple devices and browsers
+1. Add variant to `/src/lib/animations.ts`
+2. Use semantic naming (describe what it does, not how)
+3. Include TypeScript types
+4. Add documentation to this file
+5. Ensure accessibility compliance
+6. Test on multiple devices and browsers

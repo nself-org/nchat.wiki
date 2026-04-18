@@ -5,24 +5,24 @@
 **Goal**: 100% Test Coverage
 **Target Completion**: v1.0.0 Release
 
-***
+---
 
 ## Table of Contents
 
-1.  [Executive Summary](#1-executive-summary)
-2.  [Current Test State Analysis](#2-current-test-state-analysis)
-3.  [Unit Test Strategy](#3-unit-test-strategy)
-4.  [Integration Test Strategy](#4-integration-test-strategy)
-5.  [E2E Test Strategy](#5-e2e-test-strategy)
-6.  [Test Categories](#6-test-categories)
-7.  [Coverage Requirements](#7-coverage-requirements)
-8.  [Test Data Strategy](#8-test-data-strategy)
-9.  [CI/CD Integration](#9-cicd-integration)
+1. [Executive Summary](#1-executive-summary)
+2. [Current Test State Analysis](#2-current-test-state-analysis)
+3. [Unit Test Strategy](#3-unit-test-strategy)
+4. [Integration Test Strategy](#4-integration-test-strategy)
+5. [E2E Test Strategy](#5-e2e-test-strategy)
+6. [Test Categories](#6-test-categories)
+7. [Coverage Requirements](#7-coverage-requirements)
+8. [Test Data Strategy](#8-test-data-strategy)
+9. [CI/CD Integration](#9-cicd-integration)
 10. [Performance Testing](#10-performance-testing)
 11. [Test Naming Conventions](#11-test-naming-conventions)
 12. [Appendices](#appendices)
 
-***
+---
 
 ## 1. Executive Summary
 
@@ -32,17 +32,19 @@ Achieve and maintain 100% test coverage across the nchat codebase, ensuring all 
 
 ### Test Pyramid
 
-                        /\
-                       /  \
-                      / E2E \          <- 10% of tests
-                     /  (31)  \
-                    /----------\
-                   / Integration \     <- 20% of tests
-                  /     (12)      \
-                 /------------------\
-                /    Unit Tests      \  <- 70% of tests
-               /       (267+)         \
-              /------------------------\
+```
+                    /\
+                   /  \
+                  / E2E \          <- 10% of tests
+                 /  (31)  \
+                /----------\
+               / Integration \     <- 20% of tests
+              /     (12)      \
+             /------------------\
+            /    Unit Tests      \  <- 70% of tests
+           /       (267+)         \
+          /------------------------\
+```
 
 ### Current Coverage Summary
 
@@ -62,7 +64,7 @@ Achieve and maintain 100% test coverage across the nchat codebase, ensuring all 
 
 Approximately **400+ new tests** needed across all categories.
 
-***
+---
 
 ## 2. Current Test State Analysis
 
@@ -70,135 +72,137 @@ Approximately **400+ new tests** needed across all categories.
 
 **Test Framework Stack:**
 
-*   **Unit/Integration**: Jest 29.7.0 + React Testing Library 16.2.0
-*   **E2E**: Playwright 1.50.1
-*   **Mobile E2E**: Detox 20.29.3, Appium 2.15.2
-*   **Accessibility**: @axe-core/playwright 4.10.2
-*   **Performance**: Lighthouse CI 0.15.1
+- **Unit/Integration**: Jest 29.7.0 + React Testing Library 16.2.0
+- **E2E**: Playwright 1.50.1
+- **Mobile E2E**: Detox 20.29.3, Appium 2.15.2
+- **Accessibility**: @axe-core/playwright 4.10.2
+- **Performance**: Lighthouse CI 0.15.1
 
 **Configuration Files:**
 
-*   `/jest.config.js` - Jest configuration with Next.js integration
-*   `/jest.setup.js` - Test setup with mocks for Next.js, window.matchMedia
-*   `/playwright.config.ts` - E2E configuration for multi-browser testing
-*   `/src/__tests__/mocks/handlers.ts` - MSW handlers for API mocking
-*   `/src/__tests__/utils/test-utils.tsx` - Custom render functions and helpers
+- `/jest.config.js` - Jest configuration with Next.js integration
+- `/jest.setup.js` - Test setup with mocks for Next.js, window.matchMedia
+- `/playwright.config.ts` - E2E configuration for multi-browser testing
+- `/src/__tests__/mocks/handlers.ts` - MSW handlers for API mocking
+- `/src/__tests__/utils/test-utils.tsx` - Custom render functions and helpers
 
 ### 2.2 Existing Test Locations
 
-    src/
-    ├── __tests__/
-    │   ├── integration/           # 12 integration test files
-    │   │   ├── auth-sessions-presence.integration.test.ts
-    │   │   ├── bot-webhooks-commands.integration.test.ts
-    │   │   ├── chat-flow.test.tsx
-    │   │   ├── file-upload-storage-media.integration.test.ts
-    │   │   ├── i18n-rtl-formatting.integration.test.ts
-    │   │   ├── messages-reactions-receipts.integration.test.ts
-    │   │   ├── notifications-push-badges.integration.test.ts
-    │   │   ├── offline-sync-cache.integration.test.ts
-    │   │   ├── platform-native-bridges.integration.test.ts
-    │   │   ├── search-discovery-indexing.integration.test.ts
-    │   │   └── wallet-payments-subscriptions.integration.test.ts
-    │   ├── mocks/
-    │   │   └── handlers.ts        # MSW mock handlers
-    │   └── utils/
-    │       ├── test-helpers.ts    # Test helper functions
-    │       └── test-utils.tsx     # Custom render utilities
-    ├── components/**/__tests__/   # 68 component test files
-    ├── contexts/__tests__/        # 4 context test files
-    ├── graphql/__tests__/         # 5 GraphQL test files
-    ├── hooks/__tests__/           # 30+ hook test files
-    ├── lib/__tests__/             # 9 utility test files
-    ├── services/auth/__tests__/   # 4 auth service test files
-    ├── stores/__tests__/          # 22 store test files
-    └── app/api/__tests__/         # 5 API route test files
+```
+src/
+├── __tests__/
+│   ├── integration/           # 12 integration test files
+│   │   ├── auth-sessions-presence.integration.test.ts
+│   │   ├── bot-webhooks-commands.integration.test.ts
+│   │   ├── chat-flow.test.tsx
+│   │   ├── file-upload-storage-media.integration.test.ts
+│   │   ├── i18n-rtl-formatting.integration.test.ts
+│   │   ├── messages-reactions-receipts.integration.test.ts
+│   │   ├── notifications-push-badges.integration.test.ts
+│   │   ├── offline-sync-cache.integration.test.ts
+│   │   ├── platform-native-bridges.integration.test.ts
+│   │   ├── search-discovery-indexing.integration.test.ts
+│   │   └── wallet-payments-subscriptions.integration.test.ts
+│   ├── mocks/
+│   │   └── handlers.ts        # MSW mock handlers
+│   └── utils/
+│       ├── test-helpers.ts    # Test helper functions
+│       └── test-utils.tsx     # Custom render utilities
+├── components/**/__tests__/   # 68 component test files
+├── contexts/__tests__/        # 4 context test files
+├── graphql/__tests__/         # 5 GraphQL test files
+├── hooks/__tests__/           # 30+ hook test files
+├── lib/__tests__/             # 9 utility test files
+├── services/auth/__tests__/   # 4 auth service test files
+├── stores/__tests__/          # 22 store test files
+└── app/api/__tests__/         # 5 API route test files
 
-    e2e/                           # 31 E2E test files
+e2e/                           # 31 E2E test files
+├── auth.spec.ts
+├── chat.spec.ts
+├── admin.spec.ts
+├── calls.spec.ts
+├── setup-wizard.spec.ts
+├── payments.spec.ts
+├── search.spec.ts
+├── bots.spec.ts
+├── wallet.spec.ts
+├── offline.spec.ts
+├── i18n.spec.ts
+├── accessibility.spec.ts
+├── advanced-messaging.spec.ts
+├── settings.spec.ts
+├── channel-management.spec.ts
+├── message-sending.spec.ts
+├── visual-regression.spec.ts
+├── semantic-search.spec.ts
+├── bot-management.spec.ts
+├── moderation-workflow.spec.ts
+├── ai-summarization.spec.ts
+└── mobile/                    # 10 mobile-specific E2E tests
     ├── auth.spec.ts
-    ├── chat.spec.ts
-    ├── admin.spec.ts
-    ├── calls.spec.ts
-    ├── setup-wizard.spec.ts
-    ├── payments.spec.ts
+    ├── messaging.spec.ts
+    ├── channels.spec.ts
     ├── search.spec.ts
-    ├── bots.spec.ts
-    ├── wallet.spec.ts
+    ├── attachments.spec.ts
+    ├── notifications.spec.ts
     ├── offline.spec.ts
-    ├── i18n.spec.ts
-    ├── accessibility.spec.ts
-    ├── advanced-messaging.spec.ts
-    ├── settings.spec.ts
-    ├── channel-management.spec.ts
-    ├── message-sending.spec.ts
-    ├── visual-regression.spec.ts
-    ├── semantic-search.spec.ts
-    ├── bot-management.spec.ts
-    ├── moderation-workflow.spec.ts
-    ├── ai-summarization.spec.ts
-    └── mobile/                    # 10 mobile-specific E2E tests
-        ├── auth.spec.ts
-        ├── messaging.spec.ts
-        ├── channels.spec.ts
-        ├── search.spec.ts
-        ├── attachments.spec.ts
-        ├── notifications.spec.ts
-        ├── offline.spec.ts
-        ├── deep-linking.spec.ts
-        ├── network.spec.ts
-        └── performance.spec.ts
+    ├── deep-linking.spec.ts
+    ├── network.spec.ts
+    └── performance.spec.ts
+```
 
 ### 2.3 Identified Gaps
 
 #### Components Missing Tests
 
-*   `src/components/admin/` - Partial coverage
-*   `src/components/billing/` - No tests
-*   `src/components/compliance/` - No tests
-*   `src/components/polls/` - No tests
-*   `src/components/scheduled-messages/` - No tests
-*   `src/components/stickers/` - No tests
-*   `src/components/voice-messages/` - No tests
-*   `src/components/workflow/` - No tests
+- `src/components/admin/` - Partial coverage
+- `src/components/billing/` - No tests
+- `src/components/compliance/` - No tests
+- `src/components/polls/` - No tests
+- `src/components/scheduled-messages/` - No tests
+- `src/components/stickers/` - No tests
+- `src/components/voice-messages/` - No tests
+- `src/components/workflow/` - No tests
 
 #### Stores Missing Tests
 
-*   `src/stores/analytics-store.ts`
-*   `src/stores/app-store.ts`
-*   `src/stores/audit-store.ts`
-*   `src/stores/compliance-store.ts`
-*   `src/stores/connection-store.ts`
-*   `src/stores/meeting-store.ts`
-*   `src/stores/offline-store.ts`
-*   `src/stores/payment-store.ts`
-*   `src/stores/preferences-store.ts`
-*   `src/stores/settings-store.ts`
-*   `src/stores/thread-store.ts`
-*   `src/stores/wallet-store.ts`
-*   `src/stores/white-label-store.ts`
-*   `src/stores/workflow-builder-store.ts`
+- `src/stores/analytics-store.ts`
+- `src/stores/app-store.ts`
+- `src/stores/audit-store.ts`
+- `src/stores/compliance-store.ts`
+- `src/stores/connection-store.ts`
+- `src/stores/meeting-store.ts`
+- `src/stores/offline-store.ts`
+- `src/stores/payment-store.ts`
+- `src/stores/preferences-store.ts`
+- `src/stores/settings-store.ts`
+- `src/stores/thread-store.ts`
+- `src/stores/wallet-store.ts`
+- `src/stores/white-label-store.ts`
+- `src/stores/workflow-builder-store.ts`
 
 #### Hooks Missing Tests
 
-*   60+ hooks lack test coverage
-*   Critical gaps: `use-e2ee.ts`, `use-tokens.ts`, `use-transactions.ts`
+- 60+ hooks lack test coverage
+- Critical gaps: `use-e2ee.ts`, `use-tokens.ts`, `use-transactions.ts`
 
 #### API Routes Missing Tests
 
-*   35+ API routes lack test coverage
-*   Critical: Payment routes, webhook routes, admin routes
+- 35+ API routes lack test coverage
+- Critical: Payment routes, webhook routes, admin routes
 
-***
+---
 
 ## 3. Unit Test Strategy
 
 ### 3.1 Principles
 
-1.  **Isolation**: Each test should test one unit in isolation
-2.  **Determinism**: Tests must produce the same result every run
-3.  **Speed**: Unit tests should execute in < 100ms each
-4.  **Independence**: Tests should not depend on execution order
-5.  **Clarity**: Test names should describe the expected behavior
+1. **Isolation**: Each test should test one unit in isolation
+2. **Determinism**: Tests must produce the same result every run
+3. **Speed**: Unit tests should execute in < 100ms each
+4. **Independence**: Tests should not depend on execution order
+5. **Clarity**: Test names should describe the expected behavior
 
 ### 3.2 Component Testing
 
@@ -827,16 +831,16 @@ describe('/api/messages', () => {
 })
 ```
 
-***
+---
 
 ## 4. Integration Test Strategy
 
 ### 4.1 Principles
 
-1.  **Real Interactions**: Test actual component/store interactions
-2.  **Minimal Mocking**: Only mock external APIs and services
-3.  **Realistic Scenarios**: Tests should mirror actual user workflows
-4.  **Data Flow**: Verify data flows correctly through the system
+1. **Real Interactions**: Test actual component/store interactions
+2. **Minimal Mocking**: Only mock external APIs and services
+3. **Realistic Scenarios**: Tests should mirror actual user workflows
+4. **Data Flow**: Verify data flows correctly through the system
 
 ### 4.2 Multi-Component Integration Tests
 
@@ -1275,17 +1279,17 @@ describe('GraphQL Operations', () => {
 })
 ```
 
-***
+---
 
 ## 5. E2E Test Strategy
 
 ### 5.1 Principles
 
-1.  **User Perspective**: Tests simulate real user interactions
-2.  **Critical Paths**: Focus on business-critical user journeys
-3.  **Stability**: Implement retry mechanisms and proper waits
-4.  **Isolation**: Each test starts from a clean state
-5.  **Multi-Browser**: Test across Chrome, Firefox, Safari
+1. **User Perspective**: Tests simulate real user interactions
+2. **Critical Paths**: Focus on business-critical user journeys
+3. **Stability**: Implement retry mechanisms and proper waits
+4. **Isolation**: Each test starts from a clean state
+5. **Multi-Browser**: Test across Chrome, Firefox, Safari
 
 ### 5.2 Playwright Configuration
 
@@ -1796,7 +1800,7 @@ test.describe('Visual Regression', () => {
 })
 ```
 
-***
+---
 
 ## 6. Test Categories
 
@@ -1890,7 +1894,7 @@ test.describe('Visual Regression', () => {
 | Moderation tools    | Yes  | Yes         | Yes |
 | System settings     | Yes  | Yes         | Yes |
 
-***
+---
 
 ## 7. Coverage Requirements
 
@@ -1985,7 +1989,7 @@ function platformSpecificCode() {
 const value = condition ? normalPath : /* istanbul ignore next */ fallbackPath
 ```
 
-***
+---
 
 ## 8. Test Data Strategy
 
@@ -2206,7 +2210,7 @@ async function seedTestDatabase() {
 seedTestDatabase().catch(console.error)
 ```
 
-***
+---
 
 ## 9. CI/CD Integration
 
@@ -2450,7 +2454,7 @@ jobs:
 pnpm lint-staged
 ```
 
-***
+---
 
 ## 10. Performance Testing
 
@@ -2606,45 +2610,47 @@ function sendToAnalytics(metric: { name: string; value: number }) {
 }
 ```
 
-***
+---
 
 ## 11. Test Naming Conventions
 
 ### 11.1 File Naming
 
-    src/
-    ├── components/
-    │   └── chat/
-    │       ├── message-item.tsx
-    │       └── __tests__/
-    │           └── message-item.test.tsx      # Component test
-    ├── hooks/
-    │   ├── use-messages.ts
-    │   └── __tests__/
-    │       └── use-messages.test.ts           # Hook test
-    ├── stores/
-    │   ├── message-store.ts
-    │   └── __tests__/
-    │       └── message-store.test.ts          # Store test
-    ├── lib/
-    │   ├── utils.ts
-    │   └── __tests__/
-    │       └── utils.test.ts                  # Utility test
-    ├── app/
-    │   └── api/
-    │       ├── messages/
-    │       │   └── route.ts
-    │       └── __tests__/
-    │           └── messages.test.ts           # API route test
-    └── __tests__/
-        └── integration/
-            └── chat-flow.test.tsx             # Integration test
+```
+src/
+├── components/
+│   └── chat/
+│       ├── message-item.tsx
+│       └── __tests__/
+│           └── message-item.test.tsx      # Component test
+├── hooks/
+│   ├── use-messages.ts
+│   └── __tests__/
+│       └── use-messages.test.ts           # Hook test
+├── stores/
+│   ├── message-store.ts
+│   └── __tests__/
+│       └── message-store.test.ts          # Store test
+├── lib/
+│   ├── utils.ts
+│   └── __tests__/
+│       └── utils.test.ts                  # Utility test
+├── app/
+│   └── api/
+│       ├── messages/
+│       │   └── route.ts
+│       └── __tests__/
+│           └── messages.test.ts           # API route test
+└── __tests__/
+    └── integration/
+        └── chat-flow.test.tsx             # Integration test
 
-    e2e/
-    ├── auth.spec.ts                           # E2E test
-    ├── chat.spec.ts
-    └── mobile/
-        └── messaging.spec.ts                  # Mobile E2E test
+e2e/
+├── auth.spec.ts                           # E2E test
+├── chat.spec.ts
+└── mobile/
+    └── messaging.spec.ts                  # Mobile E2E test
+```
 
 ### 11.2 Test Structure (describe/it)
 
@@ -2747,7 +2753,7 @@ it('displays validation error when email is invalid')
 it('redirects to login when session expires')
 ```
 
-***
+---
 
 ## Appendices
 
@@ -2837,13 +2843,13 @@ it('uses context value', () => {
 
 ### D. Resources
 
-*   [Jest Documentation](https://jestjs.io/docs/getting-started)
-*   [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
-*   [Playwright Documentation](https://playwright.dev/docs/intro)
-*   [MSW (Mock Service Worker)](https://mswjs.io/docs/)
-*   [Testing Trophy (Kent C. Dodds)](https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications)
+- [Jest Documentation](https://jestjs.io/docs/getting-started)
+- [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
+- [Playwright Documentation](https://playwright.dev/docs/intro)
+- [MSW (Mock Service Worker)](https://mswjs.io/docs/)
+- [Testing Trophy (Kent C. Dodds)](https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications)
 
-***
+---
 
 ## Document History
 
@@ -2851,6 +2857,6 @@ it('uses context value', () => {
 | ------- | ---------- | ------ | ----------------------------------- |
 | 1.0.0   | 2026-02-03 | Claude | Initial comprehensive test strategy |
 
-***
+---
 
-*This document is maintained as part of the nchat project documentation. For questions or suggestions, please create an issue in the project repository.*
+_This document is maintained as part of the nchat project documentation. For questions or suggestions, please create an issue in the project repository._
