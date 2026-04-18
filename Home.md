@@ -1,332 +1,545 @@
-# nself-chat Documentation Wiki
+# nself-chat Documentation
 
-Welcome to the **nself-chat** documentation! A production-ready, white-label team communication platform with multi-platform support (Web, iOS, Android, Desktop).
+**Version**: 0.9.1 (February 3, 2026)
+**Status**: Production-Ready
+**License**: MIT
 
-**Version**: 1.0.0 | **Status**: Production Ready | **Last Updated**: April 17, 2026
+<div align="center">
 
----
+[![Version](https://img.shields.io/badge/version-0.9.1-blue.svg)](about/Changelog)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](../LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Web%20%7C%20Desktop%20%7C%20Mobile-lightgrey.svg)]()
+[![Status](https://img.shields.io/badge/status-production--ready-brightgreen.svg)]()
 
-## Plugin Requirements
+**White-Label Team Communication Platform**
 
-ɳChat's advanced features run on the **nChat pro plugin bundle** (7 plugins: chat, livekit, recording, moderation, bots, realtime, auth). See [nChat Bundle](plugins/nChat-Bundle.md) for full install, env-var, and feature-detection reference.
+[Quick Start](getting-started/QUICK-START) • [Installation](getting-started/INSTALLATION) • [Features](#features) • [Deployment](deployment/DEPLOYMENT) • [API](api/API-DOCUMENTATION) • [Contributing](../CONTRIBUTING)
 
-Advanced features also leverage generic ɳSelf Pro Plugins: AI moderation, analytics, Stripe billing, GDPR/HIPAA compliance, live streaming, and more.
+</div>
 
-**Pro Plugins license: starting at $0.99/month ($9.99/year)** at [nself.org/pricing](https://nself.org/pricing). Set `NSELF_PLUGIN_LICENSE_KEY` in your backend `.env` and `nself start` installs them automatically.
+***
 
-Without a license: core messaging, auth, storage, and search work using the 15 free plugins. You can also implement any Pro Plugin's functionality as a [Custom Service](https://docs.nself.org/custom-services) (CS_1–CS_10).
+## Documentation Structure
 
-See the [live demo](https://chat.nself.org). It runs the full stack with Pro Plugins active.
+This documentation is organized into the following sections:
 
----
+### 📚 [Getting Started](getting-started/)
 
-## 🚀 Quick Start
+Start here if you're new to nself-chat.
 
-**New to nself-chat?** Start here:
+*   **[Quick Start Guide](getting-started/QUICK-START)** - Get running in 5 minutes
+*   **[Installation Guide](getting-started/INSTALLATION)** - Detailed installation instructions
+*   **[Getting Started](getting-started/Getting-Started)** - First steps after installation
 
-1. **[Quick Start Guide](nself-cli/Quick-Start.md)** - Get running in 5 minutes
-2. **[Installation Guide](getting-started/Installation.md)** - Detailed setup instructions
-3. **[Quick Reference](Quick-Reference.md)** - Common commands cheat sheet
+### ✨ [Features](features/)
 
-**Already familiar?** Jump to:
+Learn about all the features nself-chat offers.
 
-- [Architecture Overview](Architecture-Overview.md) - System design and structure
-- [Deployment Guide](DEPLOYMENT-GUIDE.md) - Production deployment
-- [API Reference](api/API.md) - Complete API documentation
+#### Core Features
 
----
+*   **[Features Overview](features/Features)** - Complete feature list
+*   **[Messaging Features](features/Features-Messaging)** - Chat capabilities
+*   **[Feature Completion Matrix](features/Features-Complete)** - Feature parity comparison
 
-## 🏗️ Project Structure (v1.0.0)
+#### Communication Features
 
-nself-chat follows the **nself-family clean organization pattern**:
+*   **[Voice Calling](features/VOICE-CALLING-COMPLETE)** - Voice call implementation
+*   **[Live Streaming](features/LIVE_STREAMING_IMPLEMENTATION_SUMMARY)** - Live streaming capabilities
+*   **[Screen Sharing](features/SCREEN-SHARING-SUMMARY)** - Screen sharing features
+*   **[Mobile Calls](features/MOBILE-CALLS-IMPLEMENTATION)** - Mobile call optimization
 
+#### Interactive Features
+
+*   **[GIFs & Stickers](features/GIF-Sticker-Implementation)** - GIF picker and sticker packs
+*   **[Polls](features/Polls-Implementation)** - Create and manage polls
+*   **[Social Media Integration](features/Social-Media-Integration)** - Twitter, Instagram, LinkedIn integration
+
+#### Advanced Features
+
+*   **[Search](features/SEARCH_IMPLEMENTATION_SUMMARY)** - Enhanced search with MeiliSearch
+*   **[Social Media Posting](features/SOCIAL-MEDIA-IMPLEMENTATION-SUMMARY)** - Auto-posting to social platforms
+
+#### Customization
+
+*   **[White-Label Guide](features/White-Label-Guide)** - Branding and theming
+*   **[Bots](features/Bots)** - Bot development and integration
+*   **[Plugins](features/Plugins)** - Plugin system
+*   **[Plugin List](features/Plugins-List)** - Available plugins
+*   **[Media Server](features/Media-Server-Setup)** - Media server configuration
+
+### 📖 [Guides](guides/)
+
+Step-by-step implementation and usage guides.
+
+#### Implementation Guides
+
+*   **[Advanced Messaging](guides/advanced-messaging-implementation-summary)** - Edit, delete, forward, pin, star messages
+*   **[E2EE (End-to-End Encryption)](guides/E2EE-Implementation)** - Encryption implementation
+*   **[Search Implementation](guides/Search-Implementation)** - MeiliSearch integration
+*   **[Live Streaming](guides/Live-Streaming-Implementation)** - Stream implementation
+*   **[Screen Sharing](guides/Screen-Sharing-Implementation)** - Screen sharing setup
+*   **[Video Calling](guides/Video-Calling-Implementation)** - Video call setup
+*   **[Voice Calling](guides/Voice-Calling-Implementation)** - Voice call implementation
+*   **[Call Management](guides/Call-Management-Guide)** - Call system management
+*   **[Mobile Call Optimizations](guides/Mobile-Call-Optimizations)** - Mobile-specific optimizations
+
+#### User Guides
+
+*   **[User Guide](guides/USER-GUIDE)** - End-user documentation
+*   **[Settings Quick Start](guides/Settings-Quick-Start)** - User settings guide
+*   **[Testing Guide](guides/testing-guide)** - Testing strategies
+*   **[Integration Examples](guides/integration-examples)** - Code examples
+*   **[Utilities Guide](guides/README)** - Development utilities
+
+### 📚 [Reference](reference/)
+
+Technical reference documentation.
+
+#### Architecture & Design
+
+*   **[Architecture](reference/Architecture)** - System architecture
+*   **[Architecture Diagrams](reference/ARCHITECTURE-DIAGRAMS)** - Visual documentation
+*   **[Database Schema](reference/Database-Schema)** - Database structure
+*   **[Project Structure](reference/Project-Structure)** - Codebase organization
+*   **[TypeScript Types](reference/Types)** - Type definitions
+*   **[SPORT Reference](reference/SPORT)** - Complete API reference
+
+#### Quick References
+
+*   **[2FA Quick Reference](reference/2FA-Quick-Reference)** - Two-factor authentication
+*   **[Advanced Messaging Quick Reference](reference/advanced-messaging-quick-reference)** - Messaging shortcuts
+*   **[Call Management Quick Reference](reference/Call-Management-Quick-Reference)** - Call system shortcuts
+*   **[Call State Machine](reference/Call-State-Machine-Diagram)** - Call state diagram
+*   **[E2EE Quick Reference](reference/E2EE-Quick-Reference)** - Encryption quick reference
+*   **[Live Streaming Quick Start](reference/Live-Streaming-Quick-Start)** - Streaming quick start
+*   **[Mobile Calls Quick Reference](reference/Mobile-Calls-Quick-Reference)** - Mobile call shortcuts
+*   **[PIN Lock Quick Start](reference/PIN-LOCK-QUICK-START)** - PIN lock setup
+*   **[Polls Quick Start](reference/Polls-Quick-Start)** - Polls quick reference
+*   **[Screen Sharing Quick Reference](reference/Screen-Sharing-Quick-Reference)** - Screen sharing shortcuts
+*   **[Search Quick Start](reference/Search-Quick-Start)** - Search operators and filters
+*   **[Social Media Quick Reference](reference/Social-Media-Quick-Reference)** - Social integration shortcuts
+*   **[Voice Calling Quick Start](reference/Voice-Calling-Quick-Start)** - Voice call quick start
+
+### ⚙️ [Configuration](configuration/)
+
+Configure nself-chat for your needs.
+
+*   **[Configuration Guide](configuration/Configuration)** - Complete configuration reference
+*   **[Authentication Setup](configuration/Authentication)** - Auth provider configuration
+*   **[Environment Variables](configuration/Environment-Variables)** - All environment variables
+
+### 📡 [API](api/)
+
+API documentation and examples.
+
+*   **[API Overview](api/API)** - GraphQL API overview
+*   **[API Documentation](api/API-DOCUMENTATION)** - Complete API reference
+*   **[API Examples](api/API-EXAMPLES)** - Multi-language code examples
+*   **[Bot API Implementation](api/BOT_API_IMPLEMENTATION)** - Bot API reference
+
+### 🚀 [Deployment](deployment/)
+
+Deploy nself-chat to production.
+
+*   **[Deployment Overview](deployment/DEPLOYMENT)** - Production deployment guide
+*   **[Docker Deployment](deployment/Deployment-Docker)** - Deploy with Docker
+*   **[Kubernetes Deployment](deployment/Deployment-Kubernetes)** - Deploy to K8s
+*   **[Helm Charts](deployment/Deployment-Helm)** - Helm deployment
+*   **[Production Checklist](deployment/Production-Deployment-Checklist)** - Pre-deployment checklist
+*   **[Production Validation](deployment/Production-Validation)** - Post-deployment validation
+
+### 🔐 [Security](security/)
+
+Security features and best practices.
+
+#### Security Features
+
+*   **[Security Overview](security/SECURITY)** - Security architecture
+*   **[Security Audit](security/SECURITY-AUDIT)** - Security audit results
+*   **[Performance Optimization](security/PERFORMANCE-OPTIMIZATION)** - Performance guide
+
+#### Authentication & Authorization
+
+*   **[2FA Implementation](security/2FA-Implementation-Summary)** - Two-factor authentication
+*   **[PIN Lock System](security/PIN-LOCK-SYSTEM)** - PIN lock and biometric auth
+*   **[PIN Lock Implementation](security/PIN-LOCK-IMPLEMENTATION-SUMMARY)** - Technical details
+
+#### Encryption
+
+*   **[E2EE Implementation Summary](security/E2EE-Implementation-Summary)** - End-to-end encryption
+*   **[E2EE Security Audit](security/E2EE-Security-Audit)** - Encryption audit
+
+### 🆘 [Troubleshooting](troubleshooting/)
+
+Common issues and solutions.
+
+*   **[FAQ](troubleshooting/FAQ)** - Frequently asked questions
+*   **[Troubleshooting Guide](troubleshooting/TROUBLESHOOTING)** - Common issues
+*   **[Operations Runbook](troubleshooting/RUNBOOK)** - Operations guide
+
+### ℹ️ [About](about/)
+
+Project information and planning.
+
+#### Release Information
+
+*   **[Changelog](about/Changelog)** - Version history
+*   **[Release Notes v0.3.0](about/RELEASE-NOTES-v0.3.0)** - Latest release notes
+*   **[Release Checklist v0.3.0](about/RELEASE-CHECKLIST-v0.3.0)** - Release checklist
+*   **[Implementation Complete](about/IMPLEMENTATION_COMPLETE)** - v0.3.0 completion status
+
+#### Planning & Roadmap
+
+*   **[Roadmap](about/Roadmap)** - Future plans
+*   **[Roadmap v0.2](about/Roadmap-v0.2)** - v0.2 planning
+*   **[Upgrade Guide](about/UPGRADE-GUIDE)** - Version upgrade guide
+*   **[Contributing](about/Contributing)** - How to contribute
+
+#### Documentation
+
+*   **[Documentation Audit](about/DOCUMENTATION-AUDIT)** - Documentation quality assessment
+*   **[Documentation Map](about/DOCUMENTATION-MAP)** - Documentation structure
+*   **[Documentation Improvements](about/DOCUMENTATION-IMPROVEMENT-SUMMARY)** - Improvement summary
+*   **[Documentation Improvements v0.3.0](about/DOCUMENTATION-IMPROVEMENT-SUMMARY-v0.3.0)** - v0.3.0 improvements
+*   **[Advanced Messaging Report](about/ADVANCED_MESSAGING_REPORT)** - Feature report
+
+***
+
+## Quick Start
+
+Get nself-chat running in under 5 minutes:
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/nself-org/nchat.git
+cd nself-chat
+
+# 2. Install dependencies
+pnpm install
+
+# 3. Start development mode (with test users)
+pnpm dev
+
+# 4. Open in browser
+open http://localhost:3000
 ```
-nself-chat/
-├── backend/              # ɳSelf CLI backend infrastructure
-│   ├── db/
-│   │   └── migrations/   # Database migrations (incl. per-app RBAC)
-│   ├── hasura/          # GraphQL metadata
-│   └── README.md        # Backend documentation
-├── frontend/            # Clean flat structure
-│   ├── src/            # Source code
-│   │   ├── app/        # Next.js App Router
-│   │   ├── components/ # React components
-│   │   ├── hooks/      # Custom hooks (incl. useAppPermissions)
-│   │   ├── contexts/   # React contexts
-│   │   ├── graphql/    # GraphQL queries (incl. RBAC)
-│   │   ├── types/      # TypeScript types (incl. RBAC)
-│   │   └── lib/        # Utilities
-│   ├── platforms/      # Multi-platform builds
-│   │   ├── mobile/     # Capacitor (iOS + Android)
-│   │   └── desktop/    # Electron (Windows + macOS + Linux)
-│   ├── public/         # Static assets
-│   ├── tests/          # Jest + Playwright tests
-│   └── README.md       # Frontend documentation
-└── .wiki/              # Complete documentation (this folder)
-    ├── ARCHITECTURE.md      # **NEW** - Monorepo setup guide
-    └── ...
-```
 
-**Key Features:**
+**Next Steps:**
 
-- ✅ Clean flat structure (nself-family pattern)
-- ✅ **"One of Many" Monorepo Compatible** - Can run standalone or with other apps
-- ✅ **Per-App RBAC** - Users can have different roles across apps
-- ✅ Shared authentication with SSO
-- ✅ Multi-platform support (Web, iOS, Android, Desktop)
+1.  Complete the [9-step setup wizard](http://localhost:3000/setup)
+2.  Explore the [feature documentation](features/)
+3.  Check out the [configuration guide](configuration/Configuration)
 
-**Per-app RBAC/ACL system** enables users to have different roles in different applications sharing the same backend. See [ARCHITECTURE.md](ARCHITECTURE.md) for monorepo setup.
+**[Full Quick Start Guide →](getting-started/QUICK-START)**
 
----
+***
 
-## 📖 Documentation Sections
+## What's New in v0.9.1
 
-### 🎯 Getting Started
+### Documentation Excellence & Plugin System
 
-**Essential guides for new users:**
+**v0.9.1** brings comprehensive documentation polish and a powerful plugin architecture:
 
-- [Quick Start](nself-cli/Quick-Start.md) - 5-minute setup
-- [Installation](getting-started/Installation.md) - Detailed installation guide
-- [Configuration](configuration/Configuration.md) - Environment variables and settings
-- [Quick Reference](Quick-Reference.md) - Command cheat sheet
+#### Highlights
 
-### 🎨 Features
+1.  **Advanced Messaging Features** ✅
+    *   Edit messages with edit history
+    *   Delete messages (soft delete)
+    *   Forward messages to multiple channels
+    *   Pin important messages
+    *   Star/save messages for later
+    *   Message read receipts
+    *   Real-time typing indicators
+    *   [Learn More →](guides/advanced-messaging-implementation-summary)
 
-**Explore what nself-chat can do:**
+2.  **GIFs and Stickers** 🎨
+    *   GIF search integration (Tenor API)
+    *   GIF picker in message composer
+    *   Sticker packs management
+    *   Custom sticker upload (admin/owner)
+    *   2 default sticker packs included
+    *   [Learn More →](features/GIF-Sticker-Implementation)
 
-- [Features Overview](features/Features-Complete.md) - Complete feature list
-- [Authentication System](AUTH-SYSTEM-COMPLETE.md) - 11 OAuth providers + 2FA
-- End-to-End Encryption (coming soon) - Signal Protocol implementation
-- Voice & Video Calls (coming soon) - WebRTC + LiveKit
-- Search (coming soon) - MeiliSearch integration
-- [Messaging](features/Features-Messaging.md) - Advanced messaging features
-- [White-Label](features/White-Label-Guide.md) - Branding and customization
+3.  **Polls and Interactive Messages** 📊
+    *   Create polls with multiple options
+    *   Single-choice and multiple-choice
+    *   Anonymous voting option
+    *   Poll expiration/deadline
+    *   Live poll results
+    *   [Learn More →](features/Polls-Implementation)
 
-### 📱 Platform Guides
+4.  **Two-Factor Authentication (2FA)** 🔒
+    *   TOTP 2FA setup with QR code
+    *   Support for authenticator apps
+    *   10 backup codes per user
+    *   2FA enforcement option
+    *   Remember device (30 days)
+    *   Recovery process
+    *   [Learn More →](security/2FA-Implementation-Summary)
 
-**Build for specific platforms:**
+5.  **PIN Lock & Session Security** 🔐
+    *   PIN lock setup (4-6 digits)
+    *   Lock on app close/background
+    *   Auto-lock after timeout
+    *   Biometric unlock (WebAuthn)
+    *   Emergency unlock with password
+    *   Failed attempt lockout
+    *   [Learn More →](security/PIN-LOCK-SYSTEM)
 
-- Web App (coming soon) - Next.js 15 web application
-- Mobile Apps (coming soon) - iOS and Android (Capacitor)
-- Desktop Apps (coming soon) - Windows, macOS, Linux (Electron)
-- Multi-Platform Deployment (coming soon) - Deploy to all platforms
+6.  **Enhanced Search** 🔍
+    *   Search messages, files, users, channels
+    *   Advanced filters (date, channel, user, type)
+    *   Search within threads
+    *   Search operators (from:, in:, has:, before:, after:)
+    *   Search history and saved searches
+    *   Keyboard shortcuts (Cmd+K)
+    *   [Learn More →](guides/Search-Implementation)
 
-### 🔧 Development
+7.  **Bot API Foundation** 🤖
+    *   Bot user type
+    *   Bot token generation
+    *   Bot API endpoints (5 endpoints)
+    *   Webhook delivery
+    *   Bot permissions system (16 permissions)
+    *   Bot management UI
+    *   [Learn More →](features/Bots)
 
-**For contributors and developers:**
+8.  **Social Media Integration** 🌐
+    *   Link social accounts (Twitter, Instagram, LinkedIn)
+    *   Monitor accounts for new posts
+    *   Auto-post to announcement channels
+    *   Rich embeds for social posts
+    *   Enable/disable per account
+    *   Post filtering (hashtags, keywords)
+    *   [Learn More →](features/Social-Media-Integration)
 
-- [Contributing Guide](CONTRIBUTING.md) - How to contribute
-- [Architecture Overview](Architecture-Overview.md) - System design
-- Code Standards (coming soon) - Coding conventions
-- Testing Guide (coming soon) - Testing strategy
-- [Code Quality Report](CODE-QUALITY-REPORT-v091.md) - Quality metrics
+**[Full Changelog →](about/Changelog)**
 
-### 🚀 Deployment
+***
 
-**Production deployment guides:**
+## Architecture Overview
 
-- [Deployment Overview](DEPLOYMENT-GUIDE.md) - General deployment guide
-- **[Monorepo Setup](deployment/Monorepo-Setup.md)** - **NEW** - Run multiple apps with one backend
-- [Docker Deployment](deployment/Deployment-Docker.md) - Docker containers
-- [Kubernetes Deployment](deployment/Deployment-Kubernetes.md) - K8s manifests
-- Vercel Deployment (coming soon) - Vercel hosting
-- Security Runbook (coming soon) - Security procedures
+    ┌─────────────────────────────────────────────────────────────────┐
+    │                     nself-chat Platform (v0.3.0)                 │
+    ├─────────────────────────────────────────────────────────────────┤
+    │   Frontend (Next.js 15 + React 19)                              │
+    │   • 9-step setup wizard                                          │
+    │   • 25+ theme presets (light/dark)                              │
+    │   • Real-time messaging UI                                       │
+    │   • Advanced search (MeiliSearch)                                │
+    │   • Bot management dashboard                                     │
+    │   • Social media integration UI                                  │
+    ├─────────────────────────────────────────────────────────────────┤
+    │   State Management                                               │
+    │   • Zustand (client state)                                       │
+    │   • Apollo Client (GraphQL + subscriptions)                      │
+    │   • LocalStorage + Database sync                                 │
+    ├─────────────────────────────────────────────────────────────────┤
+    │   Backend (nself CLI v0.4.2)                                     │
+    │   • PostgreSQL (database)                                        │
+    │   • Hasura GraphQL Engine                                        │
+    │   • Nhost Auth (production) / FauxAuth (dev)                    │
+    │   • MinIO (file storage)                                         │
+    │   • MeiliSearch (search engine)                                  │
+    │   • Redis (jobs & caching)                                       │
+    ├─────────────────────────────────────────────────────────────────┤
+    │   Multi-Platform Support                                         │
+    │   • Web (Next.js)                                                │
+    │   • Desktop (Tauri, Electron)                                    │
+    │   • Mobile (Capacitor, React Native)                             │
+    │   • PWA (installable)                                            │
+    └─────────────────────────────────────────────────────────────────┘
 
-### 🔐 Security
+**[Detailed Architecture →](reference/Architecture)**
 
-**Security features and best practices:**
+***
 
-- [Security Overview](security/SECURITY.md) - Security architecture
-- Security Runbook (coming soon) - Incident response procedures
-- [2FA Implementation](2FA-COMPLETE.md) - Two-factor authentication
-- [PIN Lock System](security/PIN-LOCK-SYSTEM.md) - App lock features
-- OAuth Providers (coming soon) - OAuth integration guide
+## Tech Stack
 
-### 📚 Reference
+### Frontend
 
-**Technical references:**
+*   **Framework**: Next.js 15.5.10, React 19.0.0, TypeScript 5.7.3
+*   **UI**: Tailwind CSS 3.4.17, Radix UI, Framer Motion 11.18.0
+*   **State**: Zustand 5.0.3, Apollo Client 3.12.8
+*   **Forms**: React Hook Form 7.54.2, Zod 3.24.1
+*   **Editor**: TipTap 2.11.2 (rich text)
+*   **Real-time**: Socket.io 4.8.1, GraphQL subscriptions
 
-- [API Documentation](api/API.md) - Complete API reference
-- Database Schema (coming soon) - Database structure (222 tables)
-- GraphQL API (coming soon) - GraphQL queries and mutations
-- [Backend Services](nself-cli/README.md) - nself CLI services
-- [Environment Variables](configuration/Environment-Variables.md) - All env vars
+### Backend (via nself CLI)
 
-### 🤖 Advanced Topics
+*   **Database**: PostgreSQL with 60+ extensions
+*   **GraphQL**: Hasura GraphQL Engine
+*   **Auth**: Nhost Authentication
+*   **Storage**: MinIO (S3-compatible)
+*   **Search**: MeiliSearch 0.44.0
+*   **Cache**: Redis
 
-**Power user features:**
+### Development
 
-- [Bot Framework](Bot-Framework-Complete.md) - Build custom bots
-- [Analytics](Analytics.md) - Metrics and monitoring
-- Integrations (coming soon) - Slack, GitHub, Jira, etc.
-- Webhooks (coming soon) - Webhook integration
-- [Custom Plugins](plugins/README.md) - Plugin development
+*   **Testing**: Jest 29.7.0, Playwright 1.50.1
+*   **Linting**: ESLint 9.18.0, Prettier 3.4.2
+*   **CI/CD**: 19 GitHub Actions workflows
+*   **Monitoring**: Sentry 8.47.0
 
----
+***
 
-## 🎓 Learning Paths
+## Key Features
+
+### White-Label Everything
+
+*   Complete branding customization (name, logo, colors)
+*   25+ theme presets with light/dark modes
+*   Custom CSS injection support
+*   Landing page templates (5 options)
+*   Feature toggles for selective functionality
+
+### Dual Authentication
+
+*   **Development Mode**: 8 test users for fast iteration
+*   **Production Mode**: Nhost Auth with 11 provider options
+    *   Email/password, Magic links
+    *   Google, Facebook, Twitter, GitHub, Discord, Slack
+    *   ID.me (military, police, first responders, government)
+
+### Advanced Messaging
+
+*   Edit/delete messages with history
+*   Forward to multiple channels
+*   Pin important messages
+*   Star/bookmark messages
+*   Read receipts & typing indicators
+*   Threaded conversations
+*   Rich text editing (markdown, code blocks)
+
+### Powerful Search
+
+*   MeiliSearch integration (sub-50ms queries)
+*   Search operators: `from:`, `in:`, `has:`, `before:`, `after:`, `is:`
+*   Filter by date, channel, user, file type
+*   Search within threads
+*   Saved searches and history
+*   Keyboard shortcuts (Cmd+K)
+
+### Enterprise Security
+
+*   Two-factor authentication (TOTP)
+*   PIN lock with biometric support
+*   Session management with device tracking
+*   Row-level security (RLS) on all tables
+*   Audit logging for admin actions
+*   Content moderation and filtering
+
+***
+
+## Documentation By Audience
 
 ### For End Users
 
-1. Start with [Quick Start](nself-cli/Quick-Start.md)
-2. Read [User Guide](guides/USER-GUIDE.md)
-3. Explore [Features Overview](features/Features-Complete.md)
+*   [Quick Start](getting-started/QUICK-START)
+*   [User Guide](guides/USER-GUIDE)
+*   [Settings Guide](guides/Settings-Quick-Start)
+*   [FAQ](troubleshooting/FAQ)
+
+### For Administrators
+
+*   [Installation](getting-started/INSTALLATION)
+*   [Configuration](configuration/Configuration)
+*   [Deployment Guide](deployment/DEPLOYMENT)
+*   [Production Checklist](deployment/Production-Deployment-Checklist)
+*   [Runbook](troubleshooting/RUNBOOK)
+*   [Security Overview](security/SECURITY)
 
 ### For Developers
 
-1. Read [Architecture Overview](Architecture-Overview.md)
-2. Follow [Contributing Guide](CONTRIBUTING.md)
-3. Review Code Standards (coming soon)
-4. Check [API Documentation](api/API.md)
+*   [Architecture](reference/Architecture)
+*   [API Reference](api/API-DOCUMENTATION)
+*   [Contributing Guide](about/Contributing)
+*   [Testing Guide](guides/testing-guide)
+*   [Bot Development](features/Bots)
+*   [Plugin Development](features/Plugins)
 
-### For DevOps/SysAdmins
+### For DevOps
 
-1. Review [Deployment Guide](DEPLOYMENT-GUIDE.md)
-2. Read Security Runbook (coming soon)
-3. Study Backend README (coming soon)
-4. Check [Troubleshooting](troubleshooting/README.md)
+*   [Docker Deployment](deployment/Deployment-Docker)
+*   [Kubernetes Deployment](deployment/Deployment-Kubernetes)
+*   [Helm Charts](deployment/Deployment-Helm)
+*   [Production Validation](deployment/Production-Validation)
+*   [Runbook](troubleshooting/RUNBOOK)
 
-### For Product Owners
+***
 
-1. Explore [Features Overview](features/Features-Complete.md)
-2. Review [Roadmap](about/Roadmap.md)
-3. Check [White-Label Guide](features/White-Label-Guide.md)
-4. Read Multi-Tenancy (coming soon)
+## Project Stats
 
----
+| Metric                  | Value                     |
+| ----------------------- | ------------------------- |
+| **Version**             | 0.9.1                     |
+| **Release Date**        | February 3, 2026          |
+| **Total Features**      | 150+                      |
+| **Feature Parity**      | ~65% (vs major platforms) |
+| **Components**          | 75+ directories           |
+| **Custom Hooks**        | 60+ hooks                 |
+| **Database Tables**     | 50+ tables                |
+| **API Endpoints**       | 40+ endpoints             |
+| **Theme Presets**       | 25+ themes                |
+| **Auth Providers**      | 11 providers              |
+| **CI Workflows**        | 19 workflows              |
+| **Documentation Pages** | 333+ pages                |
 
-## 🔍 Find What You Need
+***
 
-### By Category
+## Support & Community
 
-| Category | Files | Description |
-|----------|-------|-------------|
-| **getting-started/** | 5 files | Quick start, installation, configuration |
-| **features/** | 30+ files | Feature documentation and guides |
-| **guides/** | 40+ files | How-to guides and tutorials |
-| **deployment/** | 15+ files | Deployment guides for all platforms |
-| **api/** | 20+ files | API reference and examples |
-| **security/** | 10+ files | Security features and best practices |
-| **configuration/** | 12+ files | Configuration and settings |
-| **troubleshooting/** | 8+ files | Common issues and solutions |
-| **about/** | 6 files | Changelog, contributing, license |
+### Getting Help
 
-### By Task
+*   **Documentation**: You're reading it!
+*   **Issues**: [GitHub Issues](https://github.com/nself-org/nchat/issues)
+*   **Discussions**: [GitHub Discussions](https://github.com/nself-org/nchat/discussions)
+*   **Email**: support@nself.org
 
-**I want to...**
+### Contributing
 
-- **Get started quickly** → [Quick Start](nself-cli/Quick-Start.md)
-- **Install nself-chat** → [Installation Guide](getting-started/Installation.md)
-- **Deploy to production** → [Deployment Guide](DEPLOYMENT-GUIDE.md)
-- **Customize branding** → [White-Label Guide](features/White-Label-Guide.md)
-- **Build a mobile app** → Mobile Apps Guide (coming soon)
-- **Understand the architecture** → [Architecture Overview](Architecture-Overview.md)
-- **Contribute code** → [Contributing Guide](CONTRIBUTING.md)
-- **Report a bug** → [GitHub Issues](https://github.com/nself-org/nchat/issues)
-- **Ask a question** → [GitHub Discussions](https://github.com/nself-org/nchat/discussions)
+We welcome contributions! See our [Contributing Guide](about/Contributing) for:
 
----
+*   Code of conduct
+*   Development setup
+*   Pull request process
+*   Code standards
+*   Testing requirements
 
-## 📋 Quick Reference
+### Roadmap
 
-### Essential Commands
+*   **v0.9.2** (1 week): Additional plugin integrations
+*   **v1.0.0** (1 month): Production launch with full feature parity
+*   **v1.1.0** (2 months): Advanced AI features and analytics
+*   **v1.2.0** (3 months): Enterprise features and compliance
 
-```bash
-# Backend (from /backend)
-nself start          # Start all services
-nself status         # Check service status
-nself urls           # List service URLs
-nself logs           # View logs
+**[Full Roadmap →](about/Roadmap)**
 
-# Frontend Web (from /frontend/apps/web)
-pnpm dev             # Start dev server
-pnpm build           # Production build
-pnpm test            # Run tests
-pnpm lint            # Lint code
+***
 
-# Frontend Mobile (from /frontend/apps/mobile)
-pnpm ios             # Open iOS in Xcode
-pnpm android         # Open Android in Android Studio
+## License
 
-# Frontend Desktop (from /frontend/apps/desktop)
-pnpm start           # Start Electron app
-pnpm dist:mac        # Build macOS app
-pnpm dist:win        # Build Windows app
-```
+MIT License - see [LICENSE](../LICENSE) for details.
 
-See [Quick Reference](Quick-Reference.md) for complete command list.
+***
 
----
+## Acknowledgments
 
-## 🆘 Need Help?
+Built with:
 
-### Documentation
+*   [Next.js](https://nextjs.org/) - React framework
+*   [nself CLI](https://github.com/nself-org/cli) - Backend infrastructure
+*   [Radix UI](https://www.radix-ui.com/) - UI components
+*   [Tailwind CSS](https://tailwindcss.com/) - Styling
+*   [MeiliSearch](https://www.meilisearch.com/) - Search engine
+*   [Hasura](https://hasura.io/) - GraphQL engine
 
-- **Search this wiki** - Use Cmd/Ctrl+F to search
-- **[FAQ](troubleshooting/FAQ.md)** - Frequently asked questions
-- **[Troubleshooting](troubleshooting/README.md)** - Common issues and fixes
-- **[Known Limitations](KNOWN-LIMITATIONS.md)** - Current limitations
+***
 
-### Community Support
+<div align="center">
 
-- **[GitHub Issues](https://github.com/nself-org/nchat/issues)** - Bug reports and feature requests
-- **[GitHub Discussions](https://github.com/nself-org/nchat/discussions)** - Questions and community help
-- **[Email Support](mailto:support@nself.org)** - Direct support (paid plans)
+**Version 0.9.1** • **February 2026** • **[GitHub](https://github.com/nself-org/nchat)**
 
-### Professional Support
+*nself-chat - White-label team communication platform*
 
-- **Enterprise Support** - Available for production deployments
-- **Consulting** - Architecture review and custom development
-- **Training** - Team training and onboarding
-- Contact: support@nself.org
-
----
-
-## 📚 Additional Resources
-
-### Project Links
-
-- Main README (coming soon) - Project overview
-- Backend README (coming soon) - Backend documentation
-- Frontend README (coming soon) - Frontend monorepo docs
-- [GitHub Repository](https://github.com/nself-org/nchat)
-
-### External Resources
-
-- [ɳSelf CLI](https://nself.org) - Backend infrastructure
-- [Next.js Documentation](https://nextjs.org/docs) - Web framework
-- [Capacitor Documentation](https://capacitorjs.com/docs) - Mobile framework
-- [Electron Documentation](https://www.electronjs.org/docs) - Desktop framework
-
----
-
-## 📝 Version History
-
-- **v1.0.0** (2026-04-17) - Stable release; aligned with nSelf CLI 1.0.6
-- **v0.9.2** (2026-02-10) - Monorepo restructure, security hardening, complete docs
-- **v0.9.1** (2026-02-03) - WebRTC, channels, OAuth, email integration
-- **v0.9.0** (2026-02-01) - Multi-tenancy, billing, AI moderation
-- **v0.8.0** (2026-01-31) - Mobile and desktop apps
-- **v0.7.0** (2026-01-30) - Vector search, bot framework
-
-See [CHANGELOG](CHANGELOG.md) for complete version history.
-
----
-
-## Brand
-
-ɳChat (display) is the user-facing brand. `nchat` (system) is the package name; `chat/` is the repo path. Brand assets are shared across nSelf — see master brand kit at `~/Sites/nself/.claude/docs/brand/` (PPI master) and the [Brand Spec (F15)](https://github.com/nself-org/clawde/blob/main/.claude/docs/sport/F15-BRAND-SPEC.md) for color, typography, and naming rules.
-
-Primary color: Indigo `#6366F1`. Background: `#0F0F1A`.
-
----
-
-## ⚖️ License
-
-nself-chat is open source software licensed under the **MIT License**.
-
-See [LICENSE](LICENSE.md) for full license text.
-
----
-
-**[📖 Browse Documentation](.)** | **[🚀 Quick Start](nself-cli/Quick-Start.md)** | **[📝 Changelog](CHANGELOG.md)** | **[🤝 Contributing](CONTRIBUTING.md)**
+</div>
