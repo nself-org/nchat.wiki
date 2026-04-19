@@ -10,31 +10,33 @@ The nself-chat Bot Framework is a complete, production-ready system for building
 
 ## Architecture
 
-    ┌─────────────────────────────────────────────────────────────┐
-    │                       Bot Framework                         │
-    ├─────────────────────────────────────────────────────────────┤
-    │                                                               │
-    │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
-    │  │ Bot Registry │  │ Bot Manager  │  │  Bot API     │      │
-    │  │              │  │              │  │              │      │
-    │  │ - Register   │  │ - Lifecycle  │  │ - REST       │      │
-    │  │ - Discover   │  │ - Events     │  │ - GraphQL    │      │
-    │  │ - Search     │  │ - Commands   │  │ - Webhooks   │      │
-    │  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘      │
-    │         │                 │                  │              │
-    │         └─────────────────┴──────────────────┘              │
-    │                           │                                 │
-    │         ┌─────────────────┴─────────────────┐               │
-    │         │                                   │               │
-    │  ┌──────▼──────┐  ┌──────────────┐  ┌──────▼──────┐        │
-    │  │  Bot SDK    │  │ Event System │  │ Command Sys │        │
-    │  │             │  │              │  │             │        │
-    │  │ - Builders  │  │ - Emitters   │  │ - Parser    │        │
-    │  │ - Responses │  │ - Handlers   │  │ - Registry  │        │
-    │  │ - Commands  │  │ - Routing    │  │ - Help      │        │
-    │  └─────────────┘  └──────────────┘  └─────────────┘        │
-    │                                                               │
-    └─────────────────────────────────────────────────────────────┘
+```
+┌─────────────────────────────────────────────────────────────┐
+│                       Bot Framework                         │
+├─────────────────────────────────────────────────────────────┤
+│                                                               │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
+│  │ Bot Registry │  │ Bot Manager  │  │  Bot API     │      │
+│  │              │  │              │  │              │      │
+│  │ - Register   │  │ - Lifecycle  │  │ - REST       │      │
+│  │ - Discover   │  │ - Events     │  │ - GraphQL    │      │
+│  │ - Search     │  │ - Commands   │  │ - Webhooks   │      │
+│  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘      │
+│         │                 │                  │              │
+│         └─────────────────┴──────────────────┘              │
+│                           │                                 │
+│         ┌─────────────────┴─────────────────┐               │
+│         │                                   │               │
+│  ┌──────▼──────┐  ┌──────────────┐  ┌──────▼──────┐        │
+│  │  Bot SDK    │  │ Event System │  │ Command Sys │        │
+│  │             │  │              │  │             │        │
+│  │ - Builders  │  │ - Emitters   │  │ - Parser    │        │
+│  │ - Responses │  │ - Handlers   │  │ - Registry  │        │
+│  │ - Commands  │  │ - Routing    │  │ - Help      │        │
+│  └─────────────┘  └──────────────┘  └─────────────┘        │
+│                                                               │
+└─────────────────────────────────────────────────────────────┘
+```
 
 ## Core Components
 
@@ -44,12 +46,12 @@ Central management system for all bots.
 
 **Features:**
 
-*   Bot lifecycle (register, enable, disable, destroy)
-*   Event routing to bots
-*   Command dispatching
-*   Bot state management
-*   Error handling and auto-disable
-*   Statistics tracking
+- Bot lifecycle (register, enable, disable, destroy)
+- Event routing to bots
+- Command dispatching
+- Bot state management
+- Error handling and auto-disable
+- Statistics tracking
 
 **Key Methods:**
 
@@ -82,11 +84,11 @@ Central registry for all available bots.
 
 **Features:**
 
-*   Bot factory registration
-*   Bot discovery and search
-*   Category management
-*   Featured bots
-*   Bulk instantiation
+- Bot factory registration
+- Bot discovery and search
+- Category management
+- Featured bots
+- Bulk instantiation
 
 **Key Methods:**
 
@@ -162,19 +164,19 @@ Set reminders for yourself or your team.
 
 **Commands:**
 
-*   `/remind <time> "<message>"` - Set a reminder
-*   `/reminders` - List your reminders
-*   `/cancelreminder <id>` - Cancel a reminder
-*   `/snooze <id> [time]` - Snooze a reminder
-*   `/remindchannel <time> "<message>"` - Set channel reminder
+- `/remind <time> "<message>"` - Set a reminder
+- `/reminders` - List your reminders
+- `/cancelreminder <id>` - Cancel a reminder
+- `/snooze <id> [time]` - Snooze a reminder
+- `/remindchannel <time> "<message>"` - Set channel reminder
 
 **Features:**
 
-*   Personal and channel reminders
-*   Snooze functionality
-*   Recurring reminders
-*   Persistent storage
-*   Auto-cleanup
+- Personal and channel reminders
+- Snooze functionality
+- Recurring reminders
+- Persistent storage
+- Auto-cleanup
 
 ### 2. Welcome Bot (`/src/bots/welcome-bot/`)
 
@@ -182,17 +184,17 @@ Automatically welcome new members.
 
 **Commands:**
 
-*   `/setwelcome "<message>"` - Set welcome message
-*   `/testwelcome` - Preview welcome message
-*   `/disablewelcome` - Disable welcomes
+- `/setwelcome "<message>"` - Set welcome message
+- `/testwelcome` - Preview welcome message
+- `/disablewelcome` - Disable welcomes
 
 **Features:**
 
-*   Customizable messages with variables
-*   Template system
-*   Per-channel configuration
-*   User mentions
-*   Member count display
+- Customizable messages with variables
+- Template system
+- Per-channel configuration
+- User mentions
+- Member count display
 
 ### 3. Poll Bot (`/src/bots/poll-bot/`)
 
@@ -200,18 +202,18 @@ Create interactive polls and surveys.
 
 **Commands:**
 
-*   `/poll "<question>" "<options>"` - Create a poll
-*   `/quickpoll "<question>"` - Yes/no poll
-*   `/pollresults <id>` - Show results
-*   `/endpoll <id>` - End poll early
+- `/poll "<question>" "<options>"` - Create a poll
+- `/quickpoll "<question>"` - Yes/no poll
+- `/pollresults <id>` - Show results
+- `/endpoll <id>` - End poll early
 
 **Features:**
 
-*   Multiple choice polls
-*   Yes/no quick polls
-*   Timed polls
-*   Vote reactions
-*   Results visualization
+- Multiple choice polls
+- Yes/no quick polls
+- Timed polls
+- Vote reactions
+- Results visualization
 
 ### 4. FAQ Bot (`/src/bots/faq-bot/`)
 
@@ -219,20 +221,20 @@ Answer frequently asked questions automatically.
 
 **Commands:**
 
-*   `/faq <question>` - Search FAQ
-*   `/addfaq "<question>" "<answer>"` - Add FAQ
-*   `/removefaq <id>` - Remove FAQ
-*   `/editfaq <id> [fields]` - Edit FAQ
-*   `/listfaqs [category]` - List all FAQs
+- `/faq <question>` - Search FAQ
+- `/addfaq "<question>" "<answer>"` - Add FAQ
+- `/removefaq <id>` - Remove FAQ
+- `/editfaq <id> [fields]` - Edit FAQ
+- `/listfaqs [category]` - List all FAQs
 
 **Features:**
 
-*   Knowledge base management
-*   Keyword matching
-*   Auto-answer detection
-*   Categories and tags
-*   Related questions
-*   Import/export
+- Knowledge base management
+- Keyword matching
+- Auto-answer detection
+- Categories and tags
+- Related questions
+- Import/export
 
 ### 5. Scheduler Bot (`/src/bots/scheduler-bot/`)
 
@@ -240,20 +242,20 @@ Schedule messages and recurring tasks.
 
 **Commands:**
 
-*   `/schedule <when> "<message>"` - Schedule a message
-*   `/scheduled` - List scheduled messages
-*   `/cancelschedule <id>` - Cancel schedule
-*   `/recurring <interval> "<message>"` - Create recurring task
-*   `/recurringtasks` - List recurring tasks
-*   `/cancelrecurring <id>` - Cancel recurring task
+- `/schedule <when> "<message>"` - Schedule a message
+- `/scheduled` - List scheduled messages
+- `/cancelschedule <id>` - Cancel schedule
+- `/recurring <interval> "<message>"` - Create recurring task
+- `/recurringtasks` - List recurring tasks
+- `/cancelrecurring <id>` - Cancel recurring task
 
 **Features:**
 
-*   Scheduled messages
-*   Recurring tasks
-*   Per-user and per-channel
-*   Persistent storage
-*   Auto-execution
+- Scheduled messages
+- Recurring tasks
+- Per-user and per-channel
+- Persistent storage
+- Auto-execution
 
 ## REST API
 
@@ -331,12 +333,12 @@ GET /api/bots/:id/logs?limit=100&offset=0
 
 **1. BotManager.tsx** - Main bot listing with:
 
-*   Search and filters
-*   Sorting (name, status, activity)
-*   Pagination
-*   Quick actions
-*   Status indicators
-*   Statistics
+- Search and filters
+- Sorting (name, status, activity)
+- Pagination
+- Quick actions
+- Status indicators
+- Statistics
 
 **2. bot-management.tsx** - Re-export wrapper for BotManager
 
@@ -365,13 +367,13 @@ function AdminPage() {
 
 ### Creating a New Bot
 
-1.  **Create bot directory:**
+1. **Create bot directory:**
 
 ```bash
 mkdir -p src/bots/my-bot
 ```
 
-2.  **Create manifest.json:**
+2. **Create manifest.json:**
 
 ```json
 {
@@ -388,7 +390,7 @@ mkdir -p src/bots/my-bot
 }
 ```
 
-3.  **Create index.ts:**
+3. **Create index.ts:**
 
 ```typescript
 import { bot, command } from '@/lib/bots'
@@ -418,7 +420,7 @@ export default createMyBot
 export { manifest }
 ```
 
-4.  **Register in bot-registry.ts:**
+4. **Register in bot-registry.ts:**
 
 ```typescript
 import { default: createMyBot, manifest: myBotManifest } from '@/bots/my-bot'
@@ -558,16 +560,16 @@ describe('MyBot', () => {
 
 ### Production Checklist
 
-*   \[ ] All bots registered in bot-registry.ts
-*   \[ ] Bot manifests are complete
-*   \[ ] Commands are documented
-*   \[ ] Error handling implemented
-*   \[ ] Rate limiting configured
-*   \[ ] Storage persistence enabled
-*   \[ ] Logs configured
-*   \[ ] Tests passing
-*   \[ ] API endpoints secured
-*   \[ ] Webhooks configured (if needed)
+- [ ] All bots registered in bot-registry.ts
+- [ ] Bot manifests are complete
+- [ ] Commands are documented
+- [ ] Error handling implemented
+- [ ] Rate limiting configured
+- [ ] Storage persistence enabled
+- [ ] Logs configured
+- [ ] Tests passing
+- [ ] API endpoints secured
+- [ ] Webhooks configured (if needed)
 
 ### Environment Variables
 
@@ -589,12 +591,12 @@ ENABLE_CUSTOM_BOTS=true
 
 Each bot tracks:
 
-*   Messages handled
-*   Commands executed
-*   Events processed
-*   Errors count
-*   Started at
-*   Last activity
+- Messages handled
+- Commands executed
+- Events processed
+- Errors count
+- Started at
+- Last activity
 
 Access via:
 
@@ -607,8 +609,8 @@ const allStats = manager.getAllStats()
 
 Bots auto-disable after:
 
-*   Error rate > 50%
-*   More than 10 events processed
+- Error rate > 50%
+- More than 10 events processed
 
 Re-enable manually or fix issues.
 
@@ -618,99 +620,99 @@ Re-enable manually or fix issues.
 
 All bots must declare permissions:
 
-*   `read_messages` - Read channel messages
-*   `send_messages` - Send messages
-*   `manage_messages` - Edit/delete messages
-*   `read_channels` - Read channel info
-*   `manage_channels` - Create/modify channels
-*   `read_users` - Read user profiles
-*   `mention_users` - Mention users
-*   `add_reactions` - Add reactions
-*   `manage_reactions` - Remove reactions
-*   `upload_files` - Upload files
-*   `use_webhooks` - Use webhooks
-*   `admin` - Full access
+- `read_messages` - Read channel messages
+- `send_messages` - Send messages
+- `manage_messages` - Edit/delete messages
+- `read_channels` - Read channel info
+- `manage_channels` - Create/modify channels
+- `read_users` - Read user profiles
+- `mention_users` - Mention users
+- `add_reactions` - Add reactions
+- `manage_reactions` - Remove reactions
+- `upload_files` - Upload files
+- `use_webhooks` - Use webhooks
+- `admin` - Full access
 
 ### Sandboxing
 
 Bots run in isolated contexts with:
 
-*   Rate limiting
-*   Timeout protection
-*   Permission validation
-*   Error boundaries
+- Rate limiting
+- Timeout protection
+- Permission validation
+- Error boundaries
 
 ## Roadmap
 
 ### v1.1.0 (Planned)
 
-*   \[ ] Bot templates UI
-*   \[ ] Visual bot builder
-*   \[ ] Bot analytics dashboard
-*   \[ ] Bot marketplace
-*   \[ ] Custom bot upload
+- [ ] Bot templates UI
+- [ ] Visual bot builder
+- [ ] Bot analytics dashboard
+- [ ] Bot marketplace
+- [ ] Custom bot upload
 
 ### v1.2.0 (Planned)
 
-*   \[ ] AI-powered bots
-*   \[ ] Natural language processing
-*   \[ ] Bot-to-bot communication
-*   \[ ] Advanced scheduling (cron)
-*   \[ ] Multi-language support
+- [ ] AI-powered bots
+- [ ] Natural language processing
+- [ ] Bot-to-bot communication
+- [ ] Advanced scheduling (cron)
+- [ ] Multi-language support
 
 ## Support
 
 ### Documentation
 
-*   Main docs: `/docs/Bot-Framework-Complete.md`
-*   API docs: `/src/app/api-docs/bots/page.tsx`
-*   Examples: `/src/bots/*/`
+- Main docs: `/docs/Bot-Framework-Complete.md`
+- API docs: `/src/app/api-docs/bots/page.tsx`
+- Examples: `/src/bots/*/`
 
 ### Common Issues
 
 **Bot not responding:**
 
-1.  Check if bot is enabled
-2.  Check permissions
-3.  Check logs for errors
-4.  Verify command syntax
+1. Check if bot is enabled
+2. Check permissions
+3. Check logs for errors
+4. Verify command syntax
 
 **Commands not working:**
 
-1.  Check command prefix (default: `/`)
-2.  Verify bot is in channel
-3.  Check rate limiting
-4.  Review command cooldown
+1. Check command prefix (default: `/`)
+2. Verify bot is in channel
+3. Check rate limiting
+4. Review command cooldown
 
 **Storage issues:**
 
-1.  Check storage permissions
-2.  Verify data serialization
-3.  Check storage limits
+1. Check storage permissions
+2. Verify data serialization
+3. Check storage limits
 
 ## Contributing
 
 ### Adding a New Bot
 
-1.  Fork the repository
-2.  Create bot in `/src/bots/my-bot/`
-3.  Write tests
-4.  Update documentation
-5.  Submit pull request
+1. Fork the repository
+2. Create bot in `/src/bots/my-bot/`
+3. Write tests
+4. Update documentation
+5. Submit pull request
 
 ### Code Style
 
-*   Use TypeScript
-*   Follow ESLint rules
-*   Write JSDoc comments
-*   Include examples
-*   Test thoroughly
+- Use TypeScript
+- Follow ESLint rules
+- Write JSDoc comments
+- Include examples
+- Test thoroughly
 
 ## License
 
 MIT License - See LICENSE file for details
 
-***
+---
 
 **Complete Bot Framework v1.0.0**
 Built with ❤️ by the nself team

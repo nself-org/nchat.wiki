@@ -234,21 +234,21 @@ The system automatically blocks IPs based on these patterns:
 
 | Rule             | Threshold     | Window  | Block Duration |
 | ---------------- | ------------- | ------- | -------------- |
-| FAILED\_LOGIN     | 10 failures   | 15 min  | 1 hour         |
-| RATE\_LIMIT\_ABUSE | 50 violations | 5 min   | 2 hours        |
-| CSRF\_VIOLATION   | 3 violations  | 5 min   | 2 hours        |
-| SPAM\_DETECTED    | 20 messages   | 1 hour  | 12 hours       |
-| SQL\_INJECTION    | 1 attempt     | instant | permanent      |
-| XSS\_ATTEMPT      | 1 attempt     | instant | permanent      |
+| FAILED_LOGIN     | 10 failures   | 15 min  | 1 hour         |
+| RATE_LIMIT_ABUSE | 50 violations | 5 min   | 2 hours        |
+| CSRF_VIOLATION   | 3 violations  | 5 min   | 2 hours        |
+| SPAM_DETECTED    | 20 messages   | 1 hour  | 12 hours       |
+| SQL_INJECTION    | 1 attempt     | instant | permanent      |
+| XSS_ATTEMPT      | 1 attempt     | instant | permanent      |
 
 ## Middleware Layers (Automatic)
 
 Your middleware (`src/middleware.ts`) automatically applies:
 
-1.  ✅ IP blocking check (whitelist/blacklist)
-2.  ✅ Penalty box check (temporary blocks)
-3.  ✅ Rate limiting (API routes)
-4.  ✅ Security headers (CSP, HSTS, etc.)
+1. ✅ IP blocking check (whitelist/blacklist)
+2. ✅ Penalty box check (temporary blocks)
+3. ✅ Rate limiting (API routes)
+4. ✅ Security headers (CSP, HSTS, etc.)
 
 ## Testing
 
@@ -361,22 +361,22 @@ clearAllRateLimits()
 
 ## Production Checklist
 
-*   \[ ] Set `REDIS_URL` or `UPSTASH_REDIS_URL`
-*   \[ ] Set strong `CSRF_SECRET` (32+ characters)
-*   \[ ] Enable HTTPS
-*   \[ ] Test rate limits with your traffic patterns
-*   \[ ] Set up monitoring for rate limit violations
-*   \[ ] Configure alerting for IP blocks
-*   \[ ] Review and adjust preset limits
-*   \[ ] Test CSRF protection
-*   \[ ] Document rate limits for API consumers
+- [ ] Set `REDIS_URL` or `UPSTASH_REDIS_URL`
+- [ ] Set strong `CSRF_SECRET` (32+ characters)
+- [ ] Enable HTTPS
+- [ ] Test rate limits with your traffic patterns
+- [ ] Set up monitoring for rate limit violations
+- [ ] Configure alerting for IP blocks
+- [ ] Review and adjust preset limits
+- [ ] Test CSRF protection
+- [ ] Document rate limits for API consumers
 
 ## Resources
 
-*   **Full Documentation**: `/docs/Rate-Limiting-API-Protection.md`
-*   **Example Code**: `/src/app/api/example-protected/route.ts`
-*   **Tests**: `/src/lib/api/__tests__/rate-limiter.test.ts`
-*   **Implementation Status**: `/RATE-LIMITING-IMPLEMENTATION.md`
+- **Full Documentation**: `/docs/Rate-Limiting-API-Protection.md`
+- **Example Code**: `/src/app/api/example-protected/route.ts`
+- **Tests**: `/src/lib/api/__tests__/rate-limiter.test.ts`
+- **Implementation Status**: `/RATE-LIMITING-IMPLEMENTATION.md`
 
 ## Need Help?
 
@@ -384,23 +384,23 @@ Common issues and solutions:
 
 **Rate limits not working?**
 
-*   Check Redis connection
-*   Verify environment variables
-*   Check logs for errors
+- Check Redis connection
+- Verify environment variables
+- Check logs for errors
 
 **Too many false positives?**
 
-*   Adjust thresholds
-*   Add IPs to whitelist
-*   Review block rules
+- Adjust thresholds
+- Add IPs to whitelist
+- Review block rules
 
 **Performance issues?**
 
-*   Use Redis instead of in-memory
-*   Adjust cleanup intervals
-*   Check Redis memory usage
+- Use Redis instead of in-memory
+- Adjust cleanup intervals
+- Check Redis memory usage
 
-***
+---
 
 **You're ready! 🚀**
 
