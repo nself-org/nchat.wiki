@@ -6,13 +6,13 @@ Complete bot administration interface for nself-chat with advanced features for 
 
 The Bot Management UI provides a comprehensive suite of tools for managing bots in your workspace:
 
-- **Bot Manager**: List, search, filter, and manage all bots
-- **Bot Editor**: Code editor with TypeScript support and templates
-- **Bot Analytics**: Performance metrics and usage statistics
-- **Bot Logs Viewer**: Real-time log streaming and debugging
-- **Bot Templates**: Pre-built templates for common use cases
-- **Bot Test Sandbox**: Interactive testing environment
-- **Bot Configuration**: Triggers, permissions, and settings
+*   **Bot Manager**: List, search, filter, and manage all bots
+*   **Bot Editor**: Code editor with TypeScript support and templates
+*   **Bot Analytics**: Performance metrics and usage statistics
+*   **Bot Logs Viewer**: Real-time log streaming and debugging
+*   **Bot Templates**: Pre-built templates for common use cases
+*   **Bot Test Sandbox**: Interactive testing environment
+*   **Bot Configuration**: Triggers, permissions, and settings
 
 ## Components
 
@@ -22,13 +22,13 @@ Comprehensive bot list with management capabilities.
 
 **Features:**
 
-- Search and filter bots
-- Sort by name, status, events handled, last active
-- Quick enable/disable toggle
-- Health status indicators
-- Bulk actions with selection
-- Pagination
-- Export bot IDs
+*   Search and filter bots
+*   Sort by name, status, events handled, last active
+*   Quick enable/disable toggle
+*   Health status indicators
+*   Bulk actions with selection
+*   Pagination
+*   Export bot IDs
 
 **Props:**
 
@@ -66,22 +66,22 @@ Advanced code editor with TypeScript support.
 
 **Features:**
 
-- Code editor with syntax highlighting (textarea-based, extensible to Monaco)
-- Template selection dropdown
-- Bot configuration (name, description, settings)
-- Event subscription management
-- Permission configuration
-- Test mode toggle
-- Code validation
-- Export/import bot code
-- Save, test, and deploy buttons
+*   Code editor with syntax highlighting (textarea-based, extensible to Monaco)
+*   Template selection dropdown
+*   Bot configuration (name, description, settings)
+*   Event subscription management
+*   Permission configuration
+*   Test mode toggle
+*   Code validation
+*   Export/import bot code
+*   Save, test, and deploy buttons
 
 **Tabs:**
 
-- **Code**: Main editor with template selection
-- **Configuration**: Basic bot settings
-- **Events**: Subscribe to bot events
-- **Permissions**: Grant required permissions
+*   **Code**: Main editor with template selection
+*   **Configuration**: Basic bot settings
+*   **Events**: Subscribe to bot events
+*   **Permissions**: Grant required permissions
 
 **Props:**
 
@@ -96,10 +96,10 @@ interface BotEditorProps {
 
 **Templates Included:**
 
-- Blank Bot (starter template)
-- Echo Bot (message repeater)
-- Welcome Bot (greet new members)
-- Moderation Bot (content filtering)
+*   Blank Bot (starter template)
+*   Echo Bot (message repeater)
+*   Welcome Bot (greet new members)
+*   Moderation Bot (content filtering)
 
 ### 3. Bot Analytics (`BotAnalytics.tsx`)
 
@@ -107,20 +107,20 @@ Performance metrics and usage statistics.
 
 **Metrics:**
 
-- Events handled (with trend indicators)
-- Commands executed
-- Average response time
-- Error rate
-- Unique users
-- Active channels
-- Uptime percentage
+*   Events handled (with trend indicators)
+*   Commands executed
+*   Average response time
+*   Error rate
+*   Unique users
+*   Active channels
+*   Uptime percentage
 
 **Charts:**
 
-- Usage over time (daily bar chart)
-- Top commands (ranked list with progress bars)
-- Error analysis (error type breakdown)
-- Engagement metrics
+*   Usage over time (daily bar chart)
+*   Top commands (ranked list with progress bars)
+*   Error analysis (error type breakdown)
+*   Engagement metrics
 
 **Props:**
 
@@ -141,22 +141,22 @@ Real-time log streaming with filtering.
 
 **Features:**
 
-- Real-time log streaming (simulated with mock data)
-- Log level filtering (debug, info, warn, error)
-- Search logs by content
-- Auto-scroll toggle
-- Download logs as text file
-- Clear logs
-- Pause/resume streaming
-- Color-coded log levels
-- Metadata display
+*   Real-time log streaming (simulated with mock data)
+*   Log level filtering (debug, info, warn, error)
+*   Search logs by content
+*   Auto-scroll toggle
+*   Download logs as text file
+*   Clear logs
+*   Pause/resume streaming
+*   Color-coded log levels
+*   Metadata display
 
 **Log Levels:**
 
-- **Debug**: Development information (gray)
-- **Info**: Normal operations (blue)
-- **Warn**: Warnings and notices (yellow)
-- **Error**: Errors and failures (red)
+*   **Debug**: Development information (gray)
+*   **Info**: Normal operations (blue)
+*   **Warn**: Warnings and notices (yellow)
+*   **Error**: Errors and failures (red)
 
 **Props:**
 
@@ -179,43 +179,43 @@ Pre-built bot templates gallery.
 
 **Templates Included:**
 
-1. **Welcome Bot** (Beginner)
-   - Greets new members
-   - Custom welcome messages
-   - Embed support
+1.  **Welcome Bot** (Beginner)
+    *   Greets new members
+    *   Custom welcome messages
+    *   Embed support
 
-2. **Poll Bot** (Intermediate)
-   - Create polls
-   - Anonymous voting
-   - Timed polls
-   - Real-time results
+2.  **Poll Bot** (Intermediate)
+    *   Create polls
+    *   Anonymous voting
+    *   Timed polls
+    *   Real-time results
 
-3. **Reminder Bot** (Intermediate)
-   - Schedule reminders
-   - Recurring reminders
-   - Natural language parsing
+3.  **Reminder Bot** (Intermediate)
+    *   Schedule reminders
+    *   Recurring reminders
+    *   Natural language parsing
 
-4. **Auto-Moderation Bot** (Advanced)
-   - Content filtering
-   - Spam detection
-   - Auto-ban/timeout
+4.  **Auto-Moderation Bot** (Advanced)
+    *   Content filtering
+    *   Spam detection
+    *   Auto-ban/timeout
 
-5. **FAQ Bot** (Beginner)
-   - Automated FAQ responses
-   - Keyword matching
+5.  **FAQ Bot** (Beginner)
+    *   Automated FAQ responses
+    *   Keyword matching
 
-6. **Analytics Bot** (Advanced)
-   - Channel analytics
-   - User engagement tracking
+6.  **Analytics Bot** (Advanced)
+    *   Channel analytics
+    *   User engagement tracking
 
 **Features:**
 
-- Search templates
-- Filter by category
-- Template preview with code
-- One-click installation
-- Difficulty badges
-- Install count and ratings
+*   Search templates
+*   Filter by category
+*   Template preview with code
+*   One-click installation
+*   Difficulty badges
+*   Install count and ratings
 
 **Props:**
 
@@ -232,33 +232,33 @@ Interactive testing environment.
 
 **Features:**
 
-- Send test events to bot
-- Quick scenario selection
-- Custom event configuration
-- View bot responses
-- Debug logs
-- State inspection
-- Execution time tracking
-- Test history (last 10 tests)
-- Replay previous tests
+*   Send test events to bot
+*   Quick scenario selection
+*   Custom event configuration
+*   View bot responses
+*   Debug logs
+*   State inspection
+*   Execution time tracking
+*   Test history (last 10 tests)
+*   Replay previous tests
 
 **Test Scenarios:**
 
-- Simple Message
-- Slash Command
-- Bot Mention
-- User Join
-- Reaction Added
+*   Simple Message
+*   Slash Command
+*   Bot Mention
+*   User Join
+*   Reaction Added
 
 **Event Types Supported:**
 
-- message_created
-- message_edited
-- message_deleted
-- reaction_added
-- user_joined
-- user_left
-- mention
+*   message\_created
+*   message\_edited
+*   message\_deleted
+*   reaction\_added
+*   user\_joined
+*   user\_left
+*   mention
 
 **Props:**
 
@@ -277,33 +277,33 @@ Comprehensive bot settings.
 
 **Configuration Tabs:**
 
-1. **Triggers**
-   - Keyword triggers
-   - Regex pattern matching
-   - Scheduled triggers (cron)
-   - Event-based triggers
-   - Enable/disable per trigger
+1.  **Triggers**
+    *   Keyword triggers
+    *   Regex pattern matching
+    *   Scheduled triggers (cron)
+    *   Event-based triggers
+    *   Enable/disable per trigger
 
-2. **Channels**
-   - Scope modes: All, Specific, Exclude
-   - Channel selection
-   - Channel restrictions
+2.  **Channels**
+    *   Scope modes: All, Specific, Exclude
+    *   Channel selection
+    *   Channel restrictions
 
-3. **Permissions**
-   - Grouped by category (Messages, Channels, Users, etc.)
-   - Dangerous permission warnings
-   - Permission descriptions
+3.  **Permissions**
+    *   Grouped by category (Messages, Channels, Users, etc.)
+    *   Dangerous permission warnings
+    *   Permission descriptions
 
-4. **Rate Limits**
-   - Enable/disable rate limiting
-   - Messages per minute
-   - Commands per minute
+4.  **Rate Limits**
+    *   Enable/disable rate limiting
+    *   Messages per minute
+    *   Commands per minute
 
-5. **Environment Variables**
-   - Key-value pairs
-   - Secret management
-   - Show/hide secrets
-   - Environment variable validation
+5.  **Environment Variables**
+    *   Key-value pairs
+    *   Secret management
+    *   Show/hide secrets
+    *   Environment variable validation
 
 **Props:**
 
@@ -317,68 +317,66 @@ interface BotConfigProps {
 
 ## File Structure
 
-```
-src/
-├── app/
-│   └── admin/
-│       └── bots/
-│           ├── page.tsx              # Existing bot management
-│           └── manage/
-│               └── page.tsx          # New enhanced management UI
-├── components/
-│   └── admin/
-│       └── bots/
-│           ├── BotManager.tsx        # Bot list and actions
-│           ├── BotEditor.tsx         # Code editor
-│           ├── BotAnalytics.tsx      # Analytics dashboard
-│           ├── BotLogsViewer.tsx     # Log streaming
-│           ├── BotTemplates.tsx      # Template gallery
-│           ├── BotTestSandbox.tsx    # Testing environment
-│           ├── BotConfig.tsx         # Configuration UI
-│           └── index.ts              # Exports
-└── types/
-    └── bot.ts                        # Bot type definitions
-```
+    src/
+    ├── app/
+    │   └── admin/
+    │       └── bots/
+    │           ├── page.tsx              # Existing bot management
+    │           └── manage/
+    │               └── page.tsx          # New enhanced management UI
+    ├── components/
+    │   └── admin/
+    │       └── bots/
+    │           ├── BotManager.tsx        # Bot list and actions
+    │           ├── BotEditor.tsx         # Code editor
+    │           ├── BotAnalytics.tsx      # Analytics dashboard
+    │           ├── BotLogsViewer.tsx     # Log streaming
+    │           ├── BotTemplates.tsx      # Template gallery
+    │           ├── BotTestSandbox.tsx    # Testing environment
+    │           ├── BotConfig.tsx         # Configuration UI
+    │           └── index.ts              # Exports
+    └── types/
+        └── bot.ts                        # Bot type definitions
 
 ## Routes
 
-- `/admin/bots` - Existing bot management (marketplace/installation)
-- `/admin/bots/manage` - New enhanced bot management UI
+*   `/admin/bots` - Existing bot management (marketplace/installation)
+*   `/admin/bots/manage` - New enhanced bot management UI
 
 ## Usage
 
 ### Creating a New Bot
 
-1. Navigate to `/admin/bots/manage`
-2. Click "Create Bot" or select a template
-3. Configure bot settings in the editor
-4. Write or paste bot code
-5. Configure events and permissions
-6. Test bot in sandbox
-7. Deploy bot
+1.  Navigate to `/admin/bots/manage`
+2.  Click "Create Bot" or select a template
+3.  Configure bot settings in the editor
+4.  Write or paste bot code
+5.  Configure events and permissions
+6.  Test bot in sandbox
+7.  Deploy bot
 
 ### Editing an Existing Bot
 
-1. Navigate to `/admin/bots/manage`
-2. Click "Edit" on a bot in the manager
-3. Modify code, config, or permissions
-4. Test changes
-5. Save and deploy
+1.  Navigate to `/admin/bots/manage`
+2.  Click "Edit" on a bot in the manager
+3.  Modify code, config, or permissions
+4.  Test changes
+5.  Save and deploy
 
 ### Viewing Analytics
 
-1. Navigate to `/admin/bots/manage`
-2. Click "Analytics" on a bot
-3. Select time period (day/week/month)
-4. Review metrics and charts
+1.  Navigate to `/admin/bots/manage`
+2.  Click "Analytics" on a bot
+3.  Select time period (day/week/month)
+4.  Review metrics and charts
 
 ### Debugging Bots
 
-1. Navigate to `/admin/bots/manage`
-2. Click "View Logs" on a bot
-3. Filter by log level
-4. Search logs
-5. Enable streaming for real-time logs
+1.  Navigate to `/admin/bots/manage`
+2.  Click "View Logs" on a bot
+3.  Filter by log level
+4.  Search logs
+5.  Enable streaming for real-time logs
 
 ## Integration Points
 
@@ -386,21 +384,21 @@ src/
 
 The UI is designed to work with:
 
-1. **GraphQL Mutations**:
-   - `REGISTER_BOT` - Create new bot
-   - `UPDATE_BOT` - Update bot details
-   - `DELETE_BOT` - Delete bot
-   - `UPDATE_BOT_SETTINGS` - Update configuration
+1.  **GraphQL Mutations**:
+    *   `REGISTER_BOT` - Create new bot
+    *   `UPDATE_BOT` - Update bot details
+    *   `DELETE_BOT` - Delete bot
+    *   `UPDATE_BOT_SETTINGS` - Update configuration
 
-2. **GraphQL Queries**:
-   - `GET_BOT` - Get bot details
-   - `GET_BOT_TOKENS` - Get API tokens
-   - `GET_BOT_API_LOGS` - Get execution logs
-   - `GET_BOT_PERMISSIONS` - Get permissions
+2.  **GraphQL Queries**:
+    *   `GET_BOT` - Get bot details
+    *   `GET_BOT_TOKENS` - Get API tokens
+    *   `GET_BOT_API_LOGS` - Get execution logs
+    *   `GET_BOT_PERMISSIONS` - Get permissions
 
-3. **Real-time Subscriptions**:
-   - `BOT_STATUS_SUBSCRIPTION` - Monitor bot status
-   - `BOT_INSTALLATIONS_SUBSCRIPTION` - Track installations
+3.  **Real-time Subscriptions**:
+    *   `BOT_STATUS_SUBSCRIPTION` - Monitor bot status
+    *   `BOT_INSTALLATIONS_SUBSCRIPTION` - Track installations
 
 ### Bot Runtime Integration
 
@@ -431,91 +429,91 @@ export class MyBot {
 
 Required user permissions:
 
-- **owner** or **admin** role to access `/admin/bots/manage`
+*   **owner** or **admin** role to access `/admin/bots/manage`
 
 Bot permissions available:
 
-- `messages.read` - Read messages
-- `messages.write` - Send messages
-- `messages.delete` - Delete messages (dangerous)
-- `channels.read` - View channels
-- `channels.manage` - Manage channels (dangerous)
-- `users.read` - View users
-- `reactions.read` - View reactions
-- `reactions.write` - Add reactions
-- `files.read` - View files
-- `files.write` - Upload files
+*   `messages.read` - Read messages
+*   `messages.write` - Send messages
+*   `messages.delete` - Delete messages (dangerous)
+*   `channels.read` - View channels
+*   `channels.manage` - Manage channels (dangerous)
+*   `users.read` - View users
+*   `reactions.read` - View reactions
+*   `reactions.write` - Add reactions
+*   `files.read` - View files
+*   `files.write` - Upload files
 
 ## Future Enhancements
 
-1. **Monaco Editor Integration**
-   - Replace textarea with Monaco editor
-   - IntelliSense and autocomplete
-   - TypeScript type checking
-   - Multi-file support
+1.  **Monaco Editor Integration**
+    *   Replace textarea with Monaco editor
+    *   IntelliSense and autocomplete
+    *   TypeScript type checking
+    *   Multi-file support
 
-2. **Visual Bot Builder**
-   - Drag-and-drop flow builder
-   - No-code bot creation
-   - Conditional logic blocks
+2.  **Visual Bot Builder**
+    *   Drag-and-drop flow builder
+    *   No-code bot creation
+    *   Conditional logic blocks
 
-3. **Advanced Analytics**
-   - Funnel analysis
-   - User journey tracking
-   - A/B testing support
+3.  **Advanced Analytics**
+    *   Funnel analysis
+    *   User journey tracking
+    *   A/B testing support
 
-4. **Collaboration Features**
-   - Team bot development
-   - Code reviews
-   - Version control integration
+4.  **Collaboration Features**
+    *   Team bot development
+    *   Code reviews
+    *   Version control integration
 
-5. **Marketplace Integration**
-   - Publish bots to marketplace
-   - Bot ratings and reviews
-   - Revenue sharing
+5.  **Marketplace Integration**
+    *   Publish bots to marketplace
+    *   Bot ratings and reviews
+    *   Revenue sharing
 
 ## Testing
 
 All components include:
 
-- TypeScript type safety
-- Props validation
-- Error boundaries
-- Loading states
-- Empty states
+*   TypeScript type safety
+*   Props validation
+*   Error boundaries
+*   Loading states
+*   Empty states
 
 ## Accessibility
 
-- Keyboard navigation support
-- ARIA labels and roles
-- Focus management
-- Screen reader support
-- Color contrast compliance
+*   Keyboard navigation support
+*   ARIA labels and roles
+*   Focus management
+*   Screen reader support
+*   Color contrast compliance
 
 ## Performance
 
-- Virtual scrolling for large lists
-- Debounced search
-- Lazy loading
-- Memoized computations
-- Optimistic updates
+*   Virtual scrolling for large lists
+*   Debounced search
+*   Lazy loading
+*   Memoized computations
+*   Optimistic updates
 
 ## Browser Support
 
-- Chrome/Edge 90+
-- Firefox 88+
-- Safari 14+
-- Mobile browsers (responsive design)
+*   Chrome/Edge 90+
+*   Firefox 88+
+*   Safari 14+
+*   Mobile browsers (responsive design)
 
 ## Dependencies
 
 All components use existing project dependencies:
 
-- React 19
-- Radix UI components
-- Tailwind CSS
-- Lucide icons
-- Zustand (if needed for state)
+*   React 19
+*   Radix UI components
+*   Tailwind CSS
+*   Lucide icons
+*   Zustand (if needed for state)
 
 No additional dependencies required for v1.0.
 
