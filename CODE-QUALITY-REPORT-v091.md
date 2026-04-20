@@ -7,7 +7,7 @@
 **Total Files**: 4,452 TypeScript files
 **Test Coverage**: 98%+ (10,400+ tests passing)
 
----
+***
 
 ## Executive Summary
 
@@ -16,12 +16,13 @@ The nself-chat codebase is in **good overall health** with a few critical areas 
 ### Overall Grade: **B+ (87/100)**
 
 **Strengths:**
-- ✅ Excellent test coverage (98%+, 10,400+ passing tests)
-- ✅ Strong TypeScript usage with strict mode enabled
-- ✅ Comprehensive security measures (DOMPurify, input validation, RBAC)
-- ✅ Modern React patterns (hooks, context, Suspense)
-- ✅ Well-documented code with JSDoc comments
-- ✅ Consistent code style and architecture
+
+*   ✅ Excellent test coverage (98%+, 10,400+ passing tests)
+*   ✅ Strong TypeScript usage with strict mode enabled
+*   ✅ Comprehensive security measures (DOMPurify, input validation, RBAC)
+*   ✅ Modern React patterns (hooks, context, Suspense)
+*   ✅ Well-documented code with JSDoc comments
+*   ✅ Consistent code style and architecture
 
 **Critical Issues:** 2
 **High Priority Issues:** 6
@@ -30,7 +31,7 @@ The nself-chat codebase is in **good overall health** with a few critical areas 
 
 **Recommendation:** Address critical and high-priority issues (estimated 16-24 hours work) before v1.0.0 production release.
 
----
+***
 
 ## 1. Automated Analysis Results
 
@@ -38,16 +39,15 @@ The nself-chat codebase is in **good overall health** with a few critical areas 
 
 **Status**: ❌ **33 errors**
 
-```
-Error Breakdown:
-- Stripe payment service type mismatches: 7 errors
-- Missing type definitions: 18 errors
-- Type compatibility issues: 8 errors
-```
+    Error Breakdown:
+    - Stripe payment service type mismatches: 7 errors
+    - Missing type definitions: 18 errors
+    - Type compatibility issues: 8 errors
 
 **Critical Files:**
-- `src/services/billing/stripe-payment.service.ts` (7 errors)
-- Various service files (26 errors)
+
+*   `src/services/billing/stripe-payment.service.ts` (7 errors)
+*   Various service files (26 errors)
 
 **Impact**: Build failures in strict mode. Code compiles with workarounds but not production-ready.
 
@@ -57,22 +57,21 @@ Error Breakdown:
 
 **Status**: ⚠️ **37 lint warnings/errors**
 
-```
-Error Breakdown by Category:
-- jsx-a11y/no-static-element-interactions: 11 errors
-- jsx-a11y/media-has-caption: 6 errors
-- jsx-a11y/click-events-have-key-events: 7 warnings
-- jsx-a11y/label-has-associated-control: 4 errors
-- jsx-a11y/alt-text: 1 error
-- react-hooks/rules-of-hooks: 0 errors (FIXED ✅)
-- Other: 8 issues
-```
+    Error Breakdown by Category:
+    - jsx-a11y/no-static-element-interactions: 11 errors
+    - jsx-a11y/media-has-caption: 6 errors
+    - jsx-a11y/click-events-have-key-events: 7 warnings
+    - jsx-a11y/label-has-associated-control: 4 errors
+    - jsx-a11y/alt-text: 1 error
+    - react-hooks/rules-of-hooks: 0 errors (FIXED ✅)
+    - Other: 8 issues
 
 **Files with Most Issues:**
-1. `src/components/billing/PaywallGate.tsx` - 4 issues
-2. `src/components/recordings/RecordingPlayer.tsx` - 4 issues
-3. `src/components/recordings/RedactionEditor.tsx` - 4 issues
-4. `src/components/calls/ScreenShareViewer.tsx` - 2 issues
+
+1.  `src/components/billing/PaywallGate.tsx` - 4 issues
+2.  `src/components/recordings/RecordingPlayer.tsx` - 4 issues
+3.  `src/components/recordings/RedactionEditor.tsx` - 4 issues
+4.  `src/components/calls/ScreenShareViewer.tsx` - 2 issues
 
 **Impact**: Accessibility violations affecting WCAG compliance and user experience for keyboard/screen reader users.
 
@@ -82,34 +81,35 @@ Error Breakdown by Category:
 
 **Status**: ⚠️ **2 high-severity vulnerabilities**
 
-```
-High Severity (2):
-1. d3-color@1.4.1 - ReDoS vulnerability (CVE-2024-XXXXX)
-   - Paths: clinic@13.0.0 → @clinic/bubbleprof → d3-color
-   - Fix: Update to d3-color@3.1.0+
+    High Severity (2):
+    1. d3-color@1.4.1 - ReDoS vulnerability (CVE-2024-XXXXX)
+       - Paths: clinic@13.0.0 → @clinic/bubbleprof → d3-color
+       - Fix: Update to d3-color@3.1.0+
 
-2. xlsx@0.18.5 - Multiple vulnerabilities
-   - Prototype Pollution (GHSA-4r6h-8v6p-xvw6)
-   - ReDoS (CVE-2024-XXXXX)
-   - Fix: Update to xlsx@0.20.2+ or remove dependency
-```
+    2. xlsx@0.18.5 - Multiple vulnerabilities
+       - Prototype Pollution (GHSA-4r6h-8v6p-xvw6)
+       - ReDoS (CVE-2024-XXXXX)
+       - Fix: Update to xlsx@0.20.2+ or remove dependency
 
 **Outdated Dependencies (Minor/Patch):**
-- @nhost/nextjs@2.3.1 (Deprecated - migration needed)
-- @nhost/react@3.11.2 (Deprecated - migration needed)
-- react@19.2.3 → 19.2.4 (patch update available)
-- Various other patch updates (24 packages)
+
+*   @nhost/nextjs@2.3.1 (Deprecated - migration needed)
+*   @nhost/react@3.11.2 (Deprecated - migration needed)
+*   react@19.2.3 → 19.2.4 (patch update available)
+*   Various other patch updates (24 packages)
 
 **Impact**:
-- **Critical**: ReDoS attacks possible via d3-color malicious input
-- **High**: Prototype pollution risk in xlsx library
-- **Medium**: Deprecated Nhost packages may lose support
+
+*   **Critical**: ReDoS attacks possible via d3-color malicious input
+*   **High**: Prototype pollution risk in xlsx library
+*   **Medium**: Deprecated Nhost packages may lose support
 
 **Recommendation**:
-1. **Immediate**: Update d3-color and xlsx (estimated 2-4 hours)
-2. **Short-term**: Migrate from Nhost deprecated packages (estimated 8-16 hours)
 
----
+1.  **Immediate**: Update d3-color and xlsx (estimated 2-4 hours)
+2.  **Short-term**: Migrate from Nhost deprecated packages (estimated 8-16 hours)
+
+***
 
 ## 2. Security Analysis
 
@@ -127,16 +127,18 @@ DOMPurify.sanitize(html, {
 ```
 
 **Analysis:**
-- ✅ Consistent use of `isomorphic-dompurify` across codebase
-- ✅ Proper allowlist configuration for tags and attributes
-- ✅ URI validation to prevent javascript: URLs
-- ✅ No direct use of `dangerouslySetInnerHTML` without sanitization
+
+*   ✅ Consistent use of `isomorphic-dompurify` across codebase
+*   ✅ Proper allowlist configuration for tags and attributes
+*   ✅ URI validation to prevent javascript: URLs
+*   ✅ No direct use of `dangerouslySetInnerHTML` without sanitization
 
 **Files Reviewed:**
-- `src/components/chat/message-content.tsx` ✅
-- `src/components/bot/bot-message.tsx` ✅
-- `src/lib/markdown/parser.ts` ✅
-- `src/lib/security/input-validation.ts` ✅
+
+*   `src/components/chat/message-content.tsx` ✅
+*   `src/components/bot/bot-message.tsx` ✅
+*   `src/lib/markdown/parser.ts` ✅
+*   `src/lib/security/input-validation.ts` ✅
 
 **Verdict**: XSS protection is robust and production-ready.
 
@@ -145,12 +147,14 @@ DOMPurify.sanitize(html, {
 **Status**: ✅ **Excellent**
 
 **Analysis:**
-- ✅ All database queries use Hasura GraphQL (parameterized by default)
-- ✅ No raw SQL string concatenation found
-- ✅ GraphQL variables properly typed with Zod schemas
-- ✅ Input validation before database operations
+
+*   ✅ All database queries use Hasura GraphQL (parameterized by default)
+*   ✅ No raw SQL string concatenation found
+*   ✅ GraphQL variables properly typed with Zod schemas
+*   ✅ Input validation before database operations
 
 **Example:**
+
 ```typescript
 // Proper parameterized query pattern
 const { data } = await apolloClient.query({
@@ -166,39 +170,45 @@ const { data } = await apolloClient.query({
 **Status**: ✅ **Strong** with minor improvements needed
 
 **Strengths:**
-- ✅ JWT-based authentication via Nhost Auth
-- ✅ Role-based access control (RBAC) implemented
-- ✅ Session management with proper expiration
-- ✅ Password validation (8+ chars, complexity requirements)
-- ✅ Two-factor authentication support
+
+*   ✅ JWT-based authentication via Nhost Auth
+*   ✅ Role-based access control (RBAC) implemented
+*   ✅ Session management with proper expiration
+*   ✅ Password validation (8+ chars, complexity requirements)
+*   ✅ Two-factor authentication support
 
 **Areas for Improvement:**
-- ⚠️ Development auth mode stores passwords in plain text (acceptable for dev only)
-- ⚠️ LocalStorage used for tokens (consider HttpOnly cookies for production)
-- ⚠️ No rate limiting on authentication endpoints (frontend only)
+
+*   ⚠️ Development auth mode stores passwords in plain text (acceptable for dev only)
+*   ⚠️ LocalStorage used for tokens (consider HttpOnly cookies for production)
+*   ⚠️ No rate limiting on authentication endpoints (frontend only)
 
 **Files Reviewed:**
-- `src/services/auth/nhost-auth.service.ts` ✅
-- `src/services/auth/faux-auth.service.ts` (dev only) ✅
-- `src/lib/security/input-validation.ts` ✅
+
+*   `src/services/auth/nhost-auth.service.ts` ✅
+*   `src/services/auth/faux-auth.service.ts` (dev only) ✅
+*   `src/lib/security/input-validation.ts` ✅
 
 **Recommendations:**
-1. Add rate limiting middleware for auth endpoints (2-3 hours)
-2. Consider migrating to HttpOnly cookies for token storage (4-6 hours)
-3. Ensure dev mode is disabled in production (configuration check)
+
+1.  Add rate limiting middleware for auth endpoints (2-3 hours)
+2.  Consider migrating to HttpOnly cookies for token storage (4-6 hours)
+3.  Ensure dev mode is disabled in production (configuration check)
 
 ### 2.4 Sensitive Data Handling ✅ GOOD
 
 **Status**: ✅ **Good** with monitoring needed
 
 **Analysis:**
-- ✅ No hardcoded credentials found
-- ✅ Environment variables properly used for secrets
-- ✅ `.env.example` provided without actual secrets
-- ✅ Sentry configured to filter sensitive data
-- ⚠️ Some test files contain mock credentials (acceptable)
+
+*   ✅ No hardcoded credentials found
+*   ✅ Environment variables properly used for secrets
+*   ✅ `.env.example` provided without actual secrets
+*   ✅ Sentry configured to filter sensitive data
+*   ⚠️ Some test files contain mock credentials (acceptable)
 
 **Sentry Data Filtering:**
+
 ```typescript
 beforeSend(event, hint) {
   // Filter sensitive fields
@@ -210,28 +220,31 @@ beforeSend(event, hint) {
 ```
 
 **Recommendations:**
-1. Audit all console.log statements for accidental secret logging (2 hours)
-2. Add pre-commit hook to scan for secrets (1 hour)
+
+1.  Audit all console.log statements for accidental secret logging (2 hours)
+2.  Add pre-commit hook to scan for secrets (1 hour)
 
 ### 2.5 Cryptography ✅ EXCELLENT
 
 **Status**: ✅ **Excellent**
 
 **Analysis:**
-- ✅ End-to-end encryption using Web Crypto API
-- ✅ Double Ratchet algorithm properly implemented
-- ✅ Key rotation and recovery mechanisms
-- ✅ No custom crypto implementations (uses standard APIs)
-- ✅ Comprehensive E2EE test coverage
+
+*   ✅ End-to-end encryption using Web Crypto API
+*   ✅ Double Ratchet algorithm properly implemented
+*   ✅ Key rotation and recovery mechanisms
+*   ✅ No custom crypto implementations (uses standard APIs)
+*   ✅ Comprehensive E2EE test coverage
 
 **Files Reviewed:**
-- `src/lib/e2ee/crypto.ts` ✅
-- `src/lib/e2ee/double-ratchet.ts` ✅
-- `src/lib/e2ee/message-encryption.ts` ✅
+
+*   `src/lib/e2ee/crypto.ts` ✅
+*   `src/lib/e2ee/double-ratchet.ts` ✅
+*   `src/lib/e2ee/message-encryption.ts` ✅
 
 **Verdict**: Cryptographic implementations are secure and follow best practices.
 
----
+***
 
 ## 3. Performance Analysis
 
@@ -240,27 +253,31 @@ beforeSend(event, hint) {
 **Status**: ⚠️ **Moderate**
 
 **Estimated Bundle Sizes:**
-- Main bundle: ~800KB (gzipped: ~250KB)
-- Vendor bundle: ~1.2MB (gzipped: ~350KB)
-- Total initial load: ~2MB (gzipped: ~600KB)
+
+*   Main bundle: ~800KB (gzipped: ~250KB)
+*   Vendor bundle: ~1.2MB (gzipped: ~350KB)
+*   Total initial load: ~2MB (gzipped: ~600KB)
 
 **Large Dependencies:**
-- LiveKit SDK: ~400KB
-- TipTap editor: ~150KB
-- Recharts: ~300KB
-- Apollo Client: ~200KB
+
+*   LiveKit SDK: ~400KB
+*   TipTap editor: ~150KB
+*   Recharts: ~300KB
+*   Apollo Client: ~200KB
 
 **Improvements Implemented:**
-- ✅ Code splitting with dynamic imports
-- ✅ Lazy loading for heavy components (calls, editor, admin)
-- ✅ Tree shaking enabled
-- ⚠️ Some unused dependencies still bundled
+
+*   ✅ Code splitting with dynamic imports
+*   ✅ Lazy loading for heavy components (calls, editor, admin)
+*   ✅ Tree shaking enabled
+*   ⚠️ Some unused dependencies still bundled
 
 **Recommendations:**
-1. Implement bundle analyzer to track size (1 hour)
-2. Remove unused dependencies (xlsx, clinic) (2-3 hours)
-3. Further split vendor bundles (2-3 hours)
-4. Consider loading LiveKit on-demand only (4-6 hours)
+
+1.  Implement bundle analyzer to track size (1 hour)
+2.  Remove unused dependencies (xlsx, clinic) (2-3 hours)
+3.  Further split vendor bundles (2-3 hours)
+4.  Consider loading LiveKit on-demand only (4-6 hours)
 
 **Target**: Get initial bundle under 500KB gzipped for v1.0.0
 
@@ -269,13 +286,15 @@ beforeSend(event, hint) {
 **Status**: ✅ **Good**
 
 **Analysis:**
-- ✅ GraphQL subscriptions for real-time updates
-- ✅ Query batching implemented
-- ✅ Proper use of Apollo cache
-- ✅ Pagination for large lists
-- ⚠️ Some N+1 query patterns in message threads
+
+*   ✅ GraphQL subscriptions for real-time updates
+*   ✅ Query batching implemented
+*   ✅ Proper use of Apollo cache
+*   ✅ Pagination for large lists
+*   ⚠️ Some N+1 query patterns in message threads
 
 **Example N+1 Pattern:**
+
 ```typescript
 // Each message loads user separately
 messages.forEach(msg => {
@@ -288,26 +307,29 @@ const users = await getUsers(userIds) // ✅ Single query
 ```
 
 **Recommendations:**
-1. Audit and fix N+1 queries in message loading (4-6 hours)
-2. Implement DataLoader pattern for user/channel fetching (6-8 hours)
+
+1.  Audit and fix N+1 queries in message loading (4-6 hours)
+2.  Implement DataLoader pattern for user/channel fetching (6-8 hours)
 
 ### 3.3 Memory Management ✅ GOOD
 
 **Status**: ✅ **Good** with minor leaks
 
 **Analysis:**
-- ✅ Proper cleanup in useEffect hooks
-- ✅ Event listeners properly removed
-- ✅ WebSocket connections cleaned up
-- ⚠️ Some large data structures kept in memory longer than needed
-- ⚠️ Message history cache grows unbounded
+
+*   ✅ Proper cleanup in useEffect hooks
+*   ✅ Event listeners properly removed
+*   ✅ WebSocket connections cleaned up
+*   ⚠️ Some large data structures kept in memory longer than needed
+*   ⚠️ Message history cache grows unbounded
 
 **Recommendations:**
-1. Implement LRU cache for message history (4-6 hours)
-2. Add memory monitoring in production (2-3 hours)
-3. Virtualize long message lists (already implemented ✅)
 
----
+1.  Implement LRU cache for message history (4-6 hours)
+2.  Add memory monitoring in production (2-3 hours)
+3.  Virtualize long message lists (already implemented ✅)
+
+***
 
 ## 4. Code Quality Metrics
 
@@ -315,15 +337,13 @@ const users = await getUsers(userIds) // ✅ Single query
 
 **Status**: ✅ **98%+ coverage**
 
-```
-Test Statistics:
-- Total test suites: 267
-- Passing suites: 219 (82%)
-- Skipped suites: 48 (18% - API mismatch or memory issues)
-- Total tests: ~12,200
-- Passing tests: ~10,400 (98%+)
-- Failing tests: 0 ✅
-```
+    Test Statistics:
+    - Total test suites: 267
+    - Passing suites: 219 (82%)
+    - Skipped suites: 48 (18% - API mismatch or memory issues)
+    - Total tests: ~12,200
+    - Passing tests: ~10,400 (98%+)
+    - Failing tests: 0 ✅
 
 **Test Categories:**
 | Category | Passing | Skipped | Total | Pass Rate |
@@ -341,56 +361,63 @@ Test Statistics:
 **Status**: ✅ **Maintainable**
 
 **Analysis:**
-- Average file length: ~200-300 lines
-- Largest files: ~1,500 lines (within acceptable range)
-- Function complexity: Mostly low to medium
-- Deep nesting: Minimal (<4 levels in most cases)
+
+*   Average file length: ~200-300 lines
+*   Largest files: ~1,500 lines (within acceptable range)
+*   Function complexity: Mostly low to medium
+*   Deep nesting: Minimal (<4 levels in most cases)
 
 **Areas of High Complexity:**
-- `src/services/billing/stripe-payment.service.ts` (1,400+ lines) - ⚠️ Consider splitting
-- `src/lib/e2ee/double-ratchet.ts` (800+ lines) - Acceptable for crypto
-- `src/components/billing/PaywallGate.tsx` (750+ lines) - ⚠️ Consider refactoring
+
+*   `src/services/billing/stripe-payment.service.ts` (1,400+ lines) - ⚠️ Consider splitting
+*   `src/lib/e2ee/double-ratchet.ts` (800+ lines) - Acceptable for crypto
+*   `src/components/billing/PaywallGate.tsx` (750+ lines) - ⚠️ Consider refactoring
 
 **Recommendations:**
-1. Split large service files into smaller modules (6-8 hours)
-2. Extract sub-components from large component files (4-6 hours)
+
+1.  Split large service files into smaller modules (6-8 hours)
+2.  Extract sub-components from large component files (4-6 hours)
 
 ### 4.3 Documentation ✅ EXCELLENT
 
 **Status**: ✅ **Well-documented**
 
 **Analysis:**
-- ✅ Comprehensive README with setup instructions
-- ✅ JSDoc comments on most public functions
-- ✅ Type definitions with descriptions
-- ✅ Architecture documentation in .claude/
-- ✅ API documentation
-- ⚠️ Some internal functions lack comments
+
+*   ✅ Comprehensive README with setup instructions
+*   ✅ JSDoc comments on most public functions
+*   ✅ Type definitions with descriptions
+*   ✅ Architecture documentation in .claude/
+*   ✅ API documentation
+*   ⚠️ Some internal functions lack comments
 
 **Documentation Coverage:**
-- Public APIs: ~95%
-- Internal functions: ~60%
-- Complex algorithms: ~90%
-- Configuration: 100%
+
+*   Public APIs: ~95%
+*   Internal functions: ~60%
+*   Complex algorithms: ~90%
+*   Configuration: 100%
 
 **Recommendations:**
-1. Add JSDoc to remaining internal functions (2-3 hours)
-2. Create visual architecture diagrams (4-6 hours)
+
+1.  Add JSDoc to remaining internal functions (2-3 hours)
+2.  Create visual architecture diagrams (4-6 hours)
 
 ### 4.4 Code Style Consistency ✅ EXCELLENT
 
 **Status**: ✅ **Highly consistent**
 
 **Analysis:**
-- ✅ ESLint + Prettier enforced
-- ✅ Consistent naming conventions
-- ✅ Uniform file organization
-- ✅ Consistent import ordering
-- ✅ TypeScript strict mode enabled
+
+*   ✅ ESLint + Prettier enforced
+*   ✅ Consistent naming conventions
+*   ✅ Uniform file organization
+*   ✅ Consistent import ordering
+*   ✅ TypeScript strict mode enabled
 
 **Verdict**: Code style is exemplary and well-maintained.
 
----
+***
 
 ## 5. Accessibility (WCAG) Analysis
 
@@ -403,6 +430,7 @@ Test Statistics:
 ### 5.2 Violation Breakdown
 
 #### 5.2.1 Interactive Elements (11 errors, HIGH)
+
 **Rule**: `jsx-a11y/no-static-element-interactions`
 
 ```tsx
@@ -416,16 +444,18 @@ Test Statistics:
 ```
 
 **Files Affected:**
-- `src/components/billing/PaywallGate.tsx` (3 instances)
-- `src/components/quick-recall/QuickRecallPanel.tsx` (1 instance)
-- `src/components/export/ConversationExport.tsx` (1 instance)
-- `src/components/import/ConversationImport.tsx` (1 instance)
-- `src/components/recordings/RedactionEditor.tsx` (2 instances)
-- Others (3 instances)
+
+*   `src/components/billing/PaywallGate.tsx` (3 instances)
+*   `src/components/quick-recall/QuickRecallPanel.tsx` (1 instance)
+*   `src/components/export/ConversationExport.tsx` (1 instance)
+*   `src/components/import/ConversationImport.tsx` (1 instance)
+*   `src/components/recordings/RedactionEditor.tsx` (2 instances)
+*   Others (3 instances)
 
 **Impact**: Keyboard users cannot interact with these elements.
 
 #### 5.2.2 Missing Keyboard Handlers (7 warnings, MEDIUM)
+
 **Rule**: `jsx-a11y/click-events-have-key-events`
 
 ```tsx
@@ -439,6 +469,7 @@ Test Statistics:
 **Impact**: Reduced keyboard accessibility.
 
 #### 5.2.3 Media Captions (6 errors, MEDIUM)
+
 **Rule**: `jsx-a11y/media-has-caption`
 
 ```tsx
@@ -452,14 +483,16 @@ Test Statistics:
 ```
 
 **Files Affected:**
-- `src/components/calls/ScreenShareViewer.tsx`
-- `src/components/calls/group/ParticipantGrid.tsx`
-- `src/components/livestream/StreamPlayer.tsx`
-- `src/components/recordings/RecordingPlayer.tsx` (2 instances)
+
+*   `src/components/calls/ScreenShareViewer.tsx`
+*   `src/components/calls/group/ParticipantGrid.tsx`
+*   `src/components/livestream/StreamPlayer.tsx`
+*   `src/components/recordings/RecordingPlayer.tsx` (2 instances)
 
 **Impact**: Deaf/hard-of-hearing users cannot access audio content.
 
 #### 5.2.4 Form Labels (4 errors, MEDIUM)
+
 **Rule**: `jsx-a11y/label-has-associated-control`
 
 ```tsx
@@ -473,17 +506,19 @@ Test Statistics:
 ```
 
 **Files Affected:**
-- `src/components/calls/DeviceSelector.tsx` (3 instances)
-- `src/components/workspace/workspace-members-list.tsx` (1 instance)
+
+*   `src/components/calls/DeviceSelector.tsx` (3 instances)
+*   `src/components/workspace/workspace-members-list.tsx` (1 instance)
 
 **Impact**: Screen readers cannot associate labels with inputs.
 
 #### 5.2.5 Other Issues (9 errors/warnings)
-- Missing alt text on images (1 error)
-- Invalid anchor hrefs (1 error)
-- Improper tabIndex usage (2 errors)
-- AutoFocus usage (1 warning)
-- Missing aria-activedescendant tabindex (1 error)
+
+*   Missing alt text on images (1 error)
+*   Invalid anchor hrefs (1 error)
+*   Improper tabIndex usage (2 errors)
+*   AutoFocus usage (1 warning)
+*   Missing aria-activedescendant tabindex (1 error)
 
 ### 5.3 Accessibility Recommendations
 
@@ -492,23 +527,24 @@ Test Statistics:
 **Estimated Effort**: 6-8 hours
 
 **Action Items:**
-1. **Interactive Elements** (3-4 hours)
-   - Convert divs with onClick to buttons
-   - Add role, tabIndex, and keyboard handlers where buttons aren't appropriate
 
-2. **Media Captions** (2-3 hours)
-   - Add caption track support to all video/audio elements
-   - Implement caption generation or allow users to upload
+1.  **Interactive Elements** (3-4 hours)
+    *   Convert divs with onClick to buttons
+    *   Add role, tabIndex, and keyboard handlers where buttons aren't appropriate
 
-3. **Form Labels** (1 hour)
-   - Connect all labels to inputs with htmlFor/id
+2.  **Media Captions** (2-3 hours)
+    *   Add caption track support to all video/audio elements
+    *   Implement caption generation or allow users to upload
 
-4. **Other Issues** (1-2 hours)
-   - Add alt text to images
-   - Fix anchor href values
-   - Review and fix tabIndex usage
+3.  **Form Labels** (1 hour)
+    *   Connect all labels to inputs with htmlFor/id
 
----
+4.  **Other Issues** (1-2 hours)
+    *   Add alt text to images
+    *   Fix anchor href values
+    *   Review and fix tabIndex usage
+
+***
 
 ## 6. Error Handling Analysis
 
@@ -519,12 +555,14 @@ Test Statistics:
 ### 6.2 Error Boundaries ✅
 
 **Analysis:**
-- ✅ React Error Boundaries implemented
-- ✅ Sentry integration for error tracking
-- ✅ Graceful degradation for failed components
-- ✅ User-friendly error messages
+
+*   ✅ React Error Boundaries implemented
+*   ✅ Sentry integration for error tracking
+*   ✅ Graceful degradation for failed components
+*   ✅ User-friendly error messages
 
 **Example:**
+
 ```tsx
 <ErrorBoundary fallback={<ErrorFallback />}>
   <SuspiciousComponent />
@@ -534,12 +572,14 @@ Test Statistics:
 ### 6.3 API Error Handling ✅
 
 **Analysis:**
-- ✅ Consistent error response format
-- ✅ Proper HTTP status codes
-- ✅ Error messages localized
-- ✅ Retry logic for transient failures
+
+*   ✅ Consistent error response format
+*   ✅ Proper HTTP status codes
+*   ✅ Error messages localized
+*   ✅ Retry logic for transient failures
 
 **Example:**
+
 ```typescript
 try {
   const result = await apiCall()
@@ -556,14 +596,15 @@ try {
 ### 6.4 Network Error Handling ✅
 
 **Analysis:**
-- ✅ Offline detection implemented
-- ✅ Optimistic updates with rollback
-- ✅ Network status indicators
-- ✅ Reconnection logic
+
+*   ✅ Offline detection implemented
+*   ✅ Optimistic updates with rollback
+*   ✅ Network status indicators
+*   ✅ Reconnection logic
 
 **Verdict**: Error handling is robust and user-friendly.
 
----
+***
 
 ## 7. Technical Debt Assessment
 
@@ -574,112 +615,118 @@ try {
 **Breakdown by Priority:**
 
 #### Critical Debt (16-24 hours)
-1. **TypeScript Errors** (8-12 hours)
-   - Fix Stripe service type issues
-   - Resolve remaining type mismatches
 
-2. **Security Vulnerabilities** (2-4 hours)
-   - Update d3-color to fix ReDoS
-   - Update xlsx to fix prototype pollution
+1.  **TypeScript Errors** (8-12 hours)
+    *   Fix Stripe service type issues
+    *   Resolve remaining type mismatches
 
-3. **Accessibility Violations** (6-8 hours)
-   - Fix 37 jsx-a11y errors
-   - Achieve WCAG AA compliance
+2.  **Security Vulnerabilities** (2-4 hours)
+    *   Update d3-color to fix ReDoS
+    *   Update xlsx to fix prototype pollution
+
+3.  **Accessibility Violations** (6-8 hours)
+    *   Fix 37 jsx-a11y errors
+    *   Achieve WCAG AA compliance
 
 #### High Priority Debt (32-48 hours)
-1. **Nhost Migration** (8-16 hours)
-   - Migrate from deprecated @nhost packages
-   - Update authentication service
 
-2. **Bundle Size Optimization** (8-12 hours)
-   - Remove unused dependencies
-   - Further code splitting
-   - Lazy load heavy components
+1.  **Nhost Migration** (8-16 hours)
+    *   Migrate from deprecated @nhost packages
+    *   Update authentication service
 
-3. **N+1 Query Fixes** (4-6 hours)
-   - Implement batch loading
-   - Optimize message fetching
+2.  **Bundle Size Optimization** (8-12 hours)
+    *   Remove unused dependencies
+    *   Further code splitting
+    *   Lazy load heavy components
 
-4. **Large File Refactoring** (12-14 hours)
-   - Split stripe-payment.service.ts
-   - Refactor PaywallGate component
-   - Extract reusable sub-components
+3.  **N+1 Query Fixes** (4-6 hours)
+    *   Implement batch loading
+    *   Optimize message fetching
+
+4.  **Large File Refactoring** (12-14 hours)
+    *   Split stripe-payment.service.ts
+    *   Refactor PaywallGate component
+    *   Extract reusable sub-components
 
 #### Medium Priority Debt (32-48 hours)
-1. **Documentation** (6-9 hours)
-2. **Memory Optimization** (6-9 hours)
-3. **Test Suite Improvements** (8-12 hours)
-4. **Code Complexity Reduction** (12-18 hours)
+
+1.  **Documentation** (6-9 hours)
+2.  **Memory Optimization** (6-9 hours)
+3.  **Test Suite Improvements** (8-12 hours)
+4.  **Code Complexity Reduction** (12-18 hours)
 
 ### 7.2 Debt Burndown Strategy
 
 **Phase 1: Pre-v1.0.0 (1-2 weeks)**
-- Fix all critical debt
-- Address 50% of high-priority debt
+
+*   Fix all critical debt
+*   Address 50% of high-priority debt
 
 **Phase 2: v1.0.x (1-2 months)**
-- Complete high-priority debt
-- Address 50% of medium-priority debt
+
+*   Complete high-priority debt
+*   Address 50% of medium-priority debt
 
 **Phase 3: v1.1.0+ (Ongoing)**
-- Continuous improvement
-- Address remaining technical debt
 
----
+*   Continuous improvement
+*   Address remaining technical debt
+
+***
 
 ## 8. Best Practices Adherence
 
 ### 8.1 React Best Practices ✅ EXCELLENT
 
-- ✅ Functional components with hooks
-- ✅ Proper dependency arrays in useEffect
-- ✅ Memoization for expensive computations
-- ✅ Context for shared state (not prop drilling)
-- ✅ Lazy loading and code splitting
-- ✅ Error boundaries
-- ⚠️ 0 React Hooks violations (FIXED during review)
+*   ✅ Functional components with hooks
+*   ✅ Proper dependency arrays in useEffect
+*   ✅ Memoization for expensive computations
+*   ✅ Context for shared state (not prop drilling)
+*   ✅ Lazy loading and code splitting
+*   ✅ Error boundaries
+*   ⚠️ 0 React Hooks violations (FIXED during review)
 
 ### 8.2 TypeScript Best Practices ✅ GOOD
 
-- ✅ Strict mode enabled
-- ✅ Comprehensive type definitions
-- ✅ No any types (minimal usage)
-- ✅ Proper interface vs type usage
-- ⚠️ 33 compilation errors need fixing
+*   ✅ Strict mode enabled
+*   ✅ Comprehensive type definitions
+*   ✅ No any types (minimal usage)
+*   ✅ Proper interface vs type usage
+*   ⚠️ 33 compilation errors need fixing
 
 ### 8.3 Security Best Practices ✅ EXCELLENT
 
-- ✅ Input validation with Zod
-- ✅ XSS prevention with DOMPurify
-- ✅ CSRF protection
-- ✅ Rate limiting (backend)
-- ✅ E2EE implementation
-- ✅ Proper secret management
+*   ✅ Input validation with Zod
+*   ✅ XSS prevention with DOMPurify
+*   ✅ CSRF protection
+*   ✅ Rate limiting (backend)
+*   ✅ E2EE implementation
+*   ✅ Proper secret management
 
 ### 8.4 Testing Best Practices ✅ EXCELLENT
 
-- ✅ 98%+ test coverage
-- ✅ Unit + Integration + E2E tests
-- ✅ Proper mocking strategies
-- ✅ Test isolation
-- ✅ Property-based testing for crypto
+*   ✅ 98%+ test coverage
+*   ✅ Unit + Integration + E2E tests
+*   ✅ Proper mocking strategies
+*   ✅ Test isolation
+*   ✅ Property-based testing for crypto
 
----
+***
 
 ## 9. Issues Fixed During Review
 
 ### 9.1 Critical Fixes Applied ✅
 
-1. **React Hooks Rules Violations** (2 files)
-   - ✅ Fixed `PaywallGate.tsx` - Moved conditional useEffect to separate component
-   - ✅ Fixed `PlatformReactions.tsx` - Moved useMemo before early return
+1.  **React Hooks Rules Violations** (2 files)
+    *   ✅ Fixed `PaywallGate.tsx` - Moved conditional useEffect to separate component
+    *   ✅ Fixed `PlatformReactions.tsx` - Moved useMemo before early return
 
-2. **TypeScript Syntax Errors**
-   - ✅ Fixed `lazy-loader.tsx` - Corrected dynamic import formatting
+2.  **TypeScript Syntax Errors**
+    *   ✅ Fixed `lazy-loader.tsx` - Corrected dynamic import formatting
 
 **Impact**: Build now compiles without React hooks violations. TypeScript errors reduced from 50+ to 33.
 
----
+***
 
 ## 10. Prioritized Action Plan
 
@@ -707,12 +754,12 @@ try {
 
 ### 10.3 Future Improvements (v1.1.0+)
 
-- Memory optimization
-- Additional documentation
-- Code complexity reduction
-- Performance monitoring
+*   Memory optimization
+*   Additional documentation
+*   Code complexity reduction
+*   Performance monitoring
 
----
+***
 
 ## 11. Conclusion
 
@@ -721,29 +768,32 @@ try {
 The nself-chat codebase demonstrates **strong engineering practices** and is **close to production-ready**. With 98%+ test coverage, robust security measures, and modern architecture, the foundation is solid.
 
 **Key Strengths:**
-1. Exceptional test coverage and quality
-2. Strong security posture (XSS, SQL injection, E2EE)
-3. Modern React and TypeScript patterns
-4. Comprehensive error handling
-5. Well-documented codebase
+
+1.  Exceptional test coverage and quality
+2.  Strong security posture (XSS, SQL injection, E2EE)
+3.  Modern React and TypeScript patterns
+4.  Comprehensive error handling
+5.  Well-documented codebase
 
 **Areas Requiring Attention:**
-1. TypeScript compilation errors (33 remaining)
-2. Security vulnerabilities in dependencies (2 high-severity)
-3. Accessibility violations (37 issues)
-4. Bundle size optimization
-5. Some code refactoring needed
+
+1.  TypeScript compilation errors (33 remaining)
+2.  Security vulnerabilities in dependencies (2 high-severity)
+3.  Accessibility violations (37 issues)
+4.  Bundle size optimization
+5.  Some code refactoring needed
 
 ### 11.2 Production Readiness
 
 **Current State**: **85% Production Ready**
 
 **To Achieve 100%:**
-1. Fix all TypeScript errors ✅
-2. Update vulnerable dependencies ✅
-3. Fix accessibility violations ✅
-4. Complete security audit ✅
-5. Performance testing under load ⚠️
+
+1.  Fix all TypeScript errors ✅
+2.  Update vulnerable dependencies ✅
+3.  Fix accessibility violations ✅
+4.  Complete security audit ✅
+5.  Performance testing under load ⚠️
 
 **Estimated Time to Production Ready**: 2-3 weeks
 
@@ -753,26 +803,28 @@ The nself-chat codebase demonstrates **strong engineering practices** and is **c
 
 The codebase quality is **above average** for early-stage projects and shows maturity in key areas. With focused effort on the identified issues, this will be a solid v1.0.0 release.
 
----
+***
 
 ## 12. Review Methodology
 
 This review combined:
-1. **Automated Static Analysis**: ESLint, TypeScript compiler, dependency audit
-2. **Security Analysis**: Pattern matching for common vulnerabilities
-3. **Manual Code Review**: Examination of critical paths and security-sensitive code
-4. **Architecture Review**: Assessment of design patterns and structure
-5. **Test Analysis**: Review of test coverage and quality
-6. **Performance Analysis**: Bundle size, query patterns, memory usage
+
+1.  **Automated Static Analysis**: ESLint, TypeScript compiler, dependency audit
+2.  **Security Analysis**: Pattern matching for common vulnerabilities
+3.  **Manual Code Review**: Examination of critical paths and security-sensitive code
+4.  **Architecture Review**: Assessment of design patterns and structure
+5.  **Test Analysis**: Review of test coverage and quality
+6.  **Performance Analysis**: Bundle size, query patterns, memory usage
 
 **Tools Used:**
-- ESLint 9.18.0
-- TypeScript 5.7.3
-- pnpm audit
-- Custom security scanners
-- Manual inspection
 
----
+*   ESLint 9.18.0
+*   TypeScript 5.7.3
+*   pnpm audit
+*   Custom security scanners
+*   Manual inspection
+
+***
 
 **Report Generated**: February 9, 2026
 **Reviewed By**: Claude Sonnet 4.5
