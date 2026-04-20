@@ -172,22 +172,22 @@ export function AdminNav() {
 
 ### Submit a Test Report
 
-1.  Go to any message in your chat
-2.  Click the "Report" button
-3.  Select a category (e.g., "Spam")
-4.  Add a description: "Test report"
-5.  Click "Submit Report"
-6.  You should see a success message
+1. Go to any message in your chat
+2. Click the "Report" button
+3. Select a category (e.g., "Spam")
+4. Add a description: "Test report"
+5. Click "Submit Report"
+6. You should see a success message
 
 ### View in Moderation Queue
 
-1.  Go to `/admin/moderation/reports`
-2.  You should see your test report
-3.  Click on it to view details
-4.  Try different actions:
-    *   Approve
-    *   Dismiss
-    *   Escalate
+1. Go to `/admin/moderation/reports`
+2. You should see your test report
+3. Click on it to view details
+4. Try different actions:
+   - Approve
+   - Dismiss
+   - Escalate
 
 ## 6. Customize Categories (Optional)
 
@@ -273,9 +273,9 @@ export default function ModerationReportsPage() {
 
 When you're ready to persist reports to your database:
 
-1.  Update the API routes to use your GraphQL mutations
-2.  Replace the in-memory queue with database queries
-3.  Set up real-time subscriptions for new reports
+1. Update the API routes to use your GraphQL mutations
+2. Replace the in-memory queue with database queries
+3. Set up real-time subscriptions for new reports
 
 ```tsx
 // Example: Connect to GraphQL
@@ -329,35 +329,35 @@ console.log('Report Stats:', {
 
 Now that you have the basic system running:
 
-1.  **Connect to database** - Persist reports in PostgreSQL
-2.  **Add notifications** - Email/in-app notifications for new reports
-3.  **Customize categories** - Add your specific report types
-4.  **Set up webhooks** - Integrate with external systems
-5.  **Add analytics** - Track report trends and moderator performance
+1. **Connect to database** - Persist reports in PostgreSQL
+2. **Add notifications** - Email/in-app notifications for new reports
+3. **Customize categories** - Add your specific report types
+4. **Set up webhooks** - Integrate with external systems
+5. **Add analytics** - Track report trends and moderator performance
 
 ## Need Help?
 
-*   **Full Documentation:** `/src/components/moderation/README.md`
-*   **Implementation Details:** `/docs/Reporting-System-Implementation.md`
-*   **API Reference:** Check `/src/app/api/reports/route.ts`
-*   **Examples:** See the usage examples in this guide
+- **Full Documentation:** `/src/components/moderation/README.md`
+- **Implementation Details:** `/docs/Reporting-System-Implementation.md`
+- **API Reference:** Check `/src/app/api/reports/route.ts`
+- **Examples:** See the usage examples in this guide
 
 ## Checklist
 
 Before going to production:
 
-*   \[ ] Connect to authentication system
-*   \[ ] Add moderator role checks
-*   \[ ] Connect to database for persistence
-*   \[ ] Set up real-time subscriptions
-*   \[ ] Configure notification system
-*   \[ ] Test all report categories
-*   \[ ] Test all moderator actions
-*   \[ ] Add rate limiting
-*   \[ ] Set up monitoring
-*   \[ ] Create moderation guidelines
-*   \[ ] Train moderators
-*   \[ ] Test accessibility
-*   \[ ] Perform security audit
+- [ ] Connect to authentication system
+- [ ] Add moderator role checks
+- [ ] Connect to database for persistence
+- [ ] Set up real-time subscriptions
+- [ ] Configure notification system
+- [ ] Test all report categories
+- [ ] Test all moderator actions
+- [ ] Add rate limiting
+- [ ] Set up monitoring
+- [ ] Create moderation guidelines
+- [ ] Train moderators
+- [ ] Test accessibility
+- [ ] Perform security audit
 
 That's it! You now have a fully functional Reporting & Flagging System.
