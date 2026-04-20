@@ -132,14 +132,12 @@ SELECT * FROM nchat_embedding_coverage;
 
 ## Search Query Syntax
 
-```
-# Basic
-deployment issues
+    # Basic
+    deployment issues
 
-# Filters
-from:alice in:engineering after:2024-01-01
-has:link has:file is:pinned
-```
+    # Filters
+    from:alice in:engineering after:2024-01-01
+    has:link has:file is:pinned
 
 ## Monitoring
 
@@ -159,11 +157,11 @@ console.log(`Coverage: ${coverage.coveragePercentage}%`)
 
 ## Performance Tips
 
-1. **Use batch operations** - 50-100 embeddings per batch
-2. **Enable caching** - 70-90% hit rate saves costs
-3. **Filter before searching** - Reduces comparisons
-4. **Use HNSW index** - Faster than IVFFlat
-5. **Adjust threshold** - Higher = faster but fewer results
+1.  **Use batch operations** - 50-100 embeddings per batch
+2.  **Enable caching** - 70-90% hit rate saves costs
+3.  **Filter before searching** - Reduces comparisons
+4.  **Use HNSW index** - Faster than IVFFlat
+5.  **Adjust threshold** - Higher = faster but fewer results
 
 ## Cost Control
 
@@ -178,10 +176,10 @@ console.log(`Hit rate: ${(stats.hitRate * 100).toFixed(1)}%`)
 
 text-embedding-3-small: $0.02/1M tokens
 
-- 1K messages (~50 tokens each) = $0.001
-- 10K messages = $0.01
-- 100K messages = $0.10
-- With 90% cache = ~10% actual cost
+*   1K messages (~50 tokens each) = $0.001
+*   10K messages = $0.01
+*   100K messages = $0.10
+*   With 90% cache = ~10% actual cost
 
 ## Troubleshooting
 
@@ -207,37 +205,35 @@ curl -X POST http://localhost:3000/api/workers/embeddings \
 
 ## Files Overview
 
-```
-.backend/migrations/
-  028_pgvector_semantic_search.sql     # Database schema
+    .backend/migrations/
+      028_pgvector_semantic_search.sql     # Database schema
 
-src/lib/ai/
-  embeddings.ts                         # Embeddings service
-  smart-search.ts                       # Search engine (existing)
+    src/lib/ai/
+      embeddings.ts                         # Embeddings service
+      smart-search.ts                       # Search engine (existing)
 
-src/lib/database/
-  vector-store.ts                       # pgvector integration
+    src/lib/database/
+      vector-store.ts                       # pgvector integration
 
-src/lib/search/
-  filters.ts                            # Advanced filters
+    src/lib/search/
+      filters.ts                            # Advanced filters
 
-src/lib/workers/
-  embedding-worker.ts                   # Background processor
+    src/lib/workers/
+      embedding-worker.ts                   # Background processor
 
-src/app/api/ai/
-  embed/route.ts                        # Embeddings API
-  search/route.ts                       # Search API (existing)
+    src/app/api/ai/
+      embed/route.ts                        # Embeddings API
+      search/route.ts                       # Search API (existing)
 
-src/app/api/search/
-  suggestions/route.ts                  # Suggestions API
+    src/app/api/search/
+      suggestions/route.ts                  # Suggestions API
 
-src/app/api/workers/
-  embeddings/route.ts                   # Worker management
+    src/app/api/workers/
+      embeddings/route.ts                   # Worker management
 
-docs/
-  Smart-Search-System.md                # Full documentation
-  Smart-Search-Quick-Reference.md       # This file
-```
+    docs/
+      Smart-Search-System.md                # Full documentation
+      Smart-Search-Quick-Reference.md       # This file
 
 ## Configuration
 
@@ -260,21 +256,21 @@ NEXT_PUBLIC_EMBEDDING_MODEL=text-embedding-3-small
 
 ## Success Metrics
 
-- Coverage > 95%
-- Cache hit rate > 80%
-- Search latency < 100ms (p95)
-- Queue pending < 1000
-- Failed rate < 1%
-- Monthly cost < budget
+*   Coverage > 95%
+*   Cache hit rate > 80%
+*   Search latency < 100ms (p95)
+*   Queue pending < 1000
+*   Failed rate < 1%
+*   Monthly cost < budget
 
 ## Support
 
-1. Full docs: `docs/Smart-Search-System.md`
-2. Implementation: `.claude/implementation/smart-search-implementation.md`
-3. Database: Check migrations and functions
-4. API: Test endpoints individually
-5. Worker: Check logs and stats
+1.  Full docs: `docs/Smart-Search-System.md`
+2.  Implementation: `.claude/implementation/smart-search-implementation.md`
+3.  Database: Check migrations and functions
+4.  API: Test endpoints individually
+5.  Worker: Check logs and stats
 
----
+***
 
 Smart Search v0.7.0 | Quick Reference

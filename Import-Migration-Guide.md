@@ -6,74 +6,70 @@ Complete documentation for importing data from external platforms into nChat.
 
 The Import & Migration Tools provide a comprehensive system for importing data from:
 
-- **Slack** - Complete workspace exports with channels, users, messages, threads, and reactions
-- **Discord** - Server exports with guilds, channels, messages, and embeds
-- **CSV** - Generic CSV files with automatic field mapping
-- **JSON** - Generic JSON files with flexible schema detection
+*   **Slack** - Complete workspace exports with channels, users, messages, threads, and reactions
+*   **Discord** - Server exports with guilds, channels, messages, and embeds
+*   **CSV** - Generic CSV files with automatic field mapping
+*   **JSON** - Generic JSON files with flexible schema detection
 
 ## Features
 
 ### Core Features
 
-- ✅ Multi-platform support (Slack, Discord, CSV, JSON)
-- ✅ Complete import wizard with step-by-step guidance
-- ✅ Real-time progress tracking
-- ✅ Automatic field mapping for CSV/JSON
-- ✅ Error handling and recovery
-- ✅ Import validation and preview
-- ✅ Selective import (users, channels, messages, files)
-- ✅ Date range filtering
-- ✅ Channel filtering
-- ✅ Preserve threading and reactions
-- ✅ Duplicate detection
-- ✅ Cancel/retry support
+*   ✅ Multi-platform support (Slack, Discord, CSV, JSON)
+*   ✅ Complete import wizard with step-by-step guidance
+*   ✅ Real-time progress tracking
+*   ✅ Automatic field mapping for CSV/JSON
+*   ✅ Error handling and recovery
+*   ✅ Import validation and preview
+*   ✅ Selective import (users, channels, messages, files)
+*   ✅ Date range filtering
+*   ✅ Channel filtering
+*   ✅ Preserve threading and reactions
+*   ✅ Duplicate detection
+*   ✅ Cancel/retry support
 
 ### Import Options
 
-- Import users with profile data
-- Import channels (public/private)
-- Import messages with full history
-- Import file attachments
-- Import message reactions
-- Import thread conversations
-- Date range filtering
-- Channel filtering
-- Preserve original IDs
-- Overwrite existing data
+*   Import users with profile data
+*   Import channels (public/private)
+*   Import messages with full history
+*   Import file attachments
+*   Import message reactions
+*   Import thread conversations
+*   Date range filtering
+*   Channel filtering
+*   Preserve original IDs
+*   Overwrite existing data
 
 ## Architecture
 
 ### Components
 
-```
-src/
-├── lib/import/
-│   ├── types.ts              # Type definitions
-│   ├── slack-importer.ts     # Slack import service
-│   ├── discord-importer.ts   # Discord import service
-│   ├── generic-importer.ts   # CSV/JSON import service
-│   └── index.ts              # Main exports
-├── components/admin/
-│   └── ImportData.tsx        # Import wizard UI
-└── app/api/import/
-    └── route.ts              # Import API endpoint
-```
+    src/
+    ├── lib/import/
+    │   ├── types.ts              # Type definitions
+    │   ├── slack-importer.ts     # Slack import service
+    │   ├── discord-importer.ts   # Discord import service
+    │   ├── generic-importer.ts   # CSV/JSON import service
+    │   └── index.ts              # Main exports
+    ├── components/admin/
+    │   └── ImportData.tsx        # Import wizard UI
+    └── app/api/import/
+        └── route.ts              # Import API endpoint
 
 ### Import Flow
 
-```
-1. Select Source (Slack/Discord/CSV/JSON)
-   ↓
-2. Upload File
-   ↓
-3. Configure Options
-   ↓
-4. Validate & Parse
-   ↓
-5. Import Data (with progress tracking)
-   ↓
-6. Show Results & Statistics
-```
+    1. Select Source (Slack/Discord/CSV/JSON)
+       ↓
+    2. Upload File
+       ↓
+    3. Configure Options
+       ↓
+    4. Validate & Parse
+       ↓
+    5. Import Data (with progress tracking)
+       ↓
+    6. Show Results & Statistics
 
 ## Usage
 
@@ -172,25 +168,23 @@ const result = await importer.import(jsonData)
 
 ### Export from Slack
 
-1. Go to your Slack workspace settings
-2. Navigate to **Settings & administration** → **Workspace settings**
-3. Click **Import/Export Data**
-4. Select **Export** tab
-5. Choose date range
-6. Click **Start Export**
-7. Download the ZIP file when ready
+1.  Go to your Slack workspace settings
+2.  Navigate to **Settings & administration** → **Workspace settings**
+3.  Click **Import/Export Data**
+4.  Select **Export** tab
+5.  Choose date range
+6.  Click **Start Export**
+7.  Download the ZIP file when ready
 
 ### Slack Export Format
 
-```
-slack-export.zip
-├── channels.json         # Channel definitions
-├── users.json           # User profiles
-└── [channel-name]/      # Messages per channel
-    ├── 2024-01-01.json  # Messages per day
-    ├── 2024-01-02.json
-    └── ...
-```
+    slack-export.zip
+    ├── channels.json         # Channel definitions
+    ├── users.json           # User profiles
+    └── [channel-name]/      # Messages per channel
+        ├── 2024-01-01.json  # Messages per day
+        ├── 2024-01-02.json
+        └── ...
 
 ### Slack Data Structure
 
@@ -253,12 +247,12 @@ slack-export.zip
 
 ### Import Process
 
-1. **Parse Export**: Extract and validate ZIP contents
-2. **Import Users**: Create user accounts (skip deleted users)
-3. **Import Channels**: Create channels (skip archived)
-4. **Import Messages**: Import messages with threading
-5. **Import Files**: Download and upload attachments
-6. **Import Reactions**: Add reactions to messages
+1.  **Parse Export**: Extract and validate ZIP contents
+2.  **Import Users**: Create user accounts (skip deleted users)
+3.  **Import Channels**: Create channels (skip archived)
+4.  **Import Messages**: Import messages with threading
+5.  **Import Files**: Download and upload attachments
+6.  **Import Reactions**: Add reactions to messages
 
 ## Discord Import
 
@@ -266,11 +260,11 @@ slack-export.zip
 
 Use DiscordChatExporter tool:
 
-1. Download from: https://github.com/Tyrrrz/DiscordChatExporter
-2. Run the tool and select your server
-3. Choose channels to export
-4. Select **JSON** format
-5. Export all selected channels
+1.  Download from: https://github.com/Tyrrrz/DiscordChatExporter
+2.  Run the tool and select your server
+3.  Choose channels to export
+4.  Select **JSON** format
+5.  Export all selected channels
 
 ### Discord Export Format
 
@@ -312,12 +306,12 @@ Use DiscordChatExporter tool:
 
 ### Import Process
 
-1. **Parse Export**: Validate JSON structure
-2. **Extract Users**: Collect unique users from messages
-3. **Import Users**: Create accounts (skip bots)
-4. **Import Channels**: Create channels with categories
-5. **Import Messages**: Import with embeds and replies
-6. **Import Attachments**: Download and upload files
+1.  **Parse Export**: Validate JSON structure
+2.  **Extract Users**: Collect unique users from messages
+3.  **Import Users**: Create accounts (skip bots)
+4.  **Import Channels**: Create channels with categories
+5.  **Import Messages**: Import with embeds and replies
+6.  **Import Attachments**: Download and upload files
 
 ## CSV/JSON Import
 
@@ -400,29 +394,29 @@ The importer automatically detects common field names:
 
 **User Fields:**
 
-- `id`, `user_id`, `userId`
-- `email`, `email_address`
-- `username`, `user_name`, `login`
-- `display_name`, `displayName`, `full_name`, `name`
-- `avatar`, `avatar_url`, `avatarUrl`, `photo`, `picture`
-- `role`, `type`, `level`
+*   `id`, `user_id`, `userId`
+*   `email`, `email_address`
+*   `username`, `user_name`, `login`
+*   `display_name`, `displayName`, `full_name`, `name`
+*   `avatar`, `avatar_url`, `avatarUrl`, `photo`, `picture`
+*   `role`, `type`, `level`
 
 **Channel Fields:**
 
-- `id`, `channel_id`, `channelId`
-- `name`, `channel_name`
-- `description`, `desc`, `topic`, `purpose`
-- `private`, `is_private`, `isPrivate`
-- `created_by`, `creator`, `owner`
+*   `id`, `channel_id`, `channelId`
+*   `name`, `channel_name`
+*   `description`, `desc`, `topic`, `purpose`
+*   `private`, `is_private`, `isPrivate`
+*   `created_by`, `creator`, `owner`
 
 **Message Fields:**
 
-- `id`, `message_id`, `messageId`
-- `channel_id`, `channelId`, `room_id`
-- `user_id`, `userId`, `author_id`, `sender_id`
-- `content`, `text`, `message`, `body`
-- `created_at`, `createdAt`, `timestamp`, `sent_at`
-- `parent_id`, `parentId`, `thread_id`, `reply_to`
+*   `id`, `message_id`, `messageId`
+*   `channel_id`, `channelId`, `room_id`
+*   `user_id`, `userId`, `author_id`, `sender_id`
+*   `content`, `text`, `message`, `body`
+*   `created_at`, `createdAt`, `timestamp`, `sent_at`
+*   `parent_id`, `parentId`, `thread_id`, `reply_to`
 
 ### Custom Field Mapping
 
@@ -730,25 +724,25 @@ Response:
 
 ### Performance
 
-1. **Large Imports**: For >10,000 messages, consider batching
-2. **File Uploads**: Compress large files before upload
-3. **Progress Updates**: Throttle progress callbacks to avoid UI lag
-4. **Memory**: Process messages in chunks for very large imports
+1.  **Large Imports**: For >10,000 messages, consider batching
+2.  **File Uploads**: Compress large files before upload
+3.  **Progress Updates**: Throttle progress callbacks to avoid UI lag
+4.  **Memory**: Process messages in chunks for very large imports
 
 ### Data Quality
 
-1. **Validate First**: Always preview data before importing
-2. **Test Import**: Test with small dataset first
-3. **Backup**: Backup existing data before large imports
-4. **Deduplication**: Enable duplicate detection when re-importing
-5. **Field Mapping**: Verify field mappings for CSV/JSON imports
+1.  **Validate First**: Always preview data before importing
+2.  **Test Import**: Test with small dataset first
+3.  **Backup**: Backup existing data before large imports
+4.  **Deduplication**: Enable duplicate detection when re-importing
+5.  **Field Mapping**: Verify field mappings for CSV/JSON imports
 
 ### Error Recovery
 
-1. **Retry Failed Items**: Use recoverable error flag
-2. **Incremental Import**: Import in smaller batches
-3. **Log Errors**: Save error logs for debugging
-4. **Rollback**: Have a rollback plan for failed imports
+1.  **Retry Failed Items**: Use recoverable error flag
+2.  **Incremental Import**: Import in smaller batches
+3.  **Log Errors**: Save error logs for debugging
+4.  **Rollback**: Have a rollback plan for failed imports
 
 ## Troubleshooting
 
@@ -756,58 +750,58 @@ Response:
 
 **"Failed to parse export file"**
 
-- Verify file format (ZIP for Slack, JSON for Discord)
-- Check file is not corrupted
-- Ensure export is complete (not partial)
+*   Verify file format (ZIP for Slack, JSON for Discord)
+*   Check file is not corrupted
+*   Ensure export is complete (not partial)
 
 **"No users found in export"**
 
-- Check export includes user data
-- Verify JSON structure is correct
-- For Discord, users are extracted from messages
+*   Check export includes user data
+*   Verify JSON structure is correct
+*   For Discord, users are extracted from messages
 
 **"Messages skipped"**
 
-- Check date range filters
-- Verify channel filters
-- Ensure parent channels are imported first
+*   Check date range filters
+*   Verify channel filters
+*   Ensure parent channels are imported first
 
 **"File import failed"**
 
-- Check file size limits
-- Verify file URLs are accessible
-- Ensure sufficient storage space
+*   Check file size limits
+*   Verify file URLs are accessible
+*   Ensure sufficient storage space
 
 **"High memory usage"**
 
-- Process in smaller batches
-- Reduce concurrent imports
-- Clear cache between imports
+*   Process in smaller batches
+*   Reduce concurrent imports
+*   Clear cache between imports
 
 ## Future Enhancements
 
 ### Planned Features
 
-- [ ] Background/async import with job queue
-- [ ] Import scheduling
-- [ ] Incremental sync (updates only)
-- [ ] Custom transform functions
-- [ ] Export to other formats
-- [ ] Import templates/presets
-- [ ] Bulk import management
-- [ ] Import audit logs
-- [ ] Advanced field transformations
-- [ ] Multi-file imports
+*   \[ ] Background/async import with job queue
+*   \[ ] Import scheduling
+*   \[ ] Incremental sync (updates only)
+*   \[ ] Custom transform functions
+*   \[ ] Export to other formats
+*   \[ ] Import templates/presets
+*   \[ ] Bulk import management
+*   \[ ] Import audit logs
+*   \[ ] Advanced field transformations
+*   \[ ] Multi-file imports
 
 ### Platform Support
 
-- [ ] Microsoft Teams import
-- [ ] Mattermost import
-- [ ] Rocket.Chat import
-- [ ] Telegram import
-- [ ] WhatsApp export import
-- [ ] Email thread import
-- [ ] RSS feed import
+*   \[ ] Microsoft Teams import
+*   \[ ] Mattermost import
+*   \[ ] Rocket.Chat import
+*   \[ ] Telegram import
+*   \[ ] WhatsApp export import
+*   \[ ] Email thread import
+*   \[ ] RSS feed import
 
 ## License
 
@@ -817,6 +811,6 @@ Part of nChat platform. See main LICENSE file.
 
 For issues or questions:
 
-- GitHub Issues: https://github.com/yourorg/nself-chat/issues
-- Documentation: /docs
-- Email: support@example.com
+*   GitHub Issues: https://github.com/yourorg/nself-chat/issues
+*   Documentation: /docs
+*   Email: support@example.com

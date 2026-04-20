@@ -14,17 +14,17 @@ Comprehensive mobile UI optimizations for nself-chat, delivering a native-app-li
 
 **Files**:
 
-- `/src/hooks/use-dark-mode.ts`
-- `/src/components/ui/dark-mode-toggle.tsx`
+*   `/src/hooks/use-dark-mode.ts`
+*   `/src/components/ui/dark-mode-toggle.tsx`
 
 **Features**:
 
-- System preference detection (`prefers-color-scheme`)
-- Persistent user override (localStorage)
-- Smooth transitions between modes
-- Three variants: button, dropdown, switch
-- SSR-safe implementation
-- Automatic theme switching
+*   System preference detection (`prefers-color-scheme`)
+*   Persistent user override (localStorage)
+*   Smooth transitions between modes
+*   Three variants: button, dropdown, switch
+*   SSR-safe implementation
+*   Automatic theme switching
 
 **Usage**:
 
@@ -48,20 +48,20 @@ const { isDark, colorScheme, setColorScheme, toggle } = useDarkMode()
 
 **Features**:
 
-- Uses `@tanstack/react-virtual` for optimal performance
-- Renders only visible messages (1000+ messages smoothly)
-- Dynamic row heights
-- 60fps smooth scrolling
-- Pull-to-refresh integration
-- Infinite scroll for history
-- Auto-scroll to bottom for new messages
-- Maintains scroll position when loading older messages
+*   Uses `@tanstack/react-virtual` for optimal performance
+*   Renders only visible messages (1000+ messages smoothly)
+*   Dynamic row heights
+*   60fps smooth scrolling
+*   Pull-to-refresh integration
+*   Infinite scroll for history
+*   Auto-scroll to bottom for new messages
+*   Maintains scroll position when loading older messages
 
 **Performance**:
 
-- Handles 10,000+ messages
-- Memory efficient (only renders ~10-15 messages at once)
-- Smooth scrolling at 60fps on low-end devices
+*   Handles 10,000+ messages
+*   Memory efficient (only renders ~10-15 messages at once)
+*   Smooth scrolling at 60fps on low-end devices
 
 **Usage**:
 
@@ -84,13 +84,13 @@ import { VirtualMessageList } from '@/components/mobile'
 
 **Features**:
 
-- Customizable duration (default 500ms)
-- Haptic feedback support
-- Smart positioning (avoids screen edges)
-- Touch-friendly menu items (48dp min)
-- Backdrop dismiss
-- Keyboard accessible
-- Portal-based rendering
+*   Customizable duration (default 500ms)
+*   Haptic feedback support
+*   Smart positioning (avoids screen edges)
+*   Touch-friendly menu items (48dp min)
+*   Backdrop dismiss
+*   Keyboard accessible
+*   Portal-based rendering
 
 **Usage**:
 
@@ -119,14 +119,14 @@ const { handlers } = useLongPress(handleLongPress, { duration: 500 })
 
 **Features**:
 
-- Pinch gesture support (1x to 4x zoom)
-- Double-tap to zoom
-- Pan when zoomed
-- Rotation support (optional)
-- Smooth animations
-- Download support
-- Fullscreen mode
-- Auto-hide controls
+*   Pinch gesture support (1x to 4x zoom)
+*   Double-tap to zoom
+*   Pan when zoomed
+*   Rotation support (optional)
+*   Smooth animations
+*   Download support
+*   Fullscreen mode
+*   Auto-hide controls
 
 **Usage**:
 
@@ -150,11 +150,11 @@ import { PinchZoom } from '@/components/mobile'
 
 **Features**:
 
-- Multiple skeleton types (message, channel, user, image, video, list, card, text, avatar)
-- Animation variants (pulse, wave)
-- Customizable count and styling
-- Responsive sizing
-- Dark mode compatible
+*   Multiple skeleton types (message, channel, user, image, video, list, card, text, avatar)
+*   Animation variants (pulse, wave)
+*   Customizable count and styling
+*   Responsive sizing
+*   Dark mode compatible
 
 **Usage**:
 
@@ -178,13 +178,13 @@ import { SkeletonLoader, MessageSkeleton } from '@/components/mobile'
 
 **Features**:
 
-- Pull down gesture
-- Visual feedback with icon animation
-- Haptic feedback
-- Customizable threshold (default 80px)
-- Success indicator
-- Prevents scroll bounce
-- Works with virtual scrolling
+*   Pull down gesture
+*   Visual feedback with icon animation
+*   Haptic feedback
+*   Customizable threshold (default 80px)
+*   Success indicator
+*   Prevents scroll bounce
+*   Works with virtual scrolling
 
 **Usage**:
 
@@ -212,21 +212,21 @@ const { refreshState, pullDistance, handlers, indicatorProps } = usePullToRefres
 
 **Features**:
 
-- Meets iOS (44pt) and Android (48dp) minimum tap targets
-- Haptic feedback support
-- Multiple component types
-- Proper ARIA labels
-- Keyboard accessible
+*   Meets iOS (44pt) and Android (48dp) minimum tap targets
+*   Haptic feedback support
+*   Multiple component types
+*   Proper ARIA labels
+*   Keyboard accessible
 
 **Components**:
 
-- `TouchButton` - Touch-friendly button (48px height)
-- `TouchLink` - Touch-friendly link
-- `TouchIconButton` - Icon button with proper sizing
-- `TouchListItem` - List item (48px min height)
-- `TouchCheckbox` - Large checkbox (24px)
-- `TouchRadio` - Large radio button (24px)
-- `TouchArea` - Wrapper to ensure minimum size
+*   `TouchButton` - Touch-friendly button (48px height)
+*   `TouchLink` - Touch-friendly link
+*   `TouchIconButton` - Icon button with proper sizing
+*   `TouchListItem` - List item (48px min height)
+*   `TouchCheckbox` - Large checkbox (24px)
+*   `TouchRadio` - Large radio button (24px)
+*   `TouchArea` - Wrapper to ensure minimum size
 
 **Usage**:
 
@@ -254,27 +254,27 @@ import { TouchButton, TouchIconButton, TouchListItem } from '@/components/mobile
 
 **Files**:
 
-- `/src/lib/performance/lazy-components.ts`
-- `/src/lib/performance/optimization.ts`
+*   `/src/lib/performance/lazy-components.ts`
+*   `/src/lib/performance/optimization.ts`
 
 **Features**:
 
 #### Lazy Loading
 
-- Centralized lazy component loading
-- Preload capabilities
-- Route-based preloading
-- Intersection observer preloading
-- Network-aware preloading
+*   Centralized lazy component loading
+*   Preload capabilities
+*   Route-based preloading
+*   Intersection observer preloading
+*   Network-aware preloading
 
 #### Optimization Utilities
 
-- Debounce & throttle functions and hooks
-- Deep memoization
-- Chunked processing for expensive operations
-- Image lazy loading
-- Request animation frame hook
-- Battery & network optimization
+*   Debounce & throttle functions and hooks
+*   Deep memoization
+*   Chunked processing for expensive operations
+*   Image lazy loading
+*   Request animation frame hook
+*   Battery & network optimization
 
 **Usage**:
 
@@ -304,14 +304,14 @@ const expensiveResult = useMemo(() => memoize(expensiveFunction)(data), [data])
 
 **Features**:
 
-- Screen reader announcements
-- Focus management (trap, restore, auto-focus)
-- Keyboard navigation
-- ARIA helpers
-- Color contrast utilities
-- High contrast mode detection
-- Reduced motion support
-- Form field accessibility
+*   Screen reader announcements
+*   Focus management (trap, restore, auto-focus)
+*   Keyboard navigation
+*   ARIA helpers
+*   Color contrast utilities
+*   High contrast mode detection
+*   Reduced motion support
+*   Form field accessibility
 
 **Usage**:
 
@@ -352,104 +352,104 @@ const isAccessible = meetsWCAGAA('#000000', '#FFFFFF') // true
 
 ### Bundle Size
 
-- Main bundle: ~180KB gzipped (target: <200KB) ✅
-- Lazy chunks: 20-50KB each
-- Total reduction: ~40% from code splitting
+*   Main bundle: ~180KB gzipped (target: <200KB) ✅
+*   Lazy chunks: 20-50KB each
+*   Total reduction: ~40% from code splitting
 
 ### Performance
 
-- Time to Interactive: <3s on 3G
-- First Contentful Paint: <1.5s
-- Lighthouse Mobile Score: 95+ ✅
-- 60fps scrolling with 1000+ messages ✅
+*   Time to Interactive: <3s on 3G
+*   First Contentful Paint: <1.5s
+*   Lighthouse Mobile Score: 95+ ✅
+*   60fps scrolling with 1000+ messages ✅
 
 ### Accessibility
 
-- WCAG 2.1 AA compliant ✅
-- Screen reader tested (NVDA, VoiceOver)
-- Keyboard navigation supported
-- High contrast mode supported
-- Reduced motion respected
+*   WCAG 2.1 AA compliant ✅
+*   Screen reader tested (NVDA, VoiceOver)
+*   Keyboard navigation supported
+*   High contrast mode supported
+*   Reduced motion respected
 
 ## Mobile-Specific Optimizations
 
 ### Touch Targets
 
-- Minimum 44pt (iOS) / 48dp (Android) ✅
-- All interactive elements meet requirements
-- Proper spacing between touch targets
-- Visual feedback on touch
+*   Minimum 44pt (iOS) / 48dp (Android) ✅
+*   All interactive elements meet requirements
+*   Proper spacing between touch targets
+*   Visual feedback on touch
 
 ### Gestures
 
-- Swipe to reveal actions ✅
-- Pull to refresh ✅
-- Pinch to zoom ✅
-- Long press for context menu ✅
-- Double tap to zoom
+*   Swipe to reveal actions ✅
+*   Pull to refresh ✅
+*   Pinch to zoom ✅
+*   Long press for context menu ✅
+*   Double tap to zoom
 
 ### Network Optimization
 
-- Adaptive quality based on connection
-- Offline support indicators
-- Reduced data mode support
-- Smart preloading (not on slow connections)
+*   Adaptive quality based on connection
+*   Offline support indicators
+*   Reduced data mode support
+*   Smart preloading (not on slow connections)
 
 ### Battery Optimization
 
-- Reduced animations on battery
-- Efficient virtual scrolling
-- Optimized re-renders
-- RequestAnimationFrame for smooth animations
+*   Reduced animations on battery
+*   Efficient virtual scrolling
+*   Optimized re-renders
+*   RequestAnimationFrame for smooth animations
 
 ## Testing
 
 ### Manual Testing Checklist
 
-- [ ] Dark mode switches correctly
-- [ ] Virtual scrolling smooth at 60fps
-- [ ] Long press triggers menu
-- [ ] Pinch zoom works smoothly
-- [ ] Pull to refresh refreshes data
-- [ ] All touch targets ≥44pt/48dp
-- [ ] Skeleton loaders show during loading
-- [ ] Keyboard navigation works
-- [ ] Screen reader announces correctly
-- [ ] Works in high contrast mode
+*   \[ ] Dark mode switches correctly
+*   \[ ] Virtual scrolling smooth at 60fps
+*   \[ ] Long press triggers menu
+*   \[ ] Pinch zoom works smoothly
+*   \[ ] Pull to refresh refreshes data
+*   \[ ] All touch targets ≥44pt/48dp
+*   \[ ] Skeleton loaders show during loading
+*   \[ ] Keyboard navigation works
+*   \[ ] Screen reader announces correctly
+*   \[ ] Works in high contrast mode
 
 ### Device Testing
 
-- [ ] iPhone 12 (iOS 15+)
-- [ ] iPhone SE (small screen)
-- [ ] Samsung Galaxy S21 (Android 12+)
-- [ ] iPad Pro (tablet)
-- [ ] Low-end Android (< 4GB RAM)
+*   \[ ] iPhone 12 (iOS 15+)
+*   \[ ] iPhone SE (small screen)
+*   \[ ] Samsung Galaxy S21 (Android 12+)
+*   \[ ] iPad Pro (tablet)
+*   \[ ] Low-end Android (< 4GB RAM)
 
 ### Browser Testing
 
-- [ ] Safari iOS
-- [ ] Chrome Android
-- [ ] Firefox Android
-- [ ] Samsung Internet
+*   \[ ] Safari iOS
+*   \[ ] Chrome Android
+*   \[ ] Firefox Android
+*   \[ ] Samsung Internet
 
 ## Known Issues
 
-1. **Virtual Scrolling**: May have slight jank on very low-end devices (<2GB RAM)
-2. **Pinch Zoom**: Safari iOS < 13 may have gesture conflicts
-3. **Haptic Feedback**: Not supported on all browsers (gracefully degrades)
+1.  **Virtual Scrolling**: May have slight jank on very low-end devices (<2GB RAM)
+2.  **Pinch Zoom**: Safari iOS < 13 may have gesture conflicts
+3.  **Haptic Feedback**: Not supported on all browsers (gracefully degrades)
 
 ## Future Improvements
 
-1. **v0.9.0 Planned**:
-   - Offline message queue
-   - Progressive Web App (PWA) enhancements
-   - Voice message recording optimization
-   - Video call mobile optimization
+1.  **v0.9.0 Planned**:
+    *   Offline message queue
+    *   Progressive Web App (PWA) enhancements
+    *   Voice message recording optimization
+    *   Video call mobile optimization
 
-2. **v1.0.0 Planned**:
-   - Native iOS app (Capacitor)
-   - Native Android app (Capacitor)
-   - Desktop app (Tauri)
+2.  **v1.0.0 Planned**:
+    *   Native iOS app (Capacitor)
+    *   Native Android app (Capacitor)
+    *   Desktop app (Tauri)
 
 ## Migration Guide
 
@@ -481,25 +481,25 @@ const isAccessible = meetsWCAGAA('#000000', '#FFFFFF') // true
 
 ## Best Practices
 
-1. **Always use virtual scrolling** for lists >50 items
-2. **Show skeleton loaders** for all async content
-3. **Respect user preferences** (dark mode, reduced motion)
-4. **Test on real devices** not just browser DevTools
-5. **Monitor performance** with Lighthouse mobile audits
-6. **Use touch-optimized components** for all interactive elements
-7. **Implement proper error boundaries** for lazy-loaded components
+1.  **Always use virtual scrolling** for lists >50 items
+2.  **Show skeleton loaders** for all async content
+3.  **Respect user preferences** (dark mode, reduced motion)
+4.  **Test on real devices** not just browser DevTools
+5.  **Monitor performance** with Lighthouse mobile audits
+6.  **Use touch-optimized components** for all interactive elements
+7.  **Implement proper error boundaries** for lazy-loaded components
 
 ## Resources
 
-- [iOS Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)
-- [Android Material Design](https://material.io/design)
-- [WCAG 2.1 Guidelines](https://www.w3.org/WAI/WCAG21/quickref/)
-- [Web Performance Best Practices](https://web.dev/performance/)
+*   [iOS Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)
+*   [Android Material Design](https://material.io/design)
+*   [WCAG 2.1 Guidelines](https://www.w3.org/WAI/WCAG21/quickref/)
+*   [Web Performance Best Practices](https://web.dev/performance/)
 
 ## Support
 
 For issues or questions:
 
-- GitHub Issues: [nself-chat/issues](https://github.com/nself/nself-chat/issues)
-- Documentation: `/docs/`
-- API Reference: `/docs/API.md`
+*   GitHub Issues: [nself-chat/issues](https://github.com/nself/nself-chat/issues)
+*   Documentation: `/docs/`
+*   API Reference: `/docs/API.md`

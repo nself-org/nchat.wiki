@@ -4,18 +4,18 @@ Complete documentation for the unread message tracking and navigation system in 
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Architecture](#architecture)
-- [Components](#components)
-- [Hooks](#hooks)
-- [Core Library](#core-library)
-- [Integration Guide](#integration-guide)
-- [Keyboard Shortcuts](#keyboard-shortcuts)
-- [Advanced Features](#advanced-features)
-- [Testing](#testing)
-- [Performance](#performance)
+*   [Overview](#overview)
+*   [Architecture](#architecture)
+*   [Components](#components)
+*   [Hooks](#hooks)
+*   [Core Library](#core-library)
+*   [Integration Guide](#integration-guide)
+*   [Keyboard Shortcuts](#keyboard-shortcuts)
+*   [Advanced Features](#advanced-features)
+*   [Testing](#testing)
+*   [Performance](#performance)
 
----
+***
 
 ## Overview
 
@@ -25,77 +25,75 @@ The unread system provides comprehensive tracking and navigation for unread mess
 
 **Tracking:**
 
-- ✅ Per-channel last read position
-- ✅ Unread message counts
-- ✅ Unread mention tracking
-- ✅ Persistent across sessions (localStorage)
-- ✅ Cross-tab synchronization (BroadcastChannel)
-- ✅ Auto mark-as-read on scroll
-- ✅ Manual mark as read/unread
+*   ✅ Per-channel last read position
+*   ✅ Unread message counts
+*   ✅ Unread mention tracking
+*   ✅ Persistent across sessions (localStorage)
+*   ✅ Cross-tab synchronization (BroadcastChannel)
+*   ✅ Auto mark-as-read on scroll
+*   ✅ Manual mark as read/unread
 
 **UI Indicators:**
 
-- ✅ Badge counts on channels
-- ✅ Dots for unread (red for mentions)
-- ✅ Unread line in message list
-- ✅ Mention highlights
-- ✅ Multiple display variants
+*   ✅ Badge counts on channels
+*   ✅ Dots for unread (red for mentions)
+*   ✅ Unread line in message list
+*   ✅ Mention highlights
+*   ✅ Multiple display variants
 
 **Navigation:**
 
-- ✅ Jump to first unread message
-- ✅ Jump to next/previous unread channel
-- ✅ Jump between mentions
-- ✅ Keyboard shortcuts
-- ✅ Smooth scroll animations
+*   ✅ Jump to first unread message
+*   ✅ Jump to next/previous unread channel
+*   ✅ Jump between mentions
+*   ✅ Keyboard shortcuts
+*   ✅ Smooth scroll animations
 
 **Integration:**
 
-- ✅ Browser tab badge (title)
-- ✅ Desktop app badge (Electron/Tauri)
-- ✅ Push notifications
-- ✅ Notification store sync
+*   ✅ Browser tab badge (title)
+*   ✅ Desktop app badge (Electron/Tauri)
+*   ✅ Push notifications
+*   ✅ Notification store sync
 
----
+***
 
 ## Architecture
 
 ### Data Flow
 
-```
-┌─────────────────────────────────────────────────────┐
-│                  User Actions                        │
-│  (scroll, click, navigate)                          │
-└───────────────┬─────────────────────────────────────┘
-                │
-                ▼
-┌─────────────────────────────────────────────────────┐
-│              React Components                        │
-│  (MessageList, UnreadIndicator, JumpToUnread)       │
-└───────────────┬─────────────────────────────────────┘
-                │
-                ▼
-┌─────────────────────────────────────────────────────┐
-│               useUnread Hook                         │
-│  - Manages unread state per channel                 │
-│  - Syncs with tracker and notification store        │
-└───────────────┬─────────────────────────────────────┘
-                │
-                ▼
-┌─────────────────────────────────────────────────────┐
-│            UnreadTracker Class                       │
-│  - Core tracking logic                              │
-│  - Persistent storage (localStorage)                │
-│  - Cross-tab sync (BroadcastChannel)               │
-└───────────────┬─────────────────────────────────────┘
-                │
-                ▼
-┌─────────────────────────────────────────────────────┐
-│           NotificationStore (Zustand)                │
-│  - Global unread counts                             │
-│  - Notification management                          │
-└─────────────────────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────────────────────┐
+    │                  User Actions                        │
+    │  (scroll, click, navigate)                          │
+    └───────────────┬─────────────────────────────────────┘
+                    │
+                    ▼
+    ┌─────────────────────────────────────────────────────┐
+    │              React Components                        │
+    │  (MessageList, UnreadIndicator, JumpToUnread)       │
+    └───────────────┬─────────────────────────────────────┘
+                    │
+                    ▼
+    ┌─────────────────────────────────────────────────────┐
+    │               useUnread Hook                         │
+    │  - Manages unread state per channel                 │
+    │  - Syncs with tracker and notification store        │
+    └───────────────┬─────────────────────────────────────┘
+                    │
+                    ▼
+    ┌─────────────────────────────────────────────────────┐
+    │            UnreadTracker Class                       │
+    │  - Core tracking logic                              │
+    │  - Persistent storage (localStorage)                │
+    │  - Cross-tab sync (BroadcastChannel)               │
+    └───────────────┬─────────────────────────────────────┘
+                    │
+                    ▼
+    ┌─────────────────────────────────────────────────────┐
+    │           NotificationStore (Zustand)                │
+    │  - Global unread counts                             │
+    │  - Notification management                          │
+    └─────────────────────────────────────────────────────┘
 
 ### State Management
 
@@ -127,7 +125,7 @@ interface UnreadCounts {
 }
 ```
 
----
+***
 
 ## Components
 
@@ -252,7 +250,7 @@ Floating action button for jumping to unread messages.
 />
 ```
 
----
+***
 
 ## Hooks
 
@@ -349,7 +347,7 @@ if (next) navigateToChannel(next)
 const nextMention = getNextUnreadChannel(true) // onlyMentions
 ```
 
----
+***
 
 ## Core Library
 
@@ -437,7 +435,7 @@ State is automatically persisted to localStorage:
 // Cleans up data older than 30 days
 ```
 
----
+***
 
 ## Integration Guide
 
@@ -568,7 +566,7 @@ useEffect(() => {
 }, [totalUnread])
 ```
 
----
+***
 
 ## Keyboard Shortcuts
 
@@ -593,7 +591,7 @@ function ChatView() {
 }
 ```
 
----
+***
 
 ## Advanced Features
 
@@ -664,7 +662,7 @@ function markMultipleAsRead(channelIds: string[]) {
 }
 ```
 
----
+***
 
 ## Testing
 
@@ -722,7 +720,7 @@ describe('JumpToUnread', () => {
 })
 ```
 
----
+***
 
 ## Performance
 
@@ -730,25 +728,25 @@ describe('JumpToUnread', () => {
 
 **1. Batched Updates:**
 
-- Debounced localStorage saves (100ms)
-- Batch state updates in tracker
+*   Debounced localStorage saves (100ms)
+*   Batch state updates in tracker
 
 **2. Memoization:**
 
-- `useMemo` for calculated values
-- `useCallback` for stable references
+*   `useMemo` for calculated values
+*   `useCallback` for stable references
 
 **3. Efficient Storage:**
 
-- Only store necessary data
-- Auto-cleanup old data (30 days)
-- Compressed JSON storage
+*   Only store necessary data
+*   Auto-cleanup old data (30 days)
+*   Compressed JSON storage
 
 **4. Smart Recalculation:**
 
-- Only recalculate when messages change
-- Cache counts in tracker
-- Incremental updates
+*   Only recalculate when messages change
+*   Cache counts in tracker
+*   Incremental updates
 
 ### Performance Metrics
 
@@ -783,7 +781,7 @@ useEffect(() => {
 }, [channelId])
 ```
 
----
+***
 
 ## Best Practices
 
@@ -849,7 +847,7 @@ if (message.isDeleted || message.isHidden) {
 />
 ```
 
----
+***
 
 ## Troubleshooting
 
@@ -898,26 +896,26 @@ const tracker = getUnreadTracker()
 tracker.cleanupOldData() // Removes data >30 days
 ```
 
----
+***
 
 ## API Reference
 
 See TypeScript definitions in:
 
-- `/src/lib/messaging/unread-tracker.ts`
-- `/src/hooks/use-unread.ts`
-- `/src/components/chat/UnreadIndicator.tsx`
-- `/src/components/chat/JumpToUnread.tsx`
+*   `/src/lib/messaging/unread-tracker.ts`
+*   `/src/hooks/use-unread.ts`
+*   `/src/components/chat/UnreadIndicator.tsx`
+*   `/src/components/chat/JumpToUnread.tsx`
 
----
+***
 
 ## Examples
 
 Complete examples available in:
 
-- `/src/components/chat/UnreadIntegrationExample.tsx`
+*   `/src/components/chat/UnreadIntegrationExample.tsx`
 
----
+***
 
 ## License
 

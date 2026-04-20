@@ -8,36 +8,36 @@
 
 ɳChat implements a comprehensive, production-ready authentication system with support for:
 
-- ✅ Email/Password authentication
-- ✅ Magic link (passwordless) authentication
-- ✅ 11 OAuth providers (Google, GitHub, Microsoft, Facebook, Twitter, LinkedIn, Apple, Discord, Slack, GitLab, ID.me)
-- ✅ Two-factor authentication (2FA/TOTP) with backup codes
-- ✅ Email verification with resend capability
-- ✅ Password reset with rate limiting
-- ✅ Session management with refresh tokens
-- ✅ SAML/SSO integration for enterprise
-- ✅ ID.me verification for military, students, first responders
-- ✅ Comprehensive email service (SendGrid/SMTP)
-- ✅ Rate limiting and security features
+*   ✅ Email/Password authentication
+*   ✅ Magic link (passwordless) authentication
+*   ✅ 11 OAuth providers (Google, GitHub, Microsoft, Facebook, Twitter, LinkedIn, Apple, Discord, Slack, GitLab, ID.me)
+*   ✅ Two-factor authentication (2FA/TOTP) with backup codes
+*   ✅ Email verification with resend capability
+*   ✅ Password reset with rate limiting
+*   ✅ Session management with refresh tokens
+*   ✅ SAML/SSO integration for enterprise
+*   ✅ ID.me verification for military, students, first responders
+*   ✅ Comprehensive email service (SendGrid/SMTP)
+*   ✅ Rate limiting and security features
 
----
+***
 
 ## Table of Contents
 
-1. [Quick Start](#quick-start)
-2. [Email Service](#email-service)
-3. [Authentication Methods](#authentication-methods)
-4. [Two-Factor Authentication](#two-factor-authentication)
-5. [OAuth Providers](#oauth-providers)
-6. [ID.me Verification](#idme-verification)
-7. [Password Management](#password-management)
-8. [Session Management](#session-management)
-9. [Security Features](#security-features)
+1.  [Quick Start](#quick-start)
+2.  [Email Service](#email-service)
+3.  [Authentication Methods](#authentication-methods)
+4.  [Two-Factor Authentication](#two-factor-authentication)
+5.  [OAuth Providers](#oauth-providers)
+6.  [ID.me Verification](#idme-verification)
+7.  [Password Management](#password-management)
+8.  [Session Management](#session-management)
+9.  [Security Features](#security-features)
 10. [API Reference](#api-reference)
 11. [Testing](#testing)
 12. [Configuration](#configuration)
 
----
+***
 
 ## Quick Start
 
@@ -57,7 +57,7 @@ Password: password123
 
 ### Production Setup
 
-1. **Configure Email Service**:
+1.  **Configure Email Service**:
 
 ```bash
 # Option A: SendGrid (recommended for production)
@@ -73,7 +73,7 @@ SMTP_USER=your_smtp_username
 SMTP_PASSWORD=your_smtp_password
 ```
 
-2. **Configure OAuth Providers** (optional):
+2.  **Configure OAuth Providers** (optional):
 
 ```bash
 NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_google_client_id
@@ -85,14 +85,14 @@ GITHUB_CLIENT_SECRET=your_github_client_secret
 # ... repeat for other providers
 ```
 
-3. **Set JWT Secret**:
+3.  **Set JWT Secret**:
 
 ```bash
 # Generate a strong random secret (32+ characters)
 JWT_SECRET=$(openssl rand -base64 32)
 ```
 
-4. **Enable Features**:
+4.  **Enable Features**:
 
 ```bash
 # Email verification (recommended for production)
@@ -102,7 +102,7 @@ NEXT_PUBLIC_AUTH_REQUIRE_EMAIL_VERIFICATION=true
 NEXT_PUBLIC_2FA_ENFORCE_ADMIN=true
 ```
 
----
+***
 
 ## Email Service
 
@@ -112,51 +112,51 @@ The email service supports multiple providers and automatically selects the appr
 
 **Priority Order**:
 
-1. SendGrid (if `SENDGRID_API_KEY` is set)
-2. SMTP (if `SMTP_HOST` is set)
-3. Console logging (development fallback)
+1.  SendGrid (if `SENDGRID_API_KEY` is set)
+2.  SMTP (if `SMTP_HOST` is set)
+3.  Console logging (development fallback)
 
 ### Location
 
-- **Service**: `/Users/admin/Sites/nself-chat/src/lib/email/email.service.ts`
-- **Templates**: `/Users/admin/Sites/nself-chat/src/emails/templates/`
+*   **Service**: `/Users/admin/Sites/nself-chat/src/lib/email/email.service.ts`
+*   **Templates**: `/Users/admin/Sites/nself-chat/src/emails/templates/`
 
 ### Available Templates
 
-1. **Email Verification** (`email-verification.tsx`)
-   - Beautiful HTML template with verification button
-   - 6-digit verification code as alternative
-   - Security warnings and best practices
+1.  **Email Verification** (`email-verification.tsx`)
+    *   Beautiful HTML template with verification button
+    *   6-digit verification code as alternative
+    *   Security warnings and best practices
 
-2. **Password Reset** (`password-reset.tsx`)
-   - Reset button with time-limited link
-   - Security information (IP, browser, time)
-   - Warning for unsolicited requests
+2.  **Password Reset** (`password-reset.tsx`)
+    *   Reset button with time-limited link
+    *   Security information (IP, browser, time)
+    *   Warning for unsolicited requests
 
-3. **Welcome Email** (`welcome.tsx`)
-   - Branded welcome message
-   - Quick start guide
-   - Login button
+3.  **Welcome Email** (`welcome.tsx`)
+    *   Branded welcome message
+    *   Quick start guide
+    *   Login button
 
-4. **2FA Code** (inline HTML)
-   - Large 6-digit code display
-   - Expiration time
-   - Security warnings
+4.  **2FA Code** (inline HTML)
+    *   Large 6-digit code display
+    *   Expiration time
+    *   Security warnings
 
-5. **Magic Link** (inline HTML)
-   - Passwordless sign-in button
-   - Expiration notice
-   - Alternative text link
+5.  **Magic Link** (inline HTML)
+    *   Passwordless sign-in button
+    *   Expiration notice
+    *   Alternative text link
 
-6. **New Login Notification** (`new-login.tsx`)
-   - Security alert for new device/location
-   - Device and location information
-   - Action button if unauthorized
+6.  **New Login Notification** (`new-login.tsx`)
+    *   Security alert for new device/location
+    *   Device and location information
+    *   Action button if unauthorized
 
-7. **Password Changed** (`password-changed.tsx`)
-   - Confirmation of password change
-   - Security information
-   - Support contact if unauthorized
+7.  **Password Changed** (`password-changed.tsx`)
+    *   Confirmation of password change
+    *   Security information
+    *   Support contact if unauthorized
 
 ### Usage Examples
 
@@ -199,7 +199,7 @@ await emailService.sendMagicLink({
 })
 ```
 
----
+***
 
 ## Authentication Methods
 
@@ -207,23 +207,23 @@ await emailService.sendMagicLink({
 
 **Endpoints**:
 
-- `POST /api/auth/signup` - Register new account
-- `POST /api/auth/signin` - Login with credentials
+*   `POST /api/auth/signup` - Register new account
+*   `POST /api/auth/signin` - Login with credentials
 
 **Password Requirements** (configurable in `auth.config.ts`):
 
-- Minimum 8 characters
-- At least one uppercase letter
-- At least one lowercase letter
-- At least one number
-- Optional: Special character
+*   Minimum 8 characters
+*   At least one uppercase letter
+*   At least one lowercase letter
+*   At least one number
+*   Optional: Special character
 
 **Features**:
 
-- Automatic password hashing (bcrypt)
-- Email verification (optional, configurable)
-- First user becomes owner
-- Subsequent users are members by default
+*   Automatic password hashing (bcrypt)
+*   Email verification (optional, configurable)
+*   First user becomes owner
+*   Subsequent users are members by default
 
 **Example**:
 
@@ -257,10 +257,10 @@ const response = await fetch('/api/auth/signin', {
 
 **Features**:
 
-- No password required
-- Time-limited one-time link
-- Email delivery with fallback to SMS (future)
-- Automatic account creation if not exists
+*   No password required
+*   Time-limited one-time link
+*   Email delivery with fallback to SMS (future)
+*   Automatic account creation if not exists
 
 **Example**:
 
@@ -280,26 +280,26 @@ const response = await fetch('/api/auth/magic-link', {
 
 **Supported Providers**:
 
-1. Google - `provider=google`
-2. GitHub - `provider=github`
-3. Microsoft - `provider=microsoft`
-4. Facebook - `provider=facebook`
-5. Twitter - `provider=twitter`
-6. LinkedIn - `provider=linkedin`
-7. Apple - `provider=apple`
-8. Discord - `provider=discord`
-9. Slack - `provider=slack`
+1.  Google - `provider=google`
+2.  GitHub - `provider=github`
+3.  Microsoft - `provider=microsoft`
+4.  Facebook - `provider=facebook`
+5.  Twitter - `provider=twitter`
+6.  LinkedIn - `provider=linkedin`
+7.  Apple - `provider=apple`
+8.  Discord - `provider=discord`
+9.  Slack - `provider=slack`
 10. GitLab - `provider=gitlab`
 11. ID.me - `provider=idme` (special verification provider)
 
 **OAuth Flow**:
 
-1. User clicks "Sign in with {Provider}"
-2. Redirect to `/api/auth/oauth/connect?provider={provider}`
-3. User authorizes on provider site
-4. Provider redirects to `/api/auth/oauth/callback`
-5. Create/update user account
-6. Redirect to app with session
+1.  User clicks "Sign in with {Provider}"
+2.  Redirect to `/api/auth/oauth/connect?provider={provider}`
+3.  User authorizes on provider site
+4.  Provider redirects to `/api/auth/oauth/callback`
+5.  Create/update user account
+6.  Redirect to app with session
 
 **Configuration**:
 
@@ -320,58 +320,58 @@ if (!result.success) {
 }
 ```
 
----
+***
 
 ## Two-Factor Authentication
 
 ### Features
 
-- ✅ TOTP (Time-based One-Time Password) support
-- ✅ QR code generation for authenticator apps
-- ✅ 10 backup codes (single-use)
-- ✅ Trusted devices (optional)
-- ✅ Enforcement by role (owner, admin, etc.)
-- ✅ Grace period for setup
+*   ✅ TOTP (Time-based One-Time Password) support
+*   ✅ QR code generation for authenticator apps
+*   ✅ 10 backup codes (single-use)
+*   ✅ Trusted devices (optional)
+*   ✅ Enforcement by role (owner, admin, etc.)
+*   ✅ Grace period for setup
 
 ### Setup Flow
 
-1. **Initiate Setup**: `POST /api/auth/2fa/setup`
+1.  **Initiate Setup**: `POST /api/auth/2fa/setup`
 
-   ```json
-   {
-     "qrCode": "data:image/png;base64,...",
-     "secret": "JBSWY3DPEHPK3PXP",
-     "backupCodes": ["12345678", "87654321", ...]
-   }
-   ```
+    ```json
+    {
+      "qrCode": "data:image/png;base64,...",
+      "secret": "JBSWY3DPEHPK3PXP",
+      "backupCodes": ["12345678", "87654321", ...]
+    }
+    ```
 
-2. **Verify Setup**: `POST /api/auth/2fa/verify-setup`
+2.  **Verify Setup**: `POST /api/auth/2fa/verify-setup`
 
-   ```json
-   {
-     "secret": "JBSWY3DPEHPK3PXP",
-     "code": "123456"
-   }
-   ```
+    ```json
+    {
+      "secret": "JBSWY3DPEHPK3PXP",
+      "code": "123456"
+    }
+    ```
 
-3. **Enable 2FA**: Automatically enabled after verification
+3.  **Enable 2FA**: Automatically enabled after verification
 
 ### Login with 2FA
 
-1. **Step 1**: Email/password authentication
-2. **Step 2**: `POST /api/auth/2fa/verify`
-   ```json
-   {
-     "code": "123456" // or backup code
-   }
-   ```
+1.  **Step 1**: Email/password authentication
+2.  **Step 2**: `POST /api/auth/2fa/verify`
+    ```json
+    {
+      "code": "123456" // or backup code
+    }
+    ```
 
 ### Management
 
-- **Check Status**: `GET /api/auth/2fa/status`
-- **Regenerate Backup Codes**: `POST /api/auth/2fa/backup-codes`
-- **Disable 2FA**: `POST /api/auth/2fa/disable`
-- **Manage Trusted Devices**: `GET/DELETE /api/auth/2fa/trusted-devices`
+*   **Check Status**: `GET /api/auth/2fa/status`
+*   **Regenerate Backup Codes**: `POST /api/auth/2fa/backup-codes`
+*   **Disable 2FA**: `POST /api/auth/2fa/disable`
+*   **Manage Trusted Devices**: `GET/DELETE /api/auth/2fa/trusted-devices`
 
 ### Configuration
 
@@ -386,7 +386,7 @@ twoFactor: {
 }
 ```
 
----
+***
 
 ## OAuth Providers
 
@@ -398,40 +398,40 @@ Each OAuth provider requires client credentials from the provider's developer co
 
 #### Google OAuth
 
-1. Go to [Google Cloud Console](https://console.cloud.google.com/)
-2. Create a new project or select existing
-3. Enable Google+ API
-4. Create OAuth 2.0 credentials
-5. Add authorized redirect URI: `https://yourapp.com/api/auth/oauth/callback`
-6. Set environment variables:
-   ```bash
-   NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_client_id
-   GOOGLE_CLIENT_SECRET=your_client_secret
-   ```
+1.  Go to [Google Cloud Console](https://console.cloud.google.com/)
+2.  Create a new project or select existing
+3.  Enable Google+ API
+4.  Create OAuth 2.0 credentials
+5.  Add authorized redirect URI: `https://yourapp.com/api/auth/oauth/callback`
+6.  Set environment variables:
+    ```bash
+    NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_client_id
+    GOOGLE_CLIENT_SECRET=your_client_secret
+    ```
 
 #### GitHub OAuth
 
-1. Go to [GitHub Developer Settings](https://github.com/settings/developers)
-2. Click "New OAuth App"
-3. Set callback URL: `https://yourapp.com/api/auth/oauth/callback`
-4. Set environment variables:
-   ```bash
-   NEXT_PUBLIC_GITHUB_CLIENT_ID=your_client_id
-   GITHUB_CLIENT_SECRET=your_client_secret
-   ```
+1.  Go to [GitHub Developer Settings](https://github.com/settings/developers)
+2.  Click "New OAuth App"
+3.  Set callback URL: `https://yourapp.com/api/auth/oauth/callback`
+4.  Set environment variables:
+    ```bash
+    NEXT_PUBLIC_GITHUB_CLIENT_ID=your_client_id
+    GITHUB_CLIENT_SECRET=your_client_secret
+    ```
 
 #### Microsoft OAuth
 
-1. Go to [Azure Portal](https://portal.azure.com/)
-2. Register a new application
-3. Add redirect URI: `https://yourapp.com/api/auth/oauth/callback`
-4. Set environment variables:
-   ```bash
-   NEXT_PUBLIC_MICROSOFT_CLIENT_ID=your_client_id
-   MICROSOFT_CLIENT_SECRET=your_client_secret
-   ```
+1.  Go to [Azure Portal](https://portal.azure.com/)
+2.  Register a new application
+3.  Add redirect URI: `https://yourapp.com/api/auth/oauth/callback`
+4.  Set environment variables:
+    ```bash
+    NEXT_PUBLIC_MICROSOFT_CLIENT_ID=your_client_id
+    MICROSOFT_CLIENT_SECRET=your_client_secret
+    ```
 
-_Repeat similar steps for other providers (Facebook, Twitter, LinkedIn, Apple, Discord, Slack, GitLab)_
+*Repeat similar steps for other providers (Facebook, Twitter, LinkedIn, Apple, Discord, Slack, GitLab)*
 
 ### Testing OAuth Providers
 
@@ -448,7 +448,7 @@ Object.entries(results).forEach(([provider, result]) => {
 })
 ```
 
----
+***
 
 ## ID.me Verification
 
@@ -456,23 +456,23 @@ Object.entries(results).forEach(([provider, result]) => {
 
 ID.me is a trusted identity verification service that verifies:
 
-- 🎖️ Military (Active, Reserve, Veteran, Family)
-- 🚒 First Responders (Police, Fire, EMT)
-- 🎓 Students & Teachers
-- 🏛️ Government Employees
+*   🎖️ Military (Active, Reserve, Veteran, Family)
+*   🚒 First Responders (Police, Fire, EMT)
+*   🎓 Students & Teachers
+*   🏛️ Government Employees
 
 ### Setup
 
-1. **Register at ID.me**:
-   - Go to [ID.me Developer Portal](https://developer.id.me/)
-   - Create an application
-   - Set redirect URI: `https://yourapp.com/api/auth/idme/callback`
+1.  **Register at ID.me**:
+    *   Go to [ID.me Developer Portal](https://developer.id.me/)
+    *   Create an application
+    *   Set redirect URI: `https://yourapp.com/api/auth/idme/callback`
 
-2. **Configure Environment**:
-   ```bash
-   NEXT_PUBLIC_IDME_CLIENT_ID=your_client_id
-   IDME_CLIENT_SECRET=your_client_secret
-   ```
+2.  **Configure Environment**:
+    ```bash
+    NEXT_PUBLIC_IDME_CLIENT_ID=your_client_id
+    IDME_CLIENT_SECRET=your_client_secret
+    ```
 
 ### Implementation
 
@@ -490,8 +490,8 @@ import { IDmeVerification } from '@/components/auth/IDmeVerification'
 
 **API Routes**:
 
-- `GET /api/auth/idme/status?userId={userId}` - Get verification status
-- `GET /api/auth/idme/callback` - Handle OAuth callback
+*   `GET /api/auth/idme/status?userId={userId}` - Get verification status
+*   `GET /api/auth/idme/callback` - Handle OAuth callback
 
 ### Database Schema
 
@@ -514,50 +514,50 @@ CREATE TABLE nchat.nchat_idme_verifications (
 
 The system automatically displays badges based on verification type:
 
-- 🎖️ Military
-- 🚒 First Responder
-- 🎓 Student
-- 👨‍🏫 Teacher
-- 🏛️ Government
-- ✓ Verified (generic)
+*   🎖️ Military
+*   🚒 First Responder
+*   🎓 Student
+*   👨‍🏫 Teacher
+*   🏛️ Government
+*   ✓ Verified (generic)
 
----
+***
 
 ## Password Management
 
 ### Password Reset Flow
 
-1. **Request Reset**: `POST /api/auth/password-reset`
+1.  **Request Reset**: `POST /api/auth/password-reset`
 
-   ```json
-   {
-     "email": "user@example.com"
-   }
-   ```
+    ```json
+    {
+      "email": "user@example.com"
+    }
+    ```
 
-2. **Check Email**: User receives reset email with token
+2.  **Check Email**: User receives reset email with token
 
-3. **Reset Password**: `PUT /api/auth/password-reset`
-   ```json
-   {
-     "token": "reset-token-from-email",
-     "newPassword": "NewSecurePass123"
-   }
-   ```
+3.  **Reset Password**: `PUT /api/auth/password-reset`
+    ```json
+    {
+      "token": "reset-token-from-email",
+      "newPassword": "NewSecurePass123"
+    }
+    ```
 
 ### Security Features
 
-- ✅ Rate limiting: 3 requests per 15 minutes per IP
-- ✅ Token expiration: 1 hour
-- ✅ One-time use tokens
-- ✅ Password strength validation
-- ✅ Email notification on successful reset
-- ✅ No email enumeration (same response for existing/non-existing emails)
+*   ✅ Rate limiting: 3 requests per 15 minutes per IP
+*   ✅ Token expiration: 1 hour
+*   ✅ One-time use tokens
+*   ✅ Password strength validation
+*   ✅ Email notification on successful reset
+*   ✅ No email enumeration (same response for existing/non-existing emails)
 
 ### UI Pages
 
-- `/auth/reset-password?token={token}` - Reset password form
-- `/auth/forgot-password` - Request reset form
+*   `/auth/reset-password?token={token}` - Reset password form
+*   `/auth/forgot-password` - Request reset form
 
 ### Change Password
 
@@ -572,12 +572,12 @@ The system automatically displays badges based on verification type:
 
 **Features**:
 
-- Requires current password verification
-- Password strength validation
-- Email notification to user
-- Session preservation (no logout required)
+*   Requires current password verification
+*   Password strength validation
+*   Email notification to user
+*   Session preservation (no logout required)
 
----
+***
 
 ## Session Management
 
@@ -598,22 +598,22 @@ session: {
 
 **Access Token**:
 
-- Short-lived (15 minutes default)
-- Used for API authentication
-- Contains user claims (id, email, role)
+*   Short-lived (15 minutes default)
+*   Used for API authentication
+*   Contains user claims (id, email, role)
 
 **Refresh Token**:
 
-- Long-lived (30 days default)
-- Used to obtain new access tokens
-- Stored securely in database
+*   Long-lived (30 days default)
+*   Used to obtain new access tokens
+*   Stored securely in database
 
 ### API Endpoints
 
-- `GET /api/auth/sessions` - List active sessions
-- `POST /api/auth/refresh` - Refresh access token
-- `DELETE /api/auth/sessions/{sessionId}` - Revoke session
-- `POST /api/auth/signout` - Logout current session
+*   `GET /api/auth/sessions` - List active sessions
+*   `POST /api/auth/refresh` - Refresh access token
+*   `DELETE /api/auth/sessions/{sessionId}` - Revoke session
+*   `POST /api/auth/signout` - Logout current session
 
 ### Active Session Management
 
@@ -633,7 +633,7 @@ await fetch('/api/auth/signout', {
 })
 ```
 
----
+***
 
 ## Security Features
 
@@ -641,49 +641,49 @@ await fetch('/api/auth/signout', {
 
 Configured per endpoint to prevent abuse:
 
-- **Password Reset**: 3 requests per 15 minutes per IP
-- **Email Verification Resend**: 3 requests per hour per IP
-- **Signup**: 3 attempts per hour per IP
-- **Login**: 5 attempts per 15 minutes per IP (configurable)
+*   **Password Reset**: 3 requests per 15 minutes per IP
+*   **Email Verification Resend**: 3 requests per hour per IP
+*   **Signup**: 3 attempts per hour per IP
+*   **Login**: 5 attempts per 15 minutes per IP (configurable)
 
 ### Account Lockout
 
 After exceeding max login attempts:
 
-- Account locked for configurable duration (15 minutes default)
-- Email notification sent to user
-- Unlock via password reset or time expiration
+*   Account locked for configurable duration (15 minutes default)
+*   Email notification sent to user
+*   Unlock via password reset or time expiration
 
 ### Security Headers
 
 Implemented via middleware:
 
-- Content Security Policy (CSP)
-- X-Frame-Options
-- X-Content-Type-Options
-- Strict-Transport-Security (HSTS)
+*   Content Security Policy (CSP)
+*   X-Frame-Options
+*   X-Content-Type-Options
+*   Strict-Transport-Security (HSTS)
 
 ### Input Validation
 
 All inputs validated using:
 
-- Email format regex
-- Password strength requirements
-- Username format (alphanumeric + underscore, 3-30 chars)
-- Domain restrictions (optional)
+*   Email format regex
+*   Password strength requirements
+*   Username format (alphanumeric + underscore, 3-30 chars)
+*   Domain restrictions (optional)
 
 ### CSRF Protection
 
-- SameSite cookie attribute
-- Token validation for state-changing operations
+*   SameSite cookie attribute
+*   Token validation for state-changing operations
 
 ### SQL Injection Prevention
 
-- Parameterized queries only
-- No string concatenation in SQL
-- Prepared statements via pg library
+*   Parameterized queries only
+*   No string concatenation in SQL
+*   Prepared statements via pg library
 
----
+***
 
 ## API Reference
 
@@ -741,7 +741,7 @@ All inputs validated using:
 | `/api/auth/idme/status`   | GET    | Get verification status | -          |
 | `/api/auth/idme/callback` | GET    | Handle ID.me callback   | -          |
 
----
+***
 
 ## Testing
 
@@ -751,14 +751,14 @@ Location: `/Users/admin/Sites/nself-chat/src/__tests__/integration/auth-system-c
 
 **Coverage**:
 
-- ✅ Email/password authentication (signup, login, password validation)
-- ✅ Password reset flow (request, verify, rate limiting)
-- ✅ Email verification (send, verify, resend)
-- ✅ Two-factor authentication (setup, verify, backup codes)
-- ✅ OAuth providers (all 11 providers)
-- ✅ ID.me verification (status, callback)
-- ✅ Session management (create, refresh, revoke)
-- ✅ Security features (validation, rate limiting, CSRF)
+*   ✅ Email/password authentication (signup, login, password validation)
+*   ✅ Password reset flow (request, verify, rate limiting)
+*   ✅ Email verification (send, verify, resend)
+*   ✅ Two-factor authentication (setup, verify, backup codes)
+*   ✅ OAuth providers (all 11 providers)
+*   ✅ ID.me verification (status, callback)
+*   ✅ Session management (create, refresh, revoke)
+*   ✅ Security features (validation, rate limiting, CSRF)
 
 ### Running Tests
 
@@ -787,7 +787,7 @@ Email: owner@nself.org (or admin, moderator, member, guest)
 Password: password123
 ```
 
----
+***
 
 ## Configuration
 
@@ -922,12 +922,12 @@ Location: `/Users/admin/Sites/nself-chat/src/config/auth.config.ts`
 
 This file centralizes all auth configuration and provides:
 
-- OAuth provider settings
-- 2FA configuration
-- Session settings
-- Security policies
-- Dev mode users
-- Helper functions (validatePassword, isEmailDomainAllowed, etc.)
+*   OAuth provider settings
+*   2FA configuration
+*   Session settings
+*   Security policies
+*   Dev mode users
+*   Helper functions (validatePassword, isEmailDomainAllowed, etc.)
 
 ### Customization
 
@@ -960,7 +960,7 @@ export const authConfig: AuthConfig = {
 }
 ```
 
----
+***
 
 ## Deployment Checklist
 
@@ -968,34 +968,34 @@ Before deploying to production:
 
 ### Required
 
-- [ ] Set `NEXT_PUBLIC_USE_DEV_AUTH=false`
-- [ ] Configure strong `JWT_SECRET` (32+ characters)
-- [ ] Set up email service (SendGrid or SMTP)
-- [ ] Configure database connection
-- [ ] Enable `NEXT_PUBLIC_AUTH_REQUIRE_EMAIL_VERIFICATION=true`
-- [ ] Set `SESSION_SECURE_ONLY=true`
-- [ ] Configure at least one OAuth provider (recommended)
+*   \[ ] Set `NEXT_PUBLIC_USE_DEV_AUTH=false`
+*   \[ ] Configure strong `JWT_SECRET` (32+ characters)
+*   \[ ] Set up email service (SendGrid or SMTP)
+*   \[ ] Configure database connection
+*   \[ ] Enable `NEXT_PUBLIC_AUTH_REQUIRE_EMAIL_VERIFICATION=true`
+*   \[ ] Set `SESSION_SECURE_ONLY=true`
+*   \[ ] Configure at least one OAuth provider (recommended)
 
 ### Recommended
 
-- [ ] Set up Sentry for error tracking
-- [ ] Configure rate limiting (Cloudflare, etc.)
-- [ ] Enable 2FA enforcement for admins
-- [ ] Set up monitoring and alerts
-- [ ] Configure backup email service (fallback)
-- [ ] Test all auth flows in staging environment
-- [ ] Review security headers and CSP
+*   \[ ] Set up Sentry for error tracking
+*   \[ ] Configure rate limiting (Cloudflare, etc.)
+*   \[ ] Enable 2FA enforcement for admins
+*   \[ ] Set up monitoring and alerts
+*   \[ ] Configure backup email service (fallback)
+*   \[ ] Test all auth flows in staging environment
+*   \[ ] Review security headers and CSP
 
 ### Optional
 
-- [ ] Configure ID.me verification
-- [ ] Set up SAML/SSO for enterprise
-- [ ] Configure additional OAuth providers
-- [ ] Set up magic link authentication
-- [ ] Configure domain restrictions
-- [ ] Enable advanced security features
+*   \[ ] Configure ID.me verification
+*   \[ ] Set up SAML/SSO for enterprise
+*   \[ ] Configure additional OAuth providers
+*   \[ ] Set up magic link authentication
+*   \[ ] Configure domain restrictions
+*   \[ ] Enable advanced security features
 
----
+***
 
 ## Troubleshooting
 
@@ -1007,35 +1007,35 @@ Before deploying to production:
 
 **Solutions**:
 
-1. Check email service configuration:
+1.  Check email service configuration:
 
-   ```bash
-   # For SendGrid
-   echo $SENDGRID_API_KEY
+    ```bash
+    # For SendGrid
+    echo $SENDGRID_API_KEY
 
-   # For SMTP
-   echo $SMTP_HOST
-   ```
+    # For SMTP
+    echo $SMTP_HOST
+    ```
 
-2. Check email service logs:
+2.  Check email service logs:
 
-   ```bash
-   # Dev mode logs
-   pnpm dev | grep -i email
-   ```
+    ```bash
+    # Dev mode logs
+    pnpm dev | grep -i email
+    ```
 
-3. Verify email templates render correctly:
+3.  Verify email templates render correctly:
 
-   ```typescript
-   import { emailService } from '@/lib/email/email.service'
+    ```typescript
+    import { emailService } from '@/lib/email/email.service'
 
-   // Test send
-   await emailService.send({
-     to: 'test@example.com',
-     subject: 'Test Email',
-     html: '<p>Test</p>',
-   })
-   ```
+    // Test send
+    await emailService.send({
+      to: 'test@example.com',
+      subject: 'Test Email',
+      html: '<p>Test</p>',
+    })
+    ```
 
 #### OAuth Not Working
 
@@ -1043,25 +1043,25 @@ Before deploying to production:
 
 **Solutions**:
 
-1. Verify callback URL is correct:
-   - Should be: `https://yourapp.com/api/auth/oauth/callback`
-   - Check provider developer console
+1.  Verify callback URL is correct:
+    *   Should be: `https://yourapp.com/api/auth/oauth/callback`
+    *   Check provider developer console
 
-2. Verify credentials are set:
+2.  Verify credentials are set:
 
-   ```bash
-   echo $NEXT_PUBLIC_GOOGLE_CLIENT_ID
-   echo $GOOGLE_CLIENT_SECRET
-   ```
+    ```bash
+    echo $NEXT_PUBLIC_GOOGLE_CLIENT_ID
+    echo $GOOGLE_CLIENT_SECRET
+    ```
 
-3. Test provider configuration:
+3.  Test provider configuration:
 
-   ```typescript
-   import { testProviderConfig } from '@/lib/auth/oauth-providers'
+    ```typescript
+    import { testProviderConfig } from '@/lib/auth/oauth-providers'
 
-   const result = await testProviderConfig('google')
-   console.log(result)
-   ```
+    const result = await testProviderConfig('google')
+    console.log(result)
+    ```
 
 #### 2FA Not Working
 
@@ -1069,10 +1069,10 @@ Before deploying to production:
 
 **Solutions**:
 
-1. Verify server time is synchronized (TOTP is time-based)
-2. Check authenticator app time
-3. Use backup codes as fallback
-4. Regenerate 2FA secret if needed
+1.  Verify server time is synchronized (TOTP is time-based)
+2.  Check authenticator app time
+3.  Use backup codes as fallback
+4.  Regenerate 2FA secret if needed
 
 #### Session Expires Too Quickly
 
@@ -1080,70 +1080,70 @@ Before deploying to production:
 
 **Solutions**:
 
-1. Check session configuration:
+1.  Check session configuration:
 
-   ```typescript
-   // src/config/auth.config.ts
-   session: {
-     maxAge: 30 * 24 * 60 * 60, // 30 days
-     refreshThreshold: 5 * 60, // Auto-refresh if < 5 min remaining
-   }
-   ```
+    ```typescript
+    // src/config/auth.config.ts
+    session: {
+      maxAge: 30 * 24 * 60 * 60, // 30 days
+      refreshThreshold: 5 * 60, // Auto-refresh if < 5 min remaining
+    }
+    ```
 
-2. Implement token refresh on activity:
-   ```typescript
-   // Automatically refresh tokens before expiry
-   setInterval(
-     async () => {
-       const response = await fetch('/api/auth/refresh', {
-         method: 'POST',
-         body: JSON.stringify({ refreshToken }),
-       })
-     },
-     10 * 60 * 1000
-   ) // Every 10 minutes
-   ```
+2.  Implement token refresh on activity:
+    ```typescript
+    // Automatically refresh tokens before expiry
+    setInterval(
+      async () => {
+        const response = await fetch('/api/auth/refresh', {
+          method: 'POST',
+          body: JSON.stringify({ refreshToken }),
+        })
+      },
+      10 * 60 * 1000
+    ) // Every 10 minutes
+    ```
 
----
+***
 
 ## Support
 
 For issues, questions, or contributions:
 
-- **GitHub Issues**: https://github.com/yourusername/nself-chat/issues
-- **Documentation**: `/docs/`
-- **Email**: support@yourapp.com
+*   **GitHub Issues**: https://github.com/yourusername/nself-chat/issues
+*   **Documentation**: `/docs/`
+*   **Email**: support@yourapp.com
 
----
+***
 
 ## License
 
 See `/LICENSE`
 
----
+***
 
 ## Changelog
 
 ### v0.9.1 (February 3, 2026)
 
-- ✅ Unified email service with SendGrid and SMTP support
-- ✅ Complete email templates (7 templates)
-- ✅ Email verification flow with resend capability
-- ✅ Password reset with rate limiting and security features
-- ✅ OAuth provider utilities and testing framework
-- ✅ ID.me integration with verification badges
-- ✅ Comprehensive test suite (60+ tests)
-- ✅ Updated documentation
+*   ✅ Unified email service with SendGrid and SMTP support
+*   ✅ Complete email templates (7 templates)
+*   ✅ Email verification flow with resend capability
+*   ✅ Password reset with rate limiting and security features
+*   ✅ OAuth provider utilities and testing framework
+*   ✅ ID.me integration with verification badges
+*   ✅ Comprehensive test suite (60+ tests)
+*   ✅ Updated documentation
 
 ### v0.9.0 (February 1, 2026)
 
-- ✅ SAML/SSO integration (1,233 lines)
-- ✅ 2FA/TOTP with backup codes
-- ✅ Basic password reset (95% complete)
-- ✅ OAuth configuration (11 providers)
-- ✅ Session management
+*   ✅ SAML/SSO integration (1,233 lines)
+*   ✅ 2FA/TOTP with backup codes
+*   ✅ Basic password reset (95% complete)
+*   ✅ OAuth configuration (11 providers)
+*   ✅ Session management
 
----
+***
 
 **Status**: ✅ Authentication System 100% Complete
 

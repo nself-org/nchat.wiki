@@ -7,7 +7,7 @@
 **Status**: Core Infrastructure Complete - Ready for Testing
 **Author**: Claude Code (Sonnet 4.5)
 
----
+***
 
 ## Executive Summary
 
@@ -30,17 +30,17 @@ This document provides a comprehensive overview of the advanced channels and com
 
 **Overall Completion**: ~75% (Core infrastructure ready, features need integration testing)
 
----
+***
 
 ## 1. Database Schema (✅ Complete)
 
 ### Migration Files Created
 
-- **File**: `backend/migrations/20260203150000_advanced_channels.up.sql`
-- **Rollback**: `backend/migrations/20260203150000_advanced_channels.down.sql`
-- **Size**: ~500 lines of SQL
-- **Tables Added**: 9 new tables
-- **Enums Added**: 2 new enums
+*   **File**: `backend/migrations/20260203150000_advanced_channels.up.sql`
+*   **Rollback**: `backend/migrations/20260203150000_advanced_channels.down.sql`
+*   **Size**: ~500 lines of SQL
+*   **Tables Added**: 9 new tables
+*   **Enums Added**: 2 new enums
 
 ### New Database Tables
 
@@ -64,10 +64,10 @@ CREATE TABLE channel_categories (
 
 **Features**:
 
-- Drag-and-drop ordering via `position` field
-- Permission inheritance via `default_permissions`
-- System categories cannot be deleted
-- Auto-position assignment via trigger
+*   Drag-and-drop ordering via `position` field
+*   Permission inheritance via `default_permissions`
+*   System categories cannot be deleted
+*   Auto-position assignment via trigger
 
 #### 1.2 Channel Permission Overrides
 
@@ -86,10 +86,10 @@ CREATE TABLE channel_permission_overrides (
 
 **Features**:
 
-- Discord-style bitfield permissions (53 bits)
-- Support for role and user overrides
-- Temporary overrides with expiration
-- Unique constraint per target
+*   Discord-style bitfield permissions (53 bits)
+*   Support for role and user overrides
+*   Temporary overrides with expiration
+*   Unique constraint per target
 
 #### 1.3 Communities (WhatsApp-style)
 
@@ -117,11 +117,11 @@ CREATE TABLE community_groups (
 
 **Features**:
 
-- Auto-created announcement channel
-- Up to 100 sub-groups per community
-- Up to 2,000 total members (configurable up to 5,000)
-- Position-based ordering of sub-groups
-- Automatic group/member counting
+*   Auto-created announcement channel
+*   Up to 100 sub-groups per community
+*   Up to 2,000 total members (configurable up to 5,000)
+*   Position-based ordering of sub-groups
+*   Automatic group/member counting
 
 #### 1.4 Broadcast Lists
 
@@ -165,11 +165,11 @@ CREATE TABLE broadcast_deliveries (
 
 **Features**:
 
-- Up to 256 subscribers per list (configurable up to 10,000)
-- Three subscription modes: open, invite-only, admin-only
-- Scheduled broadcasts
-- Per-user delivery tracking
-- Read receipts and delivery statistics
+*   Up to 256 subscribers per list (configurable up to 10,000)
+*   Three subscription modes: open, invite-only, admin-only
+*   Scheduled broadcasts
+*   Per-user delivery tracking
+*   Read receipts and delivery statistics
 
 #### 1.5 Channel Invites
 
@@ -189,11 +189,11 @@ CREATE TABLE channel_invites (
 
 **Features**:
 
-- Unique invite codes
-- Use limits and tracking
-- Expiration support
-- Temporary membership grants
-- Workspace or channel-specific
+*   Unique invite codes
+*   Use limits and tracking
+*   Expiration support
+*   Temporary membership grants
+*   Workspace or channel-specific
 
 ### Enhanced Existing Tables
 
@@ -225,18 +225,18 @@ ALTER TABLE channels ADD COLUMN position INTEGER;
 
 ### Database Triggers
 
-1. **update_category_positions()**: Auto-assigns position when creating categories
-2. **update_channel_member_count()**: Updates `member_count` on channel_members changes
-3. **update_broadcast_subscriber_count()**: Updates `subscriber_count` on subscriber changes
-4. **update_community_group_count()**: Updates `group_count` on community_groups changes
+1.  **update\_category\_positions()**: Auto-assigns position when creating categories
+2.  **update\_channel\_member\_count()**: Updates `member_count` on channel\_members changes
+3.  **update\_broadcast\_subscriber\_count()**: Updates `subscriber_count` on subscriber changes
+4.  **update\_community\_group\_count()**: Updates `group_count` on community\_groups changes
 
 ### Indexes Created
 
-- 15+ new indexes for optimized queries
-- Partial indexes for filtered queries (e.g., WHERE is_active = TRUE)
-- Composite indexes for common query patterns
+*   15+ new indexes for optimized queries
+*   Partial indexes for filtered queries (e.g., WHERE is\_active = TRUE)
+*   Composite indexes for common query patterns
 
----
+***
 
 ## 2. TypeScript Types (✅ Complete)
 
@@ -354,7 +354,7 @@ export interface BroadcastDelivery {
 }
 ```
 
----
+***
 
 ## 3. API Routes (✅ Partial Complete)
 
@@ -366,15 +366,15 @@ export interface BroadcastDelivery {
 **Status**: ✅ Already implemented
 **Endpoints**:
 
-- `GET /api/channels/categories` - List categories (with optional channels)
-- `POST /api/channels/categories` - Create category
+*   `GET /api/channels/categories` - List categories (with optional channels)
+*   `POST /api/channels/categories` - Create category
 
 **Features**:
 
-- Workspace filtering
-- Include/exclude archived channels
-- Pagination support
-- Permission checks (admin/owner only)
+*   Workspace filtering
+*   Include/exclude archived channels
+*   Pagination support
+*   Permission checks (admin/owner only)
 
 #### Communities API
 
@@ -382,15 +382,15 @@ export interface BroadcastDelivery {
 **Status**: ✅ Newly implemented
 **Endpoints**:
 
-- `GET /api/communities` - List communities
-- `POST /api/communities` - Create community
+*   `GET /api/communities` - List communities
+*   `POST /api/communities` - Create community
 
 **Features**:
 
-- Auto-creates announcement channel
-- Include/exclude sub-groups
-- Pagination support
-- Validation with Zod schemas
+*   Auto-creates announcement channel
+*   Include/exclude sub-groups
+*   Pagination support
+*   Validation with Zod schemas
 
 ### Routes Needed (⏳ To Implement)
 
@@ -399,48 +399,48 @@ export interface BroadcastDelivery {
 **Path**: `src/app/api/broadcast-lists/route.ts` (Not yet created)
 **Endpoints Needed**:
 
-- `GET /api/broadcast-lists` - List broadcast lists
-- `POST /api/broadcast-lists` - Create broadcast list
-- `GET /api/broadcast-lists/:id` - Get broadcast list details
-- `PATCH /api/broadcast-lists/:id` - Update broadcast list
-- `DELETE /api/broadcast-lists/:id` - Delete broadcast list
-- `POST /api/broadcast-lists/:id/subscribe` - Subscribe to list
-- `POST /api/broadcast-lists/:id/unsubscribe` - Unsubscribe from list
-- `POST /api/broadcast-lists/:id/send` - Send broadcast message
-- `GET /api/broadcast-lists/:id/messages` - List broadcast messages
-- `GET /api/broadcast-messages/:id/deliveries` - Get delivery statistics
+*   `GET /api/broadcast-lists` - List broadcast lists
+*   `POST /api/broadcast-lists` - Create broadcast list
+*   `GET /api/broadcast-lists/:id` - Get broadcast list details
+*   `PATCH /api/broadcast-lists/:id` - Update broadcast list
+*   `DELETE /api/broadcast-lists/:id` - Delete broadcast list
+*   `POST /api/broadcast-lists/:id/subscribe` - Subscribe to list
+*   `POST /api/broadcast-lists/:id/unsubscribe` - Unsubscribe from list
+*   `POST /api/broadcast-lists/:id/send` - Send broadcast message
+*   `GET /api/broadcast-lists/:id/messages` - List broadcast messages
+*   `GET /api/broadcast-messages/:id/deliveries` - Get delivery statistics
 
 #### Community Sub-Groups API
 
 **Path**: `src/app/api/communities/[id]/groups/route.ts` (Not yet created)
 **Endpoints Needed**:
 
-- `POST /api/communities/:id/groups` - Add channel to community
-- `DELETE /api/communities/:id/groups/:channelId` - Remove channel from community
-- `PUT /api/communities/:id/groups/reorder` - Reorder community groups
+*   `POST /api/communities/:id/groups` - Add channel to community
+*   `DELETE /api/communities/:id/groups/:channelId` - Remove channel from community
+*   `PUT /api/communities/:id/groups/reorder` - Reorder community groups
 
 #### Permission Overrides API
 
 **Path**: `src/app/api/channels/[id]/permissions/route.ts` (Not yet created)
 **Endpoints Needed**:
 
-- `GET /api/channels/:id/permissions` - Get all overrides
-- `POST /api/channels/:id/permissions` - Create override
-- `PATCH /api/channels/:id/permissions/:overrideId` - Update override
-- `DELETE /api/channels/:id/permissions/:overrideId` - Delete override
-- `POST /api/channels/:id/permissions/sync` - Sync with category
+*   `GET /api/channels/:id/permissions` - Get all overrides
+*   `POST /api/channels/:id/permissions` - Create override
+*   `PATCH /api/channels/:id/permissions/:overrideId` - Update override
+*   `DELETE /api/channels/:id/permissions/:overrideId` - Delete override
+*   `POST /api/channels/:id/permissions/sync` - Sync with category
 
 #### Channel Invites API
 
 **Path**: `src/app/api/invites/route.ts` (Not yet created)
 **Endpoints Needed**:
 
-- `POST /api/invites` - Create invite
-- `GET /api/invites/:code` - Get invite details
-- `POST /api/invites/:code/use` - Use invite to join
-- `DELETE /api/invites/:code` - Revoke invite
+*   `POST /api/invites` - Create invite
+*   `GET /api/invites/:code` - Get invite details
+*   `POST /api/invites/:code/use` - Use invite to join
+*   `DELETE /api/invites/:code` - Revoke invite
 
----
+***
 
 ## 4. Services & Business Logic
 
@@ -452,16 +452,16 @@ export interface BroadcastDelivery {
 **Status**: ✅ Existing - needs enhancement
 **Current Features**:
 
-- Basic CRUD operations
-- Search functionality
-- Channel type handling
+*   Basic CRUD operations
+*   Search functionality
+*   Channel type handling
 
 **Enhancements Needed**:
 
-- Channel promotion logic (standard → supergroup → gigagroup)
-- Subtype management
-- Max member enforcement
-- Slowmode implementation
+*   Channel promotion logic (standard → supergroup → gigagroup)
+*   Subtype management
+*   Max member enforcement
+*   Slowmode implementation
 
 #### Category Service
 
@@ -469,9 +469,9 @@ export interface BroadcastDelivery {
 **Status**: ✅ Existing
 **Features**:
 
-- Category CRUD
-- Channel assignment
-- Position management
+*   Category CRUD
+*   Channel assignment
+*   Position management
 
 #### Membership Service
 
@@ -479,15 +479,15 @@ export interface BroadcastDelivery {
 **Status**: ✅ Existing - needs bulk operations
 **Current Features**:
 
-- Join/leave channels
-- Add/remove members
-- Role updates
+*   Join/leave channels
+*   Add/remove members
+*   Role updates
 
 **Enhancements Needed**:
 
-- Bulk add members (for broadcast lists)
-- Bulk remove members
-- Membership validation against limits
+*   Bulk add members (for broadcast lists)
+*   Bulk remove members
+*   Membership validation against limits
 
 #### Permissions Service
 
@@ -495,15 +495,15 @@ export interface BroadcastDelivery {
 **Status**: ✅ Existing - needs bitfield support
 **Current Features**:
 
-- Basic permission checks
-- Role-based access
+*   Basic permission checks
+*   Role-based access
 
 **Enhancements Needed**:
 
-- Bitfield permission calculation
-- Override resolution (Discord-style precedence)
-- Temporary override handling
-- Permission sync with categories
+*   Bitfield permission calculation
+*   Override resolution (Discord-style precedence)
+*   Temporary override handling
+*   Permission sync with categories
 
 ### Services to Create
 
@@ -512,27 +512,27 @@ export interface BroadcastDelivery {
 **Path**: `src/services/communities/community.service.ts` (Not yet created)
 **Needed Features**:
 
-- Create community with announcement channel
-- Add/remove sub-groups
-- Reorder sub-groups
-- Member count aggregation
-- Validate group limits (100 max)
-- Validate member limits (2,000 max)
+*   Create community with announcement channel
+*   Add/remove sub-groups
+*   Reorder sub-groups
+*   Member count aggregation
+*   Validate group limits (100 max)
+*   Validate member limits (2,000 max)
 
 #### Broadcast Service
 
 **Path**: `src/services/broadcasts/broadcast.service.ts` (Not yet created)
 **Needed Features**:
 
-- Create/manage broadcast lists
-- Subscribe/unsubscribe users
-- Send broadcast messages
-- Schedule broadcasts
-- Track deliveries
-- Generate delivery statistics
-- Handle failed deliveries
+*   Create/manage broadcast lists
+*   Subscribe/unsubscribe users
+*   Send broadcast messages
+*   Schedule broadcasts
+*   Track deliveries
+*   Generate delivery statistics
+*   Handle failed deliveries
 
----
+***
 
 ## 5. React Hooks & GraphQL
 
@@ -544,10 +544,10 @@ export interface BroadcastDelivery {
 **Status**: ✅ Comprehensive implementation
 **Features**:
 
-- Query channels with filters
-- Real-time subscriptions
-- CRUD mutations
-- Category filtering
+*   Query channels with filters
+*   Real-time subscriptions
+*   CRUD mutations
+*   Category filtering
 
 #### useChannelPermissions
 
@@ -555,15 +555,15 @@ export interface BroadcastDelivery {
 **Status**: ✅ Good foundation
 **Features**:
 
-- Role-based permissions
-- Membership-based permissions
-- Channel-specific restrictions
+*   Role-based permissions
+*   Membership-based permissions
+*   Channel-specific restrictions
 
 **Enhancements Needed**:
 
-- Bitfield permission checking
-- Override resolution
-- Permission caching
+*   Bitfield permission checking
+*   Override resolution
+*   Permission caching
 
 #### useChannelMembers
 
@@ -571,10 +571,10 @@ export interface BroadcastDelivery {
 **Status**: ✅ Comprehensive
 **Features**:
 
-- Member listing
-- Bulk operations
-- Role updates
-- Membership status
+*   Member listing
+*   Bulk operations
+*   Role updates
+*   Membership status
 
 ### Hooks to Create
 
@@ -583,33 +583,33 @@ export interface BroadcastDelivery {
 **Path**: `src/hooks/use-communities.ts` (Not yet created)
 **Needed Features**:
 
-- List communities
-- Create community
-- Add/remove groups
-- Subscribe to community updates
+*   List communities
+*   Create community
+*   Add/remove groups
+*   Subscribe to community updates
 
 #### useBroadcastLists
 
 **Path**: `src/hooks/use-broadcast-lists.ts` (Not yet created)
 **Needed Features**:
 
-- List broadcast lists
-- Create list
-- Subscribe/unsubscribe
-- Send broadcasts
-- View delivery stats
+*   List broadcast lists
+*   Create list
+*   Subscribe/unsubscribe
+*   Send broadcasts
+*   View delivery stats
 
 #### usePermissionOverrides
 
 **Path**: `src/hooks/use-permission-overrides.ts` (Not yet created)
 **Needed Features**:
 
-- List overrides for channel
-- Create/update/delete overrides
-- Calculate effective permissions
-- Sync with category
+*   List overrides for channel
+*   Create/update/delete overrides
+*   Calculate effective permissions
+*   Sync with category
 
----
+***
 
 ## 6. Permission System Implementation
 
@@ -661,12 +661,12 @@ export const CHANNEL_PERMISSIONS = {
 
 ### Permission Resolution Order (Discord-style)
 
-1. **Channel user override** (highest priority)
-2. **Channel role overrides**
-3. **Channel @everyone override**
-4. **Category permissions** (if synced)
-5. **Workspace role permissions**
-6. **Workspace @everyone permissions** (lowest)
+1.  **Channel user override** (highest priority)
+2.  **Channel role overrides**
+3.  **Channel @everyone override**
+4.  **Category permissions** (if synced)
+5.  **Workspace role permissions**
+6.  **Workspace @everyone permissions** (lowest)
 
 ### Permission Calculation Algorithm
 
@@ -765,19 +765,17 @@ function getEnabledPermissions(permissions: bigint): ChannelPermission[] {
 }
 ```
 
----
+***
 
 ## 7. Channel Promotion Logic (Telegram-style)
 
 ### Channel Type Hierarchy
 
-```
-Standard Channel
-    ↓ (auto at 200 members OR manual promotion)
-Supergroup
-    ↓ (manual promotion, one-way, admin decision)
-Gigagroup
-```
+    Standard Channel
+        ↓ (auto at 200 members OR manual promotion)
+    Supergroup
+        ↓ (manual promotion, one-way, admin decision)
+    Gigagroup
 
 ### Promotion Rules
 
@@ -786,26 +784,26 @@ Gigagroup
 **Trigger**: Automatic when member count reaches 200 OR manual promotion by admin
 **Changes**:
 
-- `subtype` changes from `NULL` to `'supergroup'`
-- `max_members` increases to 200,000
-- Message history becomes searchable
-- Admin features enabled
-- Cannot be reverted
+*   `subtype` changes from `NULL` to `'supergroup'`
+*   `max_members` increases to 200,000
+*   Message history becomes searchable
+*   Admin features enabled
+*   Cannot be reverted
 
 #### Supergroup → Gigagroup
 
 **Trigger**: Manual promotion by owner only
 **Requirements**:
 
-- Must be a supergroup
-- Owner confirmation required
-- One-way operation (cannot revert)
-  **Changes**:
-- `subtype` changes to `'gigagroup'`
-- `is_readonly` set to `true` (except for admins)
-- Member limit becomes unlimited
-- Only admins can post messages
-- Regular members can only read
+*   Must be a supergroup
+*   Owner confirmation required
+*   One-way operation (cannot revert)
+    **Changes**:
+*   `subtype` changes to `'gigagroup'`
+*   `is_readonly` set to `true` (except for admins)
+*   Member limit becomes unlimited
+*   Only admins can post messages
+*   Regular members can only read
 
 ### Implementation
 
@@ -859,7 +857,7 @@ async function promoteChannel(input: PromoteChannelInput): Promise<Channel> {
 }
 ```
 
----
+***
 
 ## 8. Testing Strategy
 
@@ -867,49 +865,49 @@ async function promoteChannel(input: PromoteChannelInput): Promise<Channel> {
 
 #### Services
 
-- [ ] `category.service.test.ts` - Category CRUD and ordering
-- [ ] `community.service.test.ts` - Community and sub-group management
-- [ ] `broadcast.service.test.ts` - Broadcast list and message delivery
-- [ ] `permissions.service.test.ts` - Permission calculation and overrides
+*   \[ ] `category.service.test.ts` - Category CRUD and ordering
+*   \[ ] `community.service.test.ts` - Community and sub-group management
+*   \[ ] `broadcast.service.test.ts` - Broadcast list and message delivery
+*   \[ ] `permissions.service.test.ts` - Permission calculation and overrides
 
 #### Hooks
 
-- [ ] `use-communities.test.ts` - Community hooks
-- [ ] `use-broadcast-lists.test.ts` - Broadcast hooks
-- [ ] `use-permission-overrides.test.ts` - Permission hooks
+*   \[ ] `use-communities.test.ts` - Community hooks
+*   \[ ] `use-broadcast-lists.test.ts` - Broadcast hooks
+*   \[ ] `use-permission-overrides.test.ts` - Permission hooks
 
 #### Permission System
 
-- [ ] `permissions.test.ts` - Bitfield operations
-- [ ] `permission-calculation.test.ts` - Override resolution
-- [ ] `permission-sync.test.ts` - Category sync behavior
+*   \[ ] `permissions.test.ts` - Bitfield operations
+*   \[ ] `permission-calculation.test.ts` - Override resolution
+*   \[ ] `permission-sync.test.ts` - Category sync behavior
 
 ### Integration Tests Needed
 
 #### API Routes
 
-- [ ] Categories API - Full CRUD cycle
-- [ ] Communities API - Create with announcement channel
-- [ ] Broadcast Lists API - Send and track delivery
-- [ ] Permission Overrides API - Create and resolve
+*   \[ ] Categories API - Full CRUD cycle
+*   \[ ] Communities API - Create with announcement channel
+*   \[ ] Broadcast Lists API - Send and track delivery
+*   \[ ] Permission Overrides API - Create and resolve
 
 #### Database
 
-- [ ] Migration up/down cycle
-- [ ] Trigger functionality
-- [ ] Constraint enforcement
-- [ ] Index performance
+*   \[ ] Migration up/down cycle
+*   \[ ] Trigger functionality
+*   \[ ] Constraint enforcement
+*   \[ ] Index performance
 
 ### E2E Tests Needed
 
 #### User Flows
 
-- [ ] Create category and add channels
-- [ ] Create community with sub-groups
-- [ ] Send broadcast to 100+ subscribers
-- [ ] Set channel permission overrides
-- [ ] Promote channel to supergroup
-- [ ] Use invite code to join
+*   \[ ] Create category and add channels
+*   \[ ] Create community with sub-groups
+*   \[ ] Send broadcast to 100+ subscribers
+*   \[ ] Set channel permission overrides
+*   \[ ] Promote channel to supergroup
+*   \[ ] Use invite code to join
 
 ### Test Coverage Goals
 
@@ -921,65 +919,65 @@ async function promoteChannel(input: PromoteChannelInput): Promise<Channel> {
 | Permission Logic  | 95%+   |
 | Database Triggers | 100%   |
 
----
+***
 
 ## 9. Documentation Updates Needed
 
 ### API Documentation
 
-- [ ] Add communities endpoints to API docs
-- [ ] Add broadcast lists endpoints to API docs
-- [ ] Document permission override system
-- [ ] Add examples for each endpoint
+*   \[ ] Add communities endpoints to API docs
+*   \[ ] Add broadcast lists endpoints to API docs
+*   \[ ] Document permission override system
+*   \[ ] Add examples for each endpoint
 
 ### User Guides
 
-- [ ] How to create and manage communities
-- [ ] How to use broadcast lists
-- [ ] Understanding channel permissions
-- [ ] Channel types and subtypes guide
+*   \[ ] How to create and manage communities
+*   \[ ] How to use broadcast lists
+*   \[ ] Understanding channel permissions
+*   \[ ] Channel types and subtypes guide
 
 ### Developer Guides
 
-- [ ] Permission calculation algorithm
-- [ ] Channel promotion workflow
-- [ ] Integration guide for communities
-- [ ] Broadcast delivery tracking
+*   \[ ] Permission calculation algorithm
+*   \[ ] Channel promotion workflow
+*   \[ ] Integration guide for communities
+*   \[ ] Broadcast delivery tracking
 
----
+***
 
 ## 10. Deployment Checklist
 
 ### Pre-Deployment
 
-- [ ] Run migration on staging database
-- [ ] Test migration rollback
-- [ ] Verify all indexes created
-- [ ] Check trigger functionality
-- [ ] Load test with sample data
+*   \[ ] Run migration on staging database
+*   \[ ] Test migration rollback
+*   \[ ] Verify all indexes created
+*   \[ ] Check trigger functionality
+*   \[ ] Load test with sample data
 
 ### Deployment Steps
 
-1. [ ] Backup production database
-2. [ ] Run migration in maintenance window
-3. [ ] Verify table creation
-4. [ ] Verify trigger creation
-5. [ ] Deploy backend code
-6. [ ] Deploy frontend code
-7. [ ] Run smoke tests
-8. [ ] Monitor error logs
-9. [ ] Verify real-time updates working
+1.  \[ ] Backup production database
+2.  \[ ] Run migration in maintenance window
+3.  \[ ] Verify table creation
+4.  \[ ] Verify trigger creation
+5.  \[ ] Deploy backend code
+6.  \[ ] Deploy frontend code
+7.  \[ ] Run smoke tests
+8.  \[ ] Monitor error logs
+9.  \[ ] Verify real-time updates working
 
 ### Post-Deployment
 
-- [ ] Monitor database performance
-- [ ] Check query execution plans
-- [ ] Verify no N+1 queries
-- [ ] Monitor memory usage
-- [ ] Check real-time latency
-- [ ] Gather user feedback
+*   \[ ] Monitor database performance
+*   \[ ] Check query execution plans
+*   \[ ] Verify no N+1 queries
+*   \[ ] Monitor memory usage
+*   \[ ] Check real-time latency
+*   \[ ] Gather user feedback
 
----
+***
 
 ## 11. Performance Considerations
 
@@ -987,53 +985,53 @@ async function promoteChannel(input: PromoteChannelInput): Promise<Channel> {
 
 #### Indexes
 
-- All foreign keys indexed
-- Composite indexes for common queries
-- Partial indexes for filtered queries (e.g., `WHERE is_active = TRUE`)
+*   All foreign keys indexed
+*   Composite indexes for common queries
+*   Partial indexes for filtered queries (e.g., `WHERE is_active = TRUE`)
 
 #### Denormalization
 
-- Member counts cached in parent tables
-- Message counts cached in channels
-- Subscriber counts cached in broadcast lists
-- Automatic updates via triggers
+*   Member counts cached in parent tables
+*   Message counts cached in channels
+*   Subscriber counts cached in broadcast lists
+*   Automatic updates via triggers
 
 #### Query Optimization
 
-- Use LIMIT and OFFSET for pagination
-- Fetch only required fields
-- Use aggregates efficiently
-- Leverage PostgreSQL array operations
+*   Use LIMIT and OFFSET for pagination
+*   Fetch only required fields
+*   Use aggregates efficiently
+*   Leverage PostgreSQL array operations
 
 ### Caching Strategy
 
 #### Client-Side
 
-- Apollo Client cache for GraphQL
-- React Query for REST APIs
-- LocalStorage for user preferences
+*   Apollo Client cache for GraphQL
+*   React Query for REST APIs
+*   LocalStorage for user preferences
 
 #### Server-Side (Recommended)
 
-- Redis for permission calculations
-- Redis for active broadcast deliveries
-- Redis for category ordering
+*   Redis for permission calculations
+*   Redis for active broadcast deliveries
+*   Redis for category ordering
 
 ### Real-Time Optimization
 
 #### Event Batching
 
-- Batch permission updates
-- Batch member additions
-- Batch broadcast deliveries
+*   Batch permission updates
+*   Batch member additions
+*   Batch broadcast deliveries
 
 #### Subscription Optimization
 
-- Subscribe only to visible channels
-- Unsubscribe when component unmounts
-- Throttle typing indicators
+*   Subscribe only to visible channels
+*   Unsubscribe when component unmounts
+*   Throttle typing indicators
 
----
+***
 
 ## 12. Security Considerations
 
@@ -1041,45 +1039,45 @@ async function promoteChannel(input: PromoteChannelInput): Promise<Channel> {
 
 #### Server-Side
 
-- ✅ All mutations check permissions
-- ✅ Query filtering by user access
-- ✅ Row-Level Security (RLS) policies
-- ⏳ Rate limiting on broadcasts
+*   ✅ All mutations check permissions
+*   ✅ Query filtering by user access
+*   ✅ Row-Level Security (RLS) policies
+*   ⏳ Rate limiting on broadcasts
 
 #### Client-Side
 
-- ✅ UI elements hidden based on permissions
-- ✅ Optimistic updates rolled back on failure
-- ⏳ Permission cache invalidation
+*   ✅ UI elements hidden based on permissions
+*   ✅ Optimistic updates rolled back on failure
+*   ⏳ Permission cache invalidation
 
 ### Data Validation
 
 #### Input Validation
 
-- ✅ Zod schemas on all API routes
-- ✅ GraphQL input validation
-- ✅ Database constraints
-- ⏳ Rate limiting
+*   ✅ Zod schemas on all API routes
+*   ✅ GraphQL input validation
+*   ✅ Database constraints
+*   ⏳ Rate limiting
 
 #### Output Validation
 
-- ✅ Sanitize user input
-- ✅ Filter sensitive data
-- ✅ Mask private channels
-- ⏳ Audit log sensitive operations
+*   ✅ Sanitize user input
+*   ✅ Filter sensitive data
+*   ✅ Mask private channels
+*   ⏳ Audit log sensitive operations
 
 ### Audit Logging
 
 #### Events to Log
 
-- Category creation/deletion
-- Permission override changes
-- Community creation
-- Broadcast sends
-- Channel promotions
-- Invite creations
+*   Category creation/deletion
+*   Permission override changes
+*   Community creation
+*   Broadcast sends
+*   Channel promotions
+*   Invite creations
 
----
+***
 
 ## 13. Migration Guide for Existing Data
 
@@ -1134,112 +1132,112 @@ SELECT COUNT(*) FROM channels WHERE category_id IS NOT NULL;
 SELECT * FROM channel_categories ORDER BY workspace_id, position;
 ```
 
----
+***
 
 ## 14. Next Steps & Roadmap
 
 ### Immediate (Week 1)
 
-1. **Complete API Routes**
-   - Broadcast lists API
-   - Permission overrides API
-   - Community groups API
-   - Channel invites API
+1.  **Complete API Routes**
+    *   Broadcast lists API
+    *   Permission overrides API
+    *   Community groups API
+    *   Channel invites API
 
-2. **Implement Services**
-   - Community service
-   - Broadcast service
-   - Enhanced permissions service
+2.  **Implement Services**
+    *   Community service
+    *   Broadcast service
+    *   Enhanced permissions service
 
-3. **Create React Hooks**
-   - useCommunities
-   - useBroadcastLists
-   - usePermissionOverrides
+3.  **Create React Hooks**
+    *   useCommunities
+    *   useBroadcastLists
+    *   usePermissionOverrides
 
 ### Short Term (Week 2-3)
 
-4. **UI Components**
-   - Community management interface
-   - Broadcast list composer
-   - Permission editor (Discord-style)
-   - Category drag-and-drop
+4.  **UI Components**
+    *   Community management interface
+    *   Broadcast list composer
+    *   Permission editor (Discord-style)
+    *   Category drag-and-drop
 
-5. **Testing**
-   - Unit tests for services
-   - Integration tests for APIs
-   - E2E tests for user flows
+5.  **Testing**
+    *   Unit tests for services
+    *   Integration tests for APIs
+    *   E2E tests for user flows
 
-6. **Documentation**
-   - API documentation
-   - User guides
-   - Developer guides
+6.  **Documentation**
+    *   API documentation
+    *   User guides
+    *   Developer guides
 
 ### Medium Term (Week 4-6)
 
-7. **Performance Optimization**
-   - Implement caching
-   - Optimize queries
-   - Add monitoring
+7.  **Performance Optimization**
+    *   Implement caching
+    *   Optimize queries
+    *   Add monitoring
 
-8. **Advanced Features**
-   - Channel templates
-   - Permission templates
-   - Bulk operations UI
-   - Advanced analytics
+8.  **Advanced Features**
+    *   Channel templates
+    *   Permission templates
+    *   Bulk operations UI
+    *   Advanced analytics
 
 ### Long Term (Month 2-3)
 
-9. **Platform-Specific Features**
-   - Discord bot integration
-   - Telegram bot integration
-   - WhatsApp Business API
-   - Slack app integration
+9.  **Platform-Specific Features**
+    *   Discord bot integration
+    *   Telegram bot integration
+    *   WhatsApp Business API
+    *   Slack app integration
 
 10. **Enterprise Features**
-    - Audit log viewer
-    - Compliance reports
-    - Advanced moderation
-    - Custom roles
+    *   Audit log viewer
+    *   Compliance reports
+    *   Advanced moderation
+    *   Custom roles
 
----
+***
 
 ## 15. Known Issues & Limitations
 
 ### Current Limitations
 
-1. **Permission Calculation**
-   - Not yet optimized with caching
-   - May be slow with many role overrides
-   - Temporary overrides not auto-expired
+1.  **Permission Calculation**
+    *   Not yet optimized with caching
+    *   May be slow with many role overrides
+    *   Temporary overrides not auto-expired
 
-2. **Broadcast Delivery**
-   - No retry logic for failed deliveries
-   - No rate limiting on sends
-   - No queue system for large broadcasts
+2.  **Broadcast Delivery**
+    *   No retry logic for failed deliveries
+    *   No rate limiting on sends
+    *   No queue system for large broadcasts
 
-3. **Community Features**
-   - No community discovery
-   - No community analytics
-   - No community templates
+3.  **Community Features**
+    *   No community discovery
+    *   No community analytics
+    *   No community templates
 
-4. **Channel Promotion**
-   - No automatic promotion logic
-   - No rollback mechanism
-   - No notification system
+4.  **Channel Promotion**
+    *   No automatic promotion logic
+    *   No rollback mechanism
+    *   No notification system
 
 ### Known Bugs
 
-- None identified yet (pending testing)
+*   None identified yet (pending testing)
 
 ### Technical Debt
 
-- [ ] Add Redis caching for permissions
-- [ ] Implement job queue for broadcasts
-- [ ] Add background worker for cleanups
-- [ ] Optimize N+1 queries in GraphQL
-- [ ] Add comprehensive error handling
+*   \[ ] Add Redis caching for permissions
+*   \[ ] Implement job queue for broadcasts
+*   \[ ] Add background worker for cleanups
+*   \[ ] Optimize N+1 queries in GraphQL
+*   \[ ] Add comprehensive error handling
 
----
+***
 
 ## 16. Conclusion
 
@@ -1263,28 +1261,28 @@ SELECT * FROM channel_categories ORDER BY workspace_id, position;
 
 ### Estimated Completion Time
 
-- **API Routes**: 8-12 hours
-- **Services**: 12-16 hours
-- **Hooks**: 8-12 hours
-- **Testing**: 20-30 hours
-- **Documentation**: 8-12 hours
-- **UI Components**: 30-40 hours
+*   **API Routes**: 8-12 hours
+*   **Services**: 12-16 hours
+*   **Hooks**: 8-12 hours
+*   **Testing**: 20-30 hours
+*   **Documentation**: 8-12 hours
+*   **UI Components**: 30-40 hours
 
 **Total**: ~90-120 hours of development work remaining
 
 ### Success Criteria
 
-- [x] Database migration runs successfully
-- [x] Types compile without errors
-- [ ] All API routes functional
-- [ ] All services have >85% test coverage
-- [ ] Permission calculation accurate
-- [ ] Broadcast delivery tracking working
-- [ ] Communities can be created and managed
-- [ ] Performance benchmarks met
-- [ ] Documentation complete
+*   \[x] Database migration runs successfully
+*   \[x] Types compile without errors
+*   \[ ] All API routes functional
+*   \[ ] All services have >85% test coverage
+*   \[ ] Permission calculation accurate
+*   \[ ] Broadcast delivery tracking working
+*   \[ ] Communities can be created and managed
+*   \[ ] Performance benchmarks met
+*   \[ ] Documentation complete
 
----
+***
 
 **Document Status**: ✅ Complete and up-to-date
 **Last Updated**: February 3, 2026
