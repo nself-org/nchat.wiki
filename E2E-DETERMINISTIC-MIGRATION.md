@@ -4,7 +4,7 @@
 
 **Goal**: Eliminate flaky tests by removing wall-clock dependencies and arbitrary timeouts.
 
-***
+---
 
 ## Migration Checklist
 
@@ -13,13 +13,11 @@
 **Files to Update**: 69 instances across 15 files
 
 **Pattern to Find**:
-
 ```typescript
 const testMessage = `Test message ${Date.now()}`
 ```
 
 **Replace With**:
-
 ```typescript
 import { generateTestId } from './fixtures/test-helpers'
 
@@ -27,31 +25,28 @@ const testMessage = `Test message ${generateTestId('message')}`
 ```
 
 **Files Affected**:
-
-*   `e2e/chat.spec.ts` (4 instances)
-*   `e2e/offline.spec.ts` (8 instances)
-*   `e2e/message-sending.spec.ts` (6 instances)
-*   `e2e/channel-management.spec.ts` (2 instances)
-*   `e2e/settings.spec.ts` (1 instance)
-*   `e2e/mobile/auth.spec.ts` (1 instance)
-*   `e2e/mobile/messaging.spec.ts` (14 instances)
-*   `e2e/mobile/offline.spec.ts` (21 instances)
-*   `e2e/mobile/channels.spec.ts` (3 instances)
-*   `e2e/mobile/network.spec.ts` (6 instances)
-*   `e2e/mobile/performance.spec.ts` (3 instances)
+- `e2e/chat.spec.ts` (4 instances)
+- `e2e/offline.spec.ts` (8 instances)
+- `e2e/message-sending.spec.ts` (6 instances)
+- `e2e/channel-management.spec.ts` (2 instances)
+- `e2e/settings.spec.ts` (1 instance)
+- `e2e/mobile/auth.spec.ts` (1 instance)
+- `e2e/mobile/messaging.spec.ts` (14 instances)
+- `e2e/mobile/offline.spec.ts` (21 instances)
+- `e2e/mobile/channels.spec.ts` (3 instances)
+- `e2e/mobile/network.spec.ts` (6 instances)
+- `e2e/mobile/performance.spec.ts` (3 instances)
 
 ### Phase 2: Replace waitForTimeout() with Proper Waits
 
 **Files to Update**: 29 instances in `e2e/i18n.spec.ts`, others
 
 **Pattern to Find**:
-
 ```typescript
 await page.waitForTimeout(1000)
 ```
 
 **Replace With**:
-
 ```typescript
 await page.waitForSelector('[data-testid="expected-element"]', {
   state: 'visible',
@@ -62,14 +57,12 @@ await page.waitForLoadState('networkidle')
 ```
 
 **Files Affected**:
-
-*   `e2e/i18n.spec.ts` (23 instances)
-*   `e2e/offline.spec.ts` (6+ instances)
+- `e2e/i18n.spec.ts` (23 instances)
+- `e2e/offline.spec.ts` (6+ instances)
 
 ### Phase 3: Add Test Context to Tests
 
 **Pattern**:
-
 ```typescript
 import { TestContext } from './fixtures/test-helpers'
 
@@ -97,13 +90,11 @@ test.describe('My Feature', () => {
 **File**: `e2e/visual-regression.spec.ts`
 
 **Pattern to Find**:
-
 ```typescript
 await new Promise((resolve) => setTimeout(resolve, 2000))
 ```
 
 **Replace With**:
-
 ```typescript
 import { waitForCondition } from './fixtures/test-helpers'
 
@@ -113,7 +104,7 @@ await waitForCondition(
 )
 ```
 
-***
+---
 
 ## Automated Migration Script
 
@@ -179,12 +170,11 @@ migrateTests().catch(console.error)
 ```
 
 **Run**:
-
 ```bash
 pnpm tsx scripts/migrate-e2e-tests.ts
 ```
 
-***
+---
 
 ## Manual Migration Steps
 
@@ -231,7 +221,6 @@ test.describe('My Feature', () => {
 ### Step 3: Replace Patterns
 
 #### Pattern 1: Message with Timestamp
-
 ```typescript
 // Before
 const msg = `Test ${Date.now()}`
@@ -241,7 +230,6 @@ const msg = `Test ${generateTestId('message')}`
 ```
 
 #### Pattern 2: Channel with Timestamp
-
 ```typescript
 // Before
 const channel = `channel-${Date.now()}`
@@ -251,7 +239,6 @@ const channel = testContext.uniqueId('channel')
 ```
 
 #### Pattern 3: Wait for Animation
-
 ```typescript
 // Before
 await page.waitForTimeout(1000)
@@ -264,7 +251,6 @@ await waitForCondition(
 ```
 
 #### Pattern 4: Random Values
-
 ```typescript
 // Before
 const random = Math.random()
@@ -274,7 +260,7 @@ const rng = new SeededRandom('my-test')
 const random = rng.next()
 ```
 
-***
+---
 
 ## Testing Migration Success
 
@@ -290,51 +276,51 @@ done
 
 All runs should pass identically.
 
-***
+---
 
 ## Verification Checklist
 
-*   \[ ] No `Date.now()` in test files
-*   \[ ] No `Math.random()` in test files
-*   \[ ] Minimal `waitForTimeout()` (only where absolutely necessary)
-*   \[ ] All timeouts have proper wait conditions as alternative
-*   \[ ] Test context used for unique IDs
-*   \[ ] Tests pass 100% of the time (run 10+ times)
-*   \[ ] No CI-specific test failures
+- [ ] No `Date.now()` in test files
+- [ ] No `Math.random()` in test files
+- [ ] Minimal `waitForTimeout()` (only where absolutely necessary)
+- [ ] All timeouts have proper wait conditions as alternative
+- [ ] Test context used for unique IDs
+- [ ] Tests pass 100% of the time (run 10+ times)
+- [ ] No CI-specific test failures
 
-***
+---
 
 ## Files Already Updated
 
-*   ✅ `/e2e/fixtures/test-helpers.ts` - Created with all helpers
-*   ✅ `/docs/E2E-TEST-MATRIX.md` - Complete platform matrix
-*   ✅ `/e2e/desktop-only/window-management.spec.ts` - Desktop tests
-*   ✅ `/e2e/mobile-only/biometric-auth.spec.ts` - Mobile biometric tests
+- ✅ `/e2e/fixtures/test-helpers.ts` - Created with all helpers
+- ✅ `/docs/E2E-TEST-MATRIX.md` - Complete platform matrix
+- ✅ `/e2e/desktop-only/window-management.spec.ts` - Desktop tests
+- ✅ `/e2e/mobile-only/biometric-auth.spec.ts` - Mobile biometric tests
 
-***
+---
 
 ## Files Requiring Migration
 
 ### High Priority (Most Flaky)
 
-1.  `e2e/chat.spec.ts` - 4 Date.now() instances
-2.  `e2e/offline.spec.ts` - 8 Date.now(), 6 waitForTimeout()
-3.  `e2e/mobile/offline.spec.ts` - 21 Date.now() instances
-4.  `e2e/mobile/messaging.spec.ts` - 14 Date.now() instances
+1. `e2e/chat.spec.ts` - 4 Date.now() instances
+2. `e2e/offline.spec.ts` - 8 Date.now(), 6 waitForTimeout()
+3. `e2e/mobile/offline.spec.ts` - 21 Date.now() instances
+4. `e2e/mobile/messaging.spec.ts` - 14 Date.now() instances
 
 ### Medium Priority
 
-5.  `e2e/i18n.spec.ts` - 23 waitForTimeout() instances
-6.  `e2e/message-sending.spec.ts` - 6 Date.now() instances
-7.  `e2e/mobile/network.spec.ts` - 6 Date.now() instances
+5. `e2e/i18n.spec.ts` - 23 waitForTimeout() instances
+6. `e2e/message-sending.spec.ts` - 6 Date.now() instances
+7. `e2e/mobile/network.spec.ts` - 6 Date.now() instances
 
 ### Low Priority (Fewer Instances)
 
-8.  `e2e/channel-management.spec.ts` - 2 instances
-9.  `e2e/settings.spec.ts` - 1 instance
+8. `e2e/channel-management.spec.ts` - 2 instances
+9. `e2e/settings.spec.ts` - 1 instance
 10. `e2e/mobile/auth.spec.ts` - 1 instance
 
-***
+---
 
 ## Timeline
 
@@ -345,26 +331,26 @@ All runs should pass identically.
 
 **Total Estimated Time**: 3-4 days
 
-***
+---
 
 ## Success Criteria
 
-1.  ✅ All E2E tests pass 100 times in a row locally
-2.  ✅ All E2E tests pass 10 times in a row in CI
-3.  ✅ No Date.now() or Math.random() in any test file
-4.  ✅ waitForTimeout() only used where absolutely necessary (< 5 instances total)
-5.  ✅ All new tests use deterministic patterns from the start
+1. ✅ All E2E tests pass 100 times in a row locally
+2. ✅ All E2E tests pass 10 times in a row in CI
+3. ✅ No Date.now() or Math.random() in any test file
+4. ✅ waitForTimeout() only used where absolutely necessary (< 5 instances total)
+5. ✅ All new tests use deterministic patterns from the start
 
-***
+---
 
 ## Resources
 
-*   [Test Helpers Documentation](../e2e/fixtures/test-helpers.ts)
-*   [E2E Test Matrix](./E2E-TEST-MATRIX)
-*   [Playwright Best Practices](https://playwright.dev/docs/best-practices)
-*   [Detox Best Practices](https://wix.github.io/Detox/docs/guide/test-id)
+- [Test Helpers Documentation](../e2e/fixtures/test-helpers.ts)
+- [E2E Test Matrix](./E2E-TEST-MATRIX.md)
+- [Playwright Best Practices](https://playwright.dev/docs/best-practices)
+- [Detox Best Practices](https://wix.github.io/Detox/docs/guide/test-id)
 
-***
+---
 
 **Maintained by**: nself-chat Team
 **Last Updated**: 2026-02-09

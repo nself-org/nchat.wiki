@@ -12,34 +12,36 @@ The Conflict Resolution System provides comprehensive conflict detection and res
 
 ### Components
 
-    ┌─────────────────────────────────────────────────────────┐
-    │                  Conflict Resolution                     │
-    ├─────────────────────────────────────────────────────────┤
-    │                                                           │
-    │  ┌────────────────────────────────────────────────┐     │
-    │  │      ConflictResolutionService                 │     │
-    │  │  - Conflict detection                          │     │
-    │  │  - Strategy selection                          │     │
-    │  │  - Conflict resolution                         │     │
-    │  │  - History tracking                            │     │
-    │  └────────────────────────────────────────────────┘     │
-    │                         │                               │
-    │           ┌─────────────┼─────────────┐                │
-    │           │             │             │                 │
-    │  ┌────────▼──────┐ ┌────▼──────┐ ┌──▼────────┐       │
-    │  │   Settings    │ │   Sync    │ │  Offline  │       │
-    │  │     Sync      │ │  Service  │ │   Queue   │       │
-    │  │    Service    │ │           │ │           │       │
-    │  └───────────────┘ └───────────┘ └───────────┘       │
-    │                                                         │
-    │  ┌────────────────────────────────────────────────┐   │
-    │  │              UI Components                      │   │
-    │  │  - ConflictDialog                              │   │
-    │  │  - ConflictHistory                             │   │
-    │  │  - SyncStatusIndicator                         │   │
-    │  └────────────────────────────────────────────────┘   │
-    │                                                         │
-    └─────────────────────────────────────────────────────────┘
+```
+┌─────────────────────────────────────────────────────────┐
+│                  Conflict Resolution                     │
+├─────────────────────────────────────────────────────────┤
+│                                                           │
+│  ┌────────────────────────────────────────────────┐     │
+│  │      ConflictResolutionService                 │     │
+│  │  - Conflict detection                          │     │
+│  │  - Strategy selection                          │     │
+│  │  - Conflict resolution                         │     │
+│  │  - History tracking                            │     │
+│  └────────────────────────────────────────────────┘     │
+│                         │                               │
+│           ┌─────────────┼─────────────┐                │
+│           │             │             │                 │
+│  ┌────────▼──────┐ ┌────▼──────┐ ┌──▼────────┐       │
+│  │   Settings    │ │   Sync    │ │  Offline  │       │
+│  │     Sync      │ │  Service  │ │   Queue   │       │
+│  │    Service    │ │           │ │           │       │
+│  └───────────────┘ └───────────┘ └───────────┘       │
+│                                                         │
+│  ┌────────────────────────────────────────────────┐   │
+│  │              UI Components                      │   │
+│  │  - ConflictDialog                              │   │
+│  │  - ConflictHistory                             │   │
+│  │  - SyncStatusIndicator                         │   │
+│  └────────────────────────────────────────────────┘   │
+│                                                         │
+└─────────────────────────────────────────────────────────┘
+```
 
 ## Conflict Types
 
@@ -47,60 +49,60 @@ The Conflict Resolution System provides comprehensive conflict detection and res
 
 #### Message Edit
 
-*   **Scenario**: Same message edited offline by multiple users
-*   **Detection**: Compare content hash and timestamps
-*   **Default Strategy**: `last-write-wins`
-*   **Severity**: Medium
+- **Scenario**: Same message edited offline by multiple users
+- **Detection**: Compare content hash and timestamps
+- **Default Strategy**: `last-write-wins`
+- **Severity**: Medium
 
 #### Message Delete
 
-*   **Scenario**: Message deleted while offline edits pending
-*   **Detection**: Local edit exists but remote is deleted
-*   **Default Strategy**: `manual`
-*   **Severity**: Critical
+- **Scenario**: Message deleted while offline edits pending
+- **Detection**: Local edit exists but remote is deleted
+- **Default Strategy**: `manual`
+- **Severity**: Critical
 
 ### 2. Channel Conflicts
 
 #### Channel Settings
 
-*   **Scenario**: Channel name, description, or permissions changed
-*   **Detection**: Compare settings version
-*   **Default Strategy**: `server-wins`
-*   **Severity**: Critical
+- **Scenario**: Channel name, description, or permissions changed
+- **Detection**: Compare settings version
+- **Default Strategy**: `server-wins`
+- **Severity**: Critical
 
 ### 3. Settings Conflicts
 
 #### User Settings
 
-*   **Scenario**: Settings changed on multiple devices
-*   **Detection**: Compare version numbers
-*   **Default Strategy**: `merge`
-*   **Severity**: Low to High (depends on fields)
+- **Scenario**: Settings changed on multiple devices
+- **Detection**: Compare version numbers
+- **Default Strategy**: `merge`
+- **Severity**: Low to High (depends on fields)
 
 **Critical Settings Fields**:
 
-*   `privacy.onlineStatusVisible`
-*   `privacy.lastSeenVisible`
-*   `privacy.profileVisible`
-*   `notifications.quietHoursEnabled`
+- `privacy.onlineStatusVisible`
+- `privacy.lastSeenVisible`
+- `privacy.profileVisible`
+- `notifications.quietHoursEnabled`
 
 ### 4. File Conflicts
 
 #### File Upload
 
-*   **Scenario**: Same file uploaded multiple times
-*   **Detection**: Compare file hash
-*   **Default Strategy**: `last-write-wins`
-*   **Severity**: Low
+- **Scenario**: Same file uploaded multiple times
+- **Detection**: Compare file hash
+- **Default Strategy**: `last-write-wins`
+- **Severity**: Low
 
 ### 5. Thread Conflicts
 
 #### Thread Reply
 
-*   **Scenario**: Thread modified while offline
-*   **Detection**: Compare thread version
-*   **Default Strategy**: `last-write-wins`
-*   **Severity**: Medium
+- **Scenario**: Thread modified while offline
+- **Detection**: Compare thread version
+- **Default Strategy**: `last-write-wins`
+- **Severity**: Medium
 
 ## Resolution Strategies
 
@@ -113,21 +115,21 @@ const resolution = resolveLastWriteWins(entity)
 
 **Use Cases**:
 
-*   Message edits
-*   File uploads
-*   Thread replies
-*   Non-critical updates
+- Message edits
+- File uploads
+- Thread replies
+- Non-critical updates
 
 **Pros**:
 
-*   Simple and deterministic
-*   No user intervention required
-*   Fast resolution
+- Simple and deterministic
+- No user intervention required
+- Fast resolution
 
 **Cons**:
 
-*   May lose data if older change is more important
-*   Doesn't consider semantic meaning
+- May lose data if older change is more important
+- Doesn't consider semantic meaning
 
 ### 2. Server-Wins
 
@@ -140,21 +142,21 @@ const resolution = {
 
 **Use Cases**:
 
-*   Permissions and roles
-*   Channel settings
-*   Security-sensitive data
-*   Administrative changes
+- Permissions and roles
+- Channel settings
+- Security-sensitive data
+- Administrative changes
 
 **Pros**:
 
-*   Maintains authority of server
-*   Prevents privilege escalation
-*   Simple to implement
+- Maintains authority of server
+- Prevents privilege escalation
+- Simple to implement
 
 **Cons**:
 
-*   Local changes always discarded
-*   May frustrate users
+- Local changes always discarded
+- May frustrate users
 
 ### 3. Client-Wins
 
@@ -167,20 +169,20 @@ const resolution = {
 
 **Use Cases**:
 
-*   User preferences
-*   Draft messages
-*   Temporary data
-*   UI state
+- User preferences
+- Draft messages
+- Temporary data
+- UI state
 
 **Pros**:
 
-*   User's intent preserved
-*   Good for user-specific data
+- User's intent preserved
+- Good for user-specific data
 
 **Cons**:
 
-*   May conflict with server state
-*   Not suitable for shared data
+- May conflict with server state
+- Not suitable for shared data
 
 ### 4. Merge
 
@@ -191,21 +193,21 @@ const resolution = mergeObjects(local, remote)
 
 **Use Cases**:
 
-*   Settings synchronization
-*   Non-conflicting field updates
-*   Additive changes (arrays, sets)
+- Settings synchronization
+- Non-conflicting field updates
+- Additive changes (arrays, sets)
 
 **Pros**:
 
-*   Preserves changes from both sides
-*   Best user experience
-*   Minimal data loss
+- Preserves changes from both sides
+- Best user experience
+- Minimal data loss
 
 **Cons**:
 
-*   Complex to implement
-*   May produce unexpected results
-*   Some conflicts still need manual resolution
+- Complex to implement
+- May produce unexpected results
+- Some conflicts still need manual resolution
 
 **Merge Algorithm**:
 
@@ -261,22 +263,22 @@ const resolution = {
 
 **Use Cases**:
 
-*   Critical conflicts
-*   Security-sensitive changes
-*   Large differences
-*   Unresolvable conflicts
+- Critical conflicts
+- Security-sensitive changes
+- Large differences
+- Unresolvable conflicts
 
 **Pros**:
 
-*   User has full control
-*   No data loss without consent
-*   Transparent process
+- User has full control
+- No data loss without consent
+- Transparent process
 
 **Cons**:
 
-*   Requires user intervention
-*   Delays synchronization
-*   May be confusing for users
+- Requires user intervention
+- Delays synchronization
+- May be confusing for users
 
 ## Settings Sync
 
@@ -393,10 +395,10 @@ function hasCriticalSettingsConflict(local: UserSettings, remote: UserSettings):
 
 **Solution**:
 
-1.  Detect conflict using timestamps
-2.  Apply last-write-wins strategy
-3.  Notify both users of conflict
-4.  Show conflict in history
+1. Detect conflict using timestamps
+2. Apply last-write-wins strategy
+3. Notify both users of conflict
+4. Show conflict in history
 
 ### 2. Network Interruption During Sync
 
@@ -404,11 +406,11 @@ function hasCriticalSettingsConflict(local: UserSettings, remote: UserSettings):
 
 **Solution**:
 
-1.  Transaction-based sync
-2.  Rollback on failure
-3.  Retry with exponential backoff
-4.  Local changes preserved
-5.  Sync status: `error`
+1. Transaction-based sync
+2. Rollback on failure
+3. Retry with exponential backoff
+4. Local changes preserved
+5. Sync status: `error`
 
 ### 3. Partial Sync
 
@@ -416,10 +418,10 @@ function hasCriticalSettingsConflict(local: UserSettings, remote: UserSettings):
 
 **Solution**:
 
-1.  Atomic sync per category
-2.  Track which categories synced
-3.  Retry failed categories
-4.  Show partial sync status
+1. Atomic sync per category
+2. Track which categories synced
+3. Retry failed categories
+4. Show partial sync status
 
 ### 4. Invalid Settings Data
 
@@ -427,10 +429,10 @@ function hasCriticalSettingsConflict(local: UserSettings, remote: UserSettings):
 
 **Solution**:
 
-1.  Validate settings before sync
-2.  Fallback to defaults for invalid fields
-3.  Log validation errors
-4.  Notify user of reset fields
+1. Validate settings before sync
+2. Fallback to defaults for invalid fields
+3. Log validation errors
+4. Notify user of reset fields
 
 ```typescript
 function validateSettings(settings: unknown): UserSettings {
@@ -457,9 +459,9 @@ function validateSettings(settings: unknown): UserSettings {
 
 **Solution**:
 
-1.  Store schema version in settings metadata
-2.  Migrate old settings to new schema
-3.  Preserve unknown fields for backward compatibility
+1. Store schema version in settings metadata
+2. Migrate old settings to new schema
+3. Preserve unknown fields for backward compatibility
 
 ```typescript
 interface SettingsMetadata {
@@ -489,10 +491,10 @@ function migrateSettings(
 
 **Solution**:
 
-1.  Use optimistic locking (version numbers)
-2.  First sync wins, others conflict
-3.  Retry with merged settings
-4.  Exponential backoff to prevent thundering herd
+1. Use optimistic locking (version numbers)
+2. First sync wins, others conflict
+3. Retry with merged settings
+4. Exponential backoff to prevent thundering herd
 
 ```typescript
 async function syncWithRetry(settings: UserSettings, maxRetries = 3): Promise<void> {
@@ -536,11 +538,11 @@ Shows conflict details and allows user to choose resolution.
 
 **Features**:
 
-*   Side-by-side diff view
-*   Timestamp comparison
-*   Version display
-*   Strategy selection
-*   Critical conflict warnings
+- Side-by-side diff view
+- Timestamp comparison
+- Version display
+- Strategy selection
+- Critical conflict warnings
 
 ### ConflictHistory
 
@@ -552,11 +554,11 @@ Displays history of resolved conflicts.
 
 **Features**:
 
-*   Chronological list
-*   Filter by type
-*   View details
-*   Resolution strategy badges
-*   Clear history option
+- Chronological list
+- Filter by type
+- View details
+- Resolution strategy badges
+- Clear history option
 
 ### SyncStatusIndicator
 
@@ -575,11 +577,11 @@ Shows current sync status.
 
 **Features**:
 
-*   Status icon with color
-*   Last sync time
-*   Conflict count badge
-*   Manual sync button
-*   Multiple display variants
+- Status icon with color
+- Last sync time
+- Conflict count badge
+- Manual sync button
+- Multiple display variants
 
 ## API Reference
 
@@ -645,16 +647,16 @@ class SettingsSyncService {
 
 ### Test Coverage
 
-*   ✅ Conflict detection (all types)
-*   ✅ Resolution strategies (all strategies)
-*   ✅ Settings merge algorithm
-*   ✅ Critical conflict detection
-*   ✅ Auto-resolution
-*   ✅ Manual resolution
-*   ✅ History tracking
-*   ✅ Event system
-*   ✅ Edge cases (network errors, concurrent edits, etc.)
-*   ✅ UI components
+- ✅ Conflict detection (all types)
+- ✅ Resolution strategies (all strategies)
+- ✅ Settings merge algorithm
+- ✅ Critical conflict detection
+- ✅ Auto-resolution
+- ✅ Manual resolution
+- ✅ History tracking
+- ✅ Event system
+- ✅ Edge cases (network errors, concurrent edits, etc.)
+- ✅ UI components
 
 ### Test Scenarios
 
@@ -675,73 +677,73 @@ describe('Conflict Resolution', () => {
 
 ### Benchmarks
 
-*   **Conflict Detection**: < 1ms
-*   **Simple Resolution**: < 1ms
-*   **Merge Resolution**: < 5ms (typical settings object)
-*   **History Query**: < 1ms (100 entries)
-*   **Settings Sync**: < 100ms (network dependent)
+- **Conflict Detection**: < 1ms
+- **Simple Resolution**: < 1ms
+- **Merge Resolution**: < 5ms (typical settings object)
+- **History Query**: < 1ms (100 entries)
+- **Settings Sync**: < 100ms (network dependent)
 
 ### Optimizations
 
-1.  **Lazy Conflict Detection**: Only detect when needed
-2.  **Incremental Sync**: Only sync changed categories
-3.  **Debounced Sync**: Batch multiple updates
-4.  **Cached Validation**: Validate settings once
-5.  **Indexed History**: Fast queries with indexing
+1. **Lazy Conflict Detection**: Only detect when needed
+2. **Incremental Sync**: Only sync changed categories
+3. **Debounced Sync**: Batch multiple updates
+4. **Cached Validation**: Validate settings once
+5. **Indexed History**: Fast queries with indexing
 
 ## Security
 
 ### Threat Mitigation
 
-1.  **Privilege Escalation**: Server-wins for permissions
-2.  **Data Injection**: Validate all settings
-3.  **Race Conditions**: Optimistic locking
-4.  **Replay Attacks**: Timestamp validation
-5.  **Man-in-the-Middle**: HTTPS only
+1. **Privilege Escalation**: Server-wins for permissions
+2. **Data Injection**: Validate all settings
+3. **Race Conditions**: Optimistic locking
+4. **Replay Attacks**: Timestamp validation
+5. **Man-in-the-Middle**: HTTPS only
 
 ### Privacy
 
-*   Settings encrypted in transit (HTTPS)
-*   Conflict history stored locally only
-*   No sensitive data in logs
-*   User can clear conflict history
+- Settings encrypted in transit (HTTPS)
+- Conflict history stored locally only
+- No sensitive data in logs
+- User can clear conflict history
 
 ## Future Enhancements
 
 ### Planned Features
 
-1.  **Smart Conflict Prediction**: ML-based conflict detection
-2.  **Collaborative Editing**: Real-time conflict resolution
-3.  **Undo/Redo**: Revert conflict resolutions
-4.  **Conflict Prevention**: Lock resources during edit
-5.  **Multi-User Merge**: 3-way merge for multiple users
+1. **Smart Conflict Prediction**: ML-based conflict detection
+2. **Collaborative Editing**: Real-time conflict resolution
+3. **Undo/Redo**: Revert conflict resolutions
+4. **Conflict Prevention**: Lock resources during edit
+5. **Multi-User Merge**: 3-way merge for multiple users
 
 ### Research Areas
 
-*   CRDT (Conflict-free Replicated Data Types)
-*   Operational Transformation
-*   Vector clocks for distributed systems
-*   Automatic conflict resolution using AI
+- CRDT (Conflict-free Replicated Data Types)
+- Operational Transformation
+- Vector clocks for distributed systems
+- Automatic conflict resolution using AI
 
 ## References
 
-*   [Operational Transformation](https://en.wikipedia.org/wiki/Operational_transformation)
-*   [CRDTs](https://crdt.tech/)
-*   [Git Merge Strategies](https://git-scm.com/docs/merge-strategies)
-*   [Amazon DynamoDB Conflict Resolution](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/conflict-resolution.html)
+- [Operational Transformation](https://en.wikipedia.org/wiki/Operational_transformation)
+- [CRDTs](https://crdt.tech/)
+- [Git Merge Strategies](https://git-scm.com/docs/merge-strategies)
+- [Amazon DynamoDB Conflict Resolution](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/conflict-resolution.html)
 
 ## Changelog
 
 ### v0.9.1 (2026-02-03)
 
-*   ✅ Complete conflict resolution service
-*   ✅ Settings sync with merge strategies
-*   ✅ UI components for conflict management
-*   ✅ Comprehensive tests
-*   ✅ Edge case handling
-*   ✅ Documentation complete
+- ✅ Complete conflict resolution service
+- ✅ Settings sync with merge strategies
+- ✅ UI components for conflict management
+- ✅ Comprehensive tests
+- ✅ Edge case handling
+- ✅ Documentation complete
 
-***
+---
 
 **Status**: Production Ready
 **Test Coverage**: 95%+
