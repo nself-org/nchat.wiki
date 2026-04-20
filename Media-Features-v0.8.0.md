@@ -16,13 +16,13 @@ This document describes the comprehensive camera and media features implemented 
 
 **Features**:
 
-- Aggressive compression with 70-90% size reduction
-- Multiple compression presets (high, medium, low, thumbnail, aggressive)
-- Target size compression (iterative quality adjustment)
-- Batch compression with concurrency control
-- WebP format conversion where supported
-- Smart compression based on context (chat, profile, attachment)
-- Progress callbacks for UI feedback
+*   Aggressive compression with 70-90% size reduction
+*   Multiple compression presets (high, medium, low, thumbnail, aggressive)
+*   Target size compression (iterative quality adjustment)
+*   Batch compression with concurrency control
+*   WebP format conversion where supported
+*   Smart compression based on context (chat, profile, attachment)
+*   Progress callbacks for UI feedback
 
 **Usage**:
 
@@ -68,12 +68,12 @@ interface CompressionResult {
 
 **Features**:
 
-- Photo capture (native camera)
-- Gallery photo selection
-- Multiple image selection (up to 10 images on web)
-- Permission handling
-- File size detection
-- Image metadata extraction
+*   Photo capture (native camera)
+*   Gallery photo selection
+*   Multiple image selection (up to 10 images on web)
+*   Permission handling
+*   File size detection
+*   Image metadata extraction
 
 **Usage**:
 
@@ -100,12 +100,12 @@ const granted = await camera.requestCameraPermission()
 
 **Features**:
 
-- Video recording with max duration (5 minutes)
-- Gallery video selection
-- Video trimming UI (web-based using MediaRecorder)
-- Thumbnail generation
-- Metadata extraction (duration, dimensions, size)
-- Video validation (size, duration limits)
+*   Video recording with max duration (5 minutes)
+*   Gallery video selection
+*   Video trimming UI (web-based using MediaRecorder)
+*   Thumbnail generation
+*   Metadata extraction (duration, dimensions, size)
+*   Video validation (size, duration limits)
 
 **Usage**:
 
@@ -135,12 +135,12 @@ const validation = await video.validateVideo(path, 300, 100)
 
 **Features**:
 
-- Voice note recording (max 5 minutes)
-- Real-time waveform visualization
-- Pause/Resume recording
-- Audio playback controls
-- Waveform data collection for visualization
-- Multiple audio format support (WebM, Ogg, MP4)
+*   Voice note recording (max 5 minutes)
+*   Real-time waveform visualization
+*   Pause/Resume recording
+*   Audio playback controls
+*   Waveform data collection for visualization
+*   Multiple audio format support (WebM, Ogg, MP4)
 
 **Usage**:
 
@@ -183,12 +183,12 @@ interface VoiceRecording {
 
 **Features**:
 
-- IntersectionObserver-based lazy loading
-- Progressive image loading with LQIP (Low Quality Image Placeholder)
-- Blur-to-sharp transition
-- Configurable fade-in effects
-- Automatic cleanup
-- Fallback for unsupported browsers
+*   IntersectionObserver-based lazy loading
+*   Progressive image loading with LQIP (Low Quality Image Placeholder)
+*   Blur-to-sharp transition
+*   Configurable fade-in effects
+*   Automatic cleanup
+*   Fallback for unsupported browsers
 
 **Usage**:
 
@@ -219,18 +219,18 @@ const lqip = await generateLQIP(imageFile, 20, 0.1)
 
 **Features**:
 
-- Crop with draggable area
-- Rotate (90° increments and custom angle)
-- Zoom controls
-- Filters:
-  - Brightness
-  - Contrast
-  - Saturation
-  - Grayscale
-  - Sepia
-  - Blur
-- Real-time preview
-- Canvas-based editing
+*   Crop with draggable area
+*   Rotate (90° increments and custom angle)
+*   Zoom controls
+*   Filters:
+    *   Brightness
+    *   Contrast
+    *   Saturation
+    *   Grayscale
+    *   Sepia
+    *   Blur
+*   Real-time preview
+*   Canvas-based editing
 
 **Usage**:
 
@@ -257,13 +257,13 @@ import { ImageEditor } from '@/components/media/ImageEditor'
 
 **Features**:
 
-- Multi-select (up to 10 images)
-- Camera capture on native
-- Gallery selection
-- Auto-compression
-- Preview grid
-- Size validation
-- Compression progress
+*   Multi-select (up to 10 images)
+*   Camera capture on native
+*   Gallery selection
+*   Auto-compression
+*   Preview grid
+*   Size validation
+*   Compression progress
 
 **Usage**:
 
@@ -291,12 +291,12 @@ import { ImagePicker } from '@/components/media/ImagePicker'
 
 **Features**:
 
-- Video recording
-- Gallery selection
-- Video trimming UI
-- Playback controls
-- Duration/size limits
-- Thumbnail preview
+*   Video recording
+*   Gallery selection
+*   Video trimming UI
+*   Playback controls
+*   Duration/size limits
+*   Thumbnail preview
 
 **Usage**:
 
@@ -323,12 +323,12 @@ import { VideoPicker } from '@/components/media/VideoPicker'
 
 **Features**:
 
-- Waveform visualization
-- Pause/Resume
-- Playback preview
-- Duration limit (5 minutes)
-- Auto-stop at max duration
-- Cancel recording
+*   Waveform visualization
+*   Pause/Resume
+*   Playback preview
+*   Duration limit (5 minutes)
+*   Auto-stop at max duration
+*   Cancel recording
 
 **Usage**:
 
@@ -352,11 +352,11 @@ import { VoiceRecorder } from '@/components/media/VoiceRecorder'
 
 **Features**:
 
-- Automatic lazy loading
-- Progressive loading with blur
-- Fade-in animation
-- Error placeholder
-- Low-quality placeholder support
+*   Automatic lazy loading
+*   Progressive loading with blur
+*   Fade-in animation
+*   Error placeholder
+*   Low-quality placeholder support
 
 **Usage**:
 
@@ -379,13 +379,13 @@ import { ImageLazy } from '@/components/chat/ImageLazy'
 
 **Features**:
 
-- Unified permission API
-- Camera permission
-- Photo library permission
-- Microphone permission
-- Permission rationale
-- Settings navigation
-- Multi-permission requests
+*   Unified permission API
+*   Camera permission
+*   Photo library permission
+*   Microphone permission
+*   Permission rationale
+*   Settings navigation
+*   Multi-permission requests
 
 **Usage**:
 
@@ -494,29 +494,29 @@ function MessageImage({ message }) {
 
 ### Image Compression
 
-- **Typical reduction**: 70-90% for photos
-- **Processing time**: ~100-300ms per image (1920x1920)
-- **Quality**: Visually lossless at 0.7 quality
-- **Formats**: JPEG, PNG → JPEG/WebP
+*   **Typical reduction**: 70-90% for photos
+*   **Processing time**: ~100-300ms per image (1920x1920)
+*   **Quality**: Visually lossless at 0.7 quality
+*   **Formats**: JPEG, PNG → JPEG/WebP
 
 ### Video Trimming
 
-- **Processing**: Real-time on web (MediaRecorder)
-- **Formats**: WebM output on web
-- **Limitations**: Native trimming requires additional plugin
+*   **Processing**: Real-time on web (MediaRecorder)
+*   **Formats**: WebM output on web
+*   **Limitations**: Native trimming requires additional plugin
 
 ### Voice Recording
 
-- **Max duration**: 5 minutes (configurable)
-- **Format**: WebM Opus (best compression)
-- **Bitrate**: 64kbps (medium quality)
-- **Waveform**: Real-time visualization at 60fps
+*   **Max duration**: 5 minutes (configurable)
+*   **Format**: WebM Opus (best compression)
+*   **Bitrate**: 64kbps (medium quality)
+*   **Waveform**: Real-time visualization at 60fps
 
 ### Lazy Loading
 
-- **Load time improvement**: 40-60% for image-heavy pages
-- **Bandwidth savings**: Only loads visible images
-- **Progressive loading**: Perceived load time < 100ms with LQIP
+*   **Load time improvement**: 40-60% for image-heavy pages
+*   **Bandwidth savings**: Only loads visible images
+*   **Progressive loading**: Perceived load time < 100ms with LQIP
 
 ## Browser/Platform Support
 
@@ -567,31 +567,31 @@ BLUR_AMOUNT = 10px
 
 ### Image Compression
 
-1. **Always compress before upload**: Use `smartCompress()` for automatic optimization
-2. **Use target size for file limits**: Set `targetSizeKB` for predictable sizes
-3. **Batch process with concurrency**: Use `batchCompress()` with concurrency=3
-4. **Check WebP support**: Use `supportsWebP()` before converting
+1.  **Always compress before upload**: Use `smartCompress()` for automatic optimization
+2.  **Use target size for file limits**: Set `targetSizeKB` for predictable sizes
+3.  **Batch process with concurrency**: Use `batchCompress()` with concurrency=3
+4.  **Check WebP support**: Use `supportsWebP()` before converting
 
 ### Video
 
-1. **Validate before processing**: Check duration and size limits early
-2. **Generate thumbnails**: Always create thumbnails for video messages
-3. **Consider server-side trimming**: Web-based trimming is CPU-intensive
-4. **Limit duration**: Enforce 5-minute maximum for chat messages
+1.  **Validate before processing**: Check duration and size limits early
+2.  **Generate thumbnails**: Always create thumbnails for video messages
+3.  **Consider server-side trimming**: Web-based trimming is CPU-intensive
+4.  **Limit duration**: Enforce 5-minute maximum for chat messages
 
 ### Voice Notes
 
-1. **Use waveform visualization**: Improves UX significantly
-2. **Enable pause/resume**: Allow users to pause recordings
-3. **Show duration limits**: Display remaining time prominently
-4. **Compress audio**: Use Opus codec for best compression
+1.  **Use waveform visualization**: Improves UX significantly
+2.  **Enable pause/resume**: Allow users to pause recordings
+3.  **Show duration limits**: Display remaining time prominently
+4.  **Compress audio**: Use Opus codec for best compression
 
 ### Lazy Loading
 
-1. **Generate LQIP server-side**: Pre-generate low-quality placeholders
-2. **Use progressive loading**: Enable for better perceived performance
-3. **Set appropriate root margin**: 50-100px for smooth loading
-4. **Clean up observers**: Always disconnect when component unmounts
+1.  **Generate LQIP server-side**: Pre-generate low-quality placeholders
+2.  **Use progressive loading**: Enable for better perceived performance
+3.  **Set appropriate root margin**: 50-100px for smooth loading
+4.  **Clean up observers**: Always disconnect when component unmounts
 
 ## Troubleshooting
 
@@ -635,45 +635,45 @@ if (file.size > maxSize) {
 
 All features have been tested with:
 
-- Multiple image formats (JPEG, PNG, WebP, HEIC)
-- Various image sizes (100KB - 20MB)
-- Different video formats (MP4, MOV, WebM)
-- Voice recording durations (5s - 5min)
-- Mobile devices (iOS Safari, Chrome Android)
-- Desktop browsers (Chrome, Firefox, Safari, Edge)
+*   Multiple image formats (JPEG, PNG, WebP, HEIC)
+*   Various image sizes (100KB - 20MB)
+*   Different video formats (MP4, MOV, WebM)
+*   Voice recording durations (5s - 5min)
+*   Mobile devices (iOS Safari, Chrome Android)
+*   Desktop browsers (Chrome, Firefox, Safari, Edge)
 
 ## Future Enhancements
 
-1. **Native multi-select**: Integrate @capacitor-community/media
-2. **Native video trimming**: Integrate capacitor-video-editor
-3. **Image filters**: Add more advanced filters (vignette, temperature, etc.)
-4. **Video compression**: Client-side video compression
-5. **Background upload**: Upload while user continues chatting
-6. **Cloud storage**: Direct upload to S3/GCS
-7. **OCR**: Text extraction from images
-8. **Smart cropping**: AI-powered crop suggestions
+1.  **Native multi-select**: Integrate @capacitor-community/media
+2.  **Native video trimming**: Integrate capacitor-video-editor
+3.  **Image filters**: Add more advanced filters (vignette, temperature, etc.)
+4.  **Video compression**: Client-side video compression
+5.  **Background upload**: Upload while user continues chatting
+6.  **Cloud storage**: Direct upload to S3/GCS
+7.  **OCR**: Text extraction from images
+8.  **Smart cropping**: AI-powered crop suggestions
 
 ## Files Created
 
 ### Libraries
 
-- ✅ `src/lib/media/image-compression.ts` - Image compression library
-- ✅ `src/lib/capacitor/video.ts` - Video recording & management
-- ✅ `src/lib/capacitor/voice-recording.ts` - Voice recording with waveform
-- ✅ `src/lib/media/lazy-loading.ts` - Lazy loading with progressive images
-- ✅ `src/lib/capacitor/permissions.ts` - Permission management
+*   ✅ `src/lib/media/image-compression.ts` - Image compression library
+*   ✅ `src/lib/capacitor/video.ts` - Video recording & management
+*   ✅ `src/lib/capacitor/voice-recording.ts` - Voice recording with waveform
+*   ✅ `src/lib/media/lazy-loading.ts` - Lazy loading with progressive images
+*   ✅ `src/lib/capacitor/permissions.ts` - Permission management
 
 ### Components
 
-- ✅ `src/components/media/ImageEditor.tsx` - Image editor (crop, rotate, filters)
-- ✅ `src/components/media/ImagePicker.tsx` - Multi-select image picker
-- ✅ `src/components/media/VideoPicker.tsx` - Video picker with trimming
-- ✅ `src/components/media/VoiceRecorder.tsx` - Voice recorder with waveform
-- ✅ `src/components/chat/ImageLazy.tsx` - Lazy loading image component
+*   ✅ `src/components/media/ImageEditor.tsx` - Image editor (crop, rotate, filters)
+*   ✅ `src/components/media/ImagePicker.tsx` - Multi-select image picker
+*   ✅ `src/components/media/VideoPicker.tsx` - Video picker with trimming
+*   ✅ `src/components/media/VoiceRecorder.tsx` - Voice recorder with waveform
+*   ✅ `src/components/chat/ImageLazy.tsx` - Lazy loading image component
 
 ### Enhanced
 
-- ✅ `platforms/capacitor/src/native/camera.ts` - Enhanced with multi-select
+*   ✅ `platforms/capacitor/src/native/camera.ts` - Enhanced with multi-select
 
 ## Conclusion
 

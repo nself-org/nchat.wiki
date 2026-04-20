@@ -6,19 +6,19 @@
 
 This document serves as the official ledger for tracking feature completion status, test coverage, and documentation progress. It is synchronized with the Feature Registry (`src/config/feature-registry.ts`).
 
----
+***
 
 ## Table of Contents
 
-1. [Summary Dashboard](#summary-dashboard)
-2. [Phase Progress](#phase-progress)
-3. [Feature Status by Category](#feature-status-by-category)
-4. [Detailed Feature Ledger](#detailed-feature-ledger)
-5. [Blocking Issues](#blocking-issues)
-6. [Recently Completed](#recently-completed)
-7. [In Progress](#in-progress)
+1.  [Summary Dashboard](#summary-dashboard)
+2.  [Phase Progress](#phase-progress)
+3.  [Feature Status by Category](#feature-status-by-category)
+4.  [Detailed Feature Ledger](#detailed-feature-ledger)
+5.  [Blocking Issues](#blocking-issues)
+6.  [Recently Completed](#recently-completed)
+7.  [In Progress](#in-progress)
 
----
+***
 
 ## Summary Dashboard
 
@@ -34,11 +34,9 @@ This document serves as the official ledger for tracking feature completion stat
 
 ### Progress Bar
 
-```
-Completed   [======                                              ] 5%
-In Progress [==================                                  ] 35%
-Remaining   [======================================              ] 60%
-```
+    Completed   [======                                              ] 5%
+    In Progress [==================                                  ] 35%
+    Remaining   [======================================              ] 60%
 
 ### Test Coverage Summary
 
@@ -57,7 +55,7 @@ Remaining   [======================================              ] 60%
 | User Documentation | 20%     | 100%   |
 | Developer Guides   | 30%     | 100%   |
 
----
+***
 
 ## Phase Progress
 
@@ -71,7 +69,7 @@ Remaining   [======================================              ] 60%
 
 **Phase 0 Status**: Complete (100%)
 
----
+***
 
 ### Phase 1: nSelf Backend Foundation
 
@@ -86,7 +84,7 @@ Remaining   [======================================              ] 60%
 
 **Phase 1 Status**: Not Started (0%)
 
----
+***
 
 ### Phase 2: nPlugins Inventory & Installation
 
@@ -103,7 +101,7 @@ Remaining   [======================================              ] 60%
 
 **Phase 2 Status**: Not Started (0%)
 
----
+***
 
 ### Phase 3: nPlugins Completion
 
@@ -121,7 +119,7 @@ Remaining   [======================================              ] 60%
 
 **Phase 3 Status**: Not Started (0%)
 
----
+***
 
 ### Phase 4: Replace All Mocks & Placeholders
 
@@ -139,7 +137,7 @@ Remaining   [======================================              ] 60%
 
 **Phase 4 Status**: In Progress (10%)
 
----
+***
 
 ### Phase 5: Core Messaging Parity
 
@@ -159,7 +157,7 @@ Remaining   [======================================              ] 60%
 
 **Phase 5 Status**: In Progress (30%)
 
----
+***
 
 ### Phase 6: Channels, Communities, Structures
 
@@ -174,7 +172,7 @@ Remaining   [======================================              ] 60%
 
 **Phase 6 Status**: In Progress (15%)
 
----
+***
 
 ### Phase 7: Realtime & Presence
 
@@ -188,7 +186,7 @@ Remaining   [======================================              ] 60%
 
 **Phase 7 Status**: In Progress (25%)
 
----
+***
 
 ### Phase 8: Voice, Video, Screen Share, Streaming
 
@@ -204,7 +202,7 @@ Remaining   [======================================              ] 60%
 
 **Phase 8 Status**: Not Started (0%)
 
----
+***
 
 ### Phase 9: Security & E2EE
 
@@ -220,7 +218,7 @@ Remaining   [======================================              ] 60%
 
 **Phase 9 Status**: Not Started (0%)
 
----
+***
 
 ### Phase 10: Auth & Identity
 
@@ -235,7 +233,7 @@ Remaining   [======================================              ] 60%
 
 **Phase 10 Status**: In Progress (20%)
 
----
+***
 
 ### Phase 11: Notifications & Reminders
 
@@ -248,7 +246,7 @@ Remaining   [======================================              ] 60%
 
 **Phase 11 Status**: Not Started (0%)
 
----
+***
 
 ### Phase 12: Billing, Plans, Crypto, Token Gating
 
@@ -262,7 +260,7 @@ Remaining   [======================================              ] 60%
 
 **Phase 12 Status**: Not Started (0%)
 
----
+***
 
 ### Phase 13: Moderation, Compliance, Reporting
 
@@ -276,7 +274,7 @@ Remaining   [======================================              ] 60%
 
 **Phase 13 Status**: In Progress (10%)
 
----
+***
 
 ### Phase 14: Search & Analytics
 
@@ -288,7 +286,7 @@ Remaining   [======================================              ] 60%
 
 **Phase 14 Status**: In Progress (25%)
 
----
+***
 
 ### Phase 15: White Label & Templates
 
@@ -301,7 +299,7 @@ Remaining   [======================================              ] 60%
 
 **Phase 15 Status**: In Progress (60%)
 
----
+***
 
 ### Phase 16: Multi-Platform Builds
 
@@ -314,7 +312,7 @@ Remaining   [======================================              ] 60%
 
 **Phase 16 Status**: In Progress (20%)
 
----
+***
 
 ### Phase 17-22: Final Phases
 
@@ -327,7 +325,7 @@ Remaining   [======================================              ] 60%
 | Phase 21: Documentation        | In Progress | 20%      |
 | Phase 22: New Plugins          | Not Started | 0%       |
 
----
+***
 
 ## Feature Status by Category
 
@@ -358,7 +356,7 @@ Remaining   [======================================              ] 60%
 | msg-translate            | Translation           | Not Started | 0%       | 0%    | 0%   | 5     | -             |
 | msg-polls                | Polls                 | In Progress | 40%      | 30%   | 20%  | 5     | -             |
 
----
+***
 
 ### Channels (12 features)
 
@@ -376,7 +374,7 @@ Remaining   [======================================              ] 60%
 | chan-members     | Member Management   | In Progress | 40%      | 25%   | 20%  | 6     | -               |
 | chan-permissions | Channel Permissions | Not Started | 0%       | 0%    | 0%   | 6     | chan-members    |
 
----
+***
 
 ### Presence (7 features)
 
@@ -390,7 +388,7 @@ Remaining   [======================================              ] 60%
 | pres-read-receipts     | Read Receipts     | Not Started | 0%       | 0%    | 0%   | 7     | -           |
 | pres-delivery-receipts | Delivery Receipts | Not Started | 0%       | 0%    | 0%   | 7     | -           |
 
----
+***
 
 ### Media (7 features)
 
@@ -404,7 +402,7 @@ Remaining   [======================================              ] 60%
 | media-stickers       | Stickers       | Not Started | 0%       | 0%    | 0%   | 5     | -        |
 | media-gallery        | Media Gallery  | Not Started | 0%       | 0%    | 0%   | 5     | -        |
 
----
+***
 
 ### Search (3 features)
 
@@ -414,7 +412,7 @@ Remaining   [======================================              ] 60%
 | search-filters  | Search Filters | Not Started | 0%       | 0%    | 0%   | 14    | search-messages |
 | search-ai       | AI Search      | In Progress | 30%      | 20%   | 10%  | 14    | -               |
 
----
+***
 
 ### Notifications (5 features)
 
@@ -426,7 +424,7 @@ Remaining   [======================================              ] 60%
 | notif-preferences | Notification Prefs   | Not Started | 0%       | 0%    | 0%   | 11    | notif-inapp |
 | notif-reminders   | Reminders            | Not Started | 0%       | 0%    | 0%   | 11    | -           |
 
----
+***
 
 ### Authentication (10 features)
 
@@ -442,7 +440,7 @@ Remaining   [======================================              ] 60%
 | auth-sessions       | Session Management | In Progress | 50%      | 30%   | 20%  | 10    | -        |
 | auth-sso-saml       | SAML SSO           | Not Started | 0%       | 0%    | 0%   | 10    | -        |
 
----
+***
 
 ### E2EE (6 features)
 
@@ -455,7 +453,7 @@ Remaining   [======================================              ] 60%
 | e2ee-key-recovery   | Key Recovery        | Not Started | 0%       | 0%    | 0%   | 9     | e2ee-key-backup   |
 | e2ee-device-lock    | Device Lock         | Not Started | 0%       | 0%    | 0%   | 9     | -                 |
 
----
+***
 
 ### Moderation (6 features)
 
@@ -468,7 +466,7 @@ Remaining   [======================================              ] 60%
 | mod-queue     | Moderation Queue   | Not Started | 0%       | 0%    | 0%   | 13    | mod-reports |
 | mod-actions   | Moderation Actions | Not Started | 0%       | 0%    | 0%   | 13    | mod-queue   |
 
----
+***
 
 ### Billing (5 features)
 
@@ -480,7 +478,7 @@ Remaining   [======================================              ] 60%
 | bill-crypto       | Crypto Payments    | Not Started | 0%       | 0%    | 0%   | 12    | -           |
 | bill-token-gating | Token Gating       | Not Started | 0%       | 0%    | 0%   | 12    | bill-crypto |
 
----
+***
 
 ### Voice & Video (7 features)
 
@@ -494,7 +492,7 @@ Remaining   [======================================              ] 60%
 | call-recording      | Call Recording    | Not Started | 0%       | 0%    | 0%   | 8     | call-voice-1to1  |
 | call-voice-channels | Voice Channels    | Not Started | 0%       | 0%    | 0%   | 8     | call-voice-group |
 
----
+***
 
 ### Streaming (4 features)
 
@@ -505,7 +503,7 @@ Remaining   [======================================              ] 60%
 | stream-reactions | Stream Reactions | Not Started | 0%       | 0%    | 0%   | 8     | stream-start |
 | stream-recording | Stream Recording | Not Started | 0%       | 0%    | 0%   | 8     | stream-start |
 
----
+***
 
 ### Integrations (5 features)
 
@@ -517,7 +515,7 @@ Remaining   [======================================              ] 60%
 | int-slack-import | Slack Import       | Not Started | 0%       | 0%    | 0%   | 2     | -        |
 | int-social       | Social Media       | In Progress | 30%      | 20%   | 10%  | 2     | -        |
 
----
+***
 
 ### Admin (5 features)
 
@@ -529,7 +527,7 @@ Remaining   [======================================              ] 60%
 | admin-analytics | Analytics       | In Progress | 40%      | 30%   | 20%  | 14    | -           |
 | admin-audit     | Audit Logs      | In Progress | 40%      | 30%   | 20%  | 14    | -           |
 
----
+***
 
 ### Compliance (5 features)
 
@@ -541,7 +539,7 @@ Remaining   [======================================              ] 60%
 | comp-legal-hold       | Legal Hold         | Not Started | 0%       | 0%    | 0%   | 13    | -        |
 | comp-retention        | Data Retention     | Not Started | 0%       | 0%    | 0%   | 13    | -        |
 
----
+***
 
 ### Platform (4 features)
 
@@ -552,7 +550,7 @@ Remaining   [======================================              ] 60%
 | plat-android | Android Application | Not Started | 0%       | 0%    | 0%   | 16    | plat-web |
 | plat-desktop | Desktop Application | Not Started | 0%       | 0%    | 0%   | 16    | plat-web |
 
----
+***
 
 ## Detailed Feature Ledger
 
@@ -561,14 +559,14 @@ Remaining   [======================================              ] 60%
 | Column   | Description                                 |
 | -------- | ------------------------------------------- |
 | ID       | Unique feature identifier                   |
-| Status   | not_started, in_progress, complete, blocked |
+| Status   | not\_started, in\_progress, complete, blocked |
 | Progress | Overall implementation progress (0-100%)    |
 | Tests    | Test coverage percentage                    |
 | Docs     | Documentation completeness                  |
 | Phase    | TODO.md phase number                        |
 | Blockers | Dependencies or blocking issues             |
 
----
+***
 
 ## Blocking Issues
 
@@ -578,7 +576,7 @@ Currently there are **0 blocked features**.
 | ---------- | ------------------- | --------------- | ----- | --- |
 | -          | -                   | -               | -     | -   |
 
----
+***
 
 ## Recently Completed
 
@@ -598,7 +596,7 @@ Currently there are **0 blocked features**.
 | msg-code-blocks     | Code Blocks          | 2026-02-01 | 5     |
 | auth-email-password | Email/Password Login | 2026-01-28 | 10    |
 
----
+***
 
 ## In Progress
 
@@ -642,7 +640,7 @@ Currently there are **0 blocked features**.
 | admin-audit        | Audit Logs           | 40%      | -        | -           |
 | plat-web           | Web Application      | 80%      | -        | -           |
 
----
+***
 
 ## Appendix: Status Definitions
 
@@ -650,8 +648,8 @@ Currently there are **0 blocked features**.
 
 | Status          | Definition                                   |
 | --------------- | -------------------------------------------- |
-| **not_started** | No implementation work has begun             |
-| **in_progress** | Active development underway                  |
+| **not\_started** | No implementation work has begun             |
+| **in\_progress** | Active development underway                  |
 | **complete**    | Fully implemented, tested, and documented    |
 | **blocked**     | Cannot proceed due to dependencies or issues |
 
@@ -686,8 +684,8 @@ Currently there are **0 blocked features**.
 | 75%      | Full API docs + user guide             |
 | 100%     | Complete API, user, and developer docs |
 
----
+***
 
-_This ledger is updated with each sprint completion. For the authoritative feature definitions, see `/src/config/feature-registry.ts`._
+*This ledger is updated with each sprint completion. For the authoritative feature definitions, see `/src/config/feature-registry.ts`.*
 
-_Last synchronized: 2026-02-03_
+*Last synchronized: 2026-02-03*

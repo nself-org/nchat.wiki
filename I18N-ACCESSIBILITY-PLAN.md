@@ -5,15 +5,15 @@
 **Status**: Implementation Plan
 **Tasks**: TODO.md #121, #122, #123 (Phase 18)
 
----
+***
 
 ## Executive Summary
 
 This document provides a comprehensive implementation plan for completing internationalization (i18n) and accessibility (a11y) features in nself-chat to production-ready status. The plan addresses:
 
-- **Task 121**: Complete i18n translation coverage
-- **Task 122**: Ensure WCAG AA accessibility compliance
-- **Task 123**: Add accessibility tests to CI
+*   **Task 121**: Complete i18n translation coverage
+*   **Task 122**: Ensure WCAG AA accessibility compliance
+*   **Task 123**: Add accessibility tests to CI
 
 ### Current State Assessment
 
@@ -24,7 +24,7 @@ This document provides a comprehensive implementation plan for completing intern
 | WCAG AA Compliance    | 70% Complete                 | 100%                |
 | Accessibility Testing | Partial                      | Full CI Integration |
 
----
+***
 
 ## Part 1: Internationalization (Task 121)
 
@@ -74,75 +74,67 @@ This document provides a comprehensive implementation plan for completing intern
 
 **Spanish (es) - Missing Files:**
 
-```
-src/locales/es/
-├── common.json    [EXISTS]
-├── chat.json      [EXISTS]
-├── settings.json  [EXISTS]
-├── admin.json     [NEEDED] - ~160 keys
-├── auth.json      [NEEDED] - ~120 keys
-└── errors.json    [NEEDED] - ~100 keys
-```
+    src/locales/es/
+    ├── common.json    [EXISTS]
+    ├── chat.json      [EXISTS]
+    ├── settings.json  [EXISTS]
+    ├── admin.json     [NEEDED] - ~160 keys
+    ├── auth.json      [NEEDED] - ~120 keys
+    └── errors.json    [NEEDED] - ~100 keys
 
 **French (fr) - Missing Files:**
 
-```
-src/locales/fr/
-├── common.json    [EXISTS]
-├── chat.json      [EXISTS]
-├── settings.json  [EXISTS]
-├── admin.json     [NEEDED] - ~160 keys
-├── auth.json      [NEEDED] - ~120 keys
-└── errors.json    [NEEDED] - ~100 keys
-```
+    src/locales/fr/
+    ├── common.json    [EXISTS]
+    ├── chat.json      [EXISTS]
+    ├── settings.json  [EXISTS]
+    ├── admin.json     [NEEDED] - ~160 keys
+    ├── auth.json      [NEEDED] - ~120 keys
+    └── errors.json    [NEEDED] - ~100 keys
 
 **Arabic (ar) - Missing Files + RTL Testing:**
 
-```
-src/locales/ar/
-├── common.json    [EXISTS]
-├── chat.json      [EXISTS]
-├── settings.json  [NEEDED] - ~140 keys
-├── admin.json     [NEEDED] - ~160 keys
-├── auth.json      [NEEDED] - ~120 keys
-└── errors.json    [NEEDED] - ~100 keys
-```
+    src/locales/ar/
+    ├── common.json    [EXISTS]
+    ├── chat.json      [EXISTS]
+    ├── settings.json  [NEEDED] - ~140 keys
+    ├── admin.json     [NEEDED] - ~160 keys
+    ├── auth.json      [NEEDED] - ~120 keys
+    └── errors.json    [NEEDED] - ~100 keys
 
 **Chinese, Portuguese, Russian - Similar Pattern:**
 
-- Each needs: `settings.json`, `admin.json`, `auth.json`, `errors.json`
+*   Each needs: `settings.json`, `admin.json`, `auth.json`, `errors.json`
 
 #### Phase B: UI String Extraction Audit (Week 2)
 
-1. **Automated String Extraction**
+1.  **Automated String Extraction**
 
-   ```bash
-   # Create extraction script
-   # Scans all .tsx/.ts files for hardcoded strings
-   # Outputs report of strings needing extraction
-   ```
+    ```bash
+    # Create extraction script
+    # Scans all .tsx/.ts files for hardcoded strings
+    # Outputs report of strings needing extraction
+    ```
 
-2. **Component Audit Checklist**
-   - [ ] All user-facing text uses `t()` function
-   - [ ] Placeholder text is translated
-   - [ ] Error messages use translation keys
-   - [ ] Date/time displays use locale formatters
-   - [ ] Numbers use locale formatters
-   - [ ] Button labels are translated
-   - [ ] Form labels and validation messages translated
-   - [ ] Toast/notification messages translated
-   - [ ] Modal titles and content translated
-   - [ ] Empty states and loading states translated
+2.  **Component Audit Checklist**
+    *   \[ ] All user-facing text uses `t()` function
+    *   \[ ] Placeholder text is translated
+    *   \[ ] Error messages use translation keys
+    *   \[ ] Date/time displays use locale formatters
+    *   \[ ] Numbers use locale formatters
+    *   \[ ] Button labels are translated
+    *   \[ ] Form labels and validation messages translated
+    *   \[ ] Toast/notification messages translated
+    *   \[ ] Modal titles and content translated
+    *   \[ ] Empty states and loading states translated
 
-3. **Areas Requiring Special Attention**
-   ```
-   src/components/setup/      # 9-step wizard
-   src/components/chat/       # Core messaging UI
-   src/components/admin/      # Admin dashboard
-   src/components/settings/   # Settings pages
-   src/components/auth/       # Auth flows
-   src/app/                   # All pages
-   ```
+3.  **Areas Requiring Special Attention**
+        src/components/setup/      # 9-step wizard
+        src/components/chat/       # Core messaging UI
+        src/components/admin/      # Admin dashboard
+        src/components/settings/   # Settings pages
+        src/components/auth/       # Auth flows
+        src/app/                   # All pages
 
 #### Phase C: Missing Translation Detection (Week 2)
 
@@ -179,101 +171,99 @@ export function generateMissingKeysReport(): void
 
 #### Phase D: Translation Workflow (Ongoing)
 
-1. **Contributor Workflow**
+1.  **Contributor Workflow**
 
-   ```
-   1. Fork repository
-   2. Copy English file as template
-   3. Translate keys
-   4. Run validation: pnpm i18n:validate
-   5. Submit PR
-   6. Native speaker review
-   7. Merge
-   ```
+        1. Fork repository
+        2. Copy English file as template
+        3. Translate keys
+        4. Run validation: pnpm i18n:validate
+        5. Submit PR
+        6. Native speaker review
+        7. Merge
 
-2. **Translation Key Guidelines**
-   - Use dot notation for nesting: `messages.new.title`
-   - Use descriptive names: `button.sendMessage` not `btn1`
-   - Group by feature: `chat.reactions.add`
-   - Include context in key name when needed: `delete.confirmTitle`
+2.  **Translation Key Guidelines**
+    *   Use dot notation for nesting: `messages.new.title`
+    *   Use descriptive names: `button.sendMessage` not `btn1`
+    *   Group by feature: `chat.reactions.add`
+    *   Include context in key name when needed: `delete.confirmTitle`
 
-3. **Quality Standards**
-   - Native speaker review required
-   - Context-aware translations
-   - Consistent terminology (create glossary)
-   - Proper pluralization
-   - Natural language flow
+3.  **Quality Standards**
+    *   Native speaker review required
+    *   Context-aware translations
+    *   Consistent terminology (create glossary)
+    *   Proper pluralization
+    *   Natural language flow
 
 ### 1.3 RTL Support Implementation
 
 #### Current State
 
-- Basic RTL support exists in `src/lib/i18n/rtl.ts`
-- Arabic locale configured with `direction: 'rtl'`
-- CSS logical properties partially implemented
+*   Basic RTL support exists in `src/lib/i18n/rtl.ts`
+*   Arabic locale configured with `direction: 'rtl'`
+*   CSS logical properties partially implemented
 
 #### Required Enhancements
 
-1. **CSS Updates for RTL**
+1.  **CSS Updates for RTL**
 
-   ```css
-   /* src/styles/rtl.css - New file */
+    ```css
+    /* src/styles/rtl.css - New file */
 
-   [dir='rtl'] {
-     /* Sidebar positioning */
-     .sidebar {
-       right: 0;
-       left: auto;
-     }
+    [dir='rtl'] {
+      /* Sidebar positioning */
+      .sidebar {
+        right: 0;
+        left: auto;
+      }
 
-     /* Message alignment */
-     .message-own {
-       margin-left: 0;
-       margin-right: auto;
-     }
+      /* Message alignment */
+      .message-own {
+        margin-left: 0;
+        margin-right: auto;
+      }
 
-     /* Icon flipping */
-     .icon-arrow,
-     .icon-chevron {
-       transform: scaleX(-1);
-     }
-   }
-   ```
+      /* Icon flipping */
+      .icon-arrow,
+      .icon-chevron {
+        transform: scaleX(-1);
+      }
+    }
+    ```
 
-2. **Component Updates**
-   - Audit all components for directional assumptions
-   - Replace `left/right` with `start/end` in Tailwind
-   - Use CSS logical properties: `margin-inline-start`
+2.  **Component Updates**
+    *   Audit all components for directional assumptions
+    *   Replace `left/right` with `start/end` in Tailwind
+    *   Use CSS logical properties: `margin-inline-start`
 
-3. **Testing RTL**
-   - Add E2E tests for Arabic layout
-   - Verify sidebar positioning
-   - Verify message alignment
-   - Verify icon directions
-   - Verify text alignment
+3.  **Testing RTL**
+    *   Add E2E tests for Arabic layout
+    *   Verify sidebar positioning
+    *   Verify message alignment
+    *   Verify icon directions
+    *   Verify text alignment
 
 ### 1.4 Date/Time Formatting
 
 #### Implementation Checklist
 
-- [x] `formatDate()` with locale support
-- [x] `formatTime()` with locale support
-- [x] `formatRelativeTime()` for "2 hours ago"
-- [x] `formatMessageTime()` smart formatting
-- [ ] Calendar week start (Sunday vs Monday)
-- [ ] 12-hour vs 24-hour preference per locale
-- [ ] Date input components locale-aware
+*   \[x] `formatDate()` with locale support
+*   \[x] `formatTime()` with locale support
+*   \[x] `formatRelativeTime()` for "2 hours ago"
+*   \[x] `formatMessageTime()` smart formatting
+*   \[ ] Calendar week start (Sunday vs Monday)
+*   \[ ] 12-hour vs 24-hour preference per locale
+*   \[ ] Date input components locale-aware
 
 ### 1.5 Number Formatting
 
 #### Implementation Checklist
 
-- [x] `formatNumber()` with locale separators
-- [x] `formatCurrency()` with locale symbols
-- [x] `formatBytes()` for file sizes
-- [ ] `formatPercentage()` for analytics
-- [ ] Ordinal numbers (1st, 2nd, 3rd)
-- [ ] Number input components locale-aware
+*   \[x] `formatNumber()` with locale separators
+*   \[x] `formatCurrency()` with locale symbols
+*   \[x] `formatBytes()` for file sizes
+*   \[ ] `formatPercentage()` for analytics
+*   \[ ] Ordinal numbers (1st, 2nd, 3rd)
+*   \[ ] Number input components locale-aware
 
 ### 1.6 Pluralization Rules
 
@@ -298,7 +288,7 @@ export function generateMissingKeysReport(): void
 }
 ```
 
----
+***
 
 ## Part 2: WCAG AA Compliance (Task 122)
 
@@ -385,26 +375,26 @@ export function generateMissingKeysReport(): void
 
 #### Implementation Tasks
 
-1. **Audit Theme Presets**
+1.  **Audit Theme Presets**
 
-   ```typescript
-   // Script to audit all 25+ theme presets
-   // src/scripts/audit-contrast.ts
+    ```typescript
+    // Script to audit all 25+ theme presets
+    // src/scripts/audit-contrast.ts
 
-   import { themePresets } from '@/lib/theme-presets'
-   import { getContrastRatio } from '@/lib/a11y/color-contrast'
+    import { themePresets } from '@/lib/theme-presets'
+    import { getContrastRatio } from '@/lib/a11y/color-contrast'
 
-   function auditThemes(): ContrastReport[]
-   ```
+    function auditThemes(): ContrastReport[]
+    ```
 
-2. **Fix Non-Compliant Themes**
-   - Adjust text colors where contrast < 4.5:1
-   - Adjust UI component colors where contrast < 3:1
-   - Document any exceptions with justification
+2.  **Fix Non-Compliant Themes**
+    *   Adjust text colors where contrast < 4.5:1
+    *   Adjust UI component colors where contrast < 3:1
+    *   Document any exceptions with justification
 
-3. **Contrast Checking Utilities**
-   - Already implemented in `src/lib/a11y/color-contrast.ts`
-   - Includes: `meetsWCAG_AA()`, `meetsWCAG_AAA()`, `adjustColorForContrast()`
+3.  **Contrast Checking Utilities**
+    *   Already implemented in `src/lib/a11y/color-contrast.ts`
+    *   Includes: `meetsWCAG_AA()`, `meetsWCAG_AAA()`, `adjustColorForContrast()`
 
 ### 2.3 Keyboard Navigation
 
@@ -419,37 +409,37 @@ export function generateMissingKeysReport(): void
 
 #### Required Enhancements
 
-1. **Skip Links**
+1.  **Skip Links**
 
-   ```tsx
-   // src/components/accessibility/skip-links.tsx
+    ```tsx
+    // src/components/accessibility/skip-links.tsx
 
-   export function SkipLinks() {
-     return (
-       <div className="skip-links">
-         <a href="#main-content" className="skip-link">
-           Skip to main content
-         </a>
-         <a href="#channel-list" className="skip-link">
-           Skip to channels
-         </a>
-         <a href="#message-input" className="skip-link">
-           Skip to message input
-         </a>
-       </div>
-     )
-   }
-   ```
+    export function SkipLinks() {
+      return (
+        <div className="skip-links">
+          <a href="#main-content" className="skip-link">
+            Skip to main content
+          </a>
+          <a href="#channel-list" className="skip-link">
+            Skip to channels
+          </a>
+          <a href="#message-input" className="skip-link">
+            Skip to message input
+          </a>
+        </div>
+      )
+    }
+    ```
 
-2. **Keyboard Shortcuts Documentation**
-   - Already have settings page at `/settings/accessibility`
-   - Need to ensure all shortcuts are documented
-   - Need to allow shortcut customization
+2.  **Keyboard Shortcuts Documentation**
+    *   Already have settings page at `/settings/accessibility`
+    *   Need to ensure all shortcuts are documented
+    *   Need to allow shortcut customization
 
-3. **Focus Order Audit**
-   - Audit all pages for logical tab order
-   - Fix any focus order issues
-   - Ensure modals trap focus correctly
+3.  **Focus Order Audit**
+    *   Audit all pages for logical tab order
+    *   Fix any focus order issues
+    *   Ensure modals trap focus correctly
 
 ### 2.4 Screen Reader Support
 
@@ -464,36 +454,36 @@ export function generateMissingKeysReport(): void
 
 #### Required Enhancements
 
-1. **Landmark Roles**
+1.  **Landmark Roles**
 
-   ```tsx
-   // Ensure proper landmarks in layout
-   <header role="banner">...</header>
-   <nav role="navigation">...</nav>
-   <main role="main" id="main-content">...</main>
-   <aside role="complementary">...</aside>
-   <footer role="contentinfo">...</footer>
-   ```
+    ```tsx
+    // Ensure proper landmarks in layout
+    <header role="banner">...</header>
+    <nav role="navigation">...</nav>
+    <main role="main" id="main-content">...</main>
+    <aside role="complementary">...</aside>
+    <footer role="contentinfo">...</footer>
+    ```
 
-2. **ARIA Labels Audit**
-   - Icon-only buttons must have `aria-label`
-   - Form inputs must have associated labels
-   - Interactive elements need accessible names
-   - Status indicators need text alternatives
+2.  **ARIA Labels Audit**
+    *   Icon-only buttons must have `aria-label`
+    *   Form inputs must have associated labels
+    *   Interactive elements need accessible names
+    *   Status indicators need text alternatives
 
-3. **Live Regions for Dynamic Content**
+3.  **Live Regions for Dynamic Content**
 
-   ```tsx
-   // New messages announcement
-   <div aria-live="polite" aria-atomic="false">
-     {/* Announce new messages */}
-   </div>
+    ```tsx
+    // New messages announcement
+    <div aria-live="polite" aria-atomic="false">
+      {/* Announce new messages */}
+    </div>
 
-   // Error announcements
-   <div aria-live="assertive" aria-atomic="true">
-     {/* Announce errors */}
-   </div>
-   ```
+    // Error announcements
+    <div aria-live="assertive" aria-atomic="true">
+      {/* Announce errors */}
+    </div>
+    ```
 
 ### 2.5 Focus Management
 
@@ -501,74 +491,74 @@ export function generateMissingKeysReport(): void
 
 Already well-implemented in:
 
-- `src/lib/accessibility/use-focus-management.ts`
-- `src/contexts/accessibility-context.tsx`
-- `src/styles/accessibility.css`
+*   `src/lib/accessibility/use-focus-management.ts`
+*   `src/contexts/accessibility-context.tsx`
+*   `src/styles/accessibility.css`
 
 #### Required Enhancements
 
-1. **Focus Visible Styling**
+1.  **Focus Visible Styling**
 
-   ```css
-   /* Already in accessibility.css - verify consistency */
-   :focus-visible {
-     outline: 2px solid var(--ring);
-     outline-offset: 2px;
-   }
-   ```
+    ```css
+    /* Already in accessibility.css - verify consistency */
+    :focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+    ```
 
-2. **Focus Restoration**
-   - After modal closes, return focus to trigger
-   - After navigation, focus page heading
-   - After form submission, focus feedback message
+2.  **Focus Restoration**
+    *   After modal closes, return focus to trigger
+    *   After navigation, focus page heading
+    *   After form submission, focus feedback message
 
 ### 2.6 Error Identification
 
 #### Implementation Requirements
 
-1. **Form Validation Errors**
+1.  **Form Validation Errors**
 
-   ```tsx
-   // Error must be:
-   // 1. Visually indicated (not just color)
-   // 2. Programmatically associated with field
-   // 3. Announced to screen readers
+    ```tsx
+    // Error must be:
+    // 1. Visually indicated (not just color)
+    // 2. Programmatically associated with field
+    // 3. Announced to screen readers
 
-   ;<input id="email" aria-invalid={!!error} aria-describedby={error ? 'email-error' : undefined} />
-   {
-     error && (
-       <div id="email-error" role="alert" className="error-message">
-         <ErrorIcon aria-hidden="true" />
-         <span>{error}</span>
-       </div>
-     )
-   }
-   ```
+    ;<input id="email" aria-invalid={!!error} aria-describedby={error ? 'email-error' : undefined} />
+    {
+      error && (
+        <div id="email-error" role="alert" className="error-message">
+          <ErrorIcon aria-hidden="true" />
+          <span>{error}</span>
+        </div>
+      )
+    }
+    ```
 
-2. **Status Messages**
+2.  **Status Messages**
 
-   ```tsx
-   // Success messages
-   <div role="status" aria-live="polite">
-     Settings saved successfully
-   </div>
+    ```tsx
+    // Success messages
+    <div role="status" aria-live="polite">
+      Settings saved successfully
+    </div>
 
-   // Error messages
-   <div role="alert" aria-live="assertive">
-     Failed to send message. Please try again.
-   </div>
-   ```
+    // Error messages
+    <div role="alert" aria-live="assertive">
+      Failed to send message. Please try again.
+    </div>
+    ```
 
 ### 2.7 Semantic HTML
 
 #### Audit Checklist
 
-- [ ] Headings in proper hierarchy (h1 -> h2 -> h3)
-- [ ] Lists use `<ul>`, `<ol>`, `<dl>`
-- [ ] Tables have proper headers and scope
-- [ ] Forms have proper labels
-- [ ] Buttons vs links used appropriately
-- [ ] Regions have proper landmarks
+*   \[ ] Headings in proper hierarchy (h1 -> h2 -> h3)
+*   \[ ] Lists use `<ul>`, `<ol>`, `<dl>`
+*   \[ ] Tables have proper headers and scope
+*   \[ ] Forms have proper labels
+*   \[ ] Buttons vs links used appropriately
+*   \[ ] Regions have proper landmarks
 
 ### 2.8 Component Accessibility Audit
 
@@ -584,7 +574,7 @@ Already well-implemented in:
 | Modal        | `src/components/ui/`      | Focus trap        | Complete     |
 | Toast        | `src/components/ui/`      | Live region       | Complete     |
 
----
+***
 
 ## Part 3: Accessibility Testing (Task 123)
 
@@ -892,7 +882,7 @@ jobs:
 - [ ] Can react with keyboard
 ```
 
----
+***
 
 ## Part 4: Implementation Timeline
 
@@ -933,216 +923,210 @@ jobs:
 | Lighthouse CI setup       | 0.5 days | -        | Pending |
 | Manual test documentation | 1 day    | -        | Pending |
 
----
+***
 
 ## Part 5: Success Criteria
 
 ### Task 121: i18n Translation Coverage
 
-- [ ] All 9 languages have 100% translation coverage
-- [ ] All 6 namespaces complete for each language
-- [ ] UI string extraction audit shows 0 hardcoded strings
-- [ ] Translation validation CI passes
-- [ ] RTL layout fully functional for Arabic
-- [ ] Date/time formatting works for all locales
-- [ ] Number formatting works for all locales
-- [ ] Pluralization works for all locales
+*   \[ ] All 9 languages have 100% translation coverage
+*   \[ ] All 6 namespaces complete for each language
+*   \[ ] UI string extraction audit shows 0 hardcoded strings
+*   \[ ] Translation validation CI passes
+*   \[ ] RTL layout fully functional for Arabic
+*   \[ ] Date/time formatting works for all locales
+*   \[ ] Number formatting works for all locales
+*   \[ ] Pluralization works for all locales
 
 ### Task 122: WCAG AA Compliance
 
-- [ ] All color contrast ratios meet AA requirements (4.5:1 text, 3:1 UI)
-- [ ] All interactive elements keyboard accessible
-- [ ] All images have alt text
-- [ ] All forms have proper labels
-- [ ] All errors identified programmatically
-- [ ] Focus order is logical
-- [ ] Focus indicators visible
-- [ ] Skip links functional
-- [ ] Screen reader testing passed on VoiceOver, NVDA, TalkBack
+*   \[ ] All color contrast ratios meet AA requirements (4.5:1 text, 3:1 UI)
+*   \[ ] All interactive elements keyboard accessible
+*   \[ ] All images have alt text
+*   \[ ] All forms have proper labels
+*   \[ ] All errors identified programmatically
+*   \[ ] Focus order is logical
+*   \[ ] Focus indicators visible
+*   \[ ] Skip links functional
+*   \[ ] Screen reader testing passed on VoiceOver, NVDA, TalkBack
 
 ### Task 123: Accessibility Tests in CI
 
-- [ ] jest-axe tests for all UI components
-- [ ] Playwright a11y tests for all pages
-- [ ] ESLint jsx-a11y rules passing
-- [ ] Lighthouse accessibility score >= 90
-- [ ] CI workflow running on all PRs
-- [ ] Manual testing checklist completed
+*   \[ ] jest-axe tests for all UI components
+*   \[ ] Playwright a11y tests for all pages
+*   \[ ] ESLint jsx-a11y rules passing
+*   \[ ] Lighthouse accessibility score >= 90
+*   \[ ] CI workflow running on all PRs
+*   \[ ] Manual testing checklist completed
 
----
+***
 
 ## Part 6: Documentation Deliverables
 
 ### Developer Documentation
 
-1. **Accessibility Guidelines** (`/docs/accessibility.md`)
-   - Component accessibility patterns
-   - ARIA usage guide
-   - Keyboard interaction patterns
-   - Testing guide
+1.  **Accessibility Guidelines** (`/docs/accessibility.md`)
+    *   Component accessibility patterns
+    *   ARIA usage guide
+    *   Keyboard interaction patterns
+    *   Testing guide
 
-2. **Translation Guide** (`/docs/translation-guide.md`)
-   - How to contribute translations
-   - Key naming conventions
-   - Pluralization rules
-   - Review process
+2.  **Translation Guide** (`/docs/translation-guide.md`)
+    *   How to contribute translations
+    *   Key naming conventions
+    *   Pluralization rules
+    *   Review process
 
-3. **RTL Development Guide** (`/docs/rtl-guide.md`)
-   - CSS patterns for RTL
-   - Component considerations
-   - Testing RTL layouts
+3.  **RTL Development Guide** (`/docs/rtl-guide.md`)
+    *   CSS patterns for RTL
+    *   Component considerations
+    *   Testing RTL layouts
 
 ### QA Documentation
 
-1. **Manual Testing Scripts** (`/docs/qa/accessibility-testing.md`)
-   - Screen reader test scripts
-   - Keyboard test scripts
-   - Mobile accessibility tests
+1.  **Manual Testing Scripts** (`/docs/qa/accessibility-testing.md`)
+    *   Screen reader test scripts
+    *   Keyboard test scripts
+    *   Mobile accessibility tests
 
-2. **Compliance Checklist** (`/docs/qa/wcag-checklist.md`)
-   - Full WCAG 2.1 AA checklist with status
+2.  **Compliance Checklist** (`/docs/qa/wcag-checklist.md`)
+    *   Full WCAG 2.1 AA checklist with status
 
----
+***
 
 ## Appendix A: File Locations Reference
 
 ### i18n Files
 
-```
-src/lib/i18n/
-├── index.ts                 # Main exports
-├── i18n-config.ts          # Configuration
-├── translator.ts           # Translation engine
-├── locales.ts              # Locale registry
-├── language-detector.ts    # Detection logic
-├── plurals.ts              # Pluralization
-├── date-formats.ts         # Date formatting
-├── number-formats.ts       # Number formatting
-├── rtl.ts                  # RTL support
-└── __tests__/              # Tests
+    src/lib/i18n/
+    ├── index.ts                 # Main exports
+    ├── i18n-config.ts          # Configuration
+    ├── translator.ts           # Translation engine
+    ├── locales.ts              # Locale registry
+    ├── language-detector.ts    # Detection logic
+    ├── plurals.ts              # Pluralization
+    ├── date-formats.ts         # Date formatting
+    ├── number-formats.ts       # Number formatting
+    ├── rtl.ts                  # RTL support
+    └── __tests__/              # Tests
 
-src/locales/
-├── en/                     # English (complete)
-├── de/                     # German (complete)
-├── ja/                     # Japanese (complete)
-├── es/                     # Spanish (partial)
-├── fr/                     # French (partial)
-├── ar/                     # Arabic (partial, RTL)
-├── zh/                     # Chinese (partial)
-├── pt/                     # Portuguese (partial)
-└── ru/                     # Russian (partial)
+    src/locales/
+    ├── en/                     # English (complete)
+    ├── de/                     # German (complete)
+    ├── ja/                     # Japanese (complete)
+    ├── es/                     # Spanish (partial)
+    ├── fr/                     # French (partial)
+    ├── ar/                     # Arabic (partial, RTL)
+    ├── zh/                     # Chinese (partial)
+    ├── pt/                     # Portuguese (partial)
+    └── ru/                     # Russian (partial)
 
-src/hooks/
-├── use-translation.ts      # Translation hook
-└── use-locale.ts           # Locale hook
+    src/hooks/
+    ├── use-translation.ts      # Translation hook
+    └── use-locale.ts           # Locale hook
 
-src/stores/
-└── locale-store.ts         # Zustand store
-```
+    src/stores/
+    └── locale-store.ts         # Zustand store
 
 ### Accessibility Files
 
-```
-src/lib/accessibility/
-├── index.ts                # Main exports
-├── a11y-store.ts          # Settings store
-├── a11y-utils.ts          # Utilities
-├── use-announcer.ts       # Screen reader announcements
-├── use-focus-management.ts # Focus utilities
-├── use-reduced-motion.ts  # Motion preferences
-└── use-roving-tabindex.ts # Keyboard navigation
+    src/lib/accessibility/
+    ├── index.ts                # Main exports
+    ├── a11y-store.ts          # Settings store
+    ├── a11y-utils.ts          # Utilities
+    ├── use-announcer.ts       # Screen reader announcements
+    ├── use-focus-management.ts # Focus utilities
+    ├── use-reduced-motion.ts  # Motion preferences
+    └── use-roving-tabindex.ts # Keyboard navigation
 
-src/lib/a11y/
-├── index.ts               # Alternate exports
-├── announcer.ts           # Announcements
-├── color-contrast.ts      # Contrast checking
-├── focus-manager.ts       # Focus management
-├── keyboard-nav.ts        # Keyboard navigation
-├── keyboard-navigation.ts # Additional nav
-├── reduced-motion.ts      # Motion utilities
-└── screen-reader.ts       # SR utilities
+    src/lib/a11y/
+    ├── index.ts               # Alternate exports
+    ├── announcer.ts           # Announcements
+    ├── color-contrast.ts      # Contrast checking
+    ├── focus-manager.ts       # Focus management
+    ├── keyboard-nav.ts        # Keyboard navigation
+    ├── keyboard-navigation.ts # Additional nav
+    ├── reduced-motion.ts      # Motion utilities
+    └── screen-reader.ts       # SR utilities
 
-src/contexts/
-└── accessibility-context.tsx # React context
+    src/contexts/
+    └── accessibility-context.tsx # React context
 
-src/hooks/
-├── use-a11y.ts            # A11y hooks
-└── use-focus-management.ts # Focus hooks
+    src/hooks/
+    ├── use-a11y.ts            # A11y hooks
+    └── use-focus-management.ts # Focus hooks
 
-src/styles/
-└── accessibility.css      # A11y styles
+    src/styles/
+    └── accessibility.css      # A11y styles
 
-src/components/accessibility/
-├── AccessibilityMenu.tsx  # Settings menu
-├── AccessibilityProvider.tsx # Provider
-├── accessible-icon.tsx    # Icon wrapper
-├── focus-trap.tsx         # Focus trap
-├── live-region.tsx        # Live region
-├── skip-links.tsx         # Skip links
-└── visually-hidden.tsx    # SR-only text
+    src/components/accessibility/
+    ├── AccessibilityMenu.tsx  # Settings menu
+    ├── AccessibilityProvider.tsx # Provider
+    ├── accessible-icon.tsx    # Icon wrapper
+    ├── focus-trap.tsx         # Focus trap
+    ├── live-region.tsx        # Live region
+    ├── skip-links.tsx         # Skip links
+    └── visually-hidden.tsx    # SR-only text
 
-src/app/settings/accessibility/
-└── page.tsx               # Settings page
-```
+    src/app/settings/accessibility/
+    └── page.tsx               # Settings page
 
----
+***
 
 ## Appendix B: Translation Key Naming Convention
 
-```
-# General pattern
-{namespace}.{feature}.{element}.{variant}
+    # General pattern
+    {namespace}.{feature}.{element}.{variant}
 
-# Examples
-common.buttons.save
-common.buttons.cancel
-common.buttons.delete
+    # Examples
+    common.buttons.save
+    common.buttons.cancel
+    common.buttons.delete
 
-chat.messages.send
-chat.messages.edit
-chat.messages.delete
+    chat.messages.send
+    chat.messages.edit
+    chat.messages.delete
 
-chat.channels.create.title
-chat.channels.create.description
-chat.channels.create.submitButton
+    chat.channels.create.title
+    chat.channels.create.description
+    chat.channels.create.submitButton
 
-errors.network.offline
-errors.network.timeout
-errors.validation.required
-errors.validation.email
+    errors.network.offline
+    errors.network.timeout
+    errors.validation.required
+    errors.validation.email
 
-auth.signIn.title
-auth.signIn.emailLabel
-auth.signIn.passwordLabel
-auth.signIn.submitButton
-auth.signIn.forgotPassword
+    auth.signIn.title
+    auth.signIn.emailLabel
+    auth.signIn.passwordLabel
+    auth.signIn.submitButton
+    auth.signIn.forgotPassword
 
-# Pluralization
-chat.messages.count_zero
-chat.messages.count_one
-chat.messages.count_other
+    # Pluralization
+    chat.messages.count_zero
+    chat.messages.count_one
+    chat.messages.count_other
 
-# With context
-common.greeting_morning
-common.greeting_afternoon
-common.greeting_evening
-```
+    # With context
+    common.greeting_morning
+    common.greeting_afternoon
+    common.greeting_evening
 
----
+***
 
 ## Appendix C: Accessibility Testing Matrix
 
 | Page         | Automated (axe) | Keyboard | VoiceOver | NVDA | TalkBack |
 | ------------ | --------------- | -------- | --------- | ---- | -------- |
-| Home         | [ ]             | [ ]      | [ ]       | [ ]  | [ ]      |
-| Login        | [ ]             | [ ]      | [ ]       | [ ]  | [ ]      |
-| Signup       | [ ]             | [ ]      | [ ]       | [ ]  | [ ]      |
-| Chat         | [ ]             | [ ]      | [ ]       | [ ]  | [ ]      |
-| Settings     | [ ]             | [ ]      | [ ]       | [ ]  | [ ]      |
-| Admin        | [ ]             | [ ]      | [ ]       | [ ]  | [ ]      |
-| Setup Wizard | [ ]             | [ ]      | [ ]       | [ ]  | [ ]      |
+| Home         | \[ ]             | \[ ]      | \[ ]       | \[ ]  | \[ ]      |
+| Login        | \[ ]             | \[ ]      | \[ ]       | \[ ]  | \[ ]      |
+| Signup       | \[ ]             | \[ ]      | \[ ]       | \[ ]  | \[ ]      |
+| Chat         | \[ ]             | \[ ]      | \[ ]       | \[ ]  | \[ ]      |
+| Settings     | \[ ]             | \[ ]      | \[ ]       | \[ ]  | \[ ]      |
+| Admin        | \[ ]             | \[ ]      | \[ ]       | \[ ]  | \[ ]      |
+| Setup Wizard | \[ ]             | \[ ]      | \[ ]       | \[ ]  | \[ ]      |
 
----
+***
 
 **Document maintained by**: nself-chat team
 **Last updated**: February 3, 2026

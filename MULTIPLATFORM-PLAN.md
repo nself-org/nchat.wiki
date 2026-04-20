@@ -4,22 +4,22 @@
 **Last Updated**: February 3, 2026
 **Related Tasks**: TODO.md Tasks 114-117
 
----
+***
 
 ## Table of Contents
 
-1. [Overview](#overview)
-2. [Current State Analysis](#current-state-analysis)
-3. [Web Build (Task 114)](#web-build-task-114)
-4. [Desktop Builds (Task 115)](#desktop-builds-task-115)
-5. [Mobile Builds (Task 116)](#mobile-builds-task-116)
-6. [Platform-Specific Features (Task 117)](#platform-specific-features-task-117)
-7. [Build Pipelines](#build-pipelines)
-8. [Shared Code Strategy](#shared-code-strategy)
-9. [Implementation Timeline](#implementation-timeline)
+1.  [Overview](#overview)
+2.  [Current State Analysis](#current-state-analysis)
+3.  [Web Build (Task 114)](#web-build-task-114)
+4.  [Desktop Builds (Task 115)](#desktop-builds-task-115)
+5.  [Mobile Builds (Task 116)](#mobile-builds-task-116)
+6.  [Platform-Specific Features (Task 117)](#platform-specific-features-task-117)
+7.  [Build Pipelines](#build-pipelines)
+8.  [Shared Code Strategy](#shared-code-strategy)
+9.  [Implementation Timeline](#implementation-timeline)
 10. [Security Considerations](#security-considerations)
 
----
+***
 
 ## Overview
 
@@ -39,72 +39,70 @@ nChat is designed as a multi-platform team communication application supporting:
 
 **Recommended Stack**:
 
-- **Desktop**: Tauri (primary), Electron (fallback for legacy systems)
-- **Mobile**: Capacitor (primary), React Native (for advanced native features)
+*   **Desktop**: Tauri (primary), Electron (fallback for legacy systems)
+*   **Mobile**: Capacitor (primary), React Native (for advanced native features)
 
 **Rationale**:
 
-- Tauri offers superior performance (~10x smaller bundle, native Rust backend)
-- Capacitor maximizes code reuse with the existing Next.js codebase
-- React Native provides full native experience when needed
+*   Tauri offers superior performance (~10x smaller bundle, native Rust backend)
+*   Capacitor maximizes code reuse with the existing Next.js codebase
+*   React Native provides full native experience when needed
 
----
+***
 
 ## Current State Analysis
 
 ### Existing Scaffolding
 
-```
-platforms/
-├── capacitor/           # iOS/Android via Capacitor
-│   ├── src/native/      # Native feature wrappers
-│   │   ├── push-notifications.ts
-│   │   ├── biometrics.ts
-│   │   ├── file-picker.ts
-│   │   ├── haptics.ts
-│   │   ├── share.ts
-│   │   └── offline-sync.ts
-│   ├── README.md        # Comprehensive setup guide
-│   └── *.example        # Firebase config templates
-│
-├── electron/            # Desktop via Electron
-│   ├── main.js          # Entry point
-│   ├── main/            # Main process modules
-│   │   ├── window.ts
-│   │   ├── menu.ts
-│   │   ├── ipc.ts
-│   │   ├── notifications.ts
-│   │   ├── updates.ts
-│   │   ├── deeplinks.ts
-│   │   └── shortcuts.ts
-│   ├── preload/         # Preload scripts
-│   └── electron-builder.json
-│
-├── tauri/               # Desktop via Tauri
-│   ├── src/
-│   │   ├── main.rs
-│   │   ├── commands.rs
-│   │   ├── menu.rs
-│   │   ├── tray.rs
-│   │   ├── notifications.rs
-│   │   ├── autostart.rs
-│   │   ├── deeplink.rs
-│   │   ├── updater.rs
-│   │   └── shortcuts.rs
-│   └── icons/
-│
-└── react-native/        # Native mobile via React Native
-    ├── src/
-    │   ├── App.tsx
-    │   ├── screens/     # 9 screens
-    │   ├── components/  # 10+ components
-    │   ├── navigation/  # React Navigation setup
-    │   ├── native/      # Native modules
-    │   ├── stores/      # State management
-    │   ├── hooks/       # Custom hooks
-    │   └── theme/       # Theme system
-    └── templates/       # iOS/Android templates
-```
+    platforms/
+    ├── capacitor/           # iOS/Android via Capacitor
+    │   ├── src/native/      # Native feature wrappers
+    │   │   ├── push-notifications.ts
+    │   │   ├── biometrics.ts
+    │   │   ├── file-picker.ts
+    │   │   ├── haptics.ts
+    │   │   ├── share.ts
+    │   │   └── offline-sync.ts
+    │   ├── README.md        # Comprehensive setup guide
+    │   └── *.example        # Firebase config templates
+    │
+    ├── electron/            # Desktop via Electron
+    │   ├── main.js          # Entry point
+    │   ├── main/            # Main process modules
+    │   │   ├── window.ts
+    │   │   ├── menu.ts
+    │   │   ├── ipc.ts
+    │   │   ├── notifications.ts
+    │   │   ├── updates.ts
+    │   │   ├── deeplinks.ts
+    │   │   └── shortcuts.ts
+    │   ├── preload/         # Preload scripts
+    │   └── electron-builder.json
+    │
+    ├── tauri/               # Desktop via Tauri
+    │   ├── src/
+    │   │   ├── main.rs
+    │   │   ├── commands.rs
+    │   │   ├── menu.rs
+    │   │   ├── tray.rs
+    │   │   ├── notifications.rs
+    │   │   ├── autostart.rs
+    │   │   ├── deeplink.rs
+    │   │   ├── updater.rs
+    │   │   └── shortcuts.rs
+    │   └── icons/
+    │
+    └── react-native/        # Native mobile via React Native
+        ├── src/
+        │   ├── App.tsx
+        │   ├── screens/     # 9 screens
+        │   ├── components/  # 10+ components
+        │   ├── navigation/  # React Navigation setup
+        │   ├── native/      # Native modules
+        │   ├── stores/      # State management
+        │   ├── hooks/       # Custom hooks
+        │   └── theme/       # Theme system
+        └── templates/       # iOS/Android templates
 
 ### Existing CI/CD Workflows
 
@@ -118,7 +116,7 @@ platforms/
 | iOS Build       | `ios-build.yml`       | iOS-specific workflow      |
 | Android Build   | `android-build.yml`   | Android-specific workflow  |
 
----
+***
 
 ## Web Build (Task 114)
 
@@ -263,7 +261,7 @@ NEXT_PUBLIC_USE_DEV_AUTH=false
 NEXT_PUBLIC_SENTRY_DSN=https://xxx@sentry.io/xxx
 ```
 
----
+***
 
 ## Desktop Builds (Task 115)
 
@@ -401,10 +399,10 @@ pub fn setup_updater(app: &App) -> Result<(), Box<dyn std::error::Error>> {
 
 #### When to Use Electron
 
-- Legacy Windows versions (pre-Windows 10)
-- Systems without WebView2 runtime
-- Existing Electron plugin dependencies
-- Need for specific Chromium features
+*   Legacy Windows versions (pre-Windows 10)
+*   Systems without WebView2 runtime
+*   Existing Electron plugin dependencies
+*   Need for specific Chromium features
 
 #### Electron Build Configuration
 
@@ -460,7 +458,7 @@ pnpm electron:build --linux            # Linux
 | Windows  | `.msi`, `.exe`              | `dist-electron/` or `target/release/bundle/` |
 | Linux    | `.AppImage`, `.deb`, `.rpm` | `dist-electron/` or `target/release/bundle/` |
 
----
+***
 
 ## Mobile Builds (Task 116)
 
@@ -481,17 +479,17 @@ pnpm electron:build --linux            # Linux
 
 **iOS**:
 
-- macOS (required)
-- Xcode 15+
-- CocoaPods
-- Apple Developer Account
+*   macOS (required)
+*   Xcode 15+
+*   CocoaPods
+*   Apple Developer Account
 
 **Android**:
 
-- Android Studio Hedgehog+
-- Android SDK API 34
-- JDK 17
-- Gradle 8.0+
+*   Android Studio Hedgehog+
+*   Android SDK API 34
+*   JDK 17
+*   Gradle 8.0+
 
 #### Capacitor Setup
 
@@ -602,35 +600,33 @@ cd platforms/capacitor/android
 
 #### When to Use React Native
 
-- Need for true native UI components
-- Complex animations requiring 60fps
-- Heavy native integrations (AR, ML)
-- Platform-specific UI patterns
+*   Need for true native UI components
+*   Complex animations requiring 60fps
+*   Heavy native integrations (AR, ML)
+*   Platform-specific UI patterns
 
 #### Current React Native Structure
 
-```
-platforms/react-native/
-├── src/
-│   ├── App.tsx              # Root component
-│   ├── screens/
-│   │   ├── HomeScreen.tsx
-│   │   ├── ChatScreen.tsx
-│   │   ├── ChannelScreen.tsx
-│   │   └── ...
-│   ├── components/
-│   │   ├── ChatList.tsx
-│   │   ├── MessageBubble.tsx
-│   │   └── ...
-│   ├── navigation/
-│   │   ├── RootNavigator.tsx
-│   │   ├── TabNavigator.tsx
-│   │   └── AuthNavigator.tsx
-│   └── native/
-│       ├── push-notifications.ts
-│       ├── biometrics.ts
-│       └── ...
-```
+    platforms/react-native/
+    ├── src/
+    │   ├── App.tsx              # Root component
+    │   ├── screens/
+    │   │   ├── HomeScreen.tsx
+    │   │   ├── ChatScreen.tsx
+    │   │   ├── ChannelScreen.tsx
+    │   │   └── ...
+    │   ├── components/
+    │   │   ├── ChatList.tsx
+    │   │   ├── MessageBubble.tsx
+    │   │   └── ...
+    │   ├── navigation/
+    │   │   ├── RootNavigator.tsx
+    │   │   ├── TabNavigator.tsx
+    │   │   └── AuthNavigator.tsx
+    │   └── native/
+    │       ├── push-notifications.ts
+    │       ├── biometrics.ts
+    │       └── ...
 
 #### React Native Build Commands
 
@@ -645,7 +641,7 @@ npx react-native run-android
 cd android && ./gradlew assembleRelease
 ```
 
----
+***
 
 ## Platform-Specific Features (Task 117)
 
@@ -655,10 +651,10 @@ cd android && ./gradlew assembleRelease
 
 **Setup**:
 
-1. Enable Push Notifications capability in Xcode
-2. Create APNs Key in Apple Developer Portal
-3. Download `.p8` key file
-4. Configure server with Key ID, Team ID
+1.  Enable Push Notifications capability in Xcode
+2.  Create APNs Key in Apple Developer Portal
+3.  Download `.p8` key file
+4.  Configure server with Key ID, Team ID
 
 **Implementation** (Capacitor):
 
@@ -694,18 +690,18 @@ class PushNotificationService {
 
 **Server Requirements**:
 
-- APNs provider library (node-apn, PyAPNs2)
-- Device token storage per user
-- Payload formatting for iOS
+*   APNs provider library (node-apn, PyAPNs2)
+*   Device token storage per user
+*   Payload formatting for iOS
 
 #### Android (FCM)
 
 **Setup**:
 
-1. Create Firebase project
-2. Add Android app with package name
-3. Download `google-services.json`
-4. Add Firebase SDK to project
+1.  Create Firebase project
+2.  Add Android app with package name
+3.  Download `google-services.json`
+4.  Add Firebase SDK to project
 
 **Implementation**:
 
@@ -716,9 +712,9 @@ class PushNotificationService {
 
 **Server Requirements**:
 
-- Firebase Admin SDK
-- FCM API access
-- Device token storage per user
+*   Firebase Admin SDK
+*   FCM API access
+*   Device token storage per user
 
 #### Desktop (Native Notifications)
 
@@ -760,16 +756,16 @@ CallKit provides native call UI for VoIP calls on iOS.
 
 **Capabilities**:
 
-- Native incoming call screen
-- Integration with Phone app
-- Call history in Recents
-- Siri integration
+*   Native incoming call screen
+*   Integration with Phone app
+*   Call history in Recents
+*   Siri integration
 
 **Setup**:
 
-1. Add CallKit capability in Xcode
-2. Implement CXProvider delegate
-3. Configure audio session
+1.  Add CallKit capability in Xcode
+2.  Implement CXProvider delegate
+3.  Configure audio session
 
 **Implementation**:
 
@@ -867,9 +863,9 @@ export async function retrieveSecurely(key: string): Promise<string | null> {
 
 **Options**:
 
-- `kSecAttrAccessibleWhenUnlocked`
-- `kSecAttrAccessibleAfterFirstUnlock`
-- `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly`
+*   `kSecAttrAccessibleWhenUnlocked`
+*   `kSecAttrAccessibleAfterFirstUnlock`
+*   `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly`
 
 #### Android (Keystore)
 
@@ -944,7 +940,7 @@ BackgroundTask.beforeExit(async () => {
 })
 ```
 
----
+***
 
 ## Build Pipelines
 
@@ -1108,45 +1104,43 @@ jobs:
     track: internal # internal, alpha, beta, production
 ```
 
----
+***
 
 ## Shared Code Strategy
 
 ### Core Logic Sharing
 
-```
-src/
-├── shared/                    # Shared across all platforms
-│   ├── api/                   # GraphQL queries/mutations
-│   │   ├── client.ts          # Apollo client factory
-│   │   ├── queries/           # GraphQL queries
-│   │   └── mutations/         # GraphQL mutations
-│   ├── stores/                # Zustand stores
-│   │   ├── auth-store.ts
-│   │   ├── channel-store.ts
-│   │   └── message-store.ts
-│   ├── hooks/                 # Platform-agnostic hooks
-│   │   ├── use-auth.ts
-│   │   ├── use-channels.ts
-│   │   └── use-messages.ts
-│   ├── utils/                 # Utility functions
-│   │   ├── date.ts
-│   │   ├── format.ts
-│   │   └── validation.ts
-│   └── types/                 # TypeScript types
-│       ├── user.ts
-│       ├── channel.ts
-│       └── message.ts
-│
-├── web/                       # Web-specific (Next.js)
-│   ├── components/
-│   ├── pages/
-│   └── styles/
-│
-└── native/                    # Native-specific
-    ├── capacitor/
-    └── react-native/
-```
+    src/
+    ├── shared/                    # Shared across all platforms
+    │   ├── api/                   # GraphQL queries/mutations
+    │   │   ├── client.ts          # Apollo client factory
+    │   │   ├── queries/           # GraphQL queries
+    │   │   └── mutations/         # GraphQL mutations
+    │   ├── stores/                # Zustand stores
+    │   │   ├── auth-store.ts
+    │   │   ├── channel-store.ts
+    │   │   └── message-store.ts
+    │   ├── hooks/                 # Platform-agnostic hooks
+    │   │   ├── use-auth.ts
+    │   │   ├── use-channels.ts
+    │   │   └── use-messages.ts
+    │   ├── utils/                 # Utility functions
+    │   │   ├── date.ts
+    │   │   ├── format.ts
+    │   │   └── validation.ts
+    │   └── types/                 # TypeScript types
+    │       ├── user.ts
+    │       ├── channel.ts
+    │       └── message.ts
+    │
+    ├── web/                       # Web-specific (Next.js)
+    │   ├── components/
+    │   ├── pages/
+    │   └── styles/
+    │
+    └── native/                    # Native-specific
+        ├── capacitor/
+        └── react-native/
 
 ### Platform Abstractions
 
@@ -1217,51 +1211,51 @@ export async function getPlatform(): Promise<PlatformService> {
 }
 ```
 
----
+***
 
 ## Implementation Timeline
 
 ### Phase 1: Web Production (Week 1-2)
 
-- [ ] Finalize Next.js production build configuration
-- [ ] Set up Vercel/Netlify deployment
-- [ ] Configure CDN and caching
-- [ ] Environment variable management
-- [ ] Performance optimization
+*   \[ ] Finalize Next.js production build configuration
+*   \[ ] Set up Vercel/Netlify deployment
+*   \[ ] Configure CDN and caching
+*   \[ ] Environment variable management
+*   \[ ] Performance optimization
 
 ### Phase 2: Desktop Builds (Week 3-4)
 
-- [ ] Complete Tauri configuration for all platforms
-- [ ] Implement auto-updater
-- [ ] Set up code signing (macOS, Windows)
-- [ ] Create desktop-specific features (tray, shortcuts)
-- [ ] CI/CD for desktop releases
+*   \[ ] Complete Tauri configuration for all platforms
+*   \[ ] Implement auto-updater
+*   \[ ] Set up code signing (macOS, Windows)
+*   \[ ] Create desktop-specific features (tray, shortcuts)
+*   \[ ] CI/CD for desktop releases
 
 ### Phase 3: Mobile Builds (Week 5-6)
 
-- [ ] Finalize Capacitor configuration
-- [ ] Implement push notifications (APNs, FCM)
-- [ ] Add biometric authentication
-- [ ] Configure app signing
-- [ ] Set up Fastlane for automation
+*   \[ ] Finalize Capacitor configuration
+*   \[ ] Implement push notifications (APNs, FCM)
+*   \[ ] Add biometric authentication
+*   \[ ] Configure app signing
+*   \[ ] Set up Fastlane for automation
 
 ### Phase 4: Platform Features (Week 7-8)
 
-- [ ] CallKit integration (iOS)
-- [ ] Secure storage implementation
-- [ ] Background sync
-- [ ] Deep linking
-- [ ] App review optimization
+*   \[ ] CallKit integration (iOS)
+*   \[ ] Secure storage implementation
+*   \[ ] Background sync
+*   \[ ] Deep linking
+*   \[ ] App review optimization
 
 ### Phase 5: Store Submission (Week 9-10)
 
-- [ ] App Store submission (iOS)
-- [ ] Play Store submission (Android)
-- [ ] Create store listings
-- [ ] Screenshot automation
-- [ ] Review and iterate
+*   \[ ] App Store submission (iOS)
+*   \[ ] Play Store submission (Android)
+*   \[ ] Create store listings
+*   \[ ] Screenshot automation
+*   \[ ] Review and iterate
 
----
+***
 
 ## Security Considerations
 
@@ -1276,69 +1270,67 @@ export async function getPlatform(): Promise<PlatformService> {
 
 ### Security Best Practices
 
-1. **Never commit**:
-   - Private keys or certificates
-   - Keystore files
-   - API tokens or secrets
-   - `.p8` APNs keys
+1.  **Never commit**:
+    *   Private keys or certificates
+    *   Keystore files
+    *   API tokens or secrets
+    *   `.p8` APNs keys
 
-2. **Use GitHub Secrets** for:
-   - All signing credentials
-   - API keys
-   - Service account credentials
+2.  **Use GitHub Secrets** for:
+    *   All signing credentials
+    *   API keys
+    *   Service account credentials
 
-3. **Implement certificate pinning** for API calls
+3.  **Implement certificate pinning** for API calls
 
-4. **Enable hardened runtime** on macOS
+4.  **Enable hardened runtime** on macOS
 
-5. **Use ProGuard/R8** on Android for obfuscation
+5.  **Use ProGuard/R8** on Android for obfuscation
 
 ### Privacy Compliance
 
-- GDPR consent for push notifications
-- App Tracking Transparency (iOS 14.5+)
-- Data collection disclosure in app stores
-- Privacy policy updates for each platform
+*   GDPR consent for push notifications
+*   App Tracking Transparency (iOS 14.5+)
+*   Data collection disclosure in app stores
+*   Privacy policy updates for each platform
 
----
+***
 
 ## Appendix
 
 ### Required GitHub Secrets
 
-```
-# Apple (iOS/macOS)
-APPLE_ID
-APPLE_APP_SPECIFIC_PASSWORD
-APPLE_TEAM_ID
-IOS_DIST_CERT
-IOS_DIST_CERT_PASSWORD
-APPSTORE_ISSUER_ID
-APPSTORE_KEY_ID
-APPSTORE_PRIVATE_KEY
-APPLE_CERTIFICATE
-APPLE_CERTIFICATE_PASSWORD
-APPLE_SIGNING_IDENTITY
+    # Apple (iOS/macOS)
+    APPLE_ID
+    APPLE_APP_SPECIFIC_PASSWORD
+    APPLE_TEAM_ID
+    IOS_DIST_CERT
+    IOS_DIST_CERT_PASSWORD
+    APPSTORE_ISSUER_ID
+    APPSTORE_KEY_ID
+    APPSTORE_PRIVATE_KEY
+    APPLE_CERTIFICATE
+    APPLE_CERTIFICATE_PASSWORD
+    APPLE_SIGNING_IDENTITY
 
-# Android
-ANDROID_KEYSTORE
-ANDROID_KEYSTORE_PASSWORD
-ANDROID_KEY_ALIAS
-ANDROID_KEY_PASSWORD
-PLAY_SERVICE_ACCOUNT
+    # Android
+    ANDROID_KEYSTORE
+    ANDROID_KEYSTORE_PASSWORD
+    ANDROID_KEY_ALIAS
+    ANDROID_KEY_PASSWORD
+    PLAY_SERVICE_ACCOUNT
 
-# Tauri
-TAURI_SIGNING_PRIVATE_KEY
-TAURI_SIGNING_PRIVATE_KEY_PASSWORD
+    # Tauri
+    TAURI_SIGNING_PRIVATE_KEY
+    TAURI_SIGNING_PRIVATE_KEY_PASSWORD
 
-# Windows
-WIN_CERTS
-WIN_CERTS_PASSWORD
+    # Windows
+    WIN_CERTS
+    WIN_CERTS_PASSWORD
 
-# Linux
-GPG_PRIVATE_KEY
-GPG_PASSPHRASE
-```
+    # Linux
+    GPG_PRIVATE_KEY
+    GPG_PASSPHRASE
 
 ### Useful Commands Reference
 
@@ -1373,14 +1365,14 @@ npx react-native run-ios      # Run on iOS
 npx react-native run-android  # Run on Android
 ```
 
----
+***
 
 ## References
 
-- [Tauri Documentation](https://tauri.app/v2/guides/)
-- [Capacitor Documentation](https://capacitorjs.com/docs)
-- [Electron Documentation](https://www.electronjs.org/docs)
-- [React Native Documentation](https://reactnative.dev/docs/getting-started)
-- [Apple Developer Documentation](https://developer.apple.com/documentation/)
-- [Android Developer Documentation](https://developer.android.com/docs)
-- [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging)
+*   [Tauri Documentation](https://tauri.app/v2/guides/)
+*   [Capacitor Documentation](https://capacitorjs.com/docs)
+*   [Electron Documentation](https://www.electronjs.org/docs)
+*   [React Native Documentation](https://reactnative.dev/docs/getting-started)
+*   [Apple Developer Documentation](https://developer.apple.com/documentation/)
+*   [Android Developer Documentation](https://developer.android.com/docs)
+*   [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging)

@@ -10,10 +10,10 @@ The documentation has been reorganized into 10 logical categories, making it eas
 
 The following files remain in the `docs/` root:
 
-- **README.md** - Main documentation index (start here!)
-- **Home.md** - Wiki home page
-- **\_Sidebar.md** - Wiki sidebar navigation
-- **\_Footer.md** - Wiki footer
+*   **README.md** - Main documentation index (start here!)
+*   **Home.md** - Wiki home page
+*   **\_Sidebar.md** - Wiki sidebar navigation
+*   **\_Footer.md** - Wiki footer
 
 ## Directory Structure
 
@@ -24,11 +24,11 @@ The following files remain in the `docs/` root:
 
 **Key Files**:
 
-- `QUICK-START.md` - 5-minute quick start guide
-- `INSTALLATION.md` - Detailed installation instructions
-- `Getting-Started.md` - First steps after installation
+*   `QUICK-START.md` - 5-minute quick start guide
+*   `INSTALLATION.md` - Detailed installation instructions
+*   `Getting-Started.md` - First steps after installation
 
----
+***
 
 ### ✨ [features/](features/) - Feature Documentation
 
@@ -37,13 +37,13 @@ The following files remain in the `docs/` root:
 
 **Categories**:
 
-- **Core Features**: Features.md, Features-Complete.md, Features-Messaging.md
-- **Communication**: VOICE-CALLING-COMPLETE.md, LIVE_STREAMING_IMPLEMENTATION_SUMMARY.md
-- **Interactive**: GIF-Sticker-Implementation.md, Polls-Implementation.md
-- **Integration**: Social-Media-Integration.md, Bots.md
-- **Customization**: White-Label-Guide.md, Plugins.md
+*   **Core Features**: Features.md, Features-Complete.md, Features-Messaging.md
+*   **Communication**: VOICE-CALLING-COMPLETE.md, LIVE\_STREAMING\_IMPLEMENTATION\_SUMMARY.md
+*   **Interactive**: GIF-Sticker-Implementation.md, Polls-Implementation.md
+*   **Integration**: Social-Media-Integration.md, Bots.md
+*   **Customization**: White-Label-Guide.md, Plugins.md
 
----
+***
 
 ### 📖 [guides/](guides/) - Implementation Guides
 
@@ -52,13 +52,13 @@ The following files remain in the `docs/` root:
 
 **Categories**:
 
-- **Communication Setup**: Call-Management-Guide.md, Voice-Calling-Implementation.md
-- **Security Implementation**: E2EE-Implementation.md
-- **Feature Setup**: Search-Implementation.md, advanced-messaging-implementation-summary.md
-- **User Documentation**: USER-GUIDE.md, Settings-Quick-Start.md
-- **Development**: testing-guide.md, integration-examples.md
+*   **Communication Setup**: Call-Management-Guide.md, Voice-Calling-Implementation.md
+*   **Security Implementation**: E2EE-Implementation.md
+*   **Feature Setup**: Search-Implementation.md, advanced-messaging-implementation-summary.md
+*   **User Documentation**: USER-GUIDE.md, Settings-Quick-Start.md
+*   **Development**: testing-guide.md, integration-examples.md
 
----
+***
 
 ### 📚 [reference/](reference/) - Technical Reference
 
@@ -67,13 +67,13 @@ The following files remain in the `docs/` root:
 
 **Categories**:
 
-- **Architecture**: Architecture.md, ARCHITECTURE-DIAGRAMS.md
-- **Database**: Database-Schema.md
-- **Code**: Project-Structure.md, Types.md, SPORT.md
-- **Quick References**: All _-Quick-Reference.md and _-Quick-Start.md files
-- **Diagrams**: Call-State-Machine-Diagram.md
+*   **Architecture**: Architecture.md, ARCHITECTURE-DIAGRAMS.md
+*   **Database**: Database-Schema.md
+*   **Code**: Project-Structure.md, Types.md, SPORT.md
+*   **Quick References**: All \_-Quick-Reference.md and \_-Quick-Start.md files
+*   **Diagrams**: Call-State-Machine-Diagram.md
 
----
+***
 
 ### ⚙️ [configuration/](configuration/) - Configuration
 
@@ -82,11 +82,11 @@ The following files remain in the `docs/` root:
 
 **Key Files**:
 
-- `Configuration.md` - Complete configuration reference
-- `Authentication.md` - Auth provider setup
-- `Environment-Variables.md` - All environment variables
+*   `Configuration.md` - Complete configuration reference
+*   `Authentication.md` - Auth provider setup
+*   `Environment-Variables.md` - All environment variables
 
----
+***
 
 ### 📡 [api/](api/) - API Documentation
 
@@ -95,12 +95,12 @@ The following files remain in the `docs/` root:
 
 **Key Files**:
 
-- `API.md` - API overview
-- `API-DOCUMENTATION.md` - Complete API reference
-- `API-EXAMPLES.md` - Code examples
-- `BOT_API_IMPLEMENTATION.md` - Bot API guide
+*   `API.md` - API overview
+*   `API-DOCUMENTATION.md` - Complete API reference
+*   `API-EXAMPLES.md` - Code examples
+*   `BOT_API_IMPLEMENTATION.md` - Bot API guide
 
----
+***
 
 ### 🚀 [deployment/](deployment/) - Production Deployment
 
@@ -109,14 +109,14 @@ The following files remain in the `docs/` root:
 
 **Key Files**:
 
-- `DEPLOYMENT.md` - Deployment overview
-- `Deployment-Docker.md` - Docker deployment
-- `Deployment-Kubernetes.md` - Kubernetes deployment
-- `Deployment-Helm.md` - Helm charts
-- `Production-Deployment-Checklist.md` - Pre-deployment checklist
-- `Production-Validation.md` - Post-deployment validation
+*   `DEPLOYMENT.md` - Deployment overview
+*   `Deployment-Docker.md` - Docker deployment
+*   `Deployment-Kubernetes.md` - Kubernetes deployment
+*   `Deployment-Helm.md` - Helm charts
+*   `Production-Deployment-Checklist.md` - Pre-deployment checklist
+*   `Production-Validation.md` - Post-deployment validation
 
----
+***
 
 ### 🔐 [security/](security/) - Security
 
@@ -125,12 +125,12 @@ The following files remain in the `docs/` root:
 
 **Categories**:
 
-- **Security Overview**: SECURITY.md, SECURITY-AUDIT.md
-- **Authentication**: 2FA-Implementation-Summary.md, PIN-LOCK-SYSTEM.md
-- **Encryption**: E2EE-Implementation-Summary.md, E2EE-Security-Audit.md
-- **Performance**: PERFORMANCE-OPTIMIZATION.md
+*   **Security Overview**: SECURITY.md, SECURITY-AUDIT.md
+*   **Authentication**: 2FA-Implementation-Summary.md, PIN-LOCK-SYSTEM.md
+*   **Encryption**: E2EE-Implementation-Summary.md, E2EE-Security-Audit.md
+*   **Performance**: PERFORMANCE-OPTIMIZATION.md
 
----
+***
 
 ### 🆘 [troubleshooting/](troubleshooting/) - Help & Support
 
@@ -139,11 +139,11 @@ The following files remain in the `docs/` root:
 
 **Key Files**:
 
-- `FAQ.md` - Frequently asked questions
-- `TROUBLESHOOTING.md` - Common issues and solutions
-- `RUNBOOK.md` - Operations guide
+*   `FAQ.md` - Frequently asked questions
+*   `TROUBLESHOOTING.md` - Common issues and solutions
+*   `RUNBOOK.md` - Operations guide
 
----
+***
 
 ### ℹ️ [about/](about/) - Project Information
 
@@ -152,13 +152,13 @@ The following files remain in the `docs/` root:
 
 **Categories**:
 
-- **Releases**: RELEASE-NOTES-v0.3.0.md, RELEASE-CHECKLIST-v0.3.0.md
-- **Planning**: Roadmap.md, Roadmap-v0.2.md, UPGRADE-GUIDE.md
-- **History**: Changelog.md, IMPLEMENTATION_COMPLETE.md
-- **Contributing**: Contributing.md
-- **Documentation**: DOCUMENTATION-AUDIT.md, DOCUMENTATION-MAP.md
+*   **Releases**: RELEASE-NOTES-v0.3.0.md, RELEASE-CHECKLIST-v0.3.0.md
+*   **Planning**: Roadmap.md, Roadmap-v0.2.md, UPGRADE-GUIDE.md
+*   **History**: Changelog.md, IMPLEMENTATION\_COMPLETE.md
+*   **Contributing**: Contributing.md
+*   **Documentation**: DOCUMENTATION-AUDIT.md, DOCUMENTATION-MAP.md
 
----
+***
 
 ## How to Find What You Need
 
@@ -166,11 +166,11 @@ The following files remain in the `docs/` root:
 
 #### Get started quickly
 
-→ [getting-started/QUICK-START.md](getting-started/QUICK-START.md)
+→ [getting-started/QUICK-START.md](getting-started/QUICK-START)
 
 #### Install nself-chat
 
-→ [getting-started/INSTALLATION.md](getting-started/INSTALLATION.md)
+→ [getting-started/INSTALLATION.md](getting-started/INSTALLATION)
 
 #### Learn about a feature
 
@@ -194,7 +194,7 @@ The following files remain in the `docs/` root:
 
 #### Understand the architecture
 
-→ [reference/Architecture.md](reference/Architecture.md)
+→ [reference/Architecture.md](reference/Architecture)
 
 #### Find quick reference
 
@@ -206,111 +206,111 @@ The following files remain in the `docs/` root:
 
 #### Contribute to the project
 
-→ [about/Contributing.md](about/Contributing.md)
+→ [about/Contributing.md](about/Contributing)
 
 #### See what's new
 
-→ [about/Changelog.md](about/Changelog.md)
+→ [about/Changelog.md](about/Changelog)
 
 #### Plan an upgrade
 
-→ [about/UPGRADE-GUIDE.md](about/UPGRADE-GUIDE.md)
+→ [about/UPGRADE-GUIDE.md](about/UPGRADE-GUIDE)
 
----
+***
 
 ## Documentation by Role
 
 ### End Users
 
-1. [Quick Start](getting-started/QUICK-START.md)
-2. [User Guide](guides/USER-GUIDE.md)
-3. [Settings Guide](guides/Settings-Quick-Start.md)
-4. [FAQ](troubleshooting/FAQ.md)
+1.  [Quick Start](getting-started/QUICK-START)
+2.  [User Guide](guides/USER-GUIDE)
+3.  [Settings Guide](guides/Settings-Quick-Start)
+4.  [FAQ](troubleshooting/FAQ)
 
 ### Administrators
 
-1. [Installation](getting-started/INSTALLATION.md)
-2. [Configuration](configuration/Configuration.md)
-3. [Deployment](deployment/DEPLOYMENT.md)
-4. [Security](security/SECURITY.md)
-5. [Troubleshooting](troubleshooting/TROUBLESHOOTING.md)
-6. [Runbook](troubleshooting/RUNBOOK.md)
+1.  [Installation](getting-started/INSTALLATION)
+2.  [Configuration](configuration/Configuration)
+3.  [Deployment](deployment/DEPLOYMENT)
+4.  [Security](security/SECURITY)
+5.  [Troubleshooting](troubleshooting/TROUBLESHOOTING)
+6.  [Runbook](troubleshooting/RUNBOOK)
 
 ### Developers
 
-1. [Architecture](reference/Architecture.md)
-2. [Project Structure](reference/Project-Structure.md)
-3. [API Documentation](api/API-DOCUMENTATION.md)
-4. [API Examples](api/API-EXAMPLES.md)
-5. [Testing Guide](guides/testing-guide.md)
-6. [Contributing](about/Contributing.md)
+1.  [Architecture](reference/Architecture)
+2.  [Project Structure](reference/Project-Structure)
+3.  [API Documentation](api/API-DOCUMENTATION)
+4.  [API Examples](api/API-EXAMPLES)
+5.  [Testing Guide](guides/testing-guide)
+6.  [Contributing](about/Contributing)
 
 ### DevOps Engineers
 
-1. [Deployment Overview](deployment/DEPLOYMENT.md)
-2. [Docker Deployment](deployment/Deployment-Docker.md)
-3. [Kubernetes Deployment](deployment/Deployment-Kubernetes.md)
-4. [Production Checklist](deployment/Production-Deployment-Checklist.md)
-5. [Production Validation](deployment/Production-Validation.md)
-6. [Runbook](troubleshooting/RUNBOOK.md)
+1.  [Deployment Overview](deployment/DEPLOYMENT)
+2.  [Docker Deployment](deployment/Deployment-Docker)
+3.  [Kubernetes Deployment](deployment/Deployment-Kubernetes)
+4.  [Production Checklist](deployment/Production-Deployment-Checklist)
+5.  [Production Validation](deployment/Production-Validation)
+6.  [Runbook](troubleshooting/RUNBOOK)
 
 ### Bot Developers
 
-1. [Bot API](api/BOT_API_IMPLEMENTATION.md)
-2. [Bots Guide](features/Bots.md)
-3. [API Examples](api/API-EXAMPLES.md)
-4. [Integration Examples](guides/integration-examples.md)
+1.  [Bot API](api/BOT_API_IMPLEMENTATION)
+2.  [Bots Guide](features/Bots)
+3.  [API Examples](api/API-EXAMPLES)
+4.  [Integration Examples](guides/integration-examples)
 
----
+***
 
 ## File Naming Conventions
 
 The documentation uses the following naming conventions:
 
-- **UPPERCASE.md** - High-level guides and important documents
-- **Title-Case.md** - Feature documentation and guides
-- **lowercase-with-dashes.md** - Implementation details and technical docs
-- **Feature-Implementation.md** - Detailed implementation guides
-- **Feature-Quick-Reference.md** - Quick reference cards
-- **Feature-Quick-Start.md** - Quick start guides
+*   **UPPERCASE.md** - High-level guides and important documents
+*   **Title-Case.md** - Feature documentation and guides
+*   **lowercase-with-dashes.md** - Implementation details and technical docs
+*   **Feature-Implementation.md** - Detailed implementation guides
+*   **Feature-Quick-Reference.md** - Quick reference cards
+*   **Feature-Quick-Start.md** - Quick start guides
 
----
+***
 
 ## Navigation
 
 Use the following for navigation:
 
-1. **README.md** - Complete documentation index
-2. **\_Sidebar.md** - Wiki sidebar (when using GitHub wiki mode)
-3. **This File (ORGANIZATION.md)** - Understanding the structure
+1.  **README.md** - Complete documentation index
+2.  **\_Sidebar.md** - Wiki sidebar (when using GitHub wiki mode)
+3.  **This File (ORGANIZATION.md)** - Understanding the structure
 
----
+***
 
 ## Statistics
 
-- **Total documentation files**: 96 markdown files
-- **Subdirectories**: 10 organized categories
-- **Files in root**: 4 (README, Home, \_Sidebar, \_Footer)
-- **Average files per directory**: 9.2 files
+*   **Total documentation files**: 96 markdown files
+*   **Subdirectories**: 10 organized categories
+*   **Files in root**: 4 (README, Home, \_Sidebar, \_Footer)
+*   **Average files per directory**: 9.2 files
 
----
+***
 
 ## Maintenance
 
 When adding new documentation:
 
-1. **Determine the category** - Which directory does it belong in?
-2. **Follow naming conventions** - Use appropriate naming pattern
-3. **Update README.md** - Add link to main documentation index
-4. **Update \_Sidebar.md** - Add to wiki sidebar if applicable
-5. **Cross-reference** - Link from related documents
+1.  **Determine the category** - Which directory does it belong in?
+2.  **Follow naming conventions** - Use appropriate naming pattern
+3.  **Update README.md** - Add link to main documentation index
+4.  **Update \_Sidebar.md** - Add to wiki sidebar if applicable
+5.  **Cross-reference** - Link from related documents
 
----
+***
 
 <div align="center">
 
 **Version 0.3.0** • **January 2026**
 
-[Main Documentation](README.md) • [Quick Start](getting-started/QUICK-START.md) • [Contributing](about/Contributing.md)
+[Main Documentation](Home) • [Quick Start](getting-started/QUICK-START) • [Contributing](about/Contributing)
 
 </div>
