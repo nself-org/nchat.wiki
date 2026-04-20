@@ -332,31 +332,33 @@ try {
 
 ## File Locations
 
-    src/lib/analytics/
-    ├── types.ts              # Types and interfaces
-    ├── firebase.ts           # Firebase implementation
-    ├── sentry-mobile.ts      # Sentry implementation
-    ├── events.ts             # Event tracking API
-    ├── privacy.ts            # Privacy controls
-    ├── config.ts             # Platform config
-    └── index.ts              # Main exports
+```
+src/lib/analytics/
+├── types.ts              # Types and interfaces
+├── firebase.ts           # Firebase implementation
+├── sentry-mobile.ts      # Sentry implementation
+├── events.ts             # Event tracking API
+├── privacy.ts            # Privacy controls
+├── config.ts             # Platform config
+└── index.ts              # Main exports
 
-    src/components/
-    ├── analytics/ConsentBanner.tsx
-    └── settings/AnalyticsSettings.tsx
+src/components/
+├── analytics/ConsentBanner.tsx
+└── settings/AnalyticsSettings.tsx
 
-    src/hooks/
-    └── use-analytics.ts      # React hook
+src/hooks/
+└── use-analytics.ts      # React hook
 
-    docs/
-    ├── ANALYTICS-SETUP.md                    # Full setup guide
-    ├── ANALYTICS-IMPLEMENTATION-SUMMARY.md   # Implementation details
-    ├── ANALYTICS-QUICK-REFERENCE.md          # This file
-    └── privacy/analytics-privacy.md          # Privacy policy
+docs/
+├── ANALYTICS-SETUP.md                    # Full setup guide
+├── ANALYTICS-IMPLEMENTATION-SUMMARY.md   # Implementation details
+├── ANALYTICS-QUICK-REFERENCE.md          # This file
+└── privacy/analytics-privacy.md          # Privacy policy
+```
 
 ## Support
 
-*   Setup Guide: [ANALYTICS-SETUP.md](./ANALYTICS-SETUP)
-*   Implementation: [ANALYTICS-IMPLEMENTATION-SUMMARY.md](./ANALYTICS-SETUP)
-*   Privacy Policy: [privacy/analytics-privacy.md](./privacy/analytics-privacy)
-*   Email: dev@nself.org
+- Setup Guide: [ANALYTICS-SETUP.md](./ANALYTICS-SETUP.md)
+- Implementation: [ANALYTICS-IMPLEMENTATION-SUMMARY.md](./ANALYTICS-SETUP.md)
+- Privacy Policy: [privacy/analytics-privacy.md](./privacy/analytics-privacy.md)
+- Email: dev@nself.org

@@ -6,15 +6,15 @@
 
 ## Table of Contents
 
-*   [Overview](#overview)
-*   [Platform Coverage Matrix](#platform-coverage-matrix)
-*   [Deterministic Testing Principles](#deterministic-testing-principles)
-*   [Platform-Specific Tests](#platform-specific-tests)
-*   [Test Execution Guide](#test-execution-guide)
-*   [CI/CD Integration](#cicd-integration)
-*   [Troubleshooting](#troubleshooting)
+- [Overview](#overview)
+- [Platform Coverage Matrix](#platform-coverage-matrix)
+- [Deterministic Testing Principles](#deterministic-testing-principles)
+- [Platform-Specific Tests](#platform-specific-tests)
+- [Test Execution Guide](#test-execution-guide)
+- [CI/CD Integration](#cicd-integration)
+- [Troubleshooting](#troubleshooting)
 
-***
+---
 
 ## Overview
 
@@ -22,13 +22,13 @@ This document defines the complete E2E test matrix for nself-chat across all sup
 
 ### Key Principles
 
-1.  **No wall-clock dependencies**: Use deterministic timestamps and counters
-2.  **Proper wait conditions**: Wait for specific elements/states, not arbitrary timeouts
-3.  **Isolated test data**: Each test uses unique, generated test data
-4.  **Deterministic seeds**: Reproducible random values when needed
-5.  **Platform parity**: Same tests run across all platforms where applicable
+1. **No wall-clock dependencies**: Use deterministic timestamps and counters
+2. **Proper wait conditions**: Wait for specific elements/states, not arbitrary timeouts
+3. **Isolated test data**: Each test uses unique, generated test data
+4. **Deterministic seeds**: Reproducible random values when needed
+5. **Platform parity**: Same tests run across all platforms where applicable
 
-***
+---
 
 ## Platform Coverage Matrix
 
@@ -43,15 +43,14 @@ This document defines the complete E2E test matrix for nself-chat across all sup
 **Total Web Test Suites**: 24 files, 300+ tests
 
 **Web-Specific Features**:
+- Visual regression testing
+- Accessibility (WCAG 2.1 AA)
+- Browser API compatibility
+- Web Workers
+- Service Workers (PWA)
+- IndexedDB storage
 
-*   Visual regression testing
-*   Accessibility (WCAG 2.1 AA)
-*   Browser API compatibility
-*   Web Workers
-*   Service Workers (PWA)
-*   IndexedDB storage
-
-***
+---
 
 ### Desktop Platforms
 
@@ -64,15 +63,14 @@ This document defines the complete E2E test matrix for nself-chat across all sup
 | **Linux** | x64 | Full suite | ✅ Ready |
 
 **Desktop-Specific Features**:
-
-*   Native window management
-*   System tray integration
-*   Auto-updates
-*   Native notifications
-*   File system access
-*   Deep linking (protocol handlers)
-*   Keyboard shortcuts (global)
-*   Multi-window support
+- Native window management
+- System tray integration
+- Auto-updates
+- Native notifications
+- File system access
+- Deep linking (protocol handlers)
+- Keyboard shortcuts (global)
+- Multi-window support
 
 **Test Configuration**: See `platforms/electron/e2e.config.js`
 
@@ -85,16 +83,15 @@ This document defines the complete E2E test matrix for nself-chat across all sup
 | **Linux** | x64 | Core suite | ✅ Ready |
 
 **Tauri-Specific Features**:
-
-*   Rust IPC bridge
-*   System APIs
-*   Secure storage
-*   Native menus
-*   File dialogs
+- Rust IPC bridge
+- System APIs
+- Secure storage
+- Native menus
+- File dialogs
 
 **Test Configuration**: See `platforms/tauri/e2e.config.js`
 
-***
+---
 
 ### Mobile Platforms
 
@@ -108,15 +105,14 @@ This document defines the complete E2E test matrix for nself-chat across all sup
 | **iPad (Gen 7)** | 17.2+ | 10.2" | Tablet suite | ✅ Ready |
 
 **iOS-Specific Features**:
-
-*   Face ID / Touch ID
-*   Haptic feedback
-*   3D Touch
-*   Background refresh
-*   App clips
-*   Siri shortcuts
-*   HealthKit integration (future)
-*   CallKit integration
+- Face ID / Touch ID
+- Haptic feedback
+- 3D Touch
+- Background refresh
+- App clips
+- Siri shortcuts
+- HealthKit integration (future)
+- CallKit integration
 
 **Test Configuration**: See `.detoxrc.js` (iOS)
 
@@ -130,19 +126,18 @@ This document defines the complete E2E test matrix for nself-chat across all sup
 | **Pixel Tablet** | 14 (API 34) | 10.95" | Tablet suite | ✅ Ready |
 
 **Android-Specific Features**:
-
-*   Biometric authentication
-*   Share sheet
-*   Background services
-*   Notification channels
-*   Picture-in-Picture
-*   Split screen
-*   Adaptive icons
-*   Direct share
+- Biometric authentication
+- Share sheet
+- Background services
+- Notification channels
+- Picture-in-Picture
+- Split screen
+- Adaptive icons
+- Direct share
 
 **Test Configuration**: See `.detoxrc.js` (Android)
 
-***
+---
 
 ### Cloud Device Testing
 
@@ -164,7 +159,7 @@ This document defines the complete E2E test matrix for nself-chat across all sup
 
 **Configuration**: See `appium.config.js` (AWS Device Farm section)
 
-***
+---
 
 ## Deterministic Testing Principles
 
@@ -173,13 +168,11 @@ This document defines the complete E2E test matrix for nself-chat across all sup
 **Problem**: Using `Date.now()` makes tests non-reproducible.
 
 ❌ **Bad Pattern**:
-
 ```typescript
 const testMessage = `Test message ${Date.now()}`
 ```
 
 ✅ **Good Pattern**:
-
 ```typescript
 import { generateTestId } from './fixtures/test-helpers'
 
@@ -192,13 +185,11 @@ const testMessage = `Test message ${generateTestId()}`
 **Problem**: Arbitrary timeouts cause flakiness.
 
 ❌ **Bad Pattern**:
-
 ```typescript
 await page.waitForTimeout(1000) // Might be too short or too long
 ```
 
 ✅ **Good Pattern**:
-
 ```typescript
 await page.waitForSelector('[data-testid="message-sent"]', {
   state: 'visible',
@@ -211,7 +202,6 @@ await page.waitForSelector('[data-testid="message-sent"]', {
 **Problem**: Tests interfere with each other.
 
 ❌ **Bad Pattern**:
-
 ```typescript
 test('create channel', async () => {
   await createChannel('general') // Name conflict!
@@ -219,7 +209,6 @@ test('create channel', async () => {
 ```
 
 ✅ **Good Pattern**:
-
 ```typescript
 test('create channel', async ({ testContext }) => {
   const channelName = testContext.uniqueId('channel')
@@ -232,13 +221,11 @@ test('create channel', async ({ testContext }) => {
 **Problem**: `Math.random()` makes debugging impossible.
 
 ❌ **Bad Pattern**:
-
 ```typescript
 const randomValue = Math.random()
 ```
 
 ✅ **Good Pattern**:
-
 ```typescript
 import { SeededRandom } from './fixtures/test-helpers'
 
@@ -252,7 +239,6 @@ const randomValue = rng.next()
 **Problem**: Tests depend on external services.
 
 ✅ **Solution**: Mock all external APIs
-
 ```typescript
 await page.route('**/api/external/**', route => {
   route.fulfill({
@@ -262,7 +248,7 @@ await page.route('**/api/external/**', route => {
 })
 ```
 
-***
+---
 
 ## Platform-Specific Tests
 
@@ -270,118 +256,117 @@ await page.route('**/api/external/**', route => {
 
 **Location**: `/e2e/web-only/`
 
-1.  **Browser API Tests** (`browser-apis.spec.ts`)
-    *   IndexedDB storage
-    *   Service Workers
-    *   Web Workers
-    *   LocalStorage / SessionStorage
-    *   Clipboard API
-    *   File System Access API
+1. **Browser API Tests** (`browser-apis.spec.ts`)
+   - IndexedDB storage
+   - Service Workers
+   - Web Workers
+   - LocalStorage / SessionStorage
+   - Clipboard API
+   - File System Access API
 
-2.  **Visual Regression** (`visual-regression.spec.ts`)
-    *   Pixel-perfect screenshots
-    *   Cross-browser rendering
-    *   Responsive design breakpoints
+2. **Visual Regression** (`visual-regression.spec.ts`)
+   - Pixel-perfect screenshots
+   - Cross-browser rendering
+   - Responsive design breakpoints
 
-3.  **Accessibility** (`accessibility.spec.ts`)
-    *   WCAG 2.1 AA compliance
-    *   Screen reader compatibility
-    *   Keyboard navigation
-    *   Focus management
-    *   ARIA attributes
+3. **Accessibility** (`accessibility.spec.ts`)
+   - WCAG 2.1 AA compliance
+   - Screen reader compatibility
+   - Keyboard navigation
+   - Focus management
+   - ARIA attributes
 
-4.  **PWA Features** (`pwa.spec.ts`)
-    *   Install prompt
-    *   Offline mode (Service Worker)
-    *   App manifest
-    *   Background sync
+4. **PWA Features** (`pwa.spec.ts`)
+   - Install prompt
+   - Offline mode (Service Worker)
+   - App manifest
+   - Background sync
 
 ### Desktop-Only Tests
 
 **Location**: `/e2e/desktop-only/`
 
-1.  **Window Management** (`window-management.spec.ts`)
-    *   Create/close windows
-    *   Minimize/maximize/restore
-    *   Multi-window state
-    *   Window positioning
-    *   Full-screen mode
+1. **Window Management** (`window-management.spec.ts`)
+   - Create/close windows
+   - Minimize/maximize/restore
+   - Multi-window state
+   - Window positioning
+   - Full-screen mode
 
-2.  **System Integration** (`system-integration.spec.ts`)
-    *   System tray/menu bar
-    *   Native notifications
-    *   Auto-launch on startup
-    *   Protocol handlers (deep links)
-    *   File associations
+2. **System Integration** (`system-integration.spec.ts`)
+   - System tray/menu bar
+   - Native notifications
+   - Auto-launch on startup
+   - Protocol handlers (deep links)
+   - File associations
 
-3.  **Auto-Updates** (`auto-updates.spec.ts`)
-    *   Check for updates
-    *   Download updates
-    *   Install and restart
-    *   Rollback on failure
+3. **Auto-Updates** (`auto-updates.spec.ts`)
+   - Check for updates
+   - Download updates
+   - Install and restart
+   - Rollback on failure
 
-4.  **Native Menus** (`native-menus.spec.ts`)
-    *   Application menu
-    *   Context menus
-    *   Keyboard shortcuts
+4. **Native Menus** (`native-menus.spec.ts`)
+   - Application menu
+   - Context menus
+   - Keyboard shortcuts
 
-5.  **File System** (`file-system.spec.ts`)
-    *   Native file picker
-    *   Drag-drop files
-    *   Save/export files
-    *   Directory access
+5. **File System** (`file-system.spec.ts`)
+   - Native file picker
+   - Drag-drop files
+   - Save/export files
+   - Directory access
 
 ### Mobile-Only Tests
 
 **Location**: `/e2e/mobile/`
 
 **Already Implemented** (11 files, 295+ tests):
-
-1.  ✅ `auth.spec.ts` - Mobile authentication
-2.  ✅ `messaging.spec.ts` - Touch interactions
-3.  ✅ `channels.spec.ts` - Mobile navigation
-4.  ✅ `search.spec.ts` - Mobile search UI
-5.  ✅ `attachments.spec.ts` - Camera, gallery, files
-6.  ✅ `notifications.spec.ts` - Push notifications
-7.  ✅ `offline.spec.ts` - Offline mode, sync
-8.  ✅ `deep-linking.spec.ts` - App links, universal links
-9.  ✅ `network.spec.ts` - Network conditions
+1. ✅ `auth.spec.ts` - Mobile authentication
+2. ✅ `messaging.spec.ts` - Touch interactions
+3. ✅ `channels.spec.ts` - Mobile navigation
+4. ✅ `search.spec.ts` - Mobile search UI
+5. ✅ `attachments.spec.ts` - Camera, gallery, files
+6. ✅ `notifications.spec.ts` - Push notifications
+7. ✅ `offline.spec.ts` - Offline mode, sync
+8. ✅ `deep-linking.spec.ts` - App links, universal links
+9. ✅ `network.spec.ts` - Network conditions
 10. ✅ `performance.spec.ts` - Mobile performance benchmarks
 
 **Additional Mobile Tests Needed**:
 
 11. **Biometric Authentication** (`biometric-auth.spec.ts`)
-    *   Face ID / Touch ID (iOS)
-    *   Fingerprint (Android)
-    *   Fallback to PIN/password
+    - Face ID / Touch ID (iOS)
+    - Fingerprint (Android)
+    - Fallback to PIN/password
 
 12. **Gestures** (`gestures.spec.ts`)
-    *   Swipe to delete
-    *   Pull to refresh
-    *   Pinch to zoom
-    *   Long press
-    *   Swipe navigation
+    - Swipe to delete
+    - Pull to refresh
+    - Pinch to zoom
+    - Long press
+    - Swipe navigation
 
 13. **Device Features** (`device-features.spec.ts`)
-    *   Camera capture
-    *   Photo library
-    *   Share sheet
-    *   Contact picker
-    *   Location services
-    *   Haptic feedback
+    - Camera capture
+    - Photo library
+    - Share sheet
+    - Contact picker
+    - Location services
+    - Haptic feedback
 
 14. **Background Behavior** (`background-behavior.spec.ts`)
-    *   App backgrounding
-    *   App foregrounding
-    *   Background refresh
-    *   Memory warnings
-    *   State restoration
+    - App backgrounding
+    - App foregrounding
+    - Background refresh
+    - Memory warnings
+    - State restoration
 
 15. **Orientation** (`orientation.spec.ts`)
-    *   Portrait mode
-    *   Landscape mode
-    *   Orientation lock
-    *   Layout adaptation
+    - Portrait mode
+    - Landscape mode
+    - Orientation lock
+    - Layout adaptation
 
 ### Cross-Platform Core Tests
 
@@ -389,15 +374,15 @@ await page.route('**/api/external/**', route => {
 
 These tests run on **all platforms**:
 
-1.  ✅ `auth.spec.ts` - Authentication flows
-2.  ✅ `chat.spec.ts` - Core messaging
-3.  ✅ `channel-management.spec.ts` - Channel CRUD
-4.  ✅ `message-sending.spec.ts` - Send/edit/delete
-5.  ✅ `settings.spec.ts` - User settings
-6.  ✅ `search.spec.ts` - Search functionality
-7.  ✅ `calls.spec.ts` - Voice/video calls
-8.  ✅ `wallet.spec.ts` - Crypto wallet
-9.  ✅ `bots.spec.ts` - Bot interactions
+1. ✅ `auth.spec.ts` - Authentication flows
+2. ✅ `chat.spec.ts` - Core messaging
+3. ✅ `channel-management.spec.ts` - Channel CRUD
+4. ✅ `message-sending.spec.ts` - Send/edit/delete
+5. ✅ `settings.spec.ts` - User settings
+6. ✅ `search.spec.ts` - Search functionality
+7. ✅ `calls.spec.ts` - Voice/video calls
+8. ✅ `wallet.spec.ts` - Crypto wallet
+9. ✅ `bots.spec.ts` - Bot interactions
 10. ✅ `admin.spec.ts` - Admin dashboard
 11. ✅ `setup-wizard.spec.ts` - First-run setup
 12. ✅ `i18n.spec.ts` - Internationalization
@@ -405,7 +390,7 @@ These tests run on **all platforms**:
 14. ✅ `moderation-workflow.spec.ts` - Moderation
 15. ✅ `ai-summarization.spec.ts` - AI features
 
-***
+---
 
 ## Test Execution Guide
 
@@ -436,7 +421,6 @@ pnpm test:e2e e2e/auth.spec.ts
 #### Desktop Tests
 
 **Electron**:
-
 ```bash
 # Build and test
 cd platforms/electron
@@ -450,7 +434,6 @@ pnpm test:e2e:linux
 ```
 
 **Tauri**:
-
 ```bash
 # Build and test
 cd platforms/tauri
@@ -466,7 +449,6 @@ pnpm test:e2e:linux
 #### Mobile Tests
 
 **iOS Simulator**:
-
 ```bash
 # Build iOS app
 cd platforms/capacitor
@@ -481,7 +463,6 @@ pnpm detox test --configuration ios.se.debug
 ```
 
 **Android Emulator**:
-
 ```bash
 # Build Android app
 cd platforms/capacitor
@@ -495,7 +476,6 @@ pnpm detox test --configuration android.tablet.debug
 ```
 
 **Real Devices (Appium)**:
-
 ```bash
 # Local devices
 pnpm test:e2e:appium
@@ -513,21 +493,19 @@ pnpm test:e2e:aws
 ### CI/CD Execution
 
 Tests run automatically on:
-
-*   **Pull Requests**: Core tests (web + mobile simulators)
-*   **Main Branch**: Full test suite
-*   **Daily Scheduled**: Real device tests (BrowserStack)
-*   **Release Tags**: Complete platform matrix
+- **Pull Requests**: Core tests (web + mobile simulators)
+- **Main Branch**: Full test suite
+- **Daily Scheduled**: Real device tests (BrowserStack)
+- **Release Tags**: Complete platform matrix
 
 **GitHub Actions Workflows**:
+- `.github/workflows/e2e-web.yml` - Web tests (3 browsers)
+- `.github/workflows/e2e-desktop.yml` - Desktop tests (3 platforms)
+- `.github/workflows/e2e-mobile.yml` - Mobile tests (iOS + Android)
+- `.github/workflows/e2e-cloud.yml` - Cloud device tests
+- `.github/workflows/e2e-matrix.yml` - Full matrix (all platforms)
 
-*   `.github/workflows/e2e-web.yml` - Web tests (3 browsers)
-*   `.github/workflows/e2e-desktop.yml` - Desktop tests (3 platforms)
-*   `.github/workflows/e2e-mobile.yml` - Mobile tests (iOS + Android)
-*   `.github/workflows/e2e-cloud.yml` - Cloud device tests
-*   `.github/workflows/e2e-matrix.yml` - Full matrix (all platforms)
-
-***
+---
 
 ## Test Data Management
 
@@ -597,7 +575,7 @@ const channelId = generateTestId('channel', 'test')
 // Returns: test-channel-1, test-channel-2...
 ```
 
-***
+---
 
 ## Performance Benchmarks
 
@@ -615,11 +593,11 @@ const channelId = generateTestId('channel', 'test')
 
 ### Performance Test Files
 
-*   `e2e/performance-web.spec.ts` - Web performance
-*   `e2e/desktop-only/performance-desktop.spec.ts` - Desktop performance
-*   `e2e/mobile/performance.spec.ts` - Mobile performance
+- `e2e/performance-web.spec.ts` - Web performance
+- `e2e/desktop-only/performance-desktop.spec.ts` - Desktop performance
+- `e2e/mobile/performance.spec.ts` - Mobile performance
 
-***
+---
 
 ## Deterministic Test Helpers
 
@@ -738,7 +716,7 @@ export class TestContext {
 }
 ```
 
-***
+---
 
 ## Test Isolation and Cleanup
 
@@ -794,54 +772,51 @@ beforeEach(async () => {
 })
 ```
 
-***
+---
 
 ## Flakiness Prevention Checklist
 
-*   \[ ] No `Date.now()` - use `generateTestId()` instead
-*   \[ ] No `Math.random()` - use `SeededRandom` instead
-*   \[ ] No `setTimeout()` - use `waitForCondition()` instead
-*   \[ ] No `waitForTimeout()` - use `waitForSelector()` / `waitForLoadState()`
-*   \[ ] All external APIs mocked
-*   \[ ] Test data isolated and deterministic
-*   \[ ] Database reset between tests
-*   \[ ] Unique test IDs per test
-*   \[ ] Proper cleanup in `afterEach`
-*   \[ ] Network conditions controlled
-*   \[ ] Screenshots on failure enabled
-*   \[ ] Retry logic for network operations only
+- [ ] No `Date.now()` - use `generateTestId()` instead
+- [ ] No `Math.random()` - use `SeededRandom` instead
+- [ ] No `setTimeout()` - use `waitForCondition()` instead
+- [ ] No `waitForTimeout()` - use `waitForSelector()` / `waitForLoadState()`
+- [ ] All external APIs mocked
+- [ ] Test data isolated and deterministic
+- [ ] Database reset between tests
+- [ ] Unique test IDs per test
+- [ ] Proper cleanup in `afterEach`
+- [ ] Network conditions controlled
+- [ ] Screenshots on failure enabled
+- [ ] Retry logic for network operations only
 
-***
+---
 
 ## Troubleshooting
 
 ### Tests Pass Locally, Fail in CI
 
 **Common Causes**:
+1. **Timing differences**: CI slower than local
+   - ✅ Fix: Increase timeouts for CI: `timeout: process.env.CI ? 60000 : 30000`
 
-1.  **Timing differences**: CI slower than local
-    *   ✅ Fix: Increase timeouts for CI: `timeout: process.env.CI ? 60000 : 30000`
+2. **Missing environment variables**
+   - ✅ Fix: Check `.github/workflows/*.yml` has all required env vars
 
-2.  **Missing environment variables**
-    *   ✅ Fix: Check `.github/workflows/*.yml` has all required env vars
-
-3.  **Database not available**
-    *   ✅ Fix: Ensure backend services started in CI
+3. **Database not available**
+   - ✅ Fix: Ensure backend services started in CI
 
 ### Flaky Tests (Intermittent Failures)
 
 **Debugging Steps**:
-
-1.  Run test 100 times: `pnpm test:e2e --repeat-each=100`
-2.  Check for `Date.now()` or `Math.random()`
-3.  Look for `waitForTimeout()` - replace with proper waits
-4.  Enable video recording to see what happened
-5.  Add retries only as last resort
+1. Run test 100 times: `pnpm test:e2e --repeat-each=100`
+2. Check for `Date.now()` or `Math.random()`
+3. Look for `waitForTimeout()` - replace with proper waits
+4. Enable video recording to see what happened
+5. Add retries only as last resort
 
 ### Mobile Tests Won't Run
 
 **iOS**:
-
 ```bash
 # Reset simulator
 xcrun simctl shutdown all
@@ -854,7 +829,6 @@ pnpm build:ios
 ```
 
 **Android**:
-
 ```bash
 # Reset emulator
 adb devices
@@ -868,7 +842,6 @@ cd platforms/capacitor/android
 ### Desktop Tests Won't Run
 
 **Electron**:
-
 ```bash
 # Rebuild native modules
 cd platforms/electron
@@ -878,7 +851,6 @@ pnpm rebuild
 ```
 
 **Tauri**:
-
 ```bash
 # Clean Rust build
 cd platforms/tauri/src-tauri
@@ -886,7 +858,7 @@ cargo clean
 cargo build
 ```
 
-***
+---
 
 ## Test Coverage Summary
 
@@ -902,37 +874,37 @@ cargo build
 | **Cloud Devices** | 11 | 200+ | 90% | ✅ Passing |
 | **TOTAL** | **150+** | **2,100+** | **92%** | ✅ Passing |
 
-***
+---
 
 ## Next Steps
 
 ### Immediate Actions (v0.9.1)
 
-1.  ✅ Create deterministic test helpers
-2.  ✅ Replace all `Date.now()` with `generateTestId()`
-3.  ✅ Replace all `waitForTimeout()` with proper waits
-4.  ✅ Add missing mobile-specific tests (5 files)
-5.  ✅ Add missing desktop-specific tests (5 files)
+1. ✅ Create deterministic test helpers
+2. ✅ Replace all `Date.now()` with `generateTestId()`
+3. ✅ Replace all `waitForTimeout()` with proper waits
+4. ✅ Add missing mobile-specific tests (5 files)
+5. ✅ Add missing desktop-specific tests (5 files)
 
 ### Future Enhancements (v1.0.0)
 
-1.  Visual regression baseline images for all platforms
-2.  Performance regression tracking
-3.  Accessibility audit automation
-4.  Cross-browser screenshot comparison
-5.  Automated test generation from user flows
+1. Visual regression baseline images for all platforms
+2. Performance regression tracking
+3. Accessibility audit automation
+4. Cross-browser screenshot comparison
+5. Automated test generation from user flows
 
-***
+---
 
 ## Resources
 
-*   [Playwright Documentation](https://playwright.dev/)
-*   [Detox Documentation](https://wix.github.io/Detox/)
-*   [Appium Documentation](https://appium.io/docs/)
-*   [Electron Testing](https://www.electronjs.org/docs/latest/tutorial/automated-testing)
-*   [Tauri Testing](https://tauri.app/v1/guides/testing/)
+- [Playwright Documentation](https://playwright.dev/)
+- [Detox Documentation](https://wix.github.io/Detox/)
+- [Appium Documentation](https://appium.io/docs/)
+- [Electron Testing](https://www.electronjs.org/docs/latest/tutorial/automated-testing)
+- [Tauri Testing](https://tauri.app/v1/guides/testing/)
 
-***
+---
 
 **Maintained by**: nself-chat Team
 **Questions**: See `/e2e/README.md` or create an issue

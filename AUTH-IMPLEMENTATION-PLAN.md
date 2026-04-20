@@ -5,30 +5,30 @@
 **Relates to**: TODO.md Tasks 86-91 (Auth & Identity)
 **Target Version**: v1.0.0
 
-***
+---
 
 ## Executive Summary
 
 This document provides a comprehensive implementation plan for nChat's authentication system. The goal is to build a robust, secure, and flexible authentication layer that supports multiple providers, two-factor authentication, enterprise SSO, and maintains backward compatibility with existing development authentication.
 
-***
+---
 
 ## Table of Contents
 
-1.  [Current State Analysis](#1-current-state-analysis)
-2.  [Architecture Overview](#2-architecture-overview)
-3.  [Authentication Providers](#3-authentication-providers)
-4.  [API Endpoints Specification](#4-api-endpoints-specification)
-5.  [Two-Factor Authentication](#5-two-factor-authentication)
-6.  [Enterprise SSO](#6-enterprise-sso)
-7.  [Development Auth Safeguards](#7-development-auth-safeguards)
-8.  [nself Auth Service Integration](#8-nself-auth-service-integration)
-9.  [Implementation Phases](#9-implementation-phases)
+1. [Current State Analysis](#1-current-state-analysis)
+2. [Architecture Overview](#2-architecture-overview)
+3. [Authentication Providers](#3-authentication-providers)
+4. [API Endpoints Specification](#4-api-endpoints-specification)
+5. [Two-Factor Authentication](#5-two-factor-authentication)
+6. [Enterprise SSO](#6-enterprise-sso)
+7. [Development Auth Safeguards](#7-development-auth-safeguards)
+8. [nself Auth Service Integration](#8-nself-auth-service-integration)
+9. [Implementation Phases](#9-implementation-phases)
 10. [Security Considerations](#10-security-considerations)
 11. [Testing Strategy](#11-testing-strategy)
 12. [Migration Guide](#12-migration-guide)
 
-***
+---
 
 ## 1. Current State Analysis
 
@@ -99,73 +99,75 @@ This document provides a comprehensive implementation plan for nChat's authentic
 
 ### 1.2 Gaps and Missing Pieces
 
-1.  **Password Reset Flow** - No forgot-password or reset-password endpoints
-2.  **Email Verification** - No verify-email endpoint
-3.  **OAuth Token Exchange** - Callback doesn't complete token exchange
-4.  **Account Linking** - OAuth account linking not implemented
-5.  **Enterprise SSO** - SAML/OIDC not implemented
-6.  **Session Refresh** - Token refresh needs production testing
-7.  **Rate Limiting** - Applied to signin, needs broader coverage
-8.  **Audit Logging** - Auth events not logged to audit table
+1. **Password Reset Flow** - No forgot-password or reset-password endpoints
+2. **Email Verification** - No verify-email endpoint
+3. **OAuth Token Exchange** - Callback doesn't complete token exchange
+4. **Account Linking** - OAuth account linking not implemented
+5. **Enterprise SSO** - SAML/OIDC not implemented
+6. **Session Refresh** - Token refresh needs production testing
+7. **Rate Limiting** - Applied to signin, needs broader coverage
+8. **Audit Logging** - Auth events not logged to audit table
 
-***
+---
 
 ## 2. Architecture Overview
 
 ### 2.1 Authentication Flow Diagram
 
-                                        +------------------+
-                                        |   Client (Web)   |
-                                        +--------+---------+
-                                                 |
-                        +------------------------+------------------------+
-                        |                        |                        |
-                Email/Password              OAuth/Social              Enterprise SSO
-                        |                        |                        |
-                        v                        v                        v
-                +-------+--------+      +--------+--------+      +--------+--------+
-                | /api/auth/     |      | Provider Auth   |      | SAML/OIDC      |
-                | signin         |      | (Google, etc.)  |      | IdP            |
-                +-------+--------+      +--------+--------+      +--------+--------+
-                        |                        |                        |
-                        +------------------------+------------------------+
-                                                 |
-                                                 v
-                                  +-----------------------------+
-                                  |      Auth Middleware        |
-                                  |  - Validate credentials     |
-                                  |  - Check 2FA requirement    |
-                                  |  - Rate limiting            |
-                                  +-------------+---------------+
-                                                |
-                                +---------------+---------------+
-                                |                               |
-                         2FA Required?                    No 2FA Required
-                                |                               |
-                                v                               |
-                        +--------------+                        |
-                        | 2FA Verify   |                        |
-                        | - TOTP       |                        |
-                        | - Backup     |                        |
-                        +--------------+                        |
-                                |                               |
-                                +---------------+---------------+
-                                                |
-                                                v
-                                  +-----------------------------+
-                                  |    Session Manager          |
-                                  |  - Create session           |
-                                  |  - Issue JWT tokens         |
-                                  |  - Set cookies              |
-                                  +-------------+---------------+
-                                                |
-                                                v
-                                  +-----------------------------+
-                                  |    Database (Hasura)        |
-                                  |  - auth.users               |
-                                  |  - nchat_user_sessions      |
-                                  |  - nchat_user_2fa_settings  |
-                                  +-----------------------------+
+```
+                                    +------------------+
+                                    |   Client (Web)   |
+                                    +--------+---------+
+                                             |
+                    +------------------------+------------------------+
+                    |                        |                        |
+            Email/Password              OAuth/Social              Enterprise SSO
+                    |                        |                        |
+                    v                        v                        v
+            +-------+--------+      +--------+--------+      +--------+--------+
+            | /api/auth/     |      | Provider Auth   |      | SAML/OIDC      |
+            | signin         |      | (Google, etc.)  |      | IdP            |
+            +-------+--------+      +--------+--------+      +--------+--------+
+                    |                        |                        |
+                    +------------------------+------------------------+
+                                             |
+                                             v
+                              +-----------------------------+
+                              |      Auth Middleware        |
+                              |  - Validate credentials     |
+                              |  - Check 2FA requirement    |
+                              |  - Rate limiting            |
+                              +-------------+---------------+
+                                            |
+                            +---------------+---------------+
+                            |                               |
+                     2FA Required?                    No 2FA Required
+                            |                               |
+                            v                               |
+                    +--------------+                        |
+                    | 2FA Verify   |                        |
+                    | - TOTP       |                        |
+                    | - Backup     |                        |
+                    +--------------+                        |
+                            |                               |
+                            +---------------+---------------+
+                                            |
+                                            v
+                              +-----------------------------+
+                              |    Session Manager          |
+                              |  - Create session           |
+                              |  - Issue JWT tokens         |
+                              |  - Set cookies              |
+                              +-------------+---------------+
+                                            |
+                                            v
+                              +-----------------------------+
+                              |    Database (Hasura)        |
+                              |  - auth.users               |
+                              |  - nchat_user_sessions      |
+                              |  - nchat_user_2fa_settings  |
+                              +-----------------------------+
+```
 
 ### 2.2 Service Architecture
 
@@ -201,7 +203,7 @@ src/services/auth/
     └── session.ts
 ```
 
-***
+---
 
 ## 3. Authentication Providers
 
@@ -290,7 +292,7 @@ export class EmailPasswordProvider extends BaseAuthProvider {
 | Microsoft | `MICROSOFT_CLIENT_ID` | openid, email, profile | Enterprise         |
 | Apple     | `APPLE_CLIENT_ID`     | name, email            | iOS users          |
 | Discord   | `DISCORD_CLIENT_ID`   | identify, email        | Gaming communities |
-| Facebook  | `FACEBOOK_CLIENT_ID`  | email, public\_profile  | Deprecated support |
+| Facebook  | `FACEBOOK_CLIENT_ID`  | email, public_profile  | Deprecated support |
 | Twitter/X | `TWITTER_CLIENT_ID`   | tweet.read, users.read | OAuth 2.0          |
 
 **OAuth Flow Implementation:**
@@ -353,24 +355,24 @@ ID.me provides government-grade identity verification for military, first respon
 
 **Verified Groups:**
 
-*   `military` - Active duty military
-*   `veteran` - Military veterans
-*   `military-family` - Military family members
-*   `first-responder` - Police, fire, EMT
-*   `nurse` - Licensed nurses
-*   `hospital` - Hospital workers
-*   `government` - Government employees
-*   `teacher` - K-12 teachers
-*   `student` - College students
+- `military` - Active duty military
+- `veteran` - Military veterans
+- `military-family` - Military family members
+- `first-responder` - Police, fire, EMT
+- `nurse` - Licensed nurses
+- `hospital` - Hospital workers
+- `government` - Government employees
+- `teacher` - K-12 teachers
+- `student` - College students
 
 **Implementation (Already exists at `src/services/auth/providers/idme.provider.ts`):**
 
 The ID.me provider is fully implemented with:
 
-*   OAuth 2.0 flow with ID.me
-*   Verification status checking
-*   Group membership validation
-*   Automatic role assignment based on verification
+- OAuth 2.0 flow with ID.me
+- Verification status checking
+- Group membership validation
+- Automatic role assignment based on verification
 
 **Configuration:**
 
@@ -386,7 +388,7 @@ The ID.me provider is fully implemented with:
 }
 ```
 
-***
+---
 
 ## 4. API Endpoints Specification
 
@@ -870,7 +872,7 @@ export async function GET(): Promise<NextResponse> {
 }
 ```
 
-***
+---
 
 ## 5. Two-Factor Authentication
 
@@ -878,10 +880,10 @@ export async function GET(): Promise<NextResponse> {
 
 The 2FA system supports:
 
-*   **TOTP** (Time-based One-Time Password) - Google Authenticator compatible
-*   **Backup Codes** - 10 single-use recovery codes
-*   **Trusted Devices** - Remember device for 30 days
-*   **SMS Fallback** (Optional) - Requires Twilio integration
+- **TOTP** (Time-based One-Time Password) - Google Authenticator compatible
+- **Backup Codes** - 10 single-use recovery codes
+- **Trusted Devices** - Remember device for 30 days
+- **SMS Fallback** (Optional) - Requires Twilio integration
 
 ### 5.2 Database Schema
 
@@ -1096,7 +1098,7 @@ export async function verifySMS2FACode(phoneNumber: string, code: string): Promi
 }
 ```
 
-***
+---
 
 ## 6. Enterprise SSO
 
@@ -1500,7 +1502,7 @@ export async function jitProvisionUser(
 }
 ```
 
-***
+---
 
 ## 7. Development Auth Safeguards
 
@@ -1628,7 +1630,7 @@ export function middleware(request: NextRequest) {
 }
 ```
 
-***
+---
 
 ## 8. nself Auth Service Integration
 
@@ -1870,7 +1872,7 @@ NHOST_AUTH_DISCORD_CLIENT_ID=your-client-id
 NHOST_AUTH_DISCORD_CLIENT_SECRET=your-client-secret
 ```
 
-***
+---
 
 ## 9. Implementation Phases
 
@@ -1880,22 +1882,22 @@ NHOST_AUTH_DISCORD_CLIENT_SECRET=your-client-secret
 
 **Tasks:**
 
-1.  \[ ] Complete `/api/auth/signup` endpoint
-2.  \[ ] Add `/api/auth/signout` endpoint
-3.  \[ ] Add `/api/auth/forgot-password` endpoint
-4.  \[ ] Add `/api/auth/reset-password` endpoint
-5.  \[ ] Add `/api/auth/verify-email` endpoint
-6.  \[ ] Implement email sending service (SendGrid/Mailgun)
-7.  \[ ] Add password strength validation
-8.  \[ ] Implement account lockout after failed attempts
-9.  \[ ] Add auth event logging
+1. [ ] Complete `/api/auth/signup` endpoint
+2. [ ] Add `/api/auth/signout` endpoint
+3. [ ] Add `/api/auth/forgot-password` endpoint
+4. [ ] Add `/api/auth/reset-password` endpoint
+5. [ ] Add `/api/auth/verify-email` endpoint
+6. [ ] Implement email sending service (SendGrid/Mailgun)
+7. [ ] Add password strength validation
+8. [ ] Implement account lockout after failed attempts
+9. [ ] Add auth event logging
 
 **Deliverables:**
 
-*   Full email/password auth flow
-*   Password reset functionality
-*   Email verification
-*   Rate limiting on all endpoints
+- Full email/password auth flow
+- Password reset functionality
+- Email verification
+- Rate limiting on all endpoints
 
 ### Phase 2: OAuth Providers (Week 3)
 
@@ -1903,20 +1905,20 @@ NHOST_AUTH_DISCORD_CLIENT_SECRET=your-client-secret
 
 **Tasks:**
 
-1.  \[ ] Complete Google OAuth integration
-2.  \[ ] Complete GitHub OAuth integration
-3.  \[ ] Add Microsoft/Azure AD OAuth
-4.  \[ ] Add Apple Sign In
-5.  \[ ] Add Discord OAuth
-6.  \[ ] Implement OAuth callback handler
-7.  \[ ] Add account linking (connect OAuth to existing account)
-8.  \[ ] Handle OAuth errors gracefully
+1. [ ] Complete Google OAuth integration
+2. [ ] Complete GitHub OAuth integration
+3. [ ] Add Microsoft/Azure AD OAuth
+4. [ ] Add Apple Sign In
+5. [ ] Add Discord OAuth
+6. [ ] Implement OAuth callback handler
+7. [ ] Add account linking (connect OAuth to existing account)
+8. [ ] Handle OAuth errors gracefully
 
 **Deliverables:**
 
-*   5+ OAuth providers working
-*   Account linking functionality
-*   Unified OAuth callback handling
+- 5+ OAuth providers working
+- Account linking functionality
+- Unified OAuth callback handling
 
 ### Phase 3: Two-Factor Authentication (Week 4)
 
@@ -1924,21 +1926,21 @@ NHOST_AUTH_DISCORD_CLIENT_SECRET=your-client-secret
 
 **Tasks:**
 
-1.  \[ ] Complete 2FA setup flow
-2.  \[ ] Complete 2FA verification flow
-3.  \[ ] Implement backup codes (done)
-4.  \[ ] Implement trusted devices
-5.  \[ ] Add 2FA disable flow
-6.  \[ ] Add SMS fallback (optional)
-7.  \[ ] Add 2FA enforcement (admin setting)
-8.  \[ ] UI components for 2FA setup
+1. [ ] Complete 2FA setup flow
+2. [ ] Complete 2FA verification flow
+3. [ ] Implement backup codes (done)
+4. [ ] Implement trusted devices
+5. [ ] Add 2FA disable flow
+6. [ ] Add SMS fallback (optional)
+7. [ ] Add 2FA enforcement (admin setting)
+8. [ ] UI components for 2FA setup
 
 **Deliverables:**
 
-*   Full 2FA with TOTP
-*   Backup code recovery
-*   Trusted device management
-*   Optional SMS fallback
+- Full 2FA with TOTP
+- Backup code recovery
+- Trusted device management
+- Optional SMS fallback
 
 ### Phase 4: Enterprise SSO (Week 5-6)
 
@@ -1946,21 +1948,21 @@ NHOST_AUTH_DISCORD_CLIENT_SECRET=your-client-secret
 
 **Tasks:**
 
-1.  \[ ] Implement SAML 2.0 provider
-2.  \[ ] Implement OIDC provider
-3.  \[ ] Add SSO configuration admin UI
-4.  \[ ] Implement JIT provisioning
-5.  \[ ] Add role mapping from IdP groups
-6.  \[ ] Support major IdPs (Okta, Azure AD, etc.)
-7.  \[ ] Generate SP metadata
-8.  \[ ] Test with multiple IdPs
+1. [ ] Implement SAML 2.0 provider
+2. [ ] Implement OIDC provider
+3. [ ] Add SSO configuration admin UI
+4. [ ] Implement JIT provisioning
+5. [ ] Add role mapping from IdP groups
+6. [ ] Support major IdPs (Okta, Azure AD, etc.)
+7. [ ] Generate SP metadata
+8. [ ] Test with multiple IdPs
 
 **Deliverables:**
 
-*   SAML 2.0 support
-*   OIDC support
-*   Admin SSO configuration
-*   JIT provisioning
+- SAML 2.0 support
+- OIDC support
+- Admin SSO configuration
+- JIT provisioning
 
 ### Phase 5: Session Management & Security (Week 7)
 
@@ -1968,21 +1970,21 @@ NHOST_AUTH_DISCORD_CLIENT_SECRET=your-client-secret
 
 **Tasks:**
 
-1.  \[ ] Implement session listing UI
-2.  \[ ] Add session revocation
-3.  \[ ] Implement "sign out everywhere"
-4.  \[ ] Add suspicious activity detection
-5.  \[ ] Implement IP/geo blocking
-6.  \[ ] Add security event notifications
-7.  \[ ] Implement audit logging
-8.  \[ ] Security penetration testing
+1. [ ] Implement session listing UI
+2. [ ] Add session revocation
+3. [ ] Implement "sign out everywhere"
+4. [ ] Add suspicious activity detection
+5. [ ] Implement IP/geo blocking
+6. [ ] Add security event notifications
+7. [ ] Implement audit logging
+8. [ ] Security penetration testing
 
 **Deliverables:**
 
-*   Full session management
-*   Security monitoring
-*   Audit trail
-*   Security documentation
+- Full session management
+- Security monitoring
+- Audit trail
+- Security documentation
 
 ### Phase 6: Testing & Documentation (Week 8)
 
@@ -1990,47 +1992,47 @@ NHOST_AUTH_DISCORD_CLIENT_SECRET=your-client-secret
 
 **Tasks:**
 
-1.  \[ ] Unit tests for all auth services
-2.  \[ ] Integration tests for API endpoints
-3.  \[ ] E2E tests for auth flows
-4.  \[ ] Load testing
-5.  \[ ] Security testing
-6.  \[ ] API documentation
-7.  \[ ] Admin documentation
-8.  \[ ] User documentation
+1. [ ] Unit tests for all auth services
+2. [ ] Integration tests for API endpoints
+3. [ ] E2E tests for auth flows
+4. [ ] Load testing
+5. [ ] Security testing
+6. [ ] API documentation
+7. [ ] Admin documentation
+8. [ ] User documentation
 
 **Deliverables:**
 
-*   80%+ test coverage
-*   Complete API docs
-*   Admin guides
-*   User guides
+- 80%+ test coverage
+- Complete API docs
+- Admin guides
+- User guides
 
-***
+---
 
 ## 10. Security Considerations
 
 ### 10.1 Password Security
 
-*   **Hashing:** bcrypt with cost factor 10-12
-*   **Minimum Length:** 8 characters (configurable)
-*   **Complexity:** Configurable requirements (upper, lower, number, symbol)
-*   **History:** Prevent reusing last 5 passwords
-*   **Expiry:** Configurable password expiration
+- **Hashing:** bcrypt with cost factor 10-12
+- **Minimum Length:** 8 characters (configurable)
+- **Complexity:** Configurable requirements (upper, lower, number, symbol)
+- **History:** Prevent reusing last 5 passwords
+- **Expiry:** Configurable password expiration
 
 ### 10.2 Token Security
 
-*   **JWT Secret:** Minimum 256 bits (32 characters)
-*   **Access Token:** Short-lived (15-60 minutes)
-*   **Refresh Token:** Long-lived (7-30 days), stored in httpOnly cookie
-*   **Token Rotation:** New refresh token on each refresh
+- **JWT Secret:** Minimum 256 bits (32 characters)
+- **Access Token:** Short-lived (15-60 minutes)
+- **Refresh Token:** Long-lived (7-30 days), stored in httpOnly cookie
+- **Token Rotation:** New refresh token on each refresh
 
 ### 10.3 Session Security
 
-*   **CSRF Protection:** SameSite cookies, CSRF tokens for state-changing operations
-*   **Session Fixation:** Regenerate session ID after authentication
-*   **Concurrent Sessions:** Configurable limit (default: unlimited)
-*   **Idle Timeout:** Configurable (default: 30 minutes)
+- **CSRF Protection:** SameSite cookies, CSRF tokens for state-changing operations
+- **Session Fixation:** Regenerate session ID after authentication
+- **Concurrent Sessions:** Configurable limit (default: unlimited)
+- **Idle Timeout:** Configurable (default: 30 minutes)
 
 ### 10.4 Rate Limiting
 
@@ -2081,7 +2083,7 @@ type AuthEventType =
   | 'SUSPICIOUS_ACTIVITY'
 ```
 
-***
+---
 
 ## 11. Testing Strategy
 
@@ -2258,87 +2260,87 @@ test.describe('Sign In Flow', () => {
 })
 ```
 
-***
+---
 
 ## 12. Migration Guide
 
 ### 12.1 From Development Auth to Production
 
-1.  **Update Environment Variables:**
+1. **Update Environment Variables:**
 
-    ```bash
-    # Remove or set to false
-    NEXT_PUBLIC_USE_DEV_AUTH=false
+   ```bash
+   # Remove or set to false
+   NEXT_PUBLIC_USE_DEV_AUTH=false
 
-    # Add production credentials
-    NEXT_PUBLIC_AUTH_URL=https://auth.yourdomain.com
-    JWT_SECRET=your-secure-256-bit-secret
-    DATABASE_PASSWORD=your-secure-password
-    ```
+   # Add production credentials
+   NEXT_PUBLIC_AUTH_URL=https://auth.yourdomain.com
+   JWT_SECRET=your-secure-256-bit-secret
+   DATABASE_PASSWORD=your-secure-password
+   ```
 
-2.  **Run Database Migrations:**
+2. **Run Database Migrations:**
 
-    ```bash
-    cd .backend
-    nself migrate up
-    ```
+   ```bash
+   cd .backend
+   nself migrate up
+   ```
 
-3.  **Create Initial Admin User:**
+3. **Create Initial Admin User:**
 
-    ```sql
-    -- First user becomes owner
-    INSERT INTO auth.users (email, encrypted_password, email_verified)
-    VALUES ('admin@yourdomain.com', '$2a$10$...', true);
-    ```
+   ```sql
+   -- First user becomes owner
+   INSERT INTO auth.users (email, encrypted_password, email_verified)
+   VALUES ('admin@yourdomain.com', '$2a$10$...', true);
+   ```
 
-4.  **Configure OAuth Providers:**
-    *   Set up apps in provider developer consoles
-    *   Add client IDs/secrets to environment
-    *   Configure redirect URIs
+4. **Configure OAuth Providers:**
+   - Set up apps in provider developer consoles
+   - Add client IDs/secrets to environment
+   - Configure redirect URIs
 
-5.  **Enable SSL/TLS:**
-    *   Ensure all auth endpoints use HTTPS
-    *   Configure secure cookies
+5. **Enable SSL/TLS:**
+   - Ensure all auth endpoints use HTTPS
+   - Configure secure cookies
 
 ### 12.2 Adding New OAuth Providers
 
-1.  Create provider class extending `BaseAuthProvider`
-2.  Implement required methods
-3.  Register in `providers/index.ts`
-4.  Add to AppConfig interface
-5.  Add UI button component
-6.  Configure in Nhost (if using)
+1. Create provider class extending `BaseAuthProvider`
+2. Implement required methods
+3. Register in `providers/index.ts`
+4. Add to AppConfig interface
+5. Add UI button component
+6. Configure in Nhost (if using)
 
 ### 12.3 Enabling Enterprise SSO
 
-1.  **Configure SAML/OIDC Provider:**
-    *   Get metadata from IdP
-    *   Configure SP in admin panel
-    *   Share SP metadata with IdP
+1. **Configure SAML/OIDC Provider:**
+   - Get metadata from IdP
+   - Configure SP in admin panel
+   - Share SP metadata with IdP
 
-2.  **Set Up Role Mapping:**
+2. **Set Up Role Mapping:**
 
-    ```typescript
-    {
-      roleMapping: {
-        'admin-group': 'admin',
-        'moderator-group': 'moderator',
-        'users': 'member',
-      }
-    }
-    ```
+   ```typescript
+   {
+     roleMapping: {
+       'admin-group': 'admin',
+       'moderator-group': 'moderator',
+       'users': 'member',
+     }
+   }
+   ```
 
-3.  **Enable JIT Provisioning:**
-    *   Configure default role
-    *   Set allowed domains
-    *   Configure auto-join channels
+3. **Enable JIT Provisioning:**
+   - Configure default role
+   - Set allowed domains
+   - Configure auto-join channels
 
-4.  **Test with IdP:**
-    *   Initiate SSO flow
-    *   Verify user creation
-    *   Verify role assignment
+4. **Test with IdP:**
+   - Initiate SSO flow
+   - Verify user creation
+   - Verify role assignment
 
-***
+---
 
 ## Appendix A: Environment Variables Reference
 
@@ -2402,7 +2404,7 @@ SENDGRID_API_KEY=your-api-key
 EMAIL_FROM=noreply@yourdomain.com
 ```
 
-***
+---
 
 ## Appendix B: Database Schema Reference
 
@@ -2429,7 +2431,7 @@ CREATE TABLE auth.users (
 );
 ```
 
-### nchat.nchat\_users
+### nchat.nchat_users
 
 ```sql
 CREATE TABLE nchat.nchat_users (
@@ -2447,7 +2449,7 @@ CREATE TABLE nchat.nchat_users (
 );
 ```
 
-### nchat.nchat\_user\_sessions
+### nchat.nchat_user_sessions
 
 ```sql
 CREATE TABLE nchat.nchat_user_sessions (
@@ -2465,7 +2467,7 @@ CREATE TABLE nchat.nchat_user_sessions (
 );
 ```
 
-### nchat.nchat\_user\_2fa\_settings
+### nchat.nchat_user_2fa_settings
 
 ```sql
 CREATE TABLE nchat.nchat_user_2fa_settings (
@@ -2480,7 +2482,7 @@ CREATE TABLE nchat.nchat_user_2fa_settings (
 );
 ```
 
-### nchat.nchat\_user\_backup\_codes
+### nchat.nchat_user_backup_codes
 
 ```sql
 CREATE TABLE nchat.nchat_user_backup_codes (
@@ -2492,7 +2494,7 @@ CREATE TABLE nchat.nchat_user_backup_codes (
 );
 ```
 
-### nchat.nchat\_sso\_configurations
+### nchat.nchat_sso_configurations
 
 ```sql
 CREATE TABLE nchat.nchat_sso_configurations (
@@ -2506,21 +2508,21 @@ CREATE TABLE nchat.nchat_sso_configurations (
 );
 ```
 
-***
+---
 
 ## Appendix C: Related TODO.md Tasks
 
 This implementation plan addresses the following tasks from TODO.md:
 
-*   **Task 86:** Implement password reset flow
-*   **Task 87:** Implement email verification
-*   **Task 88:** Complete OAuth provider integrations
-*   **Task 89:** Implement 2FA/MFA
-*   **Task 90:** Implement enterprise SSO (SAML/OIDC)
-*   **Task 91:** Session management and security
+- **Task 86:** Implement password reset flow
+- **Task 87:** Implement email verification
+- **Task 88:** Complete OAuth provider integrations
+- **Task 89:** Implement 2FA/MFA
+- **Task 90:** Implement enterprise SSO (SAML/OIDC)
+- **Task 91:** Session management and security
 
-***
+---
 
 **Document End**
 
-*This plan was created based on analysis of the existing nChat codebase and represents a comprehensive approach to implementing production-ready authentication.*
+_This plan was created based on analysis of the existing nChat codebase and represents a comprehensive approach to implementing production-ready authentication._

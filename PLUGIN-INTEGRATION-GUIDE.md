@@ -4,128 +4,138 @@
 **Version**: 1.0.0
 **Status**: ✅ Complete
 
-***
+---
 
 ## Overview
 
 This guide covers the frontend integration of the 5 new ɳChat plugins:
 
-1.  **Analytics** (port 3106) - Metrics and user analytics
-2.  **Advanced Search** (port 3107) - Enhanced search with filters
-3.  **Media Pipeline** (port 3108) - Image processing and upload
-4.  **AI Orchestration** (port 3109) - AI chat and content moderation
-5.  **Workflows** (port 3110) - Automated workflow management
+1. **Analytics** (port 3106) - Metrics and user analytics
+2. **Advanced Search** (port 3107) - Enhanced search with filters
+3. **Media Pipeline** (port 3108) - Image processing and upload
+4. **AI Orchestration** (port 3109) - AI chat and content moderation
+5. **Workflows** (port 3110) - Automated workflow management
 
 All plugins have been integrated with:
 
-*   API proxy routes (Next.js App Router)
-*   Type-safe service layers
-*   React hooks with SWR
-*   Demo UI components
+- API proxy routes (Next.js App Router)
+- Type-safe service layers
+- React hooks with SWR
+- Demo UI components
 
-***
+---
 
 ## Architecture
 
 ### Layer Structure
 
-    ┌─────────────────────────────────────────────┐
-    │  Components (UI)                            │
-    │  src/components/plugins/                    │
-    └─────────────────┬───────────────────────────┘
-                      │
-    ┌─────────────────▼───────────────────────────┐
-    │  Hooks (State Management)                   │
-    │  src/hooks/use-*-plugin.ts                  │
-    └─────────────────┬───────────────────────────┘
-                      │
-    ┌─────────────────▼───────────────────────────┐
-    │  Services (API Client)                      │
-    │  src/services/plugins/*.service.ts          │
-    └─────────────────┬───────────────────────────┘
-                      │
-    ┌─────────────────▼───────────────────────────┐
-    │  API Routes (Proxy)                         │
-    │  src/app/api/plugins/*/                     │
-    └─────────────────┬───────────────────────────┘
-                      │
-    ┌─────────────────▼───────────────────────────┐
-    │  Backend Plugin Services                    │
-    │  .backend/services/*/                       │
-    │  Ports: 3106-3110                           │
-    └─────────────────────────────────────────────┘
+```
+┌─────────────────────────────────────────────┐
+│  Components (UI)                            │
+│  src/components/plugins/                    │
+└─────────────────┬───────────────────────────┘
+                  │
+┌─────────────────▼───────────────────────────┐
+│  Hooks (State Management)                   │
+│  src/hooks/use-*-plugin.ts                  │
+└─────────────────┬───────────────────────────┘
+                  │
+┌─────────────────▼───────────────────────────┐
+│  Services (API Client)                      │
+│  src/services/plugins/*.service.ts          │
+└─────────────────┬───────────────────────────┘
+                  │
+┌─────────────────▼───────────────────────────┐
+│  API Routes (Proxy)                         │
+│  src/app/api/plugins/*/                     │
+└─────────────────┬───────────────────────────┘
+                  │
+┌─────────────────▼───────────────────────────┐
+│  Backend Plugin Services                    │
+│  .backend/services/*/                       │
+│  Ports: 3106-3110                           │
+└─────────────────────────────────────────────┘
+```
 
-***
+---
 
 ## File Structure
 
 ### API Routes (`src/app/api/plugins/`)
 
-    plugins/
-    ├── analytics/
-    │   ├── dashboard/route.ts
-    │   ├── users/route.ts
-    │   ├── channels/route.ts
-    │   ├── events/route.ts
-    │   └── health/route.ts
-    ├── search/
-    │   ├── search/route.ts
-    │   ├── suggest/route.ts
-    │   └── health/route.ts
-    ├── media/
-    │   ├── upload/route.ts
-    │   ├── [id]/thumbnail/route.ts
-    │   ├── [id]/metadata/route.ts
-    │   └── health/route.ts
-    ├── ai/
-    │   ├── chat/route.ts
-    │   ├── moderate/route.ts
-    │   ├── summarize/route.ts
-    │   └── health/route.ts
-    └── workflows/
-        ├── list/route.ts
-        ├── create/route.ts
-        ├── [id]/execute/route.ts
-        ├── templates/route.ts
-        └── health/route.ts
+```
+plugins/
+├── analytics/
+│   ├── dashboard/route.ts
+│   ├── users/route.ts
+│   ├── channels/route.ts
+│   ├── events/route.ts
+│   └── health/route.ts
+├── search/
+│   ├── search/route.ts
+│   ├── suggest/route.ts
+│   └── health/route.ts
+├── media/
+│   ├── upload/route.ts
+│   ├── [id]/thumbnail/route.ts
+│   ├── [id]/metadata/route.ts
+│   └── health/route.ts
+├── ai/
+│   ├── chat/route.ts
+│   ├── moderate/route.ts
+│   ├── summarize/route.ts
+│   └── health/route.ts
+└── workflows/
+    ├── list/route.ts
+    ├── create/route.ts
+    ├── [id]/execute/route.ts
+    ├── templates/route.ts
+    └── health/route.ts
+```
 
 ### Services (`src/services/plugins/`)
 
-    plugins/
-    ├── analytics.service.ts
-    ├── search.service.ts
-    ├── media.service.ts
-    ├── ai.service.ts
-    ├── workflows.service.ts
-    └── index.ts
+```
+plugins/
+├── analytics.service.ts
+├── search.service.ts
+├── media.service.ts
+├── ai.service.ts
+├── workflows.service.ts
+└── index.ts
+```
 
 ### Hooks (`src/hooks/`)
 
-    hooks/
-    ├── use-analytics-plugin.ts
-    ├── use-search-plugin.ts
-    ├── use-media-plugin.ts
-    ├── use-ai-plugin.ts
-    ├── use-workflows-plugin.ts
-    └── plugins.ts (index)
+```
+hooks/
+├── use-analytics-plugin.ts
+├── use-search-plugin.ts
+├── use-media-plugin.ts
+├── use-ai-plugin.ts
+├── use-workflows-plugin.ts
+└── plugins.ts (index)
+```
 
 ### Components (`src/components/plugins/`)
 
-    plugins/
-    ├── analytics/
-    │   ├── analytics-dashboard.tsx
-    │   └── user-analytics-table.tsx
-    ├── search/
-    │   └── advanced-search-bar.tsx
-    ├── media/
-    │   └── image-upload.tsx
-    ├── ai/
-    │   └── ai-chat-interface.tsx
-    ├── workflows/
-    │   └── workflow-list.tsx
-    └── index.ts
+```
+plugins/
+├── analytics/
+│   ├── analytics-dashboard.tsx
+│   └── user-analytics-table.tsx
+├── search/
+│   └── advanced-search-bar.tsx
+├── media/
+│   └── image-upload.tsx
+├── ai/
+│   └── ai-chat-interface.tsx
+├── workflows/
+│   └── workflow-list.tsx
+└── index.ts
+```
 
-***
+---
 
 ## Usage Examples
 
@@ -184,7 +194,7 @@ function MyComponent() {
 }
 ```
 
-***
+---
 
 ### 2. Advanced Search Plugin
 
@@ -224,7 +234,7 @@ function SearchResults() {
 }
 ```
 
-***
+---
 
 ### 3. Media Pipeline Plugin
 
@@ -269,7 +279,7 @@ function CustomUpload() {
 }
 ```
 
-***
+---
 
 ### 4. AI Orchestration Plugin
 
@@ -322,7 +332,7 @@ function ChatWithModeration() {
 }
 ```
 
-***
+---
 
 ### 5. Workflows Plugin
 
@@ -371,7 +381,7 @@ function WorkflowManager() {
 }
 ```
 
-***
+---
 
 ## Environment Variables
 
@@ -386,7 +396,7 @@ AI_SERVICE_URL=http://localhost:3109
 WORKFLOWS_SERVICE_URL=http://localhost:3110
 ```
 
-***
+---
 
 ## Starting the Services
 
@@ -407,7 +417,7 @@ cd .backend/services/workflows && npm run dev &
 pnpm dev
 ```
 
-***
+---
 
 ## Health Checks
 
@@ -452,7 +462,7 @@ function HealthDashboard() {
 }
 ```
 
-***
+---
 
 ## TypeScript Types
 
@@ -490,7 +500,7 @@ import type {
 } from '@/services/plugins/workflows.service'
 ```
 
-***
+---
 
 ## Error Handling
 
@@ -514,7 +524,7 @@ function Component() {
 }
 ```
 
-***
+---
 
 ## Testing
 
@@ -539,41 +549,41 @@ curl -X POST http://localhost:3000/api/plugins/ai/chat \
 curl http://localhost:3000/api/plugins/workflows/list
 ```
 
-***
+---
 
 ## Next Steps
 
-1.  **Integration into Admin Dashboard**
-    *   Add plugin status cards
-    *   Display usage statistics
-    *   Add configuration UI
+1. **Integration into Admin Dashboard**
+   - Add plugin status cards
+   - Display usage statistics
+   - Add configuration UI
 
-2.  **Add More Components**
-    *   Channel analytics charts
-    *   Workflow builder UI
-    *   AI settings panel
+2. **Add More Components**
+   - Channel analytics charts
+   - Workflow builder UI
+   - AI settings panel
 
-3.  **Performance Optimization**
-    *   Add request caching
-    *   Implement rate limiting
-    *   Optimize bundle size
+3. **Performance Optimization**
+   - Add request caching
+   - Implement rate limiting
+   - Optimize bundle size
 
-4.  **Testing**
-    *   Add unit tests for services
-    *   Add integration tests for hooks
-    *   Add E2E tests for components
+4. **Testing**
+   - Add unit tests for services
+   - Add integration tests for hooks
+   - Add E2E tests for components
 
-***
+---
 
 ## Summary
 
-*   ✅ 5 plugins integrated
-*   ✅ 25+ API routes created
-*   ✅ 5 service classes
-*   ✅ 15+ React hooks
-*   ✅ 7 demo components
-*   ✅ Full TypeScript support
-*   ✅ Health checks for all services
-*   ✅ Comprehensive documentation
+- ✅ 5 plugins integrated
+- ✅ 25+ API routes created
+- ✅ 5 service classes
+- ✅ 15+ React hooks
+- ✅ 7 demo components
+- ✅ Full TypeScript support
+- ✅ Health checks for all services
+- ✅ Comprehensive documentation
 
 **Status**: Ready for use in production! 🚀
