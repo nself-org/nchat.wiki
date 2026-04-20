@@ -160,11 +160,11 @@ export function MessageEditor() {
 
 ## Step 4: Test It Out
 
-1. **Press `?`** - Opens shortcuts modal
-2. **Press `Cmd+K`** - Quick switcher
-3. **Press `Cmd+/`** - Focus message input
-4. **Press `Escape`** - Close modal
-5. **Go to Settings → Keyboard** - Customize shortcuts
+1.  **Press `?`** - Opens shortcuts modal
+2.  **Press `Cmd+K`** - Quick switcher
+3.  **Press `Cmd+/`** - Focus message input
+4.  **Press `Escape`** - Close modal
+5.  **Go to Settings → Keyboard** - Customize shortcuts
 
 ## Available Shortcuts
 
@@ -189,10 +189,10 @@ See full list in shortcuts modal (`?`)
 
 Users can customize shortcuts in Settings:
 
-1. Navigate to **Settings → Keyboard**
-2. Click the **keyboard icon** next to any shortcut
-3. Press desired key combination
-4. Click **Save**
+1.  Navigate to **Settings → Keyboard**
+2.  Click the **keyboard icon** next to any shortcut
+3.  Press desired key combination
+4.  Click **Save**
 
 ## Advanced Usage
 
@@ -255,38 +255,38 @@ function MyComponent() {
 
 ### Shortcuts Not Working
 
-1. Check if shortcuts are enabled:
+1.  Check if shortcuts are enabled:
 
-   ```tsx
-   const enabled = useShortcutStore((state) => state.shortcutsEnabled)
-   ```
+    ```tsx
+    const enabled = useShortcutStore((state) => state.shortcutsEnabled)
+    ```
 
-2. Check for conflicts in Settings → Keyboard
+2.  Check for conflicts in Settings → Keyboard
 
-3. Verify scope is active:
-   ```tsx
-   useScopedKeyboard('my-scope', isActive)
-   ```
+3.  Verify scope is active:
+    ```tsx
+    useScopedKeyboard('my-scope', isActive)
+    ```
 
 ### Recording Not Working
 
-1. Make sure no input field is focused
-2. Try clicking outside modal first
-3. Check browser console for errors
+1.  Make sure no input field is focused
+2.  Try clicking outside modal first
+3.  Check browser console for errors
 
 ## Next Steps
 
-- **Full Documentation**: See `/docs/Keyboard-Shortcuts-System.md`
-- **Examples**: See `/docs/examples/keyboard-shortcuts-integration.tsx`
-- **API Reference**: Check JSDoc comments in source files
+*   **Full Documentation**: See `/docs/Keyboard-Shortcuts-System.md`
+*   **Examples**: See `/docs/examples/keyboard-shortcuts-integration.tsx`
+*   **API Reference**: Check JSDoc comments in source files
 
 ## Summary
 
 You now have:
 
-- ✅ Shortcuts modal (press `?`)
-- ✅ Global shortcuts registered
-- ✅ Settings page for customization
-- ✅ Ready to use in components
+*   ✅ Shortcuts modal (press `?`)
+*   ✅ Global shortcuts registered
+*   ✅ Settings page for customization
+*   ✅ Ready to use in components
 
 **That's it!** Start using keyboard shortcuts in your app. 🎉
