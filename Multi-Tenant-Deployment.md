@@ -6,22 +6,22 @@
 
 This guide explains how to deploy nself-chat as a multi-tenant SaaS platform with subdomain routing, custom domains, and Stripe billing.
 
----
+***
 
 ## Table of Contents
 
-1. [Architecture Overview](#architecture-overview)
-2. [Prerequisites](#prerequisites)
-3. [Database Setup](#database-setup)
-4. [Environment Configuration](#environment-configuration)
-5. [DNS & Domain Setup](#dns--domain-setup)
-6. [Stripe Configuration](#stripe-configuration)
-7. [Deployment](#deployment)
-8. [Tenant Management](#tenant-management)
-9. [Monitoring & Maintenance](#monitoring--maintenance)
+1.  [Architecture Overview](#architecture-overview)
+2.  [Prerequisites](#prerequisites)
+3.  [Database Setup](#database-setup)
+4.  [Environment Configuration](#environment-configuration)
+5.  [DNS & Domain Setup](#dns--domain-setup)
+6.  [Stripe Configuration](#stripe-configuration)
+7.  [Deployment](#deployment)
+8.  [Tenant Management](#tenant-management)
+9.  [Monitoring & Maintenance](#monitoring--maintenance)
 10. [Troubleshooting](#troubleshooting)
 
----
+***
 
 ## Architecture Overview
 
@@ -29,54 +29,52 @@ This guide explains how to deploy nself-chat as a multi-tenant SaaS platform wit
 
 nself-chat uses **schema-level isolation** for tenant data:
 
-- Each tenant gets a dedicated PostgreSQL schema (e.g., `tenant_acme`)
-- Global tenant metadata stored in `public.tenants` table
-- Row-Level Security (RLS) enforces tenant boundaries
-- Middleware resolves tenant from subdomain or custom domain
+*   Each tenant gets a dedicated PostgreSQL schema (e.g., `tenant_acme`)
+*   Global tenant metadata stored in `public.tenants` table
+*   Row-Level Security (RLS) enforces tenant boundaries
+*   Middleware resolves tenant from subdomain or custom domain
 
 **Benefits**:
 
-- ✅ Strong data isolation
-- ✅ Independent backups per tenant
-- ✅ Efficient resource usage
-- ✅ Simplified migrations
-- ✅ Cost-effective scaling
+*   ✅ Strong data isolation
+*   ✅ Independent backups per tenant
+*   ✅ Efficient resource usage
+*   ✅ Simplified migrations
+*   ✅ Cost-effective scaling
 
 **Alternatives Considered**:
 
-- ❌ Separate database per tenant (too expensive at scale)
-- ❌ Shared schema with tenant_id (weaker isolation, risk of data leaks)
+*   ❌ Separate database per tenant (too expensive at scale)
+*   ❌ Shared schema with tenant\_id (weaker isolation, risk of data leaks)
 
 ### Request Flow
 
-```
-1. User visits → acme.nchat.app
-2. Middleware extracts subdomain → "acme"
-3. Query database → SELECT * FROM tenants WHERE slug = 'acme'
-4. Set tenant context → X-Tenant-Id, X-Tenant-Schema headers
-5. All queries scoped to → tenant_acme schema
-6. Response returned with tenant branding
-```
+    1. User visits → acme.nchat.app
+    2. Middleware extracts subdomain → "acme"
+    3. Query database → SELECT * FROM tenants WHERE slug = 'acme'
+    4. Set tenant context → X-Tenant-Id, X-Tenant-Schema headers
+    5. All queries scoped to → tenant_acme schema
+    6. Response returned with tenant branding
 
----
+***
 
 ## Prerequisites
 
 ### Required Tools
 
-- **Node.js**: ≥20.0.0
-- **PostgreSQL**: ≥14.0 (with schema support)
-- **Redis**: ≥6.0 (for caching and rate limiting)
-- **Docker**: ≥20.0 (optional, for local development)
-- **pnpm**: 9.15.4
+*   **Node.js**: ≥20.0.0
+*   **PostgreSQL**: ≥14.0 (with schema support)
+*   **Redis**: ≥6.0 (for caching and rate limiting)
+*   **Docker**: ≥20.0 (optional, for local development)
+*   **pnpm**: 9.15.4
 
 ### Required Services
 
-- **Stripe Account**: For billing and subscriptions
-- **DNS Provider**: With wildcard subdomain support (e.g., Cloudflare, Route 53)
-- **SSL Certificate**: Wildcard cert for `*.nchat.app`
+*   **Stripe Account**: For billing and subscriptions
+*   **DNS Provider**: With wildcard subdomain support (e.g., Cloudflare, Route 53)
+*   **SSL Certificate**: Wildcard cert for `*.nchat.app`
 
----
+***
 
 ## Database Setup
 
@@ -92,12 +90,12 @@ nself db migrate up 030_multi_tenant_system.sql
 
 This creates:
 
-- `public.tenants` - Tenant metadata
-- `public.tenant_usage` - Usage statistics
-- `public.tenant_settings` - Tenant configuration
-- `public.tenant_invitations` - Invite system
-- `public.tenant_audit_logs` - Audit trail
-- `public.stripe_webhooks` - Webhook event log
+*   `public.tenants` - Tenant metadata
+*   `public.tenant_usage` - Usage statistics
+*   `public.tenant_settings` - Tenant configuration
+*   `public.tenant_invitations` - Invite system
+*   `public.tenant_audit_logs` - Audit trail
+*   `public.stripe_webhooks` - Webhook event log
 
 ### 2. Verify Migration
 
@@ -136,7 +134,7 @@ CREATE SCHEMA tenant_acme;
 -- (This is automated by TenantService.createTenant())
 ```
 
----
+***
 
 ## Environment Configuration
 
@@ -190,7 +188,7 @@ DISABLE_MULTI_TENANCY=true
 DEFAULT_TENANT_SLUG=demo
 ```
 
----
+***
 
 ## DNS & Domain Setup
 
@@ -200,36 +198,32 @@ Configure your DNS provider to support wildcard subdomains:
 
 **DNS Records**:
 
-```
-# A Records
-nchat.app               → 1.2.3.4
-*.nchat.app             → 1.2.3.4
+    # A Records
+    nchat.app               → 1.2.3.4
+    *.nchat.app             → 1.2.3.4
 
-# CNAME (alternative)
-*.nchat.app             → nchat.app
-```
+    # CNAME (alternative)
+    *.nchat.app             → nchat.app
 
 **Cloudflare Example**:
 
-```
-Type: A
-Name: @
-Content: 1.2.3.4
-Proxy: ✓ Proxied
+    Type: A
+    Name: @
+    Content: 1.2.3.4
+    Proxy: ✓ Proxied
 
-Type: A
-Name: *
-Content: 1.2.3.4
-Proxy: ✓ Proxied
-```
+    Type: A
+    Name: *
+    Content: 1.2.3.4
+    Proxy: ✓ Proxied
 
 ### SSL Certificate (Required)
 
 **Option 1: Cloudflare (Recommended)**
 
-- Free wildcard SSL
-- Automatic renewal
-- DDoS protection
+*   Free wildcard SSL
+*   Automatic renewal
+*   DDoS protection
 
 **Option 2: Let's Encrypt**
 
@@ -250,50 +244,48 @@ sudo certbot certonly --manual --preferred-challenges dns \
 
 To support custom domains (e.g., `chat.acme.com`):
 
-1. **Tenant provides DNS records**:
+1.  **Tenant provides DNS records**:
 
-   ```
-   CNAME: chat.acme.com → nchat.app
-   ```
+        CNAME: chat.acme.com → nchat.app
 
-2. **Add domain to tenant**:
+2.  **Add domain to tenant**:
 
-   ```bash
-   curl -X PUT https://api.nchat.app/tenants/{id} \
-     -H "Authorization: Bearer {token}" \
-     -d '{"customDomain": "chat.acme.com"}'
-   ```
+    ```bash
+    curl -X PUT https://api.nchat.app/tenants/{id} \
+      -H "Authorization: Bearer {token}" \
+      -d '{"customDomain": "chat.acme.com"}'
+    ```
 
-3. **Configure SSL** (if not using Cloudflare):
+3.  **Configure SSL** (if not using Cloudflare):
 
-   ```bash
-   # Add domain to SSL cert
-   sudo certbot certonly --manual --preferred-challenges dns \
-     -d chat.acme.com
-   ```
+    ```bash
+    # Add domain to SSL cert
+    sudo certbot certonly --manual --preferred-challenges dns \
+      -d chat.acme.com
+    ```
 
-4. **Update whitelist**:
-   ```bash
-   # .env.local
-   ALLOWED_CUSTOM_DOMAINS=chat.acme.com,team.example.com
-   ```
+4.  **Update whitelist**:
+    ```bash
+    # .env.local
+    ALLOWED_CUSTOM_DOMAINS=chat.acme.com,team.example.com
+    ```
 
----
+***
 
 ## Stripe Configuration
 
 ### 1. Create Stripe Account
 
-1. Sign up at https://stripe.com
-2. Get API keys from Dashboard → Developers → API keys
-3. Copy Secret Key and Publishable Key
+1.  Sign up at https://stripe.com
+2.  Get API keys from Dashboard → Developers → API keys
+3.  Copy Secret Key and Publishable Key
 
 ### 2. Create Products & Prices
 
 **Free Plan** (no charge):
 
-- No Stripe product needed
-- Handled in application logic
+*   No Stripe product needed
+*   Handled in application logic
 
 **Pro Plan**:
 
@@ -362,24 +354,27 @@ export const DEFAULT_PLANS: Record<BillingPlan, SubscriptionPlan> = {
 
 ### 4. Configure Webhooks
 
-1. Go to Stripe Dashboard → Developers → Webhooks
-2. Click "Add endpoint"
-3. URL: `https://nchat.app/api/billing/webhook`
-4. Events to send:
-   - `customer.subscription.created`
-   - `customer.subscription.updated`
-   - `customer.subscription.deleted`
-   - `invoice.paid`
-   - `invoice.payment_failed`
-   - `customer.subscription.trial_will_end`
+1.  Go to Stripe Dashboard → Developers → Webhooks
 
-5. Copy webhook signing secret:
-   ```bash
-   # .env.local
-   STRIPE_WEBHOOK_SECRET=whsec_xxx
-   ```
+2.  Click "Add endpoint"
 
----
+3.  URL: `https://nchat.app/api/billing/webhook`
+
+4.  Events to send:
+    *   `customer.subscription.created`
+    *   `customer.subscription.updated`
+    *   `customer.subscription.deleted`
+    *   `invoice.paid`
+    *   `invoice.payment_failed`
+    *   `customer.subscription.trial_will_end`
+
+5.  Copy webhook signing secret:
+    ```bash
+    # .env.local
+    STRIPE_WEBHOOK_SECRET=whsec_xxx
+    ```
+
+***
 
 ## Deployment
 
@@ -443,7 +438,7 @@ kubectl get pods -n nchat
 kubectl get ingress -n nchat
 ```
 
----
+***
 
 ## Tenant Management
 
@@ -517,7 +512,7 @@ SET status = 'active', suspended_at = NULL
 WHERE id = '{tenant_id}';
 ```
 
----
+***
 
 ## Monitoring & Maintenance
 
@@ -591,7 +586,7 @@ psql -h localhost -U postgres -d nchat_multi \
   < tenant-acme-20260130.sql
 ```
 
----
+***
 
 ## Troubleshooting
 
@@ -601,10 +596,10 @@ psql -h localhost -U postgres -d nchat_multi \
 
 **Solutions**:
 
-1. Check DNS propagation: `nslookup acme.nchat.app`
-2. Verify tenant exists: `SELECT * FROM public.tenants WHERE slug = 'acme'`
-3. Check middleware logs for tenant resolution
-4. Verify SSL certificate includes wildcard
+1.  Check DNS propagation: `nslookup acme.nchat.app`
+2.  Verify tenant exists: `SELECT * FROM public.tenants WHERE slug = 'acme'`
+3.  Check middleware logs for tenant resolution
+4.  Verify SSL certificate includes wildcard
 
 ### Issue: Stripe Webhook Failing
 
@@ -612,10 +607,10 @@ psql -h localhost -U postgres -d nchat_multi \
 
 **Solutions**:
 
-1. Check webhook signature verification
-2. Verify `STRIPE_WEBHOOK_SECRET` is correct
-3. Check Stripe Dashboard → Webhooks → Events
-4. Review logs: `SELECT * FROM public.stripe_webhooks WHERE processed = false`
+1.  Check webhook signature verification
+2.  Verify `STRIPE_WEBHOOK_SECRET` is correct
+3.  Check Stripe Dashboard → Webhooks → Events
+4.  Review logs: `SELECT * FROM public.stripe_webhooks WHERE processed = false`
 
 ### Issue: Limits Not Enforcing
 
@@ -623,10 +618,10 @@ psql -h localhost -U postgres -d nchat_multi \
 
 **Solutions**:
 
-1. Check limit enforcement middleware
-2. Verify usage tracking: `SELECT * FROM public.tenant_usage`
-3. Run limits check: `SELECT public.check_tenant_limits('{tenant_id}')`
-4. Review plan configuration in `DEFAULT_PLANS`
+1.  Check limit enforcement middleware
+2.  Verify usage tracking: `SELECT * FROM public.tenant_usage`
+3.  Run limits check: `SELECT public.check_tenant_limits('{tenant_id}')`
+4.  Review plan configuration in `DEFAULT_PLANS`
 
 ### Issue: Schema Isolation Failure
 
@@ -634,13 +629,13 @@ psql -h localhost -U postgres -d nchat_multi \
 
 **Critical Security Issue - Immediate Action Required**:
 
-1. Suspend all tenants immediately
-2. Review RLS policies: `SELECT * FROM pg_policies WHERE schemaname = 'public'`
-3. Check search_path configuration
-4. Audit recent queries for cross-tenant access
-5. Review middleware tenant context setting
+1.  Suspend all tenants immediately
+2.  Review RLS policies: `SELECT * FROM pg_policies WHERE schemaname = 'public'`
+3.  Check search\_path configuration
+4.  Audit recent queries for cross-tenant access
+5.  Review middleware tenant context setting
 
----
+***
 
 ## Performance Optimization
 
@@ -683,32 +678,32 @@ const rateLimiter = new RateLimiter({
 })
 ```
 
----
+***
 
 ## Security Checklist
 
-- [ ] Wildcard SSL certificate installed
-- [ ] RLS policies enabled on all tenant tables
-- [ ] Stripe webhook signature verification active
-- [ ] Rate limiting configured per tenant
-- [ ] Audit logging enabled
-- [ ] Database backups automated
-- [ ] Cross-tenant query prevention tested
-- [ ] Admin routes protected with super_admin role
-- [ ] Environment variables secured (not committed to git)
-- [ ] Custom domain whitelist configured
+*   \[ ] Wildcard SSL certificate installed
+*   \[ ] RLS policies enabled on all tenant tables
+*   \[ ] Stripe webhook signature verification active
+*   \[ ] Rate limiting configured per tenant
+*   \[ ] Audit logging enabled
+*   \[ ] Database backups automated
+*   \[ ] Cross-tenant query prevention tested
+*   \[ ] Admin routes protected with super\_admin role
+*   \[ ] Environment variables secured (not committed to git)
+*   \[ ] Custom domain whitelist configured
 
----
+***
 
 ## Support
 
 For issues or questions:
 
-- GitHub Issues: https://github.com/yourusername/nself-chat/issues
-- Documentation: https://docs.nchat.app
-- Email: support@nchat.app
+*   GitHub Issues: https://github.com/yourusername/nself-chat/issues
+*   Documentation: https://docs.nchat.app
+*   Email: support@nchat.app
 
----
+***
 
 **Last Updated**: January 30, 2026
 **Version**: 0.5.0
