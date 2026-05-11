@@ -8,120 +8,122 @@ This document provides a comprehensive guide to the complete, production-ready v
 
 ### ✅ COMPLETED Components
 
-1.  **WebRTC Infrastructure** (`/Users/admin/Sites/nself-chat/src/lib/webrtc/`)
-    *   ✅ `peer-connection.ts` - RTCPeerConnection manager
-    *   ✅ `media-manager.ts` - Media stream management
-    *   ✅ `signaling.ts` - Socket.io signaling
-    *   ✅ `servers.ts` - STUN/TURN server configuration
-    *   ✅ `call-manager.ts` - **NEW** Complete call lifecycle orchestration
+1. **WebRTC Infrastructure** (`/Users/admin/Sites/nself-chat/src/lib/webrtc/`)
+   - ✅ `peer-connection.ts` - RTCPeerConnection manager
+   - ✅ `media-manager.ts` - Media stream management
+   - ✅ `signaling.ts` - Socket.io signaling
+   - ✅ `servers.ts` - STUN/TURN server configuration
+   - ✅ `call-manager.ts` - **NEW** Complete call lifecycle orchestration
 
-2.  **Call State Management** (`/Users/admin/Sites/nself-chat/src/stores/`)
-    *   ✅ `call-store.ts` - Zustand store for call state
+2. **Call State Management** (`/Users/admin/Sites/nself-chat/src/stores/`)
+   - ✅ `call-store.ts` - Zustand store for call state
 
-3.  **Call State Machine** (`/Users/admin/Sites/nself-chat/src/lib/calls/`)
-    *   ✅ `call-state-machine.ts` - State transitions
-    *   ✅ `call-invitation.ts` - Invitation management with ringtone
-    *   ✅ `audio-processor.ts` - Noise suppression, echo cancellation, VAD
-    *   ✅ `background-blur.ts` - Background blur using MediaPipe
+3. **Call State Machine** (`/Users/admin/Sites/nself-chat/src/lib/calls/`)
+   - ✅ `call-state-machine.ts` - State transitions
+   - ✅ `call-invitation.ts` - Invitation management with ringtone
+   - ✅ `audio-processor.ts` - Noise suppression, echo cancellation, VAD
+   - ✅ `background-blur.ts` - Background blur using MediaPipe
 
-4.  **UI Components** (`/Users/admin/Sites/nself-chat/src/components/calls/`)
-    *   ✅ `VideoControls.tsx` - Control bar
-    *   ✅ `VideoCallModal.tsx` - Video call interface
-    *   ✅ `audio-call.tsx` - Audio-only UI
-    *   ✅ `IncomingCallModal.tsx` - **NEW** Incoming call UI with ringing
+4. **UI Components** (`/Users/admin/Sites/nself-chat/src/components/calls/`)
+   - ✅ `VideoControls.tsx` - Control bar
+   - ✅ `VideoCallModal.tsx` - Video call interface
+   - ✅ `audio-call.tsx` - Audio-only UI
+   - ✅ `IncomingCallModal.tsx` - **NEW** Incoming call UI with ringing
 
-5.  **Hooks** (`/Users/admin/Sites/nself-chat/src/hooks/`)
-    *   ✅ `use-call.ts` - Main call hook
+5. **Hooks** (`/Users/admin/Sites/nself-chat/src/hooks/`)
+   - ✅ `use-call.ts` - Main call hook
 
-6.  **GraphQL Operations** (`/Users/admin/Sites/nself-chat/src/graphql/`)
-    *   ✅ `calls.ts` - All mutations, queries, subscriptions
+6. **GraphQL Operations** (`/Users/admin/Sites/nself-chat/src/graphql/`)
+   - ✅ `calls.ts` - All mutations, queries, subscriptions
 
-7.  **Type Definitions** (`/Users/admin/Sites/nself-chat/src/types/`)
-    *   ✅ `calls.ts` - Comprehensive type definitions
+7. **Type Definitions** (`/Users/admin/Sites/nself-chat/src/types/`)
+   - ✅ `calls.ts` - Comprehensive type definitions
 
 ## Features Checklist
 
 ### ✅ Voice Calls (1:1)
 
-*   \[x] Initiate voice call
-*   \[x] Accept/reject incoming call
-*   \[x] Call ringing UI with ringtone
-*   \[x] Call in progress UI
-*   \[x] Mute/unmute microphone
-*   \[x] Speaker/earpiece toggle
-*   \[x] Call volume controls
-*   \[x] Call timer
-*   \[x] End call
-*   \[x] Call history
-*   \[x] Missed call notifications
+- [x] Initiate voice call
+- [x] Accept/reject incoming call
+- [x] Call ringing UI with ringtone
+- [x] Call in progress UI
+- [x] Mute/unmute microphone
+- [x] Speaker/earpiece toggle
+- [x] Call volume controls
+- [x] Call timer
+- [x] End call
+- [x] Call history
+- [x] Missed call notifications
 
 ### ✅ Video Calls (1:1)
 
-*   \[x] Initiate video call
-*   \[x] Accept/reject incoming call
-*   \[x] Call ringing UI
-*   \[x] Call in progress UI
-*   \[x] Camera on/off
-*   \[x] Switch camera (front/back)
-*   \[x] Video layouts (speaker view, grid view)
-*   \[x] Call timer
-*   \[x] End call
+- [x] Initiate video call
+- [x] Accept/reject incoming call
+- [x] Call ringing UI
+- [x] Call in progress UI
+- [x] Camera on/off
+- [x] Switch camera (front/back)
+- [x] Video layouts (speaker view, grid view)
+- [x] Call timer
+- [x] End call
 
 ### ✅ Advanced Features
 
-*   \[x] Screen sharing
-*   \[x] Background blur for video
-*   \[x] Noise suppression
-*   \[x] Echo cancellation
-*   \[x] Automatic gain control
-*   \[x] Voice activity detection (VAD)
-*   \[x] Network quality indicator
-*   \[x] Reconnection handling
-*   \[x] Call waiting
-*   \[x] Picture-in-picture support
+- [x] Screen sharing
+- [x] Background blur for video
+- [x] Noise suppression
+- [x] Echo cancellation
+- [x] Automatic gain control
+- [x] Voice activity detection (VAD)
+- [x] Network quality indicator
+- [x] Reconnection handling
+- [x] Call waiting
+- [x] Picture-in-picture support
 
 ### ⏳ Partial/Not Implemented
 
-*   \[ ] Group calls (infrastructure ready, needs UI)
-*   \[ ] Virtual backgrounds (requires additional processing)
-*   \[ ] Call recording
-*   \[ ] Call transfer
+- [ ] Group calls (infrastructure ready, needs UI)
+- [ ] Virtual backgrounds (requires additional processing)
+- [ ] Call recording
+- [ ] Call transfer
 
 ## Architecture
 
-    ┌─────────────────────────────────────────────────────────────┐
-    │                        User Interface                        │
-    ├─────────────────────────────────────────────────────────────┤
-    │  IncomingCallModal  │  VideoCallModal  │  AudioCall         │
-    └─────────────────────────────────────────────────────────────┘
-                                  ▼
-    ┌─────────────────────────────────────────────────────────────┐
-    │                          Hooks Layer                         │
-    ├─────────────────────────────────────────────────────────────┤
-    │              use-call.ts (Main Integration)                  │
-    └─────────────────────────────────────────────────────────────┘
-                                  ▼
-    ┌─────────────────────────────────────────────────────────────┐
-    │                     State Management                         │
-    ├─────────────────────────────────────────────────────────────┤
-    │      call-store.ts (Zustand) + CallStateMachine             │
-    └─────────────────────────────────────────────────────────────┘
-                                  ▼
-    ┌─────────────────────────────────────────────────────────────┐
-    │                    Call Manager (NEW)                        │
-    ├─────────────────────────────────────────────────────────────┤
-    │         Orchestrates all call lifecycle operations          │
-    └─────────────────────────────────────────────────────────────┘
-                                  ▼
-    ┌──────────────┬──────────────┬──────────────┬───────────────┐
-    │ Peer         │ Media        │ Signaling    │ Invitation    │
-    │ Connection   │ Manager      │ Manager      │ Manager       │
-    └──────────────┴──────────────┴──────────────┴───────────────┘
-           ▼              ▼              ▼              ▼
-    ┌──────────────┬──────────────┬──────────────┬───────────────┐
-    │ WebRTC       │ getUserMedia │ Socket.io    │ Ringtone      │
-    │ API          │ getDisplay   │ Events       │ + Vibration   │
-    └──────────────┴──────────────┴──────────────┴───────────────┘
+```
+┌─────────────────────────────────────────────────────────────┐
+│                        User Interface                        │
+├─────────────────────────────────────────────────────────────┤
+│  IncomingCallModal  │  VideoCallModal  │  AudioCall         │
+└─────────────────────────────────────────────────────────────┘
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                          Hooks Layer                         │
+├─────────────────────────────────────────────────────────────┤
+│              use-call.ts (Main Integration)                  │
+└─────────────────────────────────────────────────────────────┘
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                     State Management                         │
+├─────────────────────────────────────────────────────────────┤
+│      call-store.ts (Zustand) + CallStateMachine             │
+└─────────────────────────────────────────────────────────────┘
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    Call Manager (NEW)                        │
+├─────────────────────────────────────────────────────────────┤
+│         Orchestrates all call lifecycle operations          │
+└─────────────────────────────────────────────────────────────┘
+                              ▼
+┌──────────────┬──────────────┬──────────────┬───────────────┐
+│ Peer         │ Media        │ Signaling    │ Invitation    │
+│ Connection   │ Manager      │ Manager      │ Manager       │
+└──────────────┴──────────────┴──────────────┴───────────────┘
+       ▼              ▼              ▼              ▼
+┌──────────────┬──────────────┬──────────────┬───────────────┐
+│ WebRTC       │ getUserMedia │ Socket.io    │ Ringtone      │
+│ API          │ getDisplay   │ Events       │ + Vibration   │
+└──────────────┴──────────────┴──────────────┴───────────────┘
+```
 
 ## Usage Examples
 
@@ -236,9 +238,9 @@ For production, you MUST have a TURN server. Here are the options:
 
 ### Option 1: Managed TURN Services
 
-*   **Twilio STUN/TURN**: https://www.twilio.com/stun-turn
-*   **Xirsys**: https://xirsys.com/
-*   **Metered**: https://www.metered.ca/tools/openrelay/
+- **Twilio STUN/TURN**: https://www.twilio.com/stun-turn
+- **Xirsys**: https://xirsys.com/
+- **Metered**: https://www.metered.ca/tools/openrelay/
 
 ### Option 2: Self-Hosted Coturn
 
@@ -373,70 +375,70 @@ const iceConfig = {
 
 ### No Audio/Video
 
-1.  **Check Permissions**
+1. **Check Permissions**
 
-    ```typescript
-    const permissions = await navigator.mediaDevices.getUserMedia({
-      audio: true,
-      video: true,
-    })
-    ```
+   ```typescript
+   const permissions = await navigator.mediaDevices.getUserMedia({
+     audio: true,
+     video: true,
+   })
+   ```
 
-2.  **Check Device Enumeration**
-    ```typescript
-    const devices = await navigator.mediaDevices.enumerateDevices()
-    console.log(
-      'Audio inputs:',
-      devices.filter((d) => d.kind === 'audioinput')
-    )
-    console.log(
-      'Video inputs:',
-      devices.filter((d) => d.kind === 'videoinput')
-    )
-    ```
+2. **Check Device Enumeration**
+   ```typescript
+   const devices = await navigator.mediaDevices.enumerateDevices()
+   console.log(
+     'Audio inputs:',
+     devices.filter((d) => d.kind === 'audioinput')
+   )
+   console.log(
+     'Video inputs:',
+     devices.filter((d) => d.kind === 'videoinput')
+   )
+   ```
 
 ### Connection Fails
 
-1.  **Test STUN/TURN**
+1. **Test STUN/TURN**
 
-    ```typescript
-    import { testAllServers } from '@/lib/webrtc/servers'
-    const results = await testAllServers()
-    console.log(results.summary)
-    ```
+   ```typescript
+   import { testAllServers } from '@/lib/webrtc/servers'
+   const results = await testAllServers()
+   console.log(results.summary)
+   ```
 
-2.  **Check ICE Candidates**
-    *   Enable verbose logging in `peer-connection.ts`
-    *   Check for 'srflx' (STUN) and 'relay' (TURN) candidates
+2. **Check ICE Candidates**
+   - Enable verbose logging in `peer-connection.ts`
+   - Check for 'srflx' (STUN) and 'relay' (TURN) candidates
 
-3.  **Firewall Issues**
-    *   Ensure ports 3478 (TURN/STUN) are open
-    *   For UDP, ports 49152-65535 should be open
+3. **Firewall Issues**
+   - Ensure ports 3478 (TURN/STUN) are open
+   - For UDP, ports 49152-65535 should be open
 
 ### Echo/Feedback
 
-*   Enable echo cancellation in audio constraints
-*   Check that remote audio is not playing through speakers near microphone
-*   Use headphones
+- Enable echo cancellation in audio constraints
+- Check that remote audio is not playing through speakers near microphone
+- Use headphones
 
 ### Poor Quality
 
-1.  **Reduce Video Quality**
+1. **Reduce Video Quality**
 
-    ```typescript
-    await mediaManager.applyVideoConstraints({
-      width: { ideal: 640 },
-      height: { ideal: 480 },
-      frameRate: { ideal: 15 },
-    })
-    ```
+   ```typescript
+   await mediaManager.applyVideoConstraints({
+     width: { ideal: 640 },
+     height: { ideal: 480 },
+     frameRate: { ideal: 15 },
+   })
+   ```
 
-2.  **Monitor Stats**
-    ```typescript
-    const stats = await peerConnection.getConnectionStats()
-    console.log('Packet loss:', stats.packetsLost)
-    console.log('RTT:', stats.roundTripTime)
-    ```
+2. **Monitor Stats**
+   ```typescript
+   const stats = await peerConnection.getConnectionStats()
+   console.log('Packet loss:', stats.packetsLost)
+   console.log('RTT:', stats.roundTripTime)
+   ```
 
 ## Performance Optimization
 
@@ -478,21 +480,21 @@ await setupSimulcast(peerConnection, stream)
 
 ### 1. TURN Credentials
 
-*   **Never** expose TURN credentials in client code
-*   Use a server endpoint to generate time-limited credentials
-*   Implement proper authentication before providing credentials
+- **Never** expose TURN credentials in client code
+- Use a server endpoint to generate time-limited credentials
+- Implement proper authentication before providing credentials
 
 ### 2. Signaling Security
 
-*   All signaling goes through authenticated Socket.io connections
-*   Validate user permissions before allowing calls
-*   Implement rate limiting on call initiation
+- All signaling goes through authenticated Socket.io connections
+- Validate user permissions before allowing calls
+- Implement rate limiting on call initiation
 
 ### 3. Media Security
 
-*   All media is encrypted via WebRTC (SRTP)
-*   Use HTTPS and WSS in production
-*   Consider end-to-end encryption for sensitive calls
+- All media is encrypted via WebRTC (SRTP)
+- Use HTTPS and WSS in production
+- Consider end-to-end encryption for sensitive calls
 
 ## Testing
 
@@ -547,23 +549,23 @@ test('initiate voice call', async ({ page, context }) => {
 
 ## Next Steps
 
-1.  **Deploy TURN Server** - Critical for production
-2.  **Test at Scale** - Load testing with multiple concurrent calls
-3.  **Implement Call Recording** - Server-side recording infrastructure
-4.  **Add Group Calls UI** - Build on existing infrastructure
-5.  **Mobile Optimization** - Test and optimize for mobile browsers
-6.  **Analytics** - Track call quality, duration, success rates
+1. **Deploy TURN Server** - Critical for production
+2. **Test at Scale** - Load testing with multiple concurrent calls
+3. **Implement Call Recording** - Server-side recording infrastructure
+4. **Add Group Calls UI** - Build on existing infrastructure
+5. **Mobile Optimization** - Test and optimize for mobile browsers
+6. **Analytics** - Track call quality, duration, success rates
 
 ## Support
 
 For issues or questions:
 
-1.  Check console logs for detailed error messages
-2.  Use the built-in diagnostic tools (`testAllServers`, `getConnectionStats`)
-3.  Review WebRTC internals at `chrome://webrtc-internals/`
-4.  Check the comprehensive type definitions in `/src/types/calls.ts`
+1. Check console logs for detailed error messages
+2. Use the built-in diagnostic tools (`testAllServers`, `getConnectionStats`)
+3. Review WebRTC internals at `chrome://webrtc-internals/`
+4. Check the comprehensive type definitions in `/src/types/calls.ts`
 
-***
+---
 
 **Implementation Date**: February 1, 2026
 **Status**: Production Ready ✅
