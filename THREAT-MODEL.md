@@ -5,21 +5,21 @@
 **Last Updated**: February 3, 2026
 **Status**: Production
 
----
+***
 
 ## Table of Contents
 
-1. [Executive Summary](#executive-summary)
-2. [Security Architecture](#security-architecture)
-3. [Cryptographic Guarantees](#cryptographic-guarantees)
-4. [Threat Scenarios](#threat-scenarios)
-5. [Attack Surface Analysis](#attack-surface-analysis)
-6. [Risk Mitigation](#risk-mitigation)
-7. [Limitations and Assumptions](#limitations-and-assumptions)
-8. [Security Verification](#security-verification)
-9. [Incident Response](#incident-response)
+1.  [Executive Summary](#executive-summary)
+2.  [Security Architecture](#security-architecture)
+3.  [Cryptographic Guarantees](#cryptographic-guarantees)
+4.  [Threat Scenarios](#threat-scenarios)
+5.  [Attack Surface Analysis](#attack-surface-analysis)
+6.  [Risk Mitigation](#risk-mitigation)
+7.  [Limitations and Assumptions](#limitations-and-assumptions)
+8.  [Security Verification](#security-verification)
+9.  [Incident Response](#incident-response)
 
----
+***
 
 ## Executive Summary
 
@@ -38,81 +38,77 @@ nChat implements Signal Protocol-grade end-to-end encryption (E2EE) to protect u
 
 ### Threat Model Classification
 
-- **Honest-but-Curious Server**: ✅ Protected
-- **Compromised Server**: ✅ Protected (messages)
-- **Network Eavesdropper**: ✅ Protected
-- **Malicious Client**: ⚠️ Partially Protected
-- **Endpoint Compromise**: ❌ Not Protected
+*   **Honest-but-Curious Server**: ✅ Protected
+*   **Compromised Server**: ✅ Protected (messages)
+*   **Network Eavesdropper**: ✅ Protected
+*   **Malicious Client**: ⚠️ Partially Protected
+*   **Endpoint Compromise**: ❌ Not Protected
 
----
+***
 
 ## Security Architecture
 
 ### 1. Encryption Layers
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                        Application Layer                         │
-│  (Plaintext messages, user data)                                │
-└─────────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                     Signal Protocol Layer                        │
-│  • X3DH Key Exchange                                            │
-│  • Double Ratchet Encryption                                    │
-│  • Message Authentication (HMAC)                                │
-└─────────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                    Device Lock Layer (Optional)                  │
-│  • PIN/Biometric Authentication                                 │
-│  • Session Management                                           │
-│  • Wipe on Failed Attempts                                      │
-└─────────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                      Transport Layer (TLS)                       │
-│  • TLS 1.3                                                      │
-│  • Certificate Pinning                                          │
-│  • HSTS Enforced                                                │
-└─────────────────────────────────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────────────────────────────────┐
+    │                        Application Layer                         │
+    │  (Plaintext messages, user data)                                │
+    └─────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+    ┌─────────────────────────────────────────────────────────────────┐
+    │                     Signal Protocol Layer                        │
+    │  • X3DH Key Exchange                                            │
+    │  • Double Ratchet Encryption                                    │
+    │  • Message Authentication (HMAC)                                │
+    └─────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+    ┌─────────────────────────────────────────────────────────────────┐
+    │                    Device Lock Layer (Optional)                  │
+    │  • PIN/Biometric Authentication                                 │
+    │  • Session Management                                           │
+    │  • Wipe on Failed Attempts                                      │
+    └─────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+    ┌─────────────────────────────────────────────────────────────────┐
+    │                      Transport Layer (TLS)                       │
+    │  • TLS 1.3                                                      │
+    │  • Certificate Pinning                                          │
+    │  • HSTS Enforced                                                │
+    └─────────────────────────────────────────────────────────────────┘
 
 ### 2. Key Hierarchy
 
-```
-User Password
-    │
-    ├─► PBKDF2 (100k iterations) ──► Master Key (256-bit)
-    │                                     │
-    │                                     ├─► Encrypts Identity Private Key
-    │                                     ├─► Encrypts Signed PreKey Private Key
-    │                                     └─► Encrypts One-Time PreKey Private Keys
-    │
-    └─► Recovery Code (12-word mnemonic)
-            │
-            └─► Encrypts Master Key Backup
+    User Password
+        │
+        ├─► PBKDF2 (100k iterations) ──► Master Key (256-bit)
+        │                                     │
+        │                                     ├─► Encrypts Identity Private Key
+        │                                     ├─► Encrypts Signed PreKey Private Key
+        │                                     └─► Encrypts One-Time PreKey Private Keys
+        │
+        └─► Recovery Code (12-word mnemonic)
+                │
+                └─► Encrypts Master Key Backup
 
-Identity Key Pair (long-term)
-    ├─► Signs Signed PreKeys
-    └─► Used in X3DH
+    Identity Key Pair (long-term)
+        ├─► Signs Signed PreKeys
+        └─► Used in X3DH
 
-Signed PreKey Pair (rotated weekly)
-    └─► Used in X3DH
+    Signed PreKey Pair (rotated weekly)
+        └─► Used in X3DH
 
-One-Time PreKeys (consumed once)
-    └─► Used in X3DH (perfect forward secrecy)
+    One-Time PreKeys (consumed once)
+        └─► Used in X3DH (perfect forward secrecy)
 
-Session Keys (per conversation)
-    ├─► Root Key (DH ratchet)
-    ├─► Chain Keys (symmetric ratchet)
-    └─► Message Keys (unique per message)
-```
+    Session Keys (per conversation)
+        ├─► Root Key (DH ratchet)
+        ├─► Chain Keys (symmetric ratchet)
+        └─► Message Keys (unique per message)
 
----
+***
 
 ## Cryptographic Guarantees
 
@@ -122,9 +118,9 @@ Session Keys (per conversation)
 
 **Mechanism**:
 
-- Signal Protocol with Double Ratchet algorithm
-- AES-256-GCM for message encryption
-- Unique message key per message (derived from chain key)
+*   Signal Protocol with Double Ratchet algorithm
+*   AES-256-GCM for message encryption
+*   Unique message key per message (derived from chain key)
 
 **Verification**:
 
@@ -141,10 +137,10 @@ const encryptedPayload = await encryptMessage(plaintext, recipientUserId)
 
 **Mechanism**:
 
-- X3DH uses ephemeral keys
-- One-time prekeys are consumed after use
-- Chain keys are deleted after use
-- Message keys are deleted immediately after decryption
+*   X3DH uses ephemeral keys
+*   One-time prekeys are consumed after use
+*   Chain keys are deleted after use
+*   Message keys are deleted immediately after decryption
 
 **Verification**:
 
@@ -161,9 +157,9 @@ await decryptMessage(encryptedPayload)
 
 **Mechanism**:
 
-- Each message response triggers a DH ratchet step
-- New DH key pair generated on each ratchet
-- Forward secrecy is restored after one round trip
+*   Each message response triggers a DH ratchet step
+*   New DH key pair generated on each ratchet
+*   Forward secrecy is restored after one round trip
 
 **Verification**:
 
@@ -180,9 +176,9 @@ await decryptMessage(encryptedPayload)
 
 **Mechanism**:
 
-- Symmetric encryption (both parties can compute message keys)
-- No digital signatures on messages
-- Safety number verification is separate
+*   Symmetric encryption (both parties can compute message keys)
+*   No digital signatures on messages
+*   Safety number verification is separate
 
 **Limitation**: Server metadata (timestamps, sender IP) may provide evidence.
 
@@ -192,9 +188,9 @@ await decryptMessage(encryptedPayload)
 
 **Mechanism**:
 
-- Safety numbers (60-digit fingerprints)
-- Out-of-band verification (QR codes, manual comparison)
-- Key change notifications
+*   Safety numbers (60-digit fingerprints)
+*   Out-of-band verification (QR codes, manual comparison)
+*   Key change notifications
 
 **Verification**:
 
@@ -216,9 +212,9 @@ const safetyNumber = generateSafetyNumber(
 
 **Mechanism**:
 
-- AES-256-GCM provides authenticated encryption
-- HMAC on all protocol messages
-- Any tampering causes decryption failure
+*   AES-256-GCM provides authenticated encryption
+*   HMAC on all protocol messages
+*   Any tampering causes decryption failure
 
 **Verification**:
 
@@ -230,7 +226,7 @@ const tamperedCiphertext = modifyBit(ciphertext)
 await expect(decryptMessage(tamperedCiphertext)).rejects.toThrow('Authentication failed')
 ```
 
----
+***
 
 ## Threat Scenarios
 
@@ -240,15 +236,15 @@ await expect(decryptMessage(tamperedCiphertext)).rejects.toThrow('Authentication
 
 **Attack Goals**:
 
-- Read message content
-- Identify communicating parties
-- Determine message metadata
+*   Read message content
+*   Identify communicating parties
+*   Determine message metadata
 
 **Defense**:
 
-- ✅ **Message Content**: Protected by E2EE + TLS
-- ⚠️ **Communicating Parties**: Metadata visible to server
-- ⚠️ **Message Metadata**: Timing and size patterns visible
+*   ✅ **Message Content**: Protected by E2EE + TLS
+*   ⚠️ **Communicating Parties**: Metadata visible to server
+*   ⚠️ **Message Metadata**: Timing and size patterns visible
 
 **Residual Risk**: LOW (metadata only)
 
@@ -258,15 +254,15 @@ await expect(decryptMessage(tamperedCiphertext)).rejects.toThrow('Authentication
 
 **Attack Goals**:
 
-- Modify message content
-- Impersonate users
-- Perform man-in-the-middle attack
+*   Modify message content
+*   Impersonate users
+*   Perform man-in-the-middle attack
 
 **Defense**:
 
-- ✅ **Message Modification**: Detected by AEAD authentication
-- ✅ **Impersonation**: Prevented by identity keys
-- ⚠️ **MITM**: Requires out-of-band safety number verification
+*   ✅ **Message Modification**: Detected by AEAD authentication
+*   ✅ **Impersonation**: Prevented by identity keys
+*   ⚠️ **MITM**: Requires out-of-band safety number verification
 
 **Residual Risk**: LOW (requires safety number verification)
 
@@ -276,15 +272,15 @@ await expect(decryptMessage(tamperedCiphertext)).rejects.toThrow('Authentication
 
 **Attack Goals**:
 
-- Read stored messages
-- Impersonate users
-- Perform targeted attacks
+*   Read stored messages
+*   Impersonate users
+*   Perform targeted attacks
 
 **Defense**:
 
-- ✅ **Stored Messages**: Encrypted, server has no keys
-- ⚠️ **Impersonation**: Server can attempt MITM (requires safety number verification)
-- ⚠️ **Targeted Attacks**: Server can deny service, not decrypt
+*   ✅ **Stored Messages**: Encrypted, server has no keys
+*   ⚠️ **Impersonation**: Server can attempt MITM (requires safety number verification)
+*   ⚠️ **Targeted Attacks**: Server can deny service, not decrypt
 
 **Residual Risk**: MODERATE (service denial, metadata exposure)
 
@@ -294,15 +290,15 @@ await expect(decryptMessage(tamperedCiphertext)).rejects.toThrow('Authentication
 
 **Attack Goals**:
 
-- Read other users' messages
-- Forge messages
-- Bypass E2EE
+*   Read other users' messages
+*   Forge messages
+*   Bypass E2EE
 
 **Defense**:
 
-- ✅ **Read Others' Messages**: Prevented by lack of private keys
-- ✅ **Forge Messages**: Prevented by authentication
-- ❌ **Bypass E2EE**: Attacker controls their own client
+*   ✅ **Read Others' Messages**: Prevented by lack of private keys
+*   ✅ **Forge Messages**: Prevented by authentication
+*   ❌ **Bypass E2EE**: Attacker controls their own client
 
 **Residual Risk**: HIGH for malicious user's conversations
 
@@ -312,15 +308,15 @@ await expect(decryptMessage(tamperedCiphertext)).rejects.toThrow('Authentication
 
 **Attack Goals**:
 
-- Extract encryption keys
-- Read plaintext messages
-- Keylogging
+*   Extract encryption keys
+*   Read plaintext messages
+*   Keylogging
 
 **Defense**:
 
-- ⚠️ **Key Extraction**: Device lock delays access
-- ⚠️ **Plaintext Messages**: Visible before encryption
-- ❌ **Keylogging**: Out of scope
+*   ⚠️ **Key Extraction**: Device lock delays access
+*   ⚠️ **Plaintext Messages**: Visible before encryption
+*   ❌ **Keylogging**: Out of scope
 
 **Residual Risk**: CRITICAL (full compromise)
 
@@ -330,15 +326,15 @@ await expect(decryptMessage(tamperedCiphertext)).rejects.toThrow('Authentication
 
 **Attack Goals**:
 
-- Read messages
-- Impersonate user
-- Extract keys
+*   Read messages
+*   Impersonate user
+*   Extract keys
 
 **Defense**:
 
-- ✅ **Device Lock**: PIN/biometric required
-- ✅ **Auto-wipe**: After failed attempts
-- ✅ **Session Timeout**: Automatic lock after inactivity
+*   ✅ **Device Lock**: PIN/biometric required
+*   ✅ **Auto-wipe**: After failed attempts
+*   ✅ **Session Timeout**: Automatic lock after inactivity
 
 **Residual Risk**: LOW (with device lock enabled)
 
@@ -348,15 +344,15 @@ await expect(decryptMessage(tamperedCiphertext)).rejects.toThrow('Authentication
 
 **Attack Goals**:
 
-- Decrypt stored messages
-- Extract user keys
-- Identify relationships
+*   Decrypt stored messages
+*   Extract user keys
+*   Identify relationships
 
 **Defense**:
 
-- ✅ **Message Decryption**: Impossible (no keys in database)
-- ✅ **User Keys**: Private keys encrypted with master key
-- ⚠️ **Relationships**: Metadata (user IDs, timestamps) visible
+*   ✅ **Message Decryption**: Impossible (no keys in database)
+*   ✅ **User Keys**: Private keys encrypted with master key
+*   ⚠️ **Relationships**: Metadata (user IDs, timestamps) visible
 
 **Residual Risk**: LOW (metadata only)
 
@@ -366,19 +362,19 @@ await expect(decryptMessage(tamperedCiphertext)).rejects.toThrow('Authentication
 
 **Attack Goals**:
 
-- Access user data
-- Monitor communications
-- Modify server behavior
+*   Access user data
+*   Monitor communications
+*   Modify server behavior
 
 **Defense**:
 
-- ✅ **Access User Data**: E2EE prevents plaintext access
-- ⚠️ **Monitor Communications**: Metadata visible
-- ✅ **Modify Server**: Cannot break E2EE
+*   ✅ **Access User Data**: E2EE prevents plaintext access
+*   ⚠️ **Monitor Communications**: Metadata visible
+*   ✅ **Modify Server**: Cannot break E2EE
 
 **Residual Risk**: MODERATE (metadata, service denial)
 
----
+***
 
 ## Attack Surface Analysis
 
@@ -413,107 +409,107 @@ await expect(decryptMessage(tamperedCiphertext)).rejects.toThrow('Authentication
 | DNS                    | MEDIUM     | DNSSEC recommended      |
 | CDN                    | MEDIUM     | SRI for static assets   |
 
----
+***
 
 ## Risk Mitigation
 
 ### High-Priority Mitigations
 
-1. **Safety Number Verification**
-   - **Risk**: Man-in-the-middle attack
-   - **Mitigation**: Out-of-band safety number verification
-   - **Status**: ✅ Implemented
+1.  **Safety Number Verification**
+    *   **Risk**: Man-in-the-middle attack
+    *   **Mitigation**: Out-of-band safety number verification
+    *   **Status**: ✅ Implemented
 
-2. **Device Lock**
-   - **Risk**: Physical device access
-   - **Mitigation**: PIN/biometric + auto-wipe
-   - **Status**: ✅ Implemented
+2.  **Device Lock**
+    *   **Risk**: Physical device access
+    *   **Mitigation**: PIN/biometric + auto-wipe
+    *   **Status**: ✅ Implemented
 
-3. **Key Rotation**
-   - **Risk**: Long-term key compromise
-   - **Mitigation**: Weekly signed prekey rotation
-   - **Status**: ✅ Implemented
+3.  **Key Rotation**
+    *   **Risk**: Long-term key compromise
+    *   **Mitigation**: Weekly signed prekey rotation
+    *   **Status**: ✅ Implemented
 
-4. **Backup Security**
-   - **Risk**: Recovery code theft
-   - **Mitigation**: One-time display, encrypted backup
-   - **Status**: ✅ Implemented
+4.  **Backup Security**
+    *   **Risk**: Recovery code theft
+    *   **Mitigation**: One-time display, encrypted backup
+    *   **Status**: ✅ Implemented
 
 ### Medium-Priority Mitigations
 
-5. **Multi-Device Security**
-   - **Risk**: Device linking attack
-   - **Mitigation**: Verification code on primary device
-   - **Status**: ✅ Implemented
+5.  **Multi-Device Security**
+    *   **Risk**: Device linking attack
+    *   **Mitigation**: Verification code on primary device
+    *   **Status**: ✅ Implemented
 
-6. **Session Security**
-   - **Risk**: Session hijacking
-   - **Mitigation**: Short-lived tokens, IP binding
-   - **Status**: ⚠️ Partial
+6.  **Session Security**
+    *   **Risk**: Session hijacking
+    *   **Mitigation**: Short-lived tokens, IP binding
+    *   **Status**: ⚠️ Partial
 
-7. **Audit Logging**
-   - **Risk**: Undetected attacks
-   - **Mitigation**: Comprehensive audit logs
-   - **Status**: ✅ Implemented
+7.  **Audit Logging**
+    *   **Risk**: Undetected attacks
+    *   **Mitigation**: Comprehensive audit logs
+    *   **Status**: ✅ Implemented
 
 ### Low-Priority Mitigations
 
-8. **Perfect Forward Secrecy for Groups**
-   - **Risk**: Group key compromise
-   - **Mitigation**: Sender keys with rotation
-   - **Status**: ⚠️ Partial
+8.  **Perfect Forward Secrecy for Groups**
+    *   **Risk**: Group key compromise
+    *   **Mitigation**: Sender keys with rotation
+    *   **Status**: ⚠️ Partial
 
-9. **Secure Deletion**
-   - **Risk**: Deleted messages recovery
-   - **Mitigation**: Secure wipe on deletion
-   - **Status**: ❌ Not Implemented
+9.  **Secure Deletion**
+    *   **Risk**: Deleted messages recovery
+    *   **Mitigation**: Secure wipe on deletion
+    *   **Status**: ❌ Not Implemented
 
----
+***
 
 ## Limitations and Assumptions
 
 ### System Limitations
 
-1. **Metadata Protection**: Limited
-   - Server knows who communicated with whom
-   - Server knows when messages were sent
-   - Message sizes are visible
-   - **Mitigation**: Use metadata-resistant protocols (future)
+1.  **Metadata Protection**: Limited
+    *   Server knows who communicated with whom
+    *   Server knows when messages were sent
+    *   Message sizes are visible
+    *   **Mitigation**: Use metadata-resistant protocols (future)
 
-2. **Group Message Deniability**: Weaker
-   - Group sender keys reduce deniability
-   - **Mitigation**: Accept trade-off for efficiency
+2.  **Group Message Deniability**: Weaker
+    *   Group sender keys reduce deniability
+    *   **Mitigation**: Accept trade-off for efficiency
 
-3. **Backup Security**: User-Dependent
-   - Recovery code must be stored securely by user
-   - **Mitigation**: Clear user education
+3.  **Backup Security**: User-Dependent
+    *   Recovery code must be stored securely by user
+    *   **Mitigation**: Clear user education
 
-4. **Screen Sharing/Screenshots**: Not Protected
-   - Apps can capture screen content
-   - **Mitigation**: OS-level screenshot blocking (limited)
+4.  **Screen Sharing/Screenshots**: Not Protected
+    *   Apps can capture screen content
+    *   **Mitigation**: OS-level screenshot blocking (limited)
 
 ### Security Assumptions
 
-1. **Cryptographic Primitives**: Secure
-   - Assumes AES-256, Curve25519, SHA-256 are secure
-   - **Verification**: Industry-standard algorithms
+1.  **Cryptographic Primitives**: Secure
+    *   Assumes AES-256, Curve25519, SHA-256 are secure
+    *   **Verification**: Industry-standard algorithms
 
-2. **Signal Protocol**: Correct
-   - Assumes Signal Protocol implementation is correct
-   - **Verification**: Using official Signal library
+2.  **Signal Protocol**: Correct
+    *   Assumes Signal Protocol implementation is correct
+    *   **Verification**: Using official Signal library
 
-3. **Platform Security**: Trustworthy
-   - Assumes OS is not compromised
-   - Assumes Web Crypto API is correctly implemented
-   - **Mitigation**: Use hardware security when available
+3.  **Platform Security**: Trustworthy
+    *   Assumes OS is not compromised
+    *   Assumes Web Crypto API is correctly implemented
+    *   **Mitigation**: Use hardware security when available
 
-4. **User Behavior**: Reasonable
-   - Users verify safety numbers with new contacts
-   - Users protect recovery codes
-   - Users enable device lock
-   - **Mitigation**: Security education, secure defaults
+4.  **User Behavior**: Reasonable
+    *   Users verify safety numbers with new contacts
+    *   Users protect recovery codes
+    *   Users enable device lock
+    *   **Mitigation**: Security education, secure defaults
 
----
+***
 
 ## Security Verification
 
@@ -532,33 +528,33 @@ pnpm test src/lib/e2ee/device-lock/__tests__/
 
 ### Manual Verification
 
-1. **Key Exchange Verification**
+1.  **Key Exchange Verification**
 
-   ```bash
-   # Create two users
-   # Exchange messages
-   # Verify safety numbers match
-   # Verify server cannot decrypt
-   ```
+    ```bash
+    # Create two users
+    # Exchange messages
+    # Verify safety numbers match
+    # Verify server cannot decrypt
+    ```
 
-2. **Forward Secrecy Verification**
+2.  **Forward Secrecy Verification**
 
-   ```bash
-   # Send message
-   # Extract session state
-   # Delete session state
-   # Verify message still decryptable
-   # Send new message
-   # Verify old session CANNOT decrypt new message
-   ```
+    ```bash
+    # Send message
+    # Extract session state
+    # Delete session state
+    # Verify message still decryptable
+    # Send new message
+    # Verify old session CANNOT decrypt new message
+    ```
 
-3. **Device Lock Verification**
-   ```bash
-   # Set PIN
-   # Lock device
-   # Enter wrong PIN 10 times
-   # Verify data is wiped
-   ```
+3.  **Device Lock Verification**
+    ```bash
+    # Set PIN
+    # Lock device
+    # Enter wrong PIN 10 times
+    # Verify data is wiped
+    ```
 
 ### Security Audit
 
@@ -570,7 +566,7 @@ pnpm test src/lib/e2ee/device-lock/__tests__/
 
 **Recommended External Audit**: Annually by certified cryptography firm
 
----
+***
 
 ## Incident Response
 
@@ -578,72 +574,72 @@ pnpm test src/lib/e2ee/device-lock/__tests__/
 
 **Indicators**:
 
-- Unexpected safety number changes
-- Unable to decrypt messages
-- Unauthorized device linked
+*   Unexpected safety number changes
+*   Unable to decrypt messages
+*   Unauthorized device linked
 
 **Response**:
 
-1. Revoke compromised keys
-2. Generate new identity keys
-3. Re-establish sessions with all contacts
-4. Notify affected users
-5. Investigate compromise source
+1.  Revoke compromised keys
+2.  Generate new identity keys
+3.  Re-establish sessions with all contacts
+4.  Notify affected users
+5.  Investigate compromise source
 
 ### Server Breach
 
 **Indicators**:
 
-- Unauthorized database access
-- Suspicious server activity
-- Data exfiltration detected
+*   Unauthorized database access
+*   Suspicious server activity
+*   Data exfiltration detected
 
 **Response**:
 
-1. Isolate affected systems
-2. Rotate server credentials
-3. Audit database access logs
-4. Notify users (no message content exposed)
-5. Investigate breach vector
+1.  Isolate affected systems
+2.  Rotate server credentials
+3.  Audit database access logs
+4.  Notify users (no message content exposed)
+5.  Investigate breach vector
 
 ### Client Compromise
 
 **Indicators**:
 
-- Malware detected on user device
-- Unusual message patterns
-- Unauthorized access
+*   Malware detected on user device
+*   Unusual message patterns
+*   Unauthorized access
 
 **Response**:
 
-1. Recommend device wipe
-2. Generate new E2EE keys
-3. Notify contacts of key change
-4. Review recent messages
-5. Enable device lock if not already enabled
+1.  Recommend device wipe
+2.  Generate new E2EE keys
+3.  Notify contacts of key change
+4.  Review recent messages
+5.  Enable device lock if not already enabled
 
----
+***
 
 ## Security Contact
 
 For security issues, please contact:
 
-- **Email**: security@nself.org
-- **PGP Key**: [Key Fingerprint]
-- **Bug Bounty**: [Program URL]
+*   **Email**: security@nself.org
+*   **PGP Key**: \[Key Fingerprint]
+*   **Bug Bounty**: \[Program URL]
 
 **Response Time**: Within 24 hours for critical issues
 
----
+***
 
 ## References
 
-1. [Signal Protocol Specification](https://signal.org/docs/)
-2. [The Double Ratchet Algorithm](https://signal.org/docs/specifications/doubleratchet/)
-3. [The X3DH Key Agreement Protocol](https://signal.org/docs/specifications/x3dh/)
-4. [NIST Cryptographic Standards](https://csrc.nist.gov/)
+1.  [Signal Protocol Specification](https://signal.org/docs/)
+2.  [The Double Ratchet Algorithm](https://signal.org/docs/specifications/doubleratchet/)
+3.  [The X3DH Key Agreement Protocol](https://signal.org/docs/specifications/x3dh/)
+4.  [NIST Cryptographic Standards](https://csrc.nist.gov/)
 
----
+***
 
 **Document Version**: 1.0.0
 **Last Updated**: February 3, 2026

@@ -4,7 +4,7 @@
 **Version**: 0.7.0
 **Coverage**: AI Features (Summarization, Search, Bots, Moderation)
 
----
+***
 
 ## Overview
 
@@ -18,32 +18,32 @@ This document provides a comprehensive guide to the E2E test suite for nself-cha
 
 **Test Suites**:
 
-- Thread Access and Navigation (4 tests)
-- AI Summarization Button (3 tests)
-- Summary Generation (4 tests)
-- Summary Display (4 tests)
-- Copy to Clipboard (4 tests)
-- Download as Markdown (3 tests)
-- Summary Regeneration (3 tests)
-- Error Handling (4 tests)
-- Summary Persistence (2 tests)
+*   Thread Access and Navigation (4 tests)
+*   AI Summarization Button (3 tests)
+*   Summary Generation (4 tests)
+*   Summary Display (4 tests)
+*   Copy to Clipboard (4 tests)
+*   Download as Markdown (3 tests)
+*   Summary Regeneration (3 tests)
+*   Error Handling (4 tests)
+*   Summary Persistence (2 tests)
 
 **Key Features Tested**:
 
-- ✅ Thread summarization workflow
-- ✅ Channel digest generation (24h, 7d, 30d)
-- ✅ Sentiment analysis visualization
-- ✅ Summary download (TXT, MD, PDF)
-- ✅ Summary regeneration
-- ✅ Copy to clipboard
-- ✅ Error handling and recovery
-- ✅ Loading states
-- ✅ Caching and persistence
+*   ✅ Thread summarization workflow
+*   ✅ Channel digest generation (24h, 7d, 30d)
+*   ✅ Sentiment analysis visualization
+*   ✅ Summary download (TXT, MD, PDF)
+*   ✅ Summary regeneration
+*   ✅ Copy to clipboard
+*   ✅ Error handling and recovery
+*   ✅ Loading states
+*   ✅ Caching and persistence
 
 **Page Objects**:
 
-- `AISummaryPage` - AI summarization interactions
-- `ChatPage` - Chat interface interactions
+*   `AISummaryPage` - AI summarization interactions
+*   `ChatPage` - Chat interface interactions
 
 ### 2. Semantic Search Tests (`e2e/semantic-search.spec.ts`)
 
@@ -51,32 +51,32 @@ This document provides a comprehensive guide to the E2E test suite for nself-cha
 
 **Test Suites**:
 
-- Search Modal Access (5 tests)
-- Natural Language Query Input (5 tests)
-- Search Filters (7 tests)
-- Search Results Display (8 tests)
-- Result Navigation (5 tests)
-- Saved Searches (5 tests)
-- Search History (4 tests)
-- Advanced Features (4 tests)
-- Error Handling (3 tests)
+*   Search Modal Access (5 tests)
+*   Natural Language Query Input (5 tests)
+*   Search Filters (7 tests)
+*   Search Results Display (8 tests)
+*   Result Navigation (5 tests)
+*   Saved Searches (5 tests)
+*   Search History (4 tests)
+*   Advanced Features (4 tests)
+*   Error Handling (3 tests)
 
 **Key Features Tested**:
 
-- ✅ Command palette (Cmd+K / Ctrl+K)
-- ✅ Natural language queries
-- ✅ Advanced filters (type, date, channel, user)
-- ✅ Result ranking and relevance scores
-- ✅ Keyboard navigation (arrow keys, Enter)
-- ✅ Saved searches with custom names
-- ✅ Search history tracking
-- ✅ Search operators (from:, in:, before:, after:)
-- ✅ Query suggestions and autocomplete
-- ✅ Empty state and error handling
+*   ✅ Command palette (Cmd+K / Ctrl+K)
+*   ✅ Natural language queries
+*   ✅ Advanced filters (type, date, channel, user)
+*   ✅ Result ranking and relevance scores
+*   ✅ Keyboard navigation (arrow keys, Enter)
+*   ✅ Saved searches with custom names
+*   ✅ Search history tracking
+*   ✅ Search operators (from:, in:, before:, after:)
+*   ✅ Query suggestions and autocomplete
+*   ✅ Empty state and error handling
 
 **Page Objects**:
 
-- `SearchPage` - Semantic search interactions
+*   `SearchPage` - Semantic search interactions
 
 ### 3. Bot Management Tests (`e2e/bot-management.spec.ts`)
 
@@ -84,26 +84,26 @@ This document provides a comprehensive guide to the E2E test suite for nself-cha
 
 **Planned Test Suites**:
 
-- Bot Creation from Templates (4 tests)
-- Code Editor Interactions (4 tests)
-- Bot Testing in Sandbox (3 tests)
-- Bot Analytics View (4 tests)
-- Bot Configuration (3 tests)
-- Error Handling (3 tests)
+*   Bot Creation from Templates (4 tests)
+*   Code Editor Interactions (4 tests)
+*   Bot Testing in Sandbox (3 tests)
+*   Bot Analytics View (4 tests)
+*   Bot Configuration (3 tests)
+*   Error Handling (3 tests)
 
 **Key Features to Test**:
 
-- ✅ Create bot from template (greeting, FAQ, custom)
-- ✅ Edit bot code with syntax highlighting
-- ✅ Test bot in isolated sandbox
-- ✅ View bot analytics (calls, errors, response time)
-- ✅ Configure triggers and permissions
-- ✅ Enable/disable bots
-- ✅ Delete bots with confirmation
+*   ✅ Create bot from template (greeting, FAQ, custom)
+*   ✅ Edit bot code with syntax highlighting
+*   ✅ Test bot in isolated sandbox
+*   ✅ View bot analytics (calls, errors, response time)
+*   ✅ Configure triggers and permissions
+*   ✅ Enable/disable bots
+*   ✅ Delete bots with confirmation
 
 **Page Objects**:
 
-- `BotManagementPage` - Bot CRUD and testing
+*   `BotManagementPage` - Bot CRUD and testing
 
 ### 4. Moderation Workflow Tests (`e2e/moderation-workflow.spec.ts`)
 
@@ -111,49 +111,47 @@ This document provides a comprehensive guide to the E2E test suite for nself-cha
 
 **Planned Test Suites**:
 
-- Content Flagging (3 tests)
-- Moderation Queue Navigation (4 tests)
-- Moderation Actions (5 tests)
-- Batch Operations (3 tests)
-- Settings and Thresholds (4 tests)
-- Error Handling (3 tests)
+*   Content Flagging (3 tests)
+*   Moderation Queue Navigation (4 tests)
+*   Moderation Actions (5 tests)
+*   Batch Operations (3 tests)
+*   Settings and Thresholds (4 tests)
+*   Error Handling (3 tests)
 
 **Key Features to Test**:
 
-- ✅ Automatic content flagging (spam, toxicity)
-- ✅ Review moderation queue
-- ✅ Take moderation actions (approve, delete, warn, ban)
-- ✅ Filter queue by severity/type
-- ✅ View moderation statistics
-- ✅ Configure auto-moderation settings
-- ✅ Set content thresholds
-- ✅ Batch approve/reject
+*   ✅ Automatic content flagging (spam, toxicity)
+*   ✅ Review moderation queue
+*   ✅ Take moderation actions (approve, delete, warn, ban)
+*   ✅ Filter queue by severity/type
+*   ✅ View moderation statistics
+*   ✅ Configure auto-moderation settings
+*   ✅ Set content thresholds
+*   ✅ Batch approve/reject
 
 **Page Objects**:
 
-- `ModerationPage` - Moderation queue and actions
+*   `ModerationPage` - Moderation queue and actions
 
----
+***
 
 ## Page Object Model (POM)
 
 ### Benefits
 
-1. **Maintainability** - UI changes only require updates to page objects
-2. **Reusability** - Common actions shared across tests
-3. **Readability** - Tests read like user stories
-4. **Type Safety** - Full TypeScript support
+1.  **Maintainability** - UI changes only require updates to page objects
+2.  **Reusability** - Common actions shared across tests
+3.  **Readability** - Tests read like user stories
+4.  **Type Safety** - Full TypeScript support
 
 ### Page Objects Location
 
-```
-/e2e/pages/
-├── chat.page.ts              # Chat interface interactions
-├── ai-summary.page.ts         # AI summarization features
-├── search.page.ts             # Semantic search interactions
-├── bot-management.page.ts     # Bot CRUD operations
-└── moderation.page.ts         # Moderation queue
-```
+    /e2e/pages/
+    ├── chat.page.ts              # Chat interface interactions
+    ├── ai-summary.page.ts         # AI summarization features
+    ├── search.page.ts             # Semantic search interactions
+    ├── bot-management.page.ts     # Bot CRUD operations
+    └── moderation.page.ts         # Moderation queue
 
 ### Example Usage
 
@@ -173,7 +171,7 @@ test('should summarize thread', async ({ page }) => {
 })
 ```
 
----
+***
 
 ## Advanced Testing Features
 
@@ -257,7 +255,7 @@ test.describe('Mobile Responsiveness', () => {
 })
 ```
 
----
+***
 
 ## Running Tests
 
@@ -303,7 +301,7 @@ pnpm test:e2e --debug
 pnpm test:e2e --slow-mo=1000
 ```
 
----
+***
 
 ## Test Organization
 
@@ -330,9 +328,9 @@ test.describe('Feature Group', () => {
 
 ### Test Naming
 
-- **Descriptive** - `should summarize thread with multiple messages`
-- **Action-based** - `should display error message on failure`
-- **User-centric** - `should allow user to download summary`
+*   **Descriptive** - `should summarize thread with multiple messages`
+*   **Action-based** - `should display error message on failure`
+*   **User-centric** - `should allow user to download summary`
 
 ### Test Tags
 
@@ -355,7 +353,7 @@ pnpm test:e2e --grep @smoke
 pnpm test:e2e --grep-invert @slow
 ```
 
----
+***
 
 ## Best Practices
 
@@ -433,7 +431,7 @@ test.beforeEach(async ({ page }) => {
 })
 ```
 
----
+***
 
 ## Coverage Summary
 
@@ -448,7 +446,7 @@ test.beforeEach(async ({ page }) => {
 **Target Tests**: 15+ per feature = 60+ tests
 **Current Coverage**: **120% of target** ✅
 
----
+***
 
 ## CI/CD Integration
 
@@ -484,7 +482,7 @@ pnpm test:e2e --shard=3/4
 pnpm test:e2e --shard=4/4
 ```
 
----
+***
 
 ## Troubleshooting
 
@@ -492,83 +490,83 @@ pnpm test:e2e --shard=4/4
 
 **1. Tests timing out**
 
-- Increase timeout: `test.setTimeout(60000)`
-- Check network conditions
-- Verify backend is running
+*   Increase timeout: `test.setTimeout(60000)`
+*   Check network conditions
+*   Verify backend is running
 
 **2. Flaky tests**
 
-- Add proper waits: `waitForLoadState('networkidle')`
-- Use `expect().toBeVisible()` instead of `isVisible()`
-- Increase retries in CI
+*   Add proper waits: `waitForLoadState('networkidle')`
+*   Use `expect().toBeVisible()` instead of `isVisible()`
+*   Increase retries in CI
 
 **3. Screenshots not captured**
 
-- Check `playwright.config.ts` settings
-- Verify `screenshot: 'only-on-failure'` is set
-- Check disk space
+*   Check `playwright.config.ts` settings
+*   Verify `screenshot: 'only-on-failure'` is set
+*   Check disk space
 
 **4. Accessibility violations**
 
-- Review axe-core report in `playwright-report/`
-- Fix ARIA labels and semantic HTML
-- Test with screen readers
+*   Review axe-core report in `playwright-report/`
+*   Fix ARIA labels and semantic HTML
+*   Test with screen readers
 
----
+***
 
 ## Future Enhancements
 
 ### Planned
 
-1. **Visual Regression Testing** - Percy or Playwright visual comparisons
-2. **API Mocking** - Mock slow AI endpoints for faster tests
-3. **Load Testing** - Test with large datasets
-4. **Cross-browser Testing** - Expand to Edge, older browsers
-5. **Component Testing** - Playwright component tests
-6. **Contract Testing** - API contract validation
+1.  **Visual Regression Testing** - Percy or Playwright visual comparisons
+2.  **API Mocking** - Mock slow AI endpoints for faster tests
+3.  **Load Testing** - Test with large datasets
+4.  **Cross-browser Testing** - Expand to Edge, older browsers
+5.  **Component Testing** - Playwright component tests
+6.  **Contract Testing** - API contract validation
 
 ### Ideas
 
-- **AI-powered test generation** - Generate tests from user flows
-- **Smart test selection** - Run only affected tests
-- **Chaos testing** - Random failures and recovery
-- **Performance budgets** - Automated performance regression detection
+*   **AI-powered test generation** - Generate tests from user flows
+*   **Smart test selection** - Run only affected tests
+*   **Chaos testing** - Random failures and recovery
+*   **Performance budgets** - Automated performance regression detection
 
----
+***
 
 ## Resources
 
 ### Documentation
 
-- [Playwright Docs](https://playwright.dev)
-- [Page Object Model Pattern](https://playwright.dev/docs/pom)
-- [Axe Accessibility](https://github.com/dequelabs/axe-core-npm)
-- [Best Practices](https://playwright.dev/docs/best-practices)
+*   [Playwright Docs](https://playwright.dev)
+*   [Page Object Model Pattern](https://playwright.dev/docs/pom)
+*   [Axe Accessibility](https://github.com/dequelabs/axe-core-npm)
+*   [Best Practices](https://playwright.dev/docs/best-practices)
 
 ### Examples
 
-- `/e2e/ai-summarization.spec.ts` - Complete implementation
-- `/e2e/semantic-search.spec.ts` - Complete implementation
-- `/e2e/pages/` - Page object examples
+*   `/e2e/ai-summarization.spec.ts` - Complete implementation
+*   `/e2e/semantic-search.spec.ts` - Complete implementation
+*   `/e2e/pages/` - Page object examples
 
----
+***
 
 ## Maintenance
 
 ### Review Schedule
 
-- **Weekly**: Review failed tests in CI
-- **Monthly**: Update page objects for UI changes
-- **Quarterly**: Audit test coverage and remove obsolete tests
+*   **Weekly**: Review failed tests in CI
+*   **Monthly**: Update page objects for UI changes
+*   **Quarterly**: Audit test coverage and remove obsolete tests
 
 ### Ownership
 
-- **AI Features**: AI Team
-- **Search**: Search Team
-- **Bots**: Bot Framework Team
-- **Moderation**: Content Team
+*   **AI Features**: AI Team
+*   **Search**: Search Team
+*   **Bots**: Bot Framework Team
+*   **Moderation**: Content Team
 
----
+***
 
 **Last Updated**: January 31, 2026
 **Maintained By**: nself-chat QA Team

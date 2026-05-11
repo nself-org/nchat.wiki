@@ -6,44 +6,42 @@ Complete offline support with background synchronization for nself-chat.
 
 The offline mode system provides comprehensive support for working without an internet connection, including:
 
-- **Message Caching**: Last 1000 messages per channel
-- **Attachment Caching**: Configurable size limits (default 100MB)
-- **Offline Queue**: Queue operations while offline for later sync
-- **Background Sync**: iOS (15-min intervals) and Android (WorkManager)
-- **Conflict Resolution**: Last-write-wins and merge strategies
-- **Battery Optimization**: Respects low battery and charging states
+*   **Message Caching**: Last 1000 messages per channel
+*   **Attachment Caching**: Configurable size limits (default 100MB)
+*   **Offline Queue**: Queue operations while offline for later sync
+*   **Background Sync**: iOS (15-min intervals) and Android (WorkManager)
+*   **Conflict Resolution**: Last-write-wins and merge strategies
+*   **Battery Optimization**: Respects low battery and charging states
 
 ## Architecture
 
-```
-┌─────────────────────────────────────────────────┐
-│           Application Layer                      │
-│  (React Components + Hooks)                      │
-└──────────────────┬──────────────────────────────┘
-                   │
-┌──────────────────▼──────────────────────────────┐
-│           Offline Manager                        │
-│  - Network Detection                             │
-│  - Sync Coordination                             │
-│  - Queue Management                              │
-└──────────────────┬──────────────────────────────┘
-                   │
-      ┌────────────┼────────────┐
-      │            │            │
-┌─────▼─────┐ ┌───▼───┐ ┌─────▼─────┐
-│  Storage  │ │ Sync  │ │ Conflict  │
-│  Manager  │ │ Queue │ │ Resolver  │
-└───────────┘ └───────┘ └───────────┘
-      │            │            │
-┌─────▼────────────▼────────────▼─────┐
-│         IndexedDB Storage            │
-│  - Messages (1000/channel)           │
-│  - Channels                          │
-│  - Users                             │
-│  - Queue                             │
-│  - Attachments (100MB limit)         │
-└──────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────────────────┐
+    │           Application Layer                      │
+    │  (React Components + Hooks)                      │
+    └──────────────────┬──────────────────────────────┘
+                       │
+    ┌──────────────────▼──────────────────────────────┐
+    │           Offline Manager                        │
+    │  - Network Detection                             │
+    │  - Sync Coordination                             │
+    │  - Queue Management                              │
+    └──────────────────┬──────────────────────────────┘
+                       │
+          ┌────────────┼────────────┐
+          │            │            │
+    ┌─────▼─────┐ ┌───▼───┐ ┌─────▼─────┐
+    │  Storage  │ │ Sync  │ │ Conflict  │
+    │  Manager  │ │ Queue │ │ Resolver  │
+    └───────────┘ └───────┘ └───────────┘
+          │            │            │
+    ┌─────▼────────────▼────────────▼─────┐
+    │         IndexedDB Storage            │
+    │  - Messages (1000/channel)           │
+    │  - Channels                          │
+    │  - Users                             │
+    │  - Queue                             │
+    │  - Attachments (100MB limit)         │
+    └──────────────────────────────────────┘
 
 ## Core Components
 
@@ -386,41 +384,41 @@ const DEFAULT_OFFLINE_CONFIG = {
 
 ### Airplane Mode Test
 
-1. Enable airplane mode
-2. Send messages (should queue)
-3. Disable airplane mode
-4. Messages should sync automatically
+1.  Enable airplane mode
+2.  Send messages (should queue)
+3.  Disable airplane mode
+4.  Messages should sync automatically
 
 ### Slow Connection Test
 
-1. Throttle network to 3G
-2. Send messages
-3. Observe sync progress
-4. Verify all messages synced
+1.  Throttle network to 3G
+2.  Send messages
+3.  Observe sync progress
+4.  Verify all messages synced
 
 ### Connection Switching Test
 
-1. Switch between WiFi and cellular
-2. Send messages during transition
-3. Verify no message loss
-4. Check sync queue status
+1.  Switch between WiFi and cellular
+2.  Send messages during transition
+3.  Verify no message loss
+4.  Check sync queue status
 
 ### Battery Optimization Test
 
-1. Set battery to <20%
-2. Observe background sync pause
-3. Plug in charger
-4. Verify sync resumes
+1.  Set battery to <20%
+2.  Observe background sync pause
+3.  Plug in charger
+4.  Verify sync resumes
 
 ## Performance Metrics
 
 ### Targets
 
-- **Cache Access**: <10ms average
-- **Sync Queue Add**: <5ms
-- **Incremental Sync**: <3s for 100 messages
-- **Conflict Resolution**: <100ms per conflict
-- **Battery Impact**: <5% per hour with background sync
+*   **Cache Access**: <10ms average
+*   **Sync Queue Add**: <5ms
+*   **Incremental Sync**: <3s for 100 messages
+*   **Conflict Resolution**: <100ms per conflict
+*   **Battery Impact**: <5% per hour with background sync
 
 ### Monitoring
 
@@ -441,81 +439,81 @@ console.log('Storage stats:', {
 
 ### 1. Cache Management
 
-- Limit to 1000 messages per channel
-- Clean up old cache regularly
-- Monitor storage usage
+*   Limit to 1000 messages per channel
+*   Clean up old cache regularly
+*   Monitor storage usage
 
 ### 2. Queue Management
 
-- Prioritize user-facing operations (messages > reactions)
-- Set reasonable retry limits
-- Handle permanent failures gracefully
+*   Prioritize user-facing operations (messages > reactions)
+*   Set reasonable retry limits
+*   Handle permanent failures gracefully
 
 ### 3. Sync Strategy
 
-- Use incremental sync by default
-- Full sync only when necessary
-- Batch operations for efficiency
+*   Use incremental sync by default
+*   Full sync only when necessary
+*   Batch operations for efficiency
 
 ### 4. Battery Optimization
 
-- Respect battery saver mode
-- Reduce sync frequency on low battery
-- Pause sync when battery < 20%
+*   Respect battery saver mode
+*   Reduce sync frequency on low battery
+*   Pause sync when battery < 20%
 
 ### 5. Conflict Resolution
 
-- Use last-write-wins for simple conflicts
-- Prompt user for important conflicts
-- Maintain tombstone records for deletions
+*   Use last-write-wins for simple conflicts
+*   Prompt user for important conflicts
+*   Maintain tombstone records for deletions
 
 ## Troubleshooting
 
 ### Sync Not Working
 
-1. Check network status: `detector.isOnline()`
-2. Check sync status: `syncManager.getState()`
-3. Check queue: `queueStorage.getPending()`
-4. Review error logs in sync events
+1.  Check network status: `detector.isOnline()`
+2.  Check sync status: `syncManager.getState()`
+3.  Check queue: `queueStorage.getPending()`
+4.  Review error logs in sync events
 
 ### High Battery Usage
 
-1. Check sync interval: reduce if needed
-2. Disable background sync when idle
-3. Respect battery threshold settings
+1.  Check sync interval: reduce if needed
+2.  Disable background sync when idle
+3.  Respect battery threshold settings
 
 ### Storage Full
 
-1. Check cache stats: `getStorageStats()`
-2. Clear old messages: `messageStorage.clear()`
-3. Reduce attachment cache size
-4. Clean up completed queue items
+1.  Check cache stats: `getStorageStats()`
+2.  Clear old messages: `messageStorage.clear()`
+3.  Reduce attachment cache size
+4.  Clean up completed queue items
 
 ## API Reference
 
 See TypeScript definitions in:
 
-- `/src/lib/offline/offline-types.ts` - All types and interfaces
-- `/src/lib/offline/offline-storage.ts` - Storage API
-- `/src/lib/offline/sync-manager.ts` - Sync API
-- `/src/lib/offline/conflict-resolver.ts` - Conflict resolution API
-- `/src/lib/offline/attachment-cache.ts` - Attachment cache API
+*   `/src/lib/offline/offline-types.ts` - All types and interfaces
+*   `/src/lib/offline/offline-storage.ts` - Storage API
+*   `/src/lib/offline/sync-manager.ts` - Sync API
+*   `/src/lib/offline/conflict-resolver.ts` - Conflict resolution API
+*   `/src/lib/offline/attachment-cache.ts` - Attachment cache API
 
 ## Version History
 
 ### v0.8.0 (Current)
 
-- ✅ Complete offline storage with 1000-message caching
-- ✅ Attachment caching with configurable limits
-- ✅ Offline queue with priority management
-- ✅ Incremental and full sync operations
-- ✅ Conflict resolution (last-write-wins, merge)
-- ✅ iOS background fetch integration
-- ✅ Android WorkManager integration
-- ✅ Battery-aware sync scheduling
-- ✅ Network quality monitoring
-- ✅ React hooks and UI components
-- ✅ Comprehensive test suite
+*   ✅ Complete offline storage with 1000-message caching
+*   ✅ Attachment caching with configurable limits
+*   ✅ Offline queue with priority management
+*   ✅ Incremental and full sync operations
+*   ✅ Conflict resolution (last-write-wins, merge)
+*   ✅ iOS background fetch integration
+*   ✅ Android WorkManager integration
+*   ✅ Battery-aware sync scheduling
+*   ✅ Network quality monitoring
+*   ✅ React hooks and UI components
+*   ✅ Comprehensive test suite
 
 ## License
 
