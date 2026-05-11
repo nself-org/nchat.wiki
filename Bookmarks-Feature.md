@@ -4,20 +4,20 @@
 **Status**: Production Ready
 **Date**: 2026-02-01
 
----
+***
 
 ## Overview
 
 The Bookmarks & Saved Messages system provides a comprehensive solution for users to save, organize, and retrieve important messages. This feature includes:
 
-- **Bookmarks**: Star/save any message with notes, tags, and collections
-- **Collections**: Organize bookmarks into custom folders
-- **Saved Messages**: Personal message space (like Telegram) for saving content
-- **Search & Filter**: Advanced search with multiple filter options
-- **Export**: Export bookmarks to JSON, CSV, Markdown, or HTML
-- **Cloud Sync**: Automatic synchronization across devices
+*   **Bookmarks**: Star/save any message with notes, tags, and collections
+*   **Collections**: Organize bookmarks into custom folders
+*   **Saved Messages**: Personal message space (like Telegram) for saving content
+*   **Search & Filter**: Advanced search with multiple filter options
+*   **Export**: Export bookmarks to JSON, CSV, Markdown, or HTML
+*   **Cloud Sync**: Automatic synchronization across devices
 
----
+***
 
 ## Features
 
@@ -25,75 +25,75 @@ The Bookmarks & Saved Messages system provides a comprehensive solution for user
 
 Users can bookmark any message with:
 
-- **Star Icon**: Quick bookmark from message actions
-- **Notes**: Add personal notes to bookmarks
-- **Tags**: Organize with custom tags
-- **Collections**: Group related bookmarks
-- **Quick Actions**: Jump to message, remove, edit
+*   **Star Icon**: Quick bookmark from message actions
+*   **Notes**: Add personal notes to bookmarks
+*   **Tags**: Organize with custom tags
+*   **Collections**: Group related bookmarks
+*   **Quick Actions**: Jump to message, remove, edit
 
 ### 2. Bookmark Collections
 
 Organize bookmarks into collections:
 
-- **Create Collections**: Custom named folders
-- **Icons & Colors**: Visual customization
-- **Private/Public**: Control collection visibility
-- **Sort Order**: Custom ordering
-- **Bulk Operations**: Add/remove multiple bookmarks
+*   **Create Collections**: Custom named folders
+*   **Icons & Colors**: Visual customization
+*   **Private/Public**: Control collection visibility
+*   **Sort Order**: Custom ordering
+*   **Bulk Operations**: Add/remove multiple bookmarks
 
 ### 3. Saved Messages
 
 Personal message space:
 
-- **Save from Any Chat**: Save messages from any channel
-- **Create Notes**: Write personal notes and reminders
-- **Original Source**: Track where messages came from
-- **Quick Access**: Access from sidebar
-- **Full Search**: Search through saved content
+*   **Save from Any Chat**: Save messages from any channel
+*   **Create Notes**: Write personal notes and reminders
+*   **Original Source**: Track where messages came from
+*   **Quick Access**: Access from sidebar
+*   **Full Search**: Search through saved content
 
 ### 4. Search & Filtering
 
 Powerful search capabilities:
 
-- **Full-Text Search**: Search message content and notes
-- **Filter by Channel**: View bookmarks from specific channels
-- **Filter by Collection**: View specific collection contents
-- **Filter by Tags**: Find tagged bookmarks
-- **Date Range**: Filter by bookmark date
-- **Has Attachments**: Filter messages with files
+*   **Full-Text Search**: Search message content and notes
+*   **Filter by Channel**: View bookmarks from specific channels
+*   **Filter by Collection**: View specific collection contents
+*   **Filter by Tags**: Find tagged bookmarks
+*   **Date Range**: Filter by bookmark date
+*   **Has Attachments**: Filter messages with files
 
 ### 5. Sorting Options
 
 Multiple sort options:
 
-- **Newest First**: Most recently bookmarked
-- **Oldest First**: Earliest bookmarks
-- **Message Date**: Sort by original message date
-- **Channel Name**: Alphabetical by channel
+*   **Newest First**: Most recently bookmarked
+*   **Oldest First**: Earliest bookmarks
+*   **Message Date**: Sort by original message date
+*   **Channel Name**: Alphabetical by channel
 
 ### 6. View Modes
 
-- **List View**: Detailed list with full content
-- **Grid View**: Card-based layout for visual browsing
+*   **List View**: Detailed list with full content
+*   **Grid View**: Card-based layout for visual browsing
 
 ### 7. Export Functionality
 
 Export bookmarks in multiple formats:
 
-- **JSON**: Machine-readable format
-- **CSV**: Spreadsheet-compatible
-- **Markdown**: Human-readable text
-- **HTML**: Styled web page
+*   **JSON**: Machine-readable format
+*   **CSV**: Spreadsheet-compatible
+*   **Markdown**: Human-readable text
+*   **HTML**: Styled web page
 
 Export options:
 
-- Include/exclude content
-- Include/exclude attachments
-- Include/exclude metadata
-- Filter by collection or channel
-- Date range filtering
+*   Include/exclude content
+*   Include/exclude attachments
+*   Include/exclude metadata
+*   Filter by collection or channel
+*   Date range filtering
 
----
+***
 
 ## Architecture
 
@@ -352,15 +352,13 @@ mutation SaveMessage(
 
 #### Endpoints
 
-```
-GET    /api/bookmarks?userId=xxx&export=json
-POST   /api/bookmarks { action: "add", messageId, userId, ... }
-POST   /api/bookmarks { action: "remove", bookmarkId }
-POST   /api/bookmarks { action: "update", bookmarkId, ... }
-POST   /api/bookmarks { action: "export", userId, format, options }
-```
+    GET    /api/bookmarks?userId=xxx&export=json
+    POST   /api/bookmarks { action: "add", messageId, userId, ... }
+    POST   /api/bookmarks { action: "remove", bookmarkId }
+    POST   /api/bookmarks { action: "update", bookmarkId, ... }
+    POST   /api/bookmarks { action: "export", userId, format, options }
 
----
+***
 
 ## Usage
 
@@ -456,7 +454,7 @@ import { SavedMessages } from '@/components/bookmarks/SavedMessages'
 <SavedMessages />
 ```
 
----
+***
 
 ## UI Components
 
@@ -508,7 +506,7 @@ function Sidebar() {
 }
 ```
 
----
+***
 
 ## Testing
 
@@ -558,18 +556,18 @@ describe('BookmarkList', () => {
 })
 ```
 
----
+***
 
 ## Performance Considerations
 
 ### Optimization Strategies
 
-1. **Pagination**: Load bookmarks in batches (50 per page)
-2. **Lazy Loading**: Load more on scroll
-3. **Virtual Scrolling**: For large bookmark lists
-4. **Memoization**: Cache filtered/sorted results
-5. **Subscription**: Real-time updates via GraphQL subscriptions
-6. **Indexing**: Database indexes on frequently queried columns
+1.  **Pagination**: Load bookmarks in batches (50 per page)
+2.  **Lazy Loading**: Load more on scroll
+3.  **Virtual Scrolling**: For large bookmark lists
+4.  **Memoization**: Cache filtered/sorted results
+5.  **Subscription**: Real-time updates via GraphQL subscriptions
+6.  **Indexing**: Database indexes on frequently queried columns
 
 ### Caching
 
@@ -593,16 +591,16 @@ const client = new ApolloClient({
 })
 ```
 
----
+***
 
 ## Security
 
 ### Access Control
 
-- Users can only access their own bookmarks
-- Collections can be private or public
-- Saved messages are always private
-- Export requires authentication
+*   Users can only access their own bookmarks
+*   Collections can be private or public
+*   Saved messages are always private
+*   Export requires authentication
 
 ### Permissions
 
@@ -618,24 +616,24 @@ permissions: {
 }
 ```
 
----
+***
 
 ## Future Enhancements
 
 ### Planned Features
 
-1. **Shared Collections**: Share collections with other users
-2. **Smart Collections**: Auto-organize based on rules
-3. **Bookmark Reminders**: Set reminders for bookmarked messages
-4. **Bookmark Analytics**: Usage statistics and insights
-5. **Import**: Import bookmarks from other platforms
-6. **Browser Extension**: Save web content to saved messages
-7. **Mobile App**: Native bookmark management
-8. **AI Summaries**: Automatically summarize long bookmarked messages
-9. **Duplicate Detection**: Find and merge duplicate bookmarks
+1.  **Shared Collections**: Share collections with other users
+2.  **Smart Collections**: Auto-organize based on rules
+3.  **Bookmark Reminders**: Set reminders for bookmarked messages
+4.  **Bookmark Analytics**: Usage statistics and insights
+5.  **Import**: Import bookmarks from other platforms
+6.  **Browser Extension**: Save web content to saved messages
+7.  **Mobile App**: Native bookmark management
+8.  **AI Summaries**: Automatically summarize long bookmarked messages
+9.  **Duplicate Detection**: Find and merge duplicate bookmarks
 10. **Collaborative Collections**: Team-shared bookmark folders
 
----
+***
 
 ## Troubleshooting
 
@@ -643,33 +641,33 @@ permissions: {
 
 **Issue**: Bookmarks not syncing across devices
 
-- **Solution**: Check WebSocket connection, verify GraphQL subscriptions
+*   **Solution**: Check WebSocket connection, verify GraphQL subscriptions
 
 **Issue**: Export not downloading
 
-- **Solution**: Check browser popup blocker, verify API response headers
+*   **Solution**: Check browser popup blocker, verify API response headers
 
 **Issue**: Search not working
 
-- **Solution**: Check search query length (min 2 characters), verify database indexes
+*   **Solution**: Check search query length (min 2 characters), verify database indexes
 
 **Issue**: Collections not showing bookmarks
 
-- **Solution**: Verify collection_ids array in bookmark record
+*   **Solution**: Verify collection\_ids array in bookmark record
 
----
+***
 
 ## API Reference
 
 See:
 
-- `/src/types/bookmark.ts` - TypeScript type definitions
-- `/src/graphql/queries/bookmarks.ts` - GraphQL queries
-- `/src/graphql/mutations/bookmarks.ts` - GraphQL mutations
-- `/src/hooks/use-bookmarks.ts` - React hooks
-- `/src/components/bookmarks/` - UI components
+*   `/src/types/bookmark.ts` - TypeScript type definitions
+*   `/src/graphql/queries/bookmarks.ts` - GraphQL queries
+*   `/src/graphql/mutations/bookmarks.ts` - GraphQL mutations
+*   `/src/hooks/use-bookmarks.ts` - React hooks
+*   `/src/components/bookmarks/` - UI components
 
----
+***
 
 ## Migration Guide
 
@@ -733,7 +731,7 @@ CREATE INDEX idx_saved_messages_tags ON nchat_saved_messages USING GIN(tags);
 
 ### Migrate from Starred Messages
 
-If you have existing starred messages (nchat_starred_messages):
+If you have existing starred messages (nchat\_starred\_messages):
 
 ```sql
 -- Migrate starred messages to bookmarks
@@ -748,13 +746,13 @@ FROM nchat_starred_messages
 ON CONFLICT (message_id, user_id) DO NOTHING;
 ```
 
----
+***
 
 ## License
 
 Part of nself-chat platform. See main LICENSE file.
 
----
+***
 
 **Last Updated**: 2026-02-01
 **Maintainer**: nself-chat team
