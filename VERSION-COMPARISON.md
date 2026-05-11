@@ -4,7 +4,7 @@ Complete feature comparison across nself-chat major releases.
 
 **Last Updated:** February 1, 2026
 
-***
+---
 
 ## Quick Reference
 
@@ -14,7 +14,7 @@ Complete feature comparison across nself-chat major releases.
 | **v0.7.0** | Jan 31, 2026 | AI & Intelligence        | ✅ Stable  | 29,600+       | 101   | 285+  |
 | **v0.8.0** | Feb 1, 2026  | Platform & Mobile        | 🚧 Current | 35,000+       | 150+  | 320+  |
 
-***
+---
 
 ## Feature Matrix
 
@@ -127,7 +127,7 @@ Complete feature comparison across nself-chat major releases.
 | **Play Store Builds** | ❌     | ❌     | ✅     | **New in v0.8.0**  |
 | **Mac App Store**     | ❌     | ❌     | ✅     | **New in v0.8.0**  |
 
-***
+---
 
 ## Performance Comparison
 
@@ -151,7 +151,7 @@ Complete feature comparison across nself-chat major releases.
 | **Database Size**       | 100GB  | 100GB  | 500GB  | With archival      |
 | **Embedding Cache Hit** | N/A    | 70-90% | 85-95% | Improved algorithm |
 
-***
+---
 
 ## Cost Analysis
 
@@ -186,7 +186,7 @@ Complete feature comparison across nself-chat major releases.
 
 **Note:** Costs assume optimized caching and efficient resource usage.
 
-***
+---
 
 ## Database Schema Changes
 
@@ -194,44 +194,44 @@ Complete feature comparison across nself-chat major releases.
 
 **v0.6.0 (9 tables):**
 
-*   `nchat_sticker_packs`
-*   `nchat_stickers`
-*   `nchat_link_previews`
-*   `nchat_slack_connections`
-*   `nchat_github_connections`
-*   `nchat_jira_connections`
-*   `nchat_drive_connections`
-*   `nchat_webhooks`
-*   `nchat_webhook_events`
+- `nchat_sticker_packs`
+- `nchat_stickers`
+- `nchat_link_previews`
+- `nchat_slack_connections`
+- `nchat_github_connections`
+- `nchat_jira_connections`
+- `nchat_drive_connections`
+- `nchat_webhooks`
+- `nchat_webhook_events`
 
 **v0.7.0 (11 tables):**
 
-*   `message_embeddings`
-*   `embedding_cache`
-*   `embedding_queue`
-*   `embedding_jobs`
-*   `embedding_stats`
-*   `nchat_bots`
-*   `nchat_bot_versions`
-*   `nchat_bot_state`
-*   `nchat_bot_events`
-*   `nchat_bot_commands`
-*   `nchat_bot_analytics`
+- `message_embeddings`
+- `embedding_cache`
+- `embedding_queue`
+- `embedding_jobs`
+- `embedding_stats`
+- `nchat_bots`
+- `nchat_bot_versions`
+- `nchat_bot_state`
+- `nchat_bot_events`
+- `nchat_bot_commands`
+- `nchat_bot_analytics`
 
 **v0.8.0 (8 tables):**
 
-*   `nchat_offline_queue`
-*   `nchat_sync_state`
-*   `nchat_analytics_events`
-*   `nchat_conversation_insights`
-*   `nchat_app_store_metadata`
-*   `nchat_subscription_tiers`
-*   `nchat_feature_flags`
-*   `nchat_audit_trail`
+- `nchat_offline_queue`
+- `nchat_sync_state`
+- `nchat_analytics_events`
+- `nchat_conversation_insights`
+- `nchat_app_store_metadata`
+- `nchat_subscription_tiers`
+- `nchat_feature_flags`
+- `nchat_audit_trail`
 
 ### Total Tables: 71 tables (28 new in v0.6-0.8)
 
-***
+---
 
 ## Migration Paths
 
@@ -252,9 +252,9 @@ pnpm build && pnpm start
 
 **Optional Configuration:**
 
-*   Add AI API keys for full features
-*   Configure moderation thresholds
-*   Set up bot templates
+- Add AI API keys for full features
+- Configure moderation thresholds
+- Set up bot templates
 
 ### v0.7.0 → v0.8.0
 
@@ -273,9 +273,9 @@ pnpm build && pnpm start
 
 **Required Configuration:**
 
-*   Configure offline mode settings
-*   Set up app store credentials
-*   Configure analytics dashboards
+- Configure offline mode settings
+- Set up app store credentials
+- Configure analytics dashboards
 
 ### v0.6.0 → v0.8.0 (Skip v0.7.0)
 
@@ -292,78 +292,84 @@ pnpm build:mobile
 pnpm build && pnpm start
 ```
 
-***
+---
 
 ## Feature Deprecations
 
 ### Deprecated in v0.7.0
 
-*   None
+- None
 
 ### Deprecated in v0.8.0
 
-*   None
+- None
 
 ### Planned Deprecations (v0.9.0)
 
-*   Legacy search API (replaced by semantic search)
-*   Old moderation API (replaced by AI moderation)
+- Legacy search API (replaced by semantic search)
+- Old moderation API (replaced by AI moderation)
 
-***
+---
 
 ## API Changes
 
 ### v0.6.0 APIs (15+ new routes)
 
-    POST   /api/voice/upload
-    POST   /api/video/room
-    GET    /api/stickers
-    POST   /api/gifs/search
-    POST   /api/unfurl
-    POST   /api/integrations/slack/*
-    POST   /api/integrations/github/*
-    POST   /api/integrations/jira/*
-    POST   /api/integrations/google-drive/*
-    POST   /api/webhooks/incoming
-    POST   /api/webhooks/outgoing
+```
+POST   /api/voice/upload
+POST   /api/video/room
+GET    /api/stickers
+POST   /api/gifs/search
+POST   /api/unfurl
+POST   /api/integrations/slack/*
+POST   /api/integrations/github/*
+POST   /api/integrations/jira/*
+POST   /api/integrations/google-drive/*
+POST   /api/webhooks/incoming
+POST   /api/webhooks/outgoing
+```
 
 ### v0.7.0 APIs (20+ new routes)
 
-    POST   /api/ai/summarize
-    POST   /api/ai/sentiment
-    POST   /api/ai/digest
-    POST   /api/ai/embed
-    GET    /api/bots
-    POST   /api/bots
-    GET    /api/bots/[id]
-    PUT    /api/bots/[id]
-    DELETE /api/bots/[id]
-    GET    /api/bots/templates
-    POST   /api/moderation/analyze
-    POST   /api/moderation/batch
-    POST   /api/moderation/actions
-    GET    /api/moderation/stats
-    GET    /api/admin/ai/usage
-    GET    /api/admin/ai/costs
-    GET    /api/admin/embeddings/stats
-    POST   /api/search/suggestions
+```
+POST   /api/ai/summarize
+POST   /api/ai/sentiment
+POST   /api/ai/digest
+POST   /api/ai/embed
+GET    /api/bots
+POST   /api/bots
+GET    /api/bots/[id]
+PUT    /api/bots/[id]
+DELETE /api/bots/[id]
+GET    /api/bots/templates
+POST   /api/moderation/analyze
+POST   /api/moderation/batch
+POST   /api/moderation/actions
+GET    /api/moderation/stats
+GET    /api/admin/ai/usage
+GET    /api/admin/ai/costs
+GET    /api/admin/embeddings/stats
+POST   /api/search/suggestions
+```
 
 ### v0.8.0 APIs (15+ new routes)
 
-    POST   /api/offline/sync
-    GET    /api/offline/queue
-    POST   /api/analytics/track
-    GET    /api/analytics/insights
-    GET    /api/analytics/dashboard
-    POST   /api/appstore/submit
-    GET    /api/appstore/status
-    POST   /api/subscription/upgrade
-    POST   /api/subscription/downgrade
-    GET    /api/features/flags
-    POST   /api/features/toggle
-    GET    /api/audit/trail
+```
+POST   /api/offline/sync
+GET    /api/offline/queue
+POST   /api/analytics/track
+GET    /api/analytics/insights
+GET    /api/analytics/dashboard
+POST   /api/appstore/submit
+GET    /api/appstore/status
+POST   /api/subscription/upgrade
+POST   /api/subscription/downgrade
+GET    /api/features/flags
+POST   /api/features/toggle
+GET    /api/audit/trail
+```
 
-***
+---
 
 ## Documentation Pages
 
@@ -376,7 +382,7 @@ pnpm build && pnpm start
 | **Admin Guides**    | 15     | 20     | 25     |
 | **Troubleshooting** | 20     | 25     | 30     |
 
-***
+---
 
 ## Testing Coverage
 
@@ -388,7 +394,7 @@ pnpm build && pnpm start
 | **E2E Tests**         | 30+      | 72+      | 100+     |
 | **Total Tests**       | **230+** | **509+** | **730+** |
 
-***
+---
 
 ## Breaking Changes Summary
 
@@ -402,8 +408,8 @@ pnpm build && pnpm start
 
 **New Requirements (Optional):**
 
-*   AI API keys for full AI features
-*   Background workers for embeddings
+- AI API keys for full AI features
+- Background workers for embeddings
 
 ### v0.8.0
 
@@ -411,10 +417,10 @@ pnpm build && pnpm start
 
 **New Requirements (Optional):**
 
-*   App Store credentials for mobile builds
-*   Offline mode configuration
+- App Store credentials for mobile builds
+- Offline mode configuration
 
-***
+---
 
 ## Recommendations
 
@@ -426,19 +432,19 @@ pnpm build && pnpm start
 
 **Upgrade to v0.7.0 first**, then v0.8.0
 
-*   Incremental upgrades reduce risk
-*   Test AI features in v0.7.0
-*   Add mobile support in v0.8.0
+- Incremental upgrades reduce risk
+- Test AI features in v0.7.0
+- Add mobile support in v0.8.0
 
 ### For Existing v0.7.0 Deployments
 
 **Upgrade to v0.8.0** - Direct upgrade supported
 
-*   Adds mobile/desktop optimizations
-*   Enhanced offline support
-*   Advanced analytics
+- Adds mobile/desktop optimizations
+- Enhanced offline support
+- Advanced analytics
 
-***
+---
 
 ## Feature Roadmap
 
@@ -457,33 +463,33 @@ pnpm build && pnpm start
 🚧 Blockchain Integration
 🚧 Web3 Features
 
-***
+---
 
 ## Support & Resources
 
 ### Documentation
 
-*   **v0.6.0:** [Release Notes](releases/v0.6.0/RELEASE-NOTES)
-*   **v0.7.0:** [Release Notes](releases/v0.7.0/RELEASE-NOTES)
-*   **v0.8.0:** [Release Notes](releases/v0.8.0/RELEASE-NOTES)
+- **v0.6.0:** [Release Notes](releases/v0.6.0/RELEASE-NOTES.md)
+- **v0.7.0:** [Release Notes](releases/v0.7.0/RELEASE-NOTES.md)
+- **v0.8.0:** [Release Notes](releases/v0.8.0/RELEASE-NOTES.md)
 
 ### Upgrade Guides
 
-*   [v0.6.0 Upgrade Guide](releases/v0.6.0/UPGRADE-GUIDE)
-*   [v0.7.0 Upgrade Guide](about/UPGRADE-GUIDE)
-*   [v0.8.0 Upgrade Guide](releases/v0.8.0/UPGRADE-GUIDE)
+- [v0.6.0 Upgrade Guide](releases/v0.6.0/UPGRADE-GUIDE.md)
+- [v0.7.0 Upgrade Guide](about/UPGRADE-GUIDE.md)
+- [v0.8.0 Upgrade Guide](releases/v0.8.0/UPGRADE-GUIDE.md)
 
 ### Community
 
-*   **GitHub:** https://github.com/nself/nself-chat
-*   **Discord:** https://discord.gg/nself
-*   **Email:** support@nself.org
+- **GitHub:** https://github.com/nself/nself-chat
+- **Discord:** https://discord.gg/nself
+- **Email:** support@nself.org
 
-***
+---
 
 **Last Updated:** February 1, 2026
 **Document Version:** 1.0.0
 
-***
+---
 
-**[← Back to Documentation Home](Home)** | **[View Releases →](releases/README)**
+**[← Back to Documentation Home](Home.md)** | **[View Releases →](releases/README.md)**

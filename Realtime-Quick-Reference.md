@@ -2,7 +2,7 @@
 
 One-page reference for common real-time operations in nself-chat.
 
-***
+---
 
 ## Quick Start
 
@@ -13,7 +13,7 @@ import { useTyping } from '@/hooks/use-typing'
 import { usePresence } from '@/hooks/use-presence'
 ```
 
-***
+---
 
 ## Connection
 
@@ -34,7 +34,7 @@ import { InlineConnectionStatus, ConnectionStatus } from '@/components/realtime'
 <ConnectionStatus position="top-right" showStats />
 ```
 
-***
+---
 
 ## Typing Indicators
 
@@ -81,7 +81,7 @@ import { MessageInputWithTyping } from '@/components/chat/MessageInputWithTyping
 />
 ```
 
-***
+---
 
 ## Presence
 
@@ -130,7 +130,7 @@ import { PresenceIndicator, PresenceBadge } from '@/components/user/PresenceIndi
 <PresenceBadge userId={userId} showLabel showCustomStatus />
 ```
 
-***
+---
 
 ## Events
 
@@ -162,7 +162,7 @@ useEffect(() => {
 }, [subscribe])
 ```
 
-***
+---
 
 ## Common Events
 
@@ -185,7 +185,7 @@ SOCKET_EVENTS.CHANNEL_UPDATE // Channel updated
 SOCKET_EVENTS.REACTION_ADD // Reaction added
 ```
 
-***
+---
 
 ## Message Delivery
 
@@ -215,7 +215,7 @@ useEffect(() => {
 }, [subscribe])
 ```
 
-***
+---
 
 ## Configuration
 
@@ -239,7 +239,7 @@ const { presence } = usePresence(userIds, {
 })
 ```
 
-***
+---
 
 ## Complete Example
 
@@ -326,7 +326,7 @@ export function ChatRoom({ channelId, members }) {
 }
 ```
 
-***
+---
 
 ## Cheat Sheet
 
@@ -338,37 +338,37 @@ export function ChatRoom({ channelId, members }) {
 | Socket Events     | `useSocket()`          | -                                 |
 | Message Input     | -                      | `<MessageInputWithTyping />`      |
 
-***
+---
 
 ## Best Practices
 
 ✅ **DO**:
 
-*   Always clean up subscriptions in `useEffect`
-*   Use `forceStopTyping()` when sending messages
-*   Check `isConnected` before emitting
-*   Handle reconnection in your components
-*   Use debouncing for expensive operations
+- Always clean up subscriptions in `useEffect`
+- Use `forceStopTyping()` when sending messages
+- Check `isConnected` before emitting
+- Handle reconnection in your components
+- Use debouncing for expensive operations
 
 ❌ **DON'T**:
 
-*   Emit events without checking connection
-*   Forget to unsubscribe from events
-*   Track presence for 100+ users simultaneously
-*   Send typing events on every keystroke (use hook)
-*   Ignore connection quality indicators
+- Emit events without checking connection
+- Forget to unsubscribe from events
+- Track presence for 100+ users simultaneously
+- Send typing events on every keystroke (use hook)
+- Ignore connection quality indicators
 
-***
+---
 
 ## Performance Tips
 
-1.  **Limit presence tracking** to visible users only
-2.  **Use message batching** for bulk operations
-3.  **Throttle typing events** (built into hook)
-4.  **Debounce status updates** to avoid spam
-5.  **Enable compression** for large messages
+1. **Limit presence tracking** to visible users only
+2. **Use message batching** for bulk operations
+3. **Throttle typing events** (built into hook)
+4. **Debounce status updates** to avoid spam
+5. **Enable compression** for large messages
 
-***
+---
 
 ## Troubleshooting
 
@@ -380,15 +380,15 @@ export function ChatRoom({ channelId, members }) {
 | Presence not updating | Wait for heartbeat (30s)       |
 | Events not received   | Ensure subscription is active  |
 
-***
+---
 
 ## Links
 
-*   📖 [Full Documentation](./Realtime-Features)
-*   🎯 [Implementation Summary](./Realtime-Implementation-Summary)
-*   🧪 [Demo Page](/demo/realtime)
-*   🧪 [Tests](../src/hooks/__tests__/use-typing.test.ts)
+- 📖 [Full Documentation](./Realtime-Features.md)
+- 🎯 [Implementation Summary](./Realtime-Implementation-Summary.md)
+- 🧪 [Demo Page](/demo/realtime)
+- 🧪 [Tests](../src/hooks/__tests__/use-typing.test.ts)
 
-***
+---
 
 **Last Updated**: February 1, 2026
