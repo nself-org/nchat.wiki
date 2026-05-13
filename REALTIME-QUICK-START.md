@@ -330,55 +330,55 @@ console.log('Custom status:', presence.getCustomStatus())
 
 ## Performance Tips
 
-1. **Subscribe only to needed users**
+1.  **Subscribe only to needed users**
 
-   ```typescript
-   // Good: Subscribe to visible users
-   presence?.subscribeToUsers(visibleUserIds)
+    ```typescript
+    // Good: Subscribe to visible users
+    presence?.subscribeToUsers(visibleUserIds)
 
-   // Bad: Subscribe to all users
-   presence?.subscribeToUsers(allUserIds) // Can be 1000s
-   ```
+    // Bad: Subscribe to all users
+    presence?.subscribeToUsers(allUserIds) // Can be 1000s
+    ```
 
-2. **Unsubscribe when done**
+2.  **Unsubscribe when done**
 
-   ```typescript
-   useEffect(() => {
-     presence?.subscribeToUsers(userIds)
-     return () => presence?.unsubscribeFromUsers(userIds)
-   }, [userIds])
-   ```
+    ```typescript
+    useEffect(() => {
+      presence?.subscribeToUsers(userIds)
+      return () => presence?.unsubscribeFromUsers(userIds)
+    }, [userIds])
+    ```
 
-3. **Use typing service's built-in debouncing**
+3.  **Use typing service's built-in debouncing**
 
-   ```typescript
-   // Good: Let service handle it
-   typing?.handleInputChange(channelId, value)
+    ```typescript
+    // Good: Let service handle it
+    typing?.handleInputChange(channelId, value)
 
-   // Bad: Manual implementation
-   const debounce = /* ... */
-   ```
+    // Bad: Manual implementation
+    const debounce = /* ... */
+    ```
 
-4. **Batch read receipts automatically**
-   ```typescript
-   // Reads are automatically batched every 1 second
-   delivery?.acknowledgeRead(messageId, channelId)
-   ```
+4.  **Batch read receipts automatically**
+    ```typescript
+    // Reads are automatically batched every 1 second
+    delivery?.acknowledgeRead(messageId, channelId)
+    ```
 
 ## Next Steps
 
-- Read full guide: `docs/PHASE-7-REALTIME-INTEGRATION.md`
-- See examples: `docs/examples/realtime-integration-example.tsx`
-- API reference: Check JSDoc comments in service files
-- Advanced features: Privacy controls, connection quality, etc.
+*   Read full guide: `docs/PHASE-7-REALTIME-INTEGRATION.md`
+*   See examples: `docs/examples/realtime-integration-example.tsx`
+*   API reference: Check JSDoc comments in service files
+*   Advanced features: Privacy controls, connection quality, etc.
 
 ## Support
 
-- GitHub Issues: [Create an issue](https://github.com/your-repo/issues)
-- Documentation: `docs/` folder
-- Examples: `docs/examples/` folder
+*   GitHub Issues: [Create an issue](https://github.com/your-repo/issues)
+*   Documentation: `docs/` folder
+*   Examples: `docs/examples/` folder
 
----
+***
 
 **Last Updated:** February 3, 2026
 **Version:** 0.9.0
