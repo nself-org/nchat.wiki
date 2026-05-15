@@ -113,33 +113,33 @@ function MyComponent() {
 
 ### Enabling 2FA
 
-1.  User clicks "Enable 2FA" in settings
-2.  Setup wizard opens (5 steps):
-    *   **Intro**: Learn about 2FA
-    *   **Scan**: Scan QR code with authenticator app
-    *   **Verify**: Enter 6-digit code to confirm
-    *   **Backup**: Save 10 recovery codes
-    *   **Complete**: Setup successful!
+1. User clicks "Enable 2FA" in settings
+2. Setup wizard opens (5 steps):
+   - **Intro**: Learn about 2FA
+   - **Scan**: Scan QR code with authenticator app
+   - **Verify**: Enter 6-digit code to confirm
+   - **Backup**: Save 10 recovery codes
+   - **Complete**: Setup successful!
 
 ### Logging In with 2FA
 
-1.  Enter email and password
-2.  If 2FA enabled and device not trusted:
-    *   Enter 6-digit code from app
-    *   OR use backup code
-    *   Optional: "Remember this device for 30 days"
-3.  Successfully logged in
+1. Enter email and password
+2. If 2FA enabled and device not trusted:
+   - Enter 6-digit code from app
+   - OR use backup code
+   - Optional: "Remember this device for 30 days"
+3. Successfully logged in
 
 ### Managing 2FA
 
 **In Settings > Security:**
 
-*   View 2FA status
-*   See backup codes remaining
-*   Regenerate backup codes
-*   View trusted devices
-*   Remove trusted devices
-*   Disable 2FA
+- View 2FA status
+- See backup codes remaining
+- Regenerate backup codes
+- View trusted devices
+- Remove trusted devices
+- Disable 2FA
 
 ## 🔑 API Endpoints
 
@@ -333,36 +333,36 @@ return codes
 
 ### "Invalid code" errors
 
-*   Check device time is accurate (TOTP is time-based)
-*   Code expires every 30 seconds
-*   Verify correct secret was scanned
+- Check device time is accurate (TOTP is time-based)
+- Code expires every 30 seconds
+- Verify correct secret was scanned
 
 ### Device not remembered
 
-*   Check cookies/localStorage enabled
-*   Private browsing clears device trust
-*   Each browser is a separate device
+- Check cookies/localStorage enabled
+- Private browsing clears device trust
+- Each browser is a separate device
 
 ### QR code won't scan
 
-*   Ensure good lighting and camera focus
-*   Try manual entry instead
-*   QR code should be 300x300px minimum
+- Ensure good lighting and camera focus
+- Try manual entry instead
+- QR code should be 300x300px minimum
 
 ## 📱 Supported Apps
 
-*   Google Authenticator (iOS, Android)
-*   Authy (iOS, Android, Desktop)
-*   Microsoft Authenticator (iOS, Android)
-*   1Password (All platforms)
-*   Bitwarden (All platforms)
-*   Any TOTP-compatible app
+- Google Authenticator (iOS, Android)
+- Authy (iOS, Android, Desktop)
+- Microsoft Authenticator (iOS, Android)
+- 1Password (All platforms)
+- Bitwarden (All platforms)
+- Any TOTP-compatible app
 
 ## 📖 Full Documentation
 
-*   **Complete Guide**: `/docs/2FA-Implementation.md`
-*   **Library Docs**: `/src/lib/2fa/README.md`
-*   **Completion Summary**: `/docs/2FA-COMPLETE.md`
+- **Complete Guide**: `/docs/2FA-Implementation.md`
+- **Library Docs**: `/src/lib/2fa/README.md`
+- **Completion Summary**: `/docs/2FA-COMPLETE.md`
 
 ## 🎉 That's It!
 
