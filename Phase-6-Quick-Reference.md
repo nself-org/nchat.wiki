@@ -2,7 +2,7 @@
 
 ## Advanced Channels, Communities, and Structures
 
----
+***
 
 ## Quick Start
 
@@ -30,7 +30,7 @@ import { CREATE_COMMUNITY } from '@/graphql/channels/communities'
 import { SEND_BROADCAST } from '@/graphql/channels/broadcasts'
 ```
 
----
+***
 
 ## Common Operations
 
@@ -70,7 +70,7 @@ await categoryService.togglePermissionSync('category-id', true)
 await categoryService.syncPermissions('category-id')
 ```
 
----
+***
 
 ### Communities (WhatsApp-style)
 
@@ -106,7 +106,7 @@ await communityService.addGroup({
 await communityService.removeGroup('community-id', 'channel-id')
 ```
 
----
+***
 
 ### Broadcast Lists
 
@@ -161,7 +161,7 @@ const message = await fetch(`/api/channels/broadcasts/messages/${messageId}`)
 // Returns: { delivered_count, read_count, failed_count }
 ```
 
----
+***
 
 ### Permissions
 
@@ -222,7 +222,7 @@ const permissions = permissionService.parseBitfield(12345n)
 const hasPermission = permissionService.hasPermissionInBitfield(12345n, 'MANAGE_CHANNEL')
 ```
 
----
+***
 
 ## Channel Subtypes
 
@@ -263,7 +263,7 @@ const community = await communityService.createCommunity({
 })
 ```
 
----
+***
 
 ## Database Queries
 
@@ -298,7 +298,7 @@ WHERE channel_id = 'channel-id'
   AND target_id = 'role-id';
 ```
 
----
+***
 
 ## GraphQL Examples
 
@@ -359,42 +359,42 @@ subscription SubscribeToBroadcastMessages($broadcastListId: uuid!) {
 }
 ```
 
----
+***
 
 ## API Endpoints
 
 ### Categories
 
-- `GET /api/channels/categories?workspaceId=xxx` - List
-- `POST /api/channels/categories` - Create
-- `PATCH /api/channels/categories/:id` - Update
-- `DELETE /api/channels/categories/:id` - Delete
-- `POST /api/channels/categories/reorder` - Reorder
-- `POST /api/channels/move` - Move channel
+*   `GET /api/channels/categories?workspaceId=xxx` - List
+*   `POST /api/channels/categories` - Create
+*   `PATCH /api/channels/categories/:id` - Update
+*   `DELETE /api/channels/categories/:id` - Delete
+*   `POST /api/channels/categories/reorder` - Reorder
+*   `POST /api/channels/move` - Move channel
 
 ### Communities
 
-- `GET /api/channels/communities?workspaceId=xxx` - List
-- `POST /api/channels/communities` - Create
-- `GET /api/channels/communities/:id` - Get
-- `POST /api/channels/communities/:id/groups` - Add group
-- `DELETE /api/channels/communities/:id/groups/:channelId` - Remove
+*   `GET /api/channels/communities?workspaceId=xxx` - List
+*   `POST /api/channels/communities` - Create
+*   `GET /api/channels/communities/:id` - Get
+*   `POST /api/channels/communities/:id/groups` - Add group
+*   `DELETE /api/channels/communities/:id/groups/:channelId` - Remove
 
 ### Broadcasts
 
-- `GET /api/channels/broadcasts?workspaceId=xxx` - List
-- `POST /api/channels/broadcasts` - Create
-- `POST /api/channels/broadcasts/:id/send` - Send message
-- `POST /api/channels/broadcasts/:id/subscribe` - Subscribe
-- `POST /api/channels/broadcasts/:id/bulk-subscribe` - Bulk
+*   `GET /api/channels/broadcasts?workspaceId=xxx` - List
+*   `POST /api/channels/broadcasts` - Create
+*   `POST /api/channels/broadcasts/:id/send` - Send message
+*   `POST /api/channels/broadcasts/:id/subscribe` - Subscribe
+*   `POST /api/channels/broadcasts/:id/bulk-subscribe` - Bulk
 
 ### Permissions
 
-- `GET /api/channels/:id/permissions` - List overrides
-- `POST /api/channels/permissions` - Create override
-- `GET /api/channels/:id/permissions/calculate?userId=xxx` - Calculate
+*   `GET /api/channels/:id/permissions` - List overrides
+*   `POST /api/channels/permissions` - Create override
+*   `GET /api/channels/:id/permissions/calculate?userId=xxx` - Calculate
 
----
+***
 
 ## TypeScript Types
 
@@ -421,7 +421,7 @@ import type {
 } from '@/types/advanced-channels'
 ```
 
----
+***
 
 ## Testing
 
@@ -459,76 +459,76 @@ describe('Category API', () => {
 })
 ```
 
----
+***
 
 ## Troubleshooting
 
 ### Categories not appearing
 
-- Check `workspace_id` matches default: `ffffffff-ffff-ffff-ffff-ffffffffffff`
-- Verify migration ran successfully
-- Check user has permission to view workspace
+*   Check `workspace_id` matches default: `ffffffff-ffff-ffff-ffff-ffffffffffff`
+*   Verify migration ran successfully
+*   Check user has permission to view workspace
 
 ### Permissions not applying
 
-- Verify permission override exists in database
-- Check bitfield calculation (allow takes precedence over deny)
-- Ensure category permission sync is enabled if using categories
+*   Verify permission override exists in database
+*   Check bitfield calculation (allow takes precedence over deny)
+*   Ensure category permission sync is enabled if using categories
 
 ### Broadcast delivery not tracking
 
-- Verify `track_delivery` is enabled on broadcast list
-- Check triggers are installed (`update_delivery_counts`)
-- Ensure delivery records are created when sending
+*   Verify `track_delivery` is enabled on broadcast list
+*   Check triggers are installed (`update_delivery_counts`)
+*   Ensure delivery records are created when sending
 
 ### Community groups not showing
 
-- Verify channel is not archived
-- Check `position` field for ordering
-- Ensure user has access to both community and channel
+*   Verify channel is not archived
+*   Check `position` field for ordering
+*   Ensure user has access to both community and channel
 
----
+***
 
 ## Performance Tips
 
-1. **Cache category structures** - They rarely change
-2. **Batch permission calculations** - Don't check per-message
-3. **Lazy-load broadcast deliveries** - Only load when viewing details
-4. **Use views** - `channels_with_categories`, `broadcast_lists_with_stats`
-5. **Index properly** - Composite indexes on `(workspace_id, position)`
+1.  **Cache category structures** - They rarely change
+2.  **Batch permission calculations** - Don't check per-message
+3.  **Lazy-load broadcast deliveries** - Only load when viewing details
+4.  **Use views** - `channels_with_categories`, `broadcast_lists_with_stats`
+5.  **Index properly** - Composite indexes on `(workspace_id, position)`
 
----
+***
 
 ## Security Notes
 
-1. **Validate workspace ownership** before modifying categories
-2. **Check permissions** before creating broadcast lists
-3. **Rate limit** broadcast sending (prevent spam)
-4. **Sanitize content** in broadcasts
-5. **Validate bitfields** before applying permissions
+1.  **Validate workspace ownership** before modifying categories
+2.  **Check permissions** before creating broadcast lists
+3.  **Rate limit** broadcast sending (prevent spam)
+4.  **Sanitize content** in broadcasts
+5.  **Validate bitfields** before applying permissions
 
----
+***
 
 ## Migration Notes
 
-- All existing channels moved to default workspace
-- Public/private channels assigned to "General" category
-- No breaking changes to existing functionality
-- Categories, communities, broadcasts are optional features
-- Permission system augments (not replaces) RBAC
+*   All existing channels moved to default workspace
+*   Public/private channels assigned to "General" category
+*   No breaking changes to existing functionality
+*   Categories, communities, broadcasts are optional features
+*   Permission system augments (not replaces) RBAC
 
----
+***
 
 ## Support
 
 For issues or questions:
 
-1. Check implementation summary: `docs/Phase-6-Implementation-Summary.md`
-2. Review type definitions: `src/types/advanced-channels.ts`
-3. Examine database schema: `.backend/migrations/040_advanced_channels_phase6.sql`
-4. Test with GraphQL playground: http://localhost:8080/console
+1.  Check implementation summary: `docs/Phase-6-Implementation-Summary.md`
+2.  Review type definitions: `src/types/advanced-channels.ts`
+3.  Examine database schema: `.backend/migrations/040_advanced_channels_phase6.sql`
+4.  Test with GraphQL playground: http://localhost:8080/console
 
----
+***
 
 **Last Updated**: February 3, 2026
 **Version**: 1.0.0

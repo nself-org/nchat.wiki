@@ -2,13 +2,13 @@
 
 **5-Minute Setup Guide** for developers working with the nself-chat notification system.
 
----
+***
 
 ## Installation
 
 ✅ **Already installed!** The notifications system is fully integrated into nself-chat.
 
----
+***
 
 ## Basic Usage
 
@@ -92,7 +92,7 @@ function MyComponent() {
 }
 ```
 
----
+***
 
 ## Common Tasks
 
@@ -191,7 +191,7 @@ function ChannelActions({ channelId }: { channelId: string }) {
 }
 ```
 
----
+***
 
 ## Testing
 
@@ -214,16 +214,16 @@ export function DevTools() {
 
 The test button includes 11 pre-built notification templates:
 
-- Mention (Normal, Urgent)
-- Direct Message (Normal, High)
-- Thread Reply
-- Reaction
-- Channel Invite/Update
-- System
-- Announcement
-- Keyword Alert
+*   Mention (Normal, Urgent)
+*   Direct Message (Normal, High)
+*   Thread Reply
+*   Reaction
+*   Channel Invite/Update
+*   System
+*   Announcement
+*   Keyword Alert
 
----
+***
 
 ## Settings Panel
 
@@ -244,17 +244,17 @@ export function SettingsPage() {
 
 Settings include:
 
-- Global enable/disable
-- Desktop notifications
-- Mobile push
-- Email notifications
-- Sound settings
-- Quiet hours
-- Per-channel settings
-- Keyword alerts
-- Mention settings
+*   Global enable/disable
+*   Desktop notifications
+*   Mobile push
+*   Email notifications
+*   Sound settings
+*   Quiet hours
+*   Per-channel settings
+*   Keyword alerts
+*   Mention settings
 
----
+***
 
 ## API Integration
 
@@ -312,7 +312,7 @@ async function markAsRead(notificationIds: string[]) {
 }
 ```
 
----
+***
 
 ## Real-Time Updates
 
@@ -353,7 +353,7 @@ function NotificationListener({ userId }: { userId: string }) {
 }
 ```
 
----
+***
 
 ## Sound System
 
@@ -420,7 +420,7 @@ const profile = createSoundProfile(
 setActiveProfile(profile.id)
 ```
 
----
+***
 
 ## Utility Functions
 
@@ -470,7 +470,7 @@ function MentionsList() {
 }
 ```
 
----
+***
 
 ## TypeScript Types
 
@@ -518,7 +518,7 @@ type NotificationType =
 type NotificationPriority = 'low' | 'normal' | 'high' | 'urgent'
 ```
 
----
+***
 
 ## Common Patterns
 
@@ -562,7 +562,7 @@ function ChannelBadge({ channelId }: { channelId: string }) {
 }
 ```
 
----
+***
 
 ## Troubleshooting
 
@@ -598,27 +598,27 @@ console.log('Sound enabled:', preferences.soundEnabled)
 playNotificationSound('mention', 80)
 ```
 
----
+***
 
 ## Next Steps
 
-- 📖 Read the [Complete Documentation](./Notifications-System.md)
-- 🧪 Run tests: `pnpm test`
-- 🎨 Customize the UI components
-- 🔊 Add custom notification sounds to `public/sounds/`
-- 📊 Integrate with your GraphQL backend
-- 🚀 Deploy and monitor in production
+*   📖 Read the [Complete Documentation](./Notifications-System)
+*   🧪 Run tests: `pnpm test`
+*   🎨 Customize the UI components
+*   🔊 Add custom notification sounds to `public/sounds/`
+*   📊 Integrate with your GraphQL backend
+*   🚀 Deploy and monitor in production
 
----
+***
 
 ## Quick Links
 
-- [Complete Documentation](./Notifications-System.md)
-- [Implementation Summary](./Notifications-Implementation-Summary.md)
-- [API Documentation](api/API.md)
-- [Common Issues](troubleshooting/TROUBLESHOOTING.md)
+*   [Complete Documentation](./Notifications-System)
+*   [Implementation Summary](./Notifications-Implementation-Summary)
+*   [API Documentation](api/API)
+*   [Common Issues](troubleshooting/TROUBLESHOOTING)
 
----
+***
 
 **Version**: 0.9.0
 **Last Updated**: February 1, 2026

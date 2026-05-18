@@ -4,31 +4,31 @@
 **Date**: February 9, 2026
 **Status**: Implementation Ready
 
----
+***
 
 ## Table of Contents
 
-1. [Quick Start](#quick-start)
-2. [Lazy Loading](#lazy-loading)
-3. [Code Splitting](#code-splitting)
-4. [Bundle Optimization](#bundle-optimization)
-5. [Runtime Performance](#runtime-performance)
-6. [Database Optimization](#database-optimization)
-7. [Monitoring](#monitoring)
-8. [Checklist](#checklist)
+1.  [Quick Start](#quick-start)
+2.  [Lazy Loading](#lazy-loading)
+3.  [Code Splitting](#code-splitting)
+4.  [Bundle Optimization](#bundle-optimization)
+5.  [Runtime Performance](#runtime-performance)
+6.  [Database Optimization](#database-optimization)
+7.  [Monitoring](#monitoring)
+8.  [Checklist](#checklist)
 
----
+***
 
 ## Quick Start
 
 ### Files Created
 
-1. `/Users/admin/Sites/nself-chat/src/lib/performance/lazy-loader.ts` - Lazy loading utilities
-2. `/Users/admin/Sites/nself-chat/src/lib/performance/performance-monitor.ts` - Performance monitoring
-3. `/Users/admin/Sites/nself-chat/.lighthouserc.js` - Lighthouse CI configuration
-4. `/Users/admin/Sites/nself-chat/scripts/analyze-bundle.ts` - Bundle analysis script
-5. `/Users/admin/Sites/nself-chat/docs/PERFORMANCE-AUDIT.md` - Complete audit report
-6. `/Users/admin/Sites/nself-chat/docs/BUNDLE-ANALYSIS.md` - Bundle size analysis
+1.  `/Users/admin/Sites/nself-chat/src/lib/performance/lazy-loader.ts` - Lazy loading utilities
+2.  `/Users/admin/Sites/nself-chat/src/lib/performance/performance-monitor.ts` - Performance monitoring
+3.  `/Users/admin/Sites/nself-chat/.lighthouserc.js` - Lighthouse CI configuration
+4.  `/Users/admin/Sites/nself-chat/scripts/analyze-bundle.ts` - Bundle analysis script
+5.  `/Users/admin/Sites/nself-chat/docs/PERFORMANCE-AUDIT.md` - Complete audit report
+6.  `/Users/admin/Sites/nself-chat/docs/BUNDLE-ANALYSIS.md` - Bundle size analysis
 
 ### Commands
 
@@ -46,7 +46,7 @@ tsx scripts/analyze-bundle.ts
 # (automatically enabled via WebVitalsWrapper)
 ```
 
----
+***
 
 ## 1. Lazy Loading
 
@@ -189,7 +189,7 @@ function Call({ callId }: { callId: string }) {
 }
 ```
 
----
+***
 
 ## 2. Code Splitting
 
@@ -197,15 +197,13 @@ function Call({ callId }: { callId: string }) {
 
 Next.js automatically code splits by route. Ensure each route is in its own file:
 
-```
-src/app/
-├── admin/
-│   ├── page.tsx          # Auto code split
-│   ├── analytics/
-│   │   └── page.tsx      # Auto code split
-│   └── moderation/
-│       └── page.tsx      # Auto code split
-```
+    src/app/
+    ├── admin/
+    │   ├── page.tsx          # Auto code split
+    │   ├── analytics/
+    │   │   └── page.tsx      # Auto code split
+    │   └── moderation/
+    │       └── page.tsx      # Auto code split
 
 ### 2.2 Component-Based Code Splitting
 
@@ -235,7 +233,7 @@ async function renderChart() {
 }
 ```
 
----
+***
 
 ## 3. Bundle Optimization
 
@@ -283,7 +281,7 @@ ANALYZE=true pnpm build
 
 This will open a visual bundle analyzer in your browser.
 
----
+***
 
 ## 4. Runtime Performance
 
@@ -395,7 +393,7 @@ function MessageList({ messages }) {
 }
 ```
 
----
+***
 
 ## 5. Database Optimization
 
@@ -446,7 +444,7 @@ CREATE INDEX idx_messages_channel_timestamp
 ON nchat_messages(channel_id, created_at DESC);
 ```
 
----
+***
 
 ## 6. Monitoring
 
@@ -495,45 +493,46 @@ Sentry.setMeasurement('message_load_time', duration, 'millisecond')
 ### 6.5 Performance Dashboard
 
 View metrics in:
-- Sentry Performance Dashboard
-- Lighthouse CI reports
-- Browser DevTools Performance tab
 
----
+*   Sentry Performance Dashboard
+*   Lighthouse CI reports
+*   Browser DevTools Performance tab
+
+***
 
 ## 7. Checklist
 
 ### Immediate (This Week)
 
-- [x] Create lazy-loader utility
-- [x] Create performance-monitor utility
-- [x] Configure Lighthouse CI
-- [x] Create bundle analysis script
-- [ ] Lazy load Recharts in admin
-- [ ] Lazy load GDPR tools
-- [ ] Lazy load TipTap editor
-- [ ] Lazy load emoji picker
+*   \[x] Create lazy-loader utility
+*   \[x] Create performance-monitor utility
+*   \[x] Configure Lighthouse CI
+*   \[x] Create bundle analysis script
+*   \[ ] Lazy load Recharts in admin
+*   \[ ] Lazy load GDPR tools
+*   \[ ] Lazy load TipTap editor
+*   \[ ] Lazy load emoji picker
 
 ### Short Term (This Month)
 
-- [ ] Code split admin routes
-- [ ] Code split settings routes
-- [ ] Implement DataLoader for GraphQL
-- [ ] Add bundle size checks to CI/CD
-- [ ] Set up performance alerts
-- [ ] Optimize provider tree
-- [ ] Implement service worker
+*   \[ ] Code split admin routes
+*   \[ ] Code split settings routes
+*   \[ ] Implement DataLoader for GraphQL
+*   \[ ] Add bundle size checks to CI/CD
+*   \[ ] Set up performance alerts
+*   \[ ] Optimize provider tree
+*   \[ ] Implement service worker
 
 ### Long Term (This Quarter)
 
-- [ ] Regular performance audits
-- [ ] Performance budgets enforcement
-- [ ] Advanced caching strategies
-- [ ] Edge function optimization
-- [ ] CDN configuration
-- [ ] Image optimization pipeline
+*   \[ ] Regular performance audits
+*   \[ ] Performance budgets enforcement
+*   \[ ] Advanced caching strategies
+*   \[ ] Edge function optimization
+*   \[ ] CDN configuration
+*   \[ ] Image optimization pipeline
 
----
+***
 
 ## 8. Performance Targets
 
@@ -557,33 +556,33 @@ View metrics in:
 | TTI | < 3.5s | 🟡 Measure |
 | FCP | < 1.8s | ✅ Monitored |
 
----
+***
 
 ## 9. Resources
 
 ### Documentation
 
-- [Next.js Performance](https://nextjs.org/docs/app/building-your-application/optimizing)
-- [React Performance](https://react.dev/learn/render-and-commit)
-- [Web Vitals](https://web.dev/vitals/)
-- [Lighthouse](https://developers.google.com/web/tools/lighthouse)
+*   [Next.js Performance](https://nextjs.org/docs/app/building-your-application/optimizing)
+*   [React Performance](https://react.dev/learn/render-and-commit)
+*   [Web Vitals](https://web.dev/vitals/)
+*   [Lighthouse](https://developers.google.com/web/tools/lighthouse)
 
 ### Tools
 
-- [Next.js Bundle Analyzer](https://www.npmjs.com/package/@next/bundle-analyzer)
-- [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci)
-- [React DevTools Profiler](https://react.dev/learn/react-developer-tools)
-- [Chrome DevTools Performance](https://developer.chrome.com/docs/devtools/performance/)
+*   [Next.js Bundle Analyzer](https://www.npmjs.com/package/@next/bundle-analyzer)
+*   [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci)
+*   [React DevTools Profiler](https://react.dev/learn/react-developer-tools)
+*   [Chrome DevTools Performance](https://developer.chrome.com/docs/devtools/performance/)
 
 ### Internal Files
 
-- `/Users/admin/Sites/nself-chat/docs/PERFORMANCE-AUDIT.md` - Complete audit
-- `/Users/admin/Sites/nself-chat/docs/BUNDLE-ANALYSIS.md` - Bundle analysis
-- `/Users/admin/Sites/nself-chat/src/lib/performance/lazy-loader.ts` - Lazy loading
-- `/Users/admin/Sites/nself-chat/src/lib/performance/performance-monitor.ts` - Monitoring
-- `/Users/admin/Sites/nself-chat/.lighthouserc.js` - Lighthouse config
+*   `/Users/admin/Sites/nself-chat/docs/PERFORMANCE-AUDIT.md` - Complete audit
+*   `/Users/admin/Sites/nself-chat/docs/BUNDLE-ANALYSIS.md` - Bundle analysis
+*   `/Users/admin/Sites/nself-chat/src/lib/performance/lazy-loader.ts` - Lazy loading
+*   `/Users/admin/Sites/nself-chat/src/lib/performance/performance-monitor.ts` - Monitoring
+*   `/Users/admin/Sites/nself-chat/.lighthouserc.js` - Lighthouse config
 
----
+***
 
 **Last Updated**: February 9, 2026
 **Next Review**: March 9, 2026
