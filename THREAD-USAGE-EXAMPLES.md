@@ -2,15 +2,15 @@
 
 ## Table of Contents
 
-1. [Basic Thread Operations](#basic-thread-operations)
-2. [Thread List Management](#thread-list-management)
-3. [Real-time Updates](#real-time-updates)
-4. [UI Integration](#ui-integration)
-5. [Advanced Features](#advanced-features)
-6. [Error Handling](#error-handling)
-7. [Performance Optimization](#performance-optimization)
+1.  [Basic Thread Operations](#basic-thread-operations)
+2.  [Thread List Management](#thread-list-management)
+3.  [Real-time Updates](#real-time-updates)
+4.  [UI Integration](#ui-integration)
+5.  [Advanced Features](#advanced-features)
+6.  [Error Handling](#error-handling)
+7.  [Performance Optimization](#performance-optimization)
 
----
+***
 
 ## Basic Thread Operations
 
@@ -169,7 +169,7 @@ function MarkAsReadButton({ threadId }: { threadId: string }) {
 }
 ```
 
----
+***
 
 ## Thread List Management
 
@@ -375,7 +375,7 @@ function ThreadActivityFeed() {
 }
 ```
 
----
+***
 
 ## Real-time Updates
 
@@ -472,7 +472,7 @@ function ThreadParticipantsLive({ threadId }: { threadId: string }) {
 }
 ```
 
----
+***
 
 ## UI Integration
 
@@ -589,7 +589,7 @@ function ThreadSidebarPanel() {
 }
 ```
 
----
+***
 
 ## Advanced Features
 
@@ -727,7 +727,7 @@ function BulkThreadActions() {
 }
 ```
 
----
+***
 
 ## Error Handling
 
@@ -806,7 +806,7 @@ function ThreadMessagesWithRetry({ threadId }: { threadId: string }) {
 }
 ```
 
----
+***
 
 ## Performance Optimization
 
@@ -924,7 +924,7 @@ function DebouncedThreadSearch({ channelId }: { channelId: string }) {
 }
 ```
 
----
+***
 
 ## Complete Integration Example
 

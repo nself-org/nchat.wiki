@@ -20,7 +20,7 @@ This document provides a comprehensive matrix of all integration tests in nself-
 | Privacy & Analytics | 1 | 73 | ✅ Pass | Complete |
 | **Total** | **15** | **612** | **✅ 91.8%** | **Excellent** |
 
----
+***
 
 ## 1. Authentication & Authorization Integration
 
@@ -59,20 +59,20 @@ This document provides a comprehensive matrix of all integration tests in nself-
 
 #### Edge Cases Tested
 
-- Invalid email formats
-- Weak passwords (too short, no complexity)
-- Duplicate email registration attempts
-- Expired session tokens
-- Corrupted OAuth state parameters
-- Rate limit boundary conditions (3, 4, 5 requests)
-- Missing/invalid 2FA codes
-- Backup code exhaustion
+*   Invalid email formats
+*   Weak passwords (too short, no complexity)
+*   Duplicate email registration attempts
+*   Expired session tokens
+*   Corrupted OAuth state parameters
+*   Rate limit boundary conditions (3, 4, 5 requests)
+*   Missing/invalid 2FA codes
+*   Backup code exhaustion
 
 #### Platform-Specific Tests
 
-- Browser: OAuth redirect flows
-- Server: API endpoint responses
-- Mobile: Deep link handling (callback URLs)
+*   Browser: OAuth redirect flows
+*   Server: API endpoint responses
+*   Mobile: Deep link handling (callback URLs)
 
 ### 1.2 Session & Presence Integration (`auth-sessions-presence.integration.test.ts`)
 
@@ -103,12 +103,12 @@ This document provides a comprehensive matrix of all integration tests in nself-
 
 #### Error Recovery
 
-- Session storage quota exceeded → Fallback mechanism
-- Presence update failures → Retry logic
-- Corrupted session data → Safe cleanup
-- Network interruption during login → State rollback
+*   Session storage quota exceeded → Fallback mechanism
+*   Presence update failures → Retry logic
+*   Corrupted session data → Safe cleanup
+*   Network interruption during login → State rollback
 
----
+***
 
 ## 2. Messaging & Communication Integration
 
@@ -120,17 +120,15 @@ This document provides a comprehensive matrix of all integration tests in nself-
 
 #### Component Integration
 
-```
-┌─────────────┐      ┌──────────────┐      ┌──────────────┐
-│ Auth Context│──────│Channel Store │──────│Message Store │
-└─────────────┘      └──────────────┘      └──────────────┘
-       │                     │                      │
-       └─────────────────────┴──────────────────────┘
-                             │
-                      ┌──────▼──────┐
-                      │ Chat UI     │
-                      └─────────────┘
-```
+    ┌─────────────┐      ┌──────────────┐      ┌──────────────┐
+    │ Auth Context│──────│Channel Store │──────│Message Store │
+    └─────────────┘      └──────────────┘      └──────────────┘
+           │                     │                      │
+           └─────────────────────┴──────────────────────┘
+                                 │
+                          ┌──────▼──────┐
+                          │ Chat UI     │
+                          └─────────────┘
 
 #### Tested Flows
 
@@ -189,12 +187,12 @@ This document provides a comprehensive matrix of all integration tests in nself-
 
 #### Multi-User Scenarios
 
-- **3 users in channel**: All receive messages
-- **2 users react**: Counts aggregate correctly
-- **Overlapping reactions**: Same emoji from different users
-- **Race conditions**: Concurrent message sends (order preserved)
+*   **3 users in channel**: All receive messages
+*   **2 users react**: Counts aggregate correctly
+*   **Overlapping reactions**: Same emoji from different users
+*   **Race conditions**: Concurrent message sends (order preserved)
 
----
+***
 
 ## 3. Payments & Billing Integration
 
@@ -242,13 +240,11 @@ This document provides a comprehensive matrix of all integration tests in nself-
 
 #### Payment Methods Integration
 
-```
-Web3 Wallet ──┐
-Stripe Card ──┼──→ Payment Gateway ──→ Subscription Manager
-Crypto ───────┘                              │
-                                             ▼
-                                      Entitlement Engine
-```
+    Web3 Wallet ──┐
+    Stripe Card ──┼──→ Payment Gateway ──→ Subscription Manager
+    Crypto ───────┘                              │
+                                                 ▼
+                                          Entitlement Engine
 
 #### Complete Payment Flows
 
@@ -261,13 +257,13 @@ Crypto ───────┘                              │
 
 #### Multi-Currency Support
 
-- USD (Stripe)
-- EUR (Stripe)
-- BTC (Crypto)
-- ETH (Crypto)
-- USDC (Stablecoin)
+*   USD (Stripe)
+*   EUR (Stripe)
+*   BTC (Crypto)
+*   ETH (Crypto)
+*   USDC (Stablecoin)
 
----
+***
 
 ## 4. Real-Time Features Integration
 
@@ -310,20 +306,23 @@ Crypto ───────┘                              │
 #### Platform-Specific Behaviors
 
 **Web**:
-- Browser notifications API
-- Desktop notifications
-- Badge on favicon
+
+*   Browser notifications API
+*   Desktop notifications
+*   Badge on favicon
 
 **Mobile (iOS/Android)**:
-- Push notification tokens
-- Badge counts on app icon
-- Notification categories (message, mention, DM)
-- Action buttons (reply, mark read)
+
+*   Push notification tokens
+*   Badge counts on app icon
+*   Notification categories (message, mention, DM)
+*   Action buttons (reply, mark read)
 
 **Desktop (Electron/Tauri)**:
-- System tray icon
-- Native notifications
-- Badge on dock/taskbar
+
+*   System tray icon
+*   Native notifications
+*   Badge on dock/taskbar
 
 ### 4.2 Offline + Sync + Cache (`offline-sync-cache.integration.test.ts`)
 
@@ -333,36 +332,34 @@ Crypto ───────┘                              │
 
 #### Offline First Architecture
 
-```
-┌──────────────┐
-│ User Action  │
-└──────┬───────┘
-       │
-       ▼
-┌──────────────────┐
-│ Optimistic Update│ ──────┐ (Immediate UI feedback)
-└──────┬───────────┘        │
-       │                    │
-       ▼                    ▼
-┌──────────────┐      ┌─────────────┐
-│ Local Cache  │      │ UI Updates  │
-└──────┬───────┘      └─────────────┘
-       │
-       ▼
-┌──────────────┐
-│ Sync Queue   │
-└──────┬───────┘
-       │
-       ▼ (When online)
-┌──────────────┐
-│ Server API   │
-└──────┬───────┘
-       │
-       ▼
-┌──────────────┐
-│ Reconcile    │
-└──────────────┘
-```
+    ┌──────────────┐
+    │ User Action  │
+    └──────┬───────┘
+           │
+           ▼
+    ┌──────────────────┐
+    │ Optimistic Update│ ──────┐ (Immediate UI feedback)
+    └──────┬───────────┘        │
+           │                    │
+           ▼                    ▼
+    ┌──────────────┐      ┌─────────────┐
+    │ Local Cache  │      │ UI Updates  │
+    └──────┬───────┘      └─────────────┘
+           │
+           ▼
+    ┌──────────────┐
+    │ Sync Queue   │
+    └──────┬───────┘
+           │
+           ▼ (When online)
+    ┌──────────────┐
+    │ Server API   │
+    └──────┬───────┘
+           │
+           ▼
+    ┌──────────────┐
+    │ Reconcile    │
+    └──────────────┘
 
 #### Conflict Resolution
 
@@ -375,10 +372,10 @@ Crypto ───────┘                              │
 
 #### Cache Strategies
 
-- **Messages**: LRU cache, 1000 most recent per channel
-- **Media**: IndexedDB, quota-aware eviction
-- **User Profiles**: SessionStorage, 15-minute TTL
-- **Channel Metadata**: LocalStorage, persistent
+*   **Messages**: LRU cache, 1000 most recent per channel
+*   **Media**: IndexedDB, quota-aware eviction
+*   **User Profiles**: SessionStorage, 15-minute TTL
+*   **Channel Metadata**: LocalStorage, persistent
 
 ### 4.3 Bot + Webhooks + Commands (`bot-webhooks-commands.integration.test.ts`)
 
@@ -388,12 +385,10 @@ Crypto ───────┘                              │
 
 #### Bot Lifecycle
 
-```
-Register Bot ──→ Configure Webhooks ──→ Define Commands ──→ Handle Events
-     │                   │                      │                  │
-     ▼                   ▼                      ▼                  ▼
-  Validate          Sign Requests         Parse Args         Send Response
-```
+    Register Bot ──→ Configure Webhooks ──→ Define Commands ──→ Handle Events
+         │                   │                      │                  │
+         ▼                   ▼                      ▼                  ▼
+      Validate          Sign Requests         Parse Args         Send Response
 
 #### Webhook Events
 
@@ -424,7 +419,7 @@ Register Bot ──→ Configure Webhooks ──→ Define Commands ──→ Ha
 ✓ Command rate limiting → 5 commands/minute per user
 ```
 
----
+***
 
 ## 5. Platform-Specific Integration
 
@@ -545,11 +540,11 @@ Register Bot ──→ Configure Webhooks ──→ Define Commands ──→ Ha
 
 #### Storage Backends
 
-- **Development**: Local filesystem (`/uploads`)
-- **Production**: MinIO (S3-compatible)
-- **CDN**: Cloudflare R2 (optional)
+*   **Development**: Local filesystem (`/uploads`)
+*   **Production**: MinIO (S3-compatible)
+*   **CDN**: Cloudflare R2 (optional)
 
----
+***
 
 ## 6. Privacy & Compliance Integration
 
@@ -592,12 +587,12 @@ const REDACT_PATTERNS = [
 
 #### Consent Categories
 
-- **Analytics**: Usage tracking, page views, feature adoption
-- **Functional**: Session management, preferences
-- **Marketing**: Email campaigns, product updates
-- **Advertising**: Third-party trackers (disabled by default)
+*   **Analytics**: Usage tracking, page views, feature adoption
+*   **Functional**: Session management, preferences
+*   **Marketing**: Email campaigns, product updates
+*   **Advertising**: Third-party trackers (disabled by default)
 
----
+***
 
 ## 7. Localization & Formatting Integration
 
@@ -639,12 +634,12 @@ const REDACT_PATTERNS = [
 
 #### Formatting Edge Cases
 
-- **Plural Rules**: Different rules per language (0/1/2+)
-- **Currency**: Symbol placement (before/after amount)
-- **Time Zones**: Automatic conversion + display
-- **Relative Time**: "2 minutes ago" in all languages
+*   **Plural Rules**: Different rules per language (0/1/2+)
+*   **Currency**: Symbol placement (before/after amount)
+*   **Time Zones**: Automatic conversion + display
+*   **Relative Time**: "2 minutes ago" in all languages
 
----
+***
 
 ## 8. Search & Discovery Integration
 
@@ -687,15 +682,13 @@ after:2024-01-01 → Date range
 
 #### Indexing Pipeline
 
-```
-Message Created ──→ Extract Text ──→ Tokenize ──→ Index
-      │                                            │
-      ├─────→ Generate Embeddings ─────────────────┤
-      │                                            │
-      └─────→ Extract Metadata (links, mentions) ──┘
-```
+    Message Created ──→ Extract Text ──→ Tokenize ──→ Index
+          │                                            │
+          ├─────→ Generate Embeddings ─────────────────┤
+          │                                            │
+          └─────→ Extract Metadata (links, mentions) ──┘
 
----
+***
 
 ## 9. OAuth Provider Integration
 
@@ -712,13 +705,13 @@ Message Created ──→ Extract Text ──→ Tokenize ──→ Index
 | Google | ✅ | email, profile, openid | 6 | ✅ Yes |
 | GitHub | ✅ | user:email, read:user | 6 | ✅ Yes |
 | Microsoft | ✅ | User.Read | 5 | ✅ Yes |
-| Facebook | ✅ | email, public_profile | 4 | ⚠️ Needs review |
+| Facebook | ✅ | email, public\_profile | 4 | ⚠️ Needs review |
 | Twitter | ✅ | users.read, tweet.read | 4 | ⚠️ Needs review |
-| LinkedIn | ✅ | r_emailaddress, r_liteprofile | 4 | ⚠️ Needs review |
+| LinkedIn | ✅ | r\_emailaddress, r\_liteprofile | 4 | ⚠️ Needs review |
 | Apple | ✅ | email, name | 5 | ✅ Yes |
 | Discord | ✅ | identify, email | 4 | ✅ Yes |
 | Slack | ✅ | identity.basic, identity.email | 4 | ⚠️ Needs review |
-| GitLab | ✅ | read_user | 4 | ⚠️ Needs review |
+| GitLab | ✅ | read\_user | 4 | ⚠️ Needs review |
 | ID.me | ✅ | openid, email, profile | 6 | ⚠️ Needs testing |
 
 #### OAuth Flow Tests
@@ -739,7 +732,7 @@ Message Created ──→ Extract Text ──→ Tokenize ──→ Index
 ✓ Profile fetch fails → Fallback to email
 ```
 
----
+***
 
 ## 10. Critical Gaps Identified
 
@@ -749,86 +742,86 @@ Based on codebase analysis, the following integration tests are needed:
 
 #### High Priority
 
-1. **E2EE + Messaging Integration**
-   - End-to-end encrypted messages between users
-   - Key exchange and rotation
-   - Encrypted file attachments
-   - Group chat encryption
-   - **Impact**: Critical security feature untested
-   - **Effort**: 16-24 hours
+1.  **E2EE + Messaging Integration**
+    *   End-to-end encrypted messages between users
+    *   Key exchange and rotation
+    *   Encrypted file attachments
+    *   Group chat encryption
+    *   **Impact**: Critical security feature untested
+    *   **Effort**: 16-24 hours
 
-2. **WebRTC + Calls Integration**
-   - 1-on-1 voice/video calls
-   - Group calls with multiple participants
-   - Screen sharing
-   - Call recording and playback
-   - **Impact**: Major feature completely untested end-to-end
-   - **Effort**: 24-32 hours
+2.  **WebRTC + Calls Integration**
+    *   1-on-1 voice/video calls
+    *   Group calls with multiple participants
+    *   Screen sharing
+    *   Call recording and playback
+    *   **Impact**: Major feature completely untested end-to-end
+    *   **Effort**: 24-32 hours
 
-3. **Threads + Messages Integration**
-   - Create thread from message
-   - Reply in thread
-   - Thread unread counts
-   - Thread participants
-   - **Impact**: Key collaboration feature
-   - **Effort**: 8-12 hours
+3.  **Threads + Messages Integration**
+    *   Create thread from message
+    *   Reply in thread
+    *   Thread unread counts
+    *   Thread participants
+    *   **Impact**: Key collaboration feature
+    *   **Effort**: 8-12 hours
 
-4. **Workspaces + Channels + Permissions**
-   - Create workspace
-   - Add/remove members
-   - Channel permissions inheritance
-   - RBAC enforcement across features
-   - **Impact**: Multi-tenant core functionality
-   - **Effort**: 12-16 hours
+4.  **Workspaces + Channels + Permissions**
+    *   Create workspace
+    *   Add/remove members
+    *   Channel permissions inheritance
+    *   RBAC enforcement across features
+    *   **Impact**: Multi-tenant core functionality
+    *   **Effort**: 12-16 hours
 
 #### Medium Priority
 
-5. **Mobile Platform Tests** (Device Testing)
-   - Actual iOS device testing
-   - Actual Android device testing
-   - Push notification delivery
-   - Background sync verification
-   - **Impact**: Mobile experience validation
-   - **Effort**: 16-24 hours (requires devices)
+5.  **Mobile Platform Tests** (Device Testing)
+    *   Actual iOS device testing
+    *   Actual Android device testing
+    *   Push notification delivery
+    *   Background sync verification
+    *   **Impact**: Mobile experience validation
+    *   **Effort**: 16-24 hours (requires devices)
 
-6. **Desktop Platform Tests** (Application Testing)
-   - Electron app installation
-   - Tauri app installation
-   - Auto-update verification
-   - Deep link handling
-   - **Impact**: Desktop experience validation
-   - **Effort**: 12-16 hours
+6.  **Desktop Platform Tests** (Application Testing)
+    *   Electron app installation
+    *   Tauri app installation
+    *   Auto-update verification
+    *   Deep link handling
+    *   **Impact**: Desktop experience validation
+    *   **Effort**: 12-16 hours
 
-7. **Import/Export Integration**
-   - Export conversations
-   - Import from Slack/Discord
-   - Data migration between formats
-   - **Impact**: User data portability
-   - **Effort**: 8-12 hours
+7.  **Import/Export Integration**
+    *   Export conversations
+    *   Import from Slack/Discord
+    *   Data migration between formats
+    *   **Impact**: User data portability
+    *   **Effort**: 8-12 hours
 
-8. **Moderation + Automated Actions**
-   - Auto-ban on spam detection
-   - Slow-mode enforcement
-   - Content filtering pipeline
-   - Appeal process
-   - **Impact**: Community safety
-   - **Effort**: 12-16 hours
+8.  **Moderation + Automated Actions**
+    *   Auto-ban on spam detection
+    *   Slow-mode enforcement
+    *   Content filtering pipeline
+    *   Appeal process
+    *   **Impact**: Community safety
+    *   **Effort**: 12-16 hours
 
 #### Low Priority (Nice to Have)
 
-9. **Advanced Analytics Dashboard**
-   - Real-time metrics visualization
-   - Export to CSV/PDF
-   - Scheduled reports
-   - **Effort**: 8-12 hours
+9.  **Advanced Analytics Dashboard**
+    *   Real-time metrics visualization
+    *   Export to CSV/PDF
+    *   Scheduled reports
+    *   **Effort**: 8-12 hours
 
 10. **Plugin System Integration**
-    - Install/uninstall plugins
-    - Plugin permissions
-    - Plugin API isolation
-    - **Effort**: 12-16 hours
+    *   Install/uninstall plugins
+    *   Plugin permissions
+    *   Plugin API isolation
+    *   **Effort**: 12-16 hours
 
----
+***
 
 ## 11. Integration Test Best Practices
 
@@ -897,7 +890,7 @@ jest.setTimeout(10000)
 await expect(slowOperation()).rejects.toThrow('Timeout')
 ```
 
----
+***
 
 ## 12. Running Integration Tests
 
@@ -943,7 +936,7 @@ pnpm test:e2e
     INTEGRATION_TESTS=true pnpm jest src/__tests__/integration
 ```
 
----
+***
 
 ## 13. Test Coverage Analysis
 
@@ -968,59 +961,61 @@ pnpm test:e2e
 ### 13.2 Gaps Summary
 
 **Critical Gaps** (blocking v1.0):
-- ❌ E2EE integration tests (0/20 needed)
-- ❌ WebRTC integration tests (0/25 needed)
-- ❌ Threads integration tests (0/12 needed)
-- ❌ Workspaces integration tests (0/15 needed)
+
+*   ❌ E2EE integration tests (0/20 needed)
+*   ❌ WebRTC integration tests (0/25 needed)
+*   ❌ Threads integration tests (0/12 needed)
+*   ❌ Workspaces integration tests (0/15 needed)
 
 **Recommended** (for quality):
-- ⚠️ Mobile device tests (0/20 needed)
-- ⚠️ Desktop app tests (0/15 needed)
-- ⚠️ Import/Export tests (0/10 needed)
-- ⚠️ Moderation tests (0/12 needed)
 
----
+*   ⚠️ Mobile device tests (0/20 needed)
+*   ⚠️ Desktop app tests (0/15 needed)
+*   ⚠️ Import/Export tests (0/10 needed)
+*   ⚠️ Moderation tests (0/12 needed)
+
+***
 
 ## 14. Next Steps
 
 ### 14.1 Immediate Actions (This Week)
 
-1. ✅ Create integration test matrix document
-2. ⏳ Write E2EE integration tests (16-24 hours)
-3. ⏳ Write WebRTC integration tests (24-32 hours)
-4. ⏳ Write Threads integration tests (8-12 hours)
+1.  ✅ Create integration test matrix document
+2.  ⏳ Write E2EE integration tests (16-24 hours)
+3.  ⏳ Write WebRTC integration tests (24-32 hours)
+4.  ⏳ Write Threads integration tests (8-12 hours)
 
 ### 14.2 Short-Term (Next 2 Weeks)
 
-5. Write Workspaces integration tests (12-16 hours)
-6. Add mobile device testing (16-24 hours)
-7. Add desktop app testing (12-16 hours)
-8. Implement CI pipeline for integration tests
+5.  Write Workspaces integration tests (12-16 hours)
+6.  Add mobile device testing (16-24 hours)
+7.  Add desktop app testing (12-16 hours)
+8.  Implement CI pipeline for integration tests
 
 ### 14.3 Long-Term (Next Month)
 
-9. Add import/export integration tests
+9.  Add import/export integration tests
 10. Add moderation integration tests
 11. Expand platform-specific test coverage
 12. Performance testing integration
 
----
+***
 
 ## 15. Conclusion
 
 ### Key Achievements
 
-- ✅ **562 integration tests** passing (91.8% pass rate)
-- ✅ **15 test suites** covering major feature areas
-- ✅ **8,858 lines** of integration test code
-- ✅ **Excellent coverage** for auth, messaging, payments, real-time
+*   ✅ **562 integration tests** passing (91.8% pass rate)
+*   ✅ **15 test suites** covering major feature areas
+*   ✅ **8,858 lines** of integration test code
+*   ✅ **Excellent coverage** for auth, messaging, payments, real-time
 
 ### Critical Gaps
 
-- ❌ **E2EE integration tests** (high priority)
-- ❌ **WebRTC integration tests** (high priority)
-- ❌ **Threads integration tests** (medium priority)
-- ❌ **Workspaces integration tests** (medium priority)
+*   ❌ **E2EE integration tests** (high priority)
+*   ❌ **WebRTC integration tests** (high priority)
+*   ❌ **Threads integration tests** (medium priority)
+*   ❌ **Workspaces integration tests** (medium priority)
 
 ### Overall Assessment
 
@@ -1029,7 +1024,7 @@ pnpm test:e2e
 **Timeline to Complete**: 60-100 hours (1.5-2.5 weeks)
 **Recommended**: Address E2EE and WebRTC tests before v1.0 launch
 
----
+***
 
 **Document Version**: 1.0.0
 **Last Updated**: February 9, 2026

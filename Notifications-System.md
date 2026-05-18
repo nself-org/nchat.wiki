@@ -4,14 +4,14 @@
 
 The nChat notification system provides comprehensive, production-ready notification infrastructure with:
 
-- **Web Push Notifications** - Native browser push via Web Push API
-- **Email Digests** - Scheduled email summaries
-- **Batch Operations** - Efficient bulk notifications
-- **Reminders** - User reminders with snooze/recurrence
-- **Per-Channel Preferences** - Granular control
-- **Keyword Alerts** - Custom keyword notifications
-- **Quiet Hours** - Do-not-disturb scheduling
-- **Multiple Channels** - Email, Push, SMS
+*   **Web Push Notifications** - Native browser push via Web Push API
+*   **Email Digests** - Scheduled email summaries
+*   **Batch Operations** - Efficient bulk notifications
+*   **Reminders** - User reminders with snooze/recurrence
+*   **Per-Channel Preferences** - Granular control
+*   **Keyword Alerts** - Custom keyword notifications
+*   **Quiet Hours** - Do-not-disturb scheduling
+*   **Multiple Channels** - Email, Push, SMS
 
 ## Quick Start
 
@@ -55,37 +55,37 @@ await fetch('/api/notifications', {
 
 ### Notifications
 
-- `GET /api/notifications` - List
-- `POST /api/notifications` - Create
-- `PUT /api/notifications` - Update
-- `DELETE /api/notifications` - Delete
+*   `GET /api/notifications` - List
+*   `POST /api/notifications` - Create
+*   `PUT /api/notifications` - Update
+*   `DELETE /api/notifications` - Delete
 
 ### Preferences
 
-- `GET /api/notifications/preferences`
-- `PUT /api/notifications/preferences`
+*   `GET /api/notifications/preferences`
+*   `PUT /api/notifications/preferences`
 
 ### Push
 
-- `POST /api/notifications/subscribe`
-- `DELETE /api/notifications/subscribe`
+*   `POST /api/notifications/subscribe`
+*   `DELETE /api/notifications/subscribe`
 
 ### Digest
 
-- `POST /api/notifications/digest` - Send now
-- `PUT /api/notifications/digest` - Settings
+*   `POST /api/notifications/digest` - Send now
+*   `PUT /api/notifications/digest` - Settings
 
 ### Batch
 
-- `POST /api/notifications/batch` - Create
-- `GET /api/notifications/batch` - Status
+*   `POST /api/notifications/batch` - Create
+*   `GET /api/notifications/batch` - Status
 
 ### Reminders
 
-- `GET /api/reminders`
-- `POST /api/reminders`
-- `PUT /api/reminders`
-- `DELETE /api/reminders`
+*   `GET /api/reminders`
+*   `POST /api/reminders`
+*   `PUT /api/reminders`
+*   `DELETE /api/reminders`
 
 ## React Hooks
 
@@ -103,6 +103,6 @@ const { preferences, updatePreferences } = useNotificationPreferences()
 
 ## Support
 
-- Docs: `/docs/Notifications-System.md`
-- Issues: GitHub
-- Email: support@nself.org
+*   Docs: `/docs/Notifications-System.md`
+*   Issues: GitHub
+*   Email: support@nself.org

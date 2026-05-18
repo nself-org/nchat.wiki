@@ -4,22 +4,22 @@ Complete guide for packaging and distributing nchat desktop applications using E
 
 ## Table of Contents
 
-1. [Overview](#overview)
-2. [Prerequisites](#prerequisites)
-3. [Platform-Specific Requirements](#platform-specific-requirements)
-4. [Build Commands](#build-commands)
-5. [Code Signing](#code-signing)
-6. [Auto-Updates](#auto-updates)
-7. [Testing](#testing)
-8. [Distribution](#distribution)
-9. [Troubleshooting](#troubleshooting)
+1.  [Overview](#overview)
+2.  [Prerequisites](#prerequisites)
+3.  [Platform-Specific Requirements](#platform-specific-requirements)
+4.  [Build Commands](#build-commands)
+5.  [Code Signing](#code-signing)
+6.  [Auto-Updates](#auto-updates)
+7.  [Testing](#testing)
+8.  [Distribution](#distribution)
+9.  [Troubleshooting](#troubleshooting)
 
 ## Overview
 
 nchat supports two desktop runtimes:
 
-- **Electron**: Cross-platform using Chromium and Node.js
-- **Tauri**: Lightweight using system WebView and Rust
+*   **Electron**: Cross-platform using Chromium and Node.js
+*   **Tauri**: Lightweight using system WebView and Rust
 
 ### Supported Platforms
 
@@ -33,9 +33,9 @@ nchat supports two desktop runtimes:
 
 ### All Platforms
 
-- Node.js >= 20.0.0
-- pnpm >= 9.0.0
-- Git
+*   Node.js >= 20.0.0
+*   pnpm >= 9.0.0
+*   Git
 
 ### macOS
 
@@ -80,32 +80,33 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
 Required for distribution:
 
-1. **Apple Developer Account** ($99/year)
-2. **Developer ID Application Certificate**
-   ```bash
-   # Request certificate in Xcode or Apple Developer portal
-   # Export as .p12 file with password
-   ```
+1.  **Apple Developer Account** ($99/year)
 
-3. **For Notarization** (highly recommended)
-   ```bash
-   # Create app-specific password at appleid.apple.com
-   # Get Team ID from Apple Developer portal
-   ```
+2.  **Developer ID Application Certificate**
+    ```bash
+    # Request certificate in Xcode or Apple Developer portal
+    # Export as .p12 file with password
+    ```
+
+3.  **For Notarization** (highly recommended)
+    ```bash
+    # Create app-specific password at appleid.apple.com
+    # Get Team ID from Apple Developer portal
+    ```
 
 ### Windows Code Signing
 
 Required for Windows SmartScreen reputation:
 
-1. **Code Signing Certificate**
-   - Purchase from DigiCert, Sectigo, or other CA
-   - Export as .pfx file with password
-   - Extended Validation (EV) certificate recommended
+1.  **Code Signing Certificate**
+    *   Purchase from DigiCert, Sectigo, or other CA
+    *   Export as .pfx file with password
+    *   Extended Validation (EV) certificate recommended
 
 ### Linux
 
-- Optional GPG signing for package repositories
-- No signature required for basic distribution
+*   Optional GPG signing for package repositories
+*   No signature required for basic distribution
 
 ## Build Commands
 
@@ -205,9 +206,10 @@ pnpm sign:generate
 ```
 
 This creates:
-- `platforms/electron/signing/.env.signing.example`
-- `platforms/tauri/signing/.env.signing.example`
-- `platforms/*/signing/README.md`
+
+*   `platforms/electron/signing/.env.signing.example`
+*   `platforms/tauri/signing/.env.signing.example`
+*   `platforms/*/signing/README.md`
 
 ### Environment Variables
 
@@ -427,53 +429,54 @@ scp dist-electron/* user@cdn.nself.org:/var/www/releases/nchat/
 ### Mac App Store (Future)
 
 Requires:
-- Mac App Store distribution certificate
-- App-specific provisioning profile
-- Sandboxed entitlements
-- App Store Connect submission
+
+*   Mac App Store distribution certificate
+*   App-specific provisioning profile
+*   Sandboxed entitlements
+*   App Store Connect submission
 
 ### Microsoft Store (Future)
 
 Requires:
-- Microsoft Store developer account
-- App package (.msix)
-- Store listing
+
+*   Microsoft Store developer account
+*   App package (.msix)
+*   Store listing
 
 ### Snap Store / Flathub (Future)
 
 Requires:
-- Snapcraft/Flatpak configuration
-- Store account
-- Package submission
+
+*   Snapcraft/Flatpak configuration
+*   Store account
+*   Package submission
 
 ## Build Artifacts
 
 ### Output Locations
 
-```
-# Electron
-dist-electron/
-├── nchat-1.0.0-mac-x64.dmg          # macOS DMG
-├── nchat-1.0.0-mac-arm64.dmg        # macOS ARM DMG
-├── nchat-1.0.0-mac.zip              # macOS ZIP
-├── nchat-Setup-1.0.0.exe            # Windows installer
-├── nchat-1.0.0-Portable.exe         # Windows portable
-├── nchat-1.0.0-x64.AppImage         # Linux AppImage
-├── nchat_1.0.0_amd64.deb            # Debian package
-└── nchat-1.0.0.x86_64.rpm           # RPM package
+    # Electron
+    dist-electron/
+    ├── nchat-1.0.0-mac-x64.dmg          # macOS DMG
+    ├── nchat-1.0.0-mac-arm64.dmg        # macOS ARM DMG
+    ├── nchat-1.0.0-mac.zip              # macOS ZIP
+    ├── nchat-Setup-1.0.0.exe            # Windows installer
+    ├── nchat-1.0.0-Portable.exe         # Windows portable
+    ├── nchat-1.0.0-x64.AppImage         # Linux AppImage
+    ├── nchat_1.0.0_amd64.deb            # Debian package
+    └── nchat-1.0.0.x86_64.rpm           # RPM package
 
-# Tauri
-platforms/tauri/target/
-├── universal-apple-darwin/release/bundle/
-│   ├── dmg/nchat.dmg                # macOS DMG
-│   └── macos/nchat.app              # macOS app bundle
-├── release/bundle/
-│   ├── msi/nchat.msi                # Windows MSI
-│   ├── nsis/nchat.exe               # Windows NSIS
-│   ├── appimage/nchat.AppImage      # Linux AppImage
-│   ├── deb/nchat.deb                # Debian package
-│   └── rpm/nchat.rpm                # RPM package
-```
+    # Tauri
+    platforms/tauri/target/
+    ├── universal-apple-darwin/release/bundle/
+    │   ├── dmg/nchat.dmg                # macOS DMG
+    │   └── macos/nchat.app              # macOS app bundle
+    ├── release/bundle/
+    │   ├── msi/nchat.msi                # Windows MSI
+    │   ├── nsis/nchat.exe               # Windows NSIS
+    │   ├── appimage/nchat.AppImage      # Linux AppImage
+    │   ├── deb/nchat.deb                # Debian package
+    │   └── rpm/nchat.rpm                # RPM package
 
 ### Typical Sizes
 
@@ -490,6 +493,7 @@ platforms/tauri/target/
 **Cause**: Gatekeeper blocking unsigned or improperly signed app
 
 **Solution**:
+
 ```bash
 # Remove quarantine attribute
 xattr -cr /Applications/nchat.app
@@ -500,11 +504,13 @@ xattr -cr /Applications/nchat.app
 ### macOS: Notarization fails
 
 **Causes**:
-- Invalid signing certificate
-- Missing entitlements
-- Incorrect bundle structure
+
+*   Invalid signing certificate
+*   Missing entitlements
+*   Incorrect bundle structure
 
 **Debug**:
+
 ```bash
 # Check notarization status
 xcrun altool --notarization-info REQUEST_UUID \
@@ -519,15 +525,17 @@ xcrun altool --notarization-info REQUEST_UUID \
 **Cause**: Unsigned app or certificate without reputation
 
 **Solutions**:
-- Use Extended Validation (EV) certificate (instant reputation)
-- Build download reputation over time
-- Sign with standard certificate and inform users
+
+*   Use Extended Validation (EV) certificate (instant reputation)
+*   Build download reputation over time
+*   Sign with standard certificate and inform users
 
 ### Linux: AppImage won't execute
 
 **Cause**: Missing executable permission or FUSE
 
 **Solution**:
+
 ```bash
 # Add executable permission
 chmod +x nchat.AppImage
@@ -543,6 +551,7 @@ sudo apt-get install fuse
 ### Build fails: Missing dependencies
 
 **Electron**:
+
 ```bash
 # Reinstall dependencies
 cd platforms/electron
@@ -551,6 +560,7 @@ pnpm install
 ```
 
 **Tauri**:
+
 ```bash
 # Update Rust
 rustup update
@@ -565,6 +575,7 @@ pnpm tauri build
 ### Code signing fails: Invalid certificate
 
 **Check certificate validity**:
+
 ```bash
 # macOS
 security find-identity -v -p codesigning
@@ -576,9 +587,10 @@ certutil -dump certificate.pfx
 ### Cross-platform builds fail
 
 **Solution**: Use platform-specific runners
-- macOS: Can build for macOS, Windows (with wine), Linux (with docker)
-- Windows: Can only build for Windows
-- Linux: Can only build for Linux
+
+*   macOS: Can build for macOS, Windows (with wine), Linux (with docker)
+*   Windows: Can only build for Windows
+*   Linux: Can only build for Linux
 
 **Best practice**: Use CI/CD with matrix builds
 
@@ -588,22 +600,20 @@ certutil -dump certificate.pfx
 
 Add these to your repository secrets:
 
-```
-# macOS
-CSC_LINK (base64-encoded .p12 file)
-CSC_KEY_PASSWORD
-APPLE_ID
-APPLE_PASSWORD (app-specific password)
-APPLE_TEAM_ID
+    # macOS
+    CSC_LINK (base64-encoded .p12 file)
+    CSC_KEY_PASSWORD
+    APPLE_ID
+    APPLE_PASSWORD (app-specific password)
+    APPLE_TEAM_ID
 
-# Windows
-WIN_CSC_LINK (base64-encoded .pfx file)
-WIN_CSC_KEY_PASSWORD
+    # Windows
+    WIN_CSC_LINK (base64-encoded .pfx file)
+    WIN_CSC_KEY_PASSWORD
 
-# Tauri
-TAURI_SIGNING_PRIVATE_KEY
-TAURI_SIGNING_PRIVATE_KEY_PASSWORD
-```
+    # Tauri
+    TAURI_SIGNING_PRIVATE_KEY
+    TAURI_SIGNING_PRIVATE_KEY_PASSWORD
 
 ### Workflow Dispatch
 
@@ -617,7 +627,7 @@ gh workflow run build-electron.yml \
 
 ## Additional Resources
 
-- [Electron Builder Docs](https://www.electron.build/)
-- [Tauri Docs](https://tauri.app/v1/guides/)
-- [Apple Notarization Guide](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution)
-- [Windows Code Signing](https://docs.microsoft.com/en-us/windows/win32/seccrypto/cryptography-tools)
+*   [Electron Builder Docs](https://www.electron.build/)
+*   [Tauri Docs](https://tauri.app/v1/guides/)
+*   [Apple Notarization Guide](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution)
+*   [Windows Code Signing](https://docs.microsoft.com/en-us/windows/win32/seccrypto/cryptography-tools)
