@@ -4,37 +4,37 @@ Complete guide to managing secrets and credentials in nself-chat across all envi
 
 ## Table of Contents
 
-1.  [Overview](#overview)
-2.  [Global Vault](#global-vault)
-3.  [Required Secrets](#required-secrets)
-4.  [Environment-Specific Configuration](#environment-specific-configuration)
-5.  [Validation](#validation)
-6.  [Rotation Procedures](#rotation-procedures)
-7.  [Emergency Recovery](#emergency-recovery)
-8.  [Best Practices](#best-practices)
-9.  [Security Checklist](#security-checklist)
+1. [Overview](#overview)
+2. [Global Vault](#global-vault)
+3. [Required Secrets](#required-secrets)
+4. [Environment-Specific Configuration](#environment-specific-configuration)
+5. [Validation](#validation)
+6. [Rotation Procedures](#rotation-procedures)
+7. [Emergency Recovery](#emergency-recovery)
+8. [Best Practices](#best-practices)
+9. [Security Checklist](#security-checklist)
 
-***
+---
 
 ## Overview
 
 nself-chat uses a multi-layered secrets management approach:
 
-1.  **Global Vault** - Shared credentials across all projects (`~/Sites/.claude/vault.env`)
-2.  **Environment Files** - Environment-specific secrets (`.env.local`, `.env.production`)
-3.  **CI/CD Secrets** - GitHub Actions secrets for automated deployments
-4.  **Runtime Secrets** - Injected at runtime in production (Vercel, Docker, K8s)
+1. **Global Vault** - Shared credentials across all projects (`~/Sites/.claude/vault.env`)
+2. **Environment Files** - Environment-specific secrets (`.env.local`, `.env.production`)
+3. **CI/CD Secrets** - GitHub Actions secrets for automated deployments
+4. **Runtime Secrets** - Injected at runtime in production (Vercel, Docker, K8s)
 
 ### Security Principles
 
-*   **Never commit secrets** to version control
-*   **Rotate regularly** - Every 90 days minimum
-*   **Principle of least privilege** - Only grant necessary permissions
-*   **Separate by environment** - Dev, staging, and production use different credentials
-*   **Audit access** - Track who has access to which secrets
-*   **Encrypt at rest** - Use encrypted storage for backups
+- **Never commit secrets** to version control
+- **Rotate regularly** - Every 90 days minimum
+- **Principle of least privilege** - Only grant necessary permissions
+- **Separate by environment** - Dev, staging, and production use different credentials
+- **Audit access** - Track who has access to which secrets
+- **Encrypt at rest** - Use encrypted storage for backups
 
-***
+---
 
 ## Global Vault
 
@@ -47,11 +47,10 @@ nself-chat uses a multi-layered secrets management approach:
 ### Purpose
 
 The global vault stores credentials that are:
-
-*   Shared across multiple projects
-*   Personal developer credentials
-*   CI/CD tokens
-*   Third-party API keys
+- Shared across multiple projects
+- Personal developer credentials
+- CI/CD tokens
+- Third-party API keys
 
 ### Loading Credentials
 
@@ -86,7 +85,7 @@ gpg --symmetric --cipher-algo AES256 ~/Sites/.claude/vault.env
 # DO NOT store in cloud storage unencrypted
 ```
 
-***
+---
 
 ## Required Secrets
 
@@ -133,12 +132,11 @@ GOOGLE_CLIENT_SECRET=GOCSPX-xxxxxxxxxxxxxxxxxxxx
 ```
 
 **Get credentials:**
-
-1.  Visit: https://console.cloud.google.com/apis/credentials
-2.  Create OAuth 2.0 Client ID
-3.  Add authorized redirect URIs:
-    *   `http://localhost:3000/api/auth/callback/google` (dev)
-    *   `https://yourdomain.com/api/auth/callback/google` (prod)
+1. Visit: https://console.cloud.google.com/apis/credentials
+2. Create OAuth 2.0 Client ID
+3. Add authorized redirect URIs:
+   - `http://localhost:3000/api/auth/callback/google` (dev)
+   - `https://yourdomain.com/api/auth/callback/google` (prod)
 
 **Rotation:** 90 days or on team member departure
 
@@ -150,10 +148,9 @@ GITHUB_CLIENT_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
 **Get credentials:**
-
-1.  Visit: https://github.com/settings/developers
-2.  Create OAuth App
-3.  Set callback URL: `http://localhost:3000/api/auth/callback/github`
+1. Visit: https://github.com/settings/developers
+2. Create OAuth App
+3. Set callback URL: `http://localhost:3000/api/auth/callback/github`
 
 **Rotation:** 90 days
 
@@ -165,10 +162,9 @@ MICROSOFT_CLIENT_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
 **Get credentials:**
-
-1.  Visit: https://portal.azure.com
-2.  Azure Active Directory → App registrations → New registration
-3.  Add redirect URI: `https://yourdomain.com/api/auth/callback/microsoft`
+1. Visit: https://portal.azure.com
+2. Azure Active Directory → App registrations → New registration
+3. Add redirect URI: `https://yourdomain.com/api/auth/callback/microsoft`
 
 **Rotation:** 180 days
 
@@ -180,10 +176,9 @@ DISCORD_CLIENT_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
 **Get credentials:**
-
-1.  Visit: https://discord.com/developers/applications
-2.  Create application
-3.  OAuth2 → Add redirect: `http://localhost:3000/api/auth/callback/discord`
+1. Visit: https://discord.com/developers/applications
+2. Create application
+3. OAuth2 → Add redirect: `http://localhost:3000/api/auth/callback/discord`
 
 **Rotation:** 90 days
 
@@ -195,10 +190,9 @@ SLACK_CLIENT_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
 **Get credentials:**
-
-1.  Visit: https://api.slack.com/apps
-2.  Create app → OAuth & Permissions
-3.  Add redirect URL
+1. Visit: https://api.slack.com/apps
+2. Create app → OAuth & Permissions
+3. Add redirect URL
 
 **Rotation:** 90 days
 
@@ -210,10 +204,9 @@ IDME_CLIENT_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
 **Get credentials:**
-
-1.  Visit: https://developer.id.me/
-2.  Register application
-3.  Production requires verification
+1. Visit: https://developer.id.me/
+2. Register application
+3. Production requires verification
 
 **Rotation:** 180 days
 
@@ -234,19 +227,17 @@ STRIPE_WEBHOOK_SECRET=whsec_EXAMPLE_REPLACE_ME
 ```
 
 **Get credentials:**
-
-1.  Visit: https://dashboard.stripe.com/apikeys
-2.  Create restricted keys for production (limit permissions)
-3.  Configure webhook endpoint: `https://yourdomain.com/api/billing/webhook`
+1. Visit: https://dashboard.stripe.com/apikeys
+2. Create restricted keys for production (limit permissions)
+3. Configure webhook endpoint: `https://yourdomain.com/api/billing/webhook`
 
 **Rotation:** Never rotate unless compromised (breaks billing)
 
 **Emergency Rotation:**
-
-1.  Create new restricted key
-2.  Update all services
-3.  Delete old key
-4.  Update webhook secret
+1. Create new restricted key
+2. Update all services
+3. Delete old key
+4. Update webhook secret
 
 #### Coinbase Commerce (Crypto Payments)
 
@@ -256,10 +247,9 @@ COINBASE_COMMERCE_WEBHOOK_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
 **Get credentials:**
-
-1.  Visit: https://commerce.coinbase.com/dashboard/settings
-2.  Generate API key
-3.  Configure webhook: `https://yourdomain.com/api/billing/crypto/webhook`
+1. Visit: https://commerce.coinbase.com/dashboard/settings
+2. Generate API key
+3. Configure webhook: `https://yourdomain.com/api/billing/crypto/webhook`
 
 **Rotation:** 180 days
 
@@ -282,11 +272,10 @@ AWS_S3_REGION=us-east-1
 ```
 
 **Get AWS credentials:**
-
-1.  Visit: https://console.aws.amazon.com/iam/
-2.  Create IAM user with S3 access
-3.  Generate access keys
-4.  Restrict to specific bucket (principle of least privilege)
+1. Visit: https://console.aws.amazon.com/iam/
+2. Create IAM user with S3 access
+3. Generate access keys
+4. Restrict to specific bucket (principle of least privilege)
 
 **Rotation:** 90 days
 
@@ -324,10 +313,9 @@ EMAIL_FROM_NAME=Your App Name
 ```
 
 **Get credentials:**
-
-1.  Visit: https://app.sendgrid.com/settings/api\_keys
-2.  Create API key with Mail Send permission only
-3.  Verify domain in SendGrid
+1. Visit: https://app.sendgrid.com/settings/api_keys
+2. Create API key with Mail Send permission only
+3. Verify domain in SendGrid
 
 **Rotation:** 90 days
 
@@ -338,9 +326,8 @@ RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
 **Get credentials:**
-
-1.  Visit: https://resend.com/api-keys
-2.  Create API key
+1. Visit: https://resend.com/api-keys
+2. Create API key
 
 **Rotation:** 90 days
 
@@ -355,10 +342,9 @@ SMTP_PASSWORD=your-app-specific-password
 ```
 
 **Gmail App Password:**
-
-1.  Enable 2FA on Google Account
-2.  Visit: https://myaccount.google.com/apppasswords
-3.  Generate app password
+1. Enable 2FA on Google Account
+2. Visit: https://myaccount.google.com/apppasswords
+3. Generate app password
 
 **Rotation:** 180 days
 
@@ -374,11 +360,10 @@ SENTRY_PROJECT=your-project-slug
 ```
 
 **Get credentials:**
-
-1.  Visit: https://sentry.io/settings/
-2.  Create new project
-3.  Get DSN from project settings
-4.  Generate auth token for sourcemap uploads
+1. Visit: https://sentry.io/settings/
+2. Create new project
+3. Get DSN from project settings
+4. Generate auth token for sourcemap uploads
 
 **Rotation:** 180 days (auth token), DSN never rotates
 
@@ -389,10 +374,9 @@ NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
 ```
 
 **Get credentials:**
-
-1.  Visit: https://analytics.google.com/
-2.  Create new property
-3.  Get Measurement ID from Data Streams
+1. Visit: https://analytics.google.com/
+2. Create new property
+3. Get Measurement ID from Data Streams
 
 **Rotation:** Never (public identifier)
 
@@ -440,10 +424,9 @@ REDIS_URL=rediss://username:password@host:6380  # SSL
 ```
 
 **For Redis Cloud:**
-
-1.  Visit: https://redis.com/try-free/
-2.  Create database
-3.  Get connection string
+1. Visit: https://redis.com/try-free/
+2. Create database
+3. Get connection string
 
 **Rotation:** 90 days
 
@@ -460,11 +443,10 @@ APPLE_TEAM_ID=YOUR10CHAR  # 10-character Team ID
 ```
 
 **Get certificates:**
-
-1.  Visit: https://developer.apple.com/account/resources/certificates
-2.  Create Developer ID Application certificate
-3.  Download and export as .p12
-4.  Generate app-specific password: https://appleid.apple.com/account/manage
+1. Visit: https://developer.apple.com/account/resources/certificates
+2. Create Developer ID Application certificate
+3. Download and export as .p12
+4. Generate app-specific password: https://appleid.apple.com/account/manage
 
 **Rotation:** Annually (certificate expires)
 
@@ -476,10 +458,9 @@ WIN_CSC_KEY_PASSWORD=your-certificate-password
 ```
 
 **Get certificate:**
-
-1.  Purchase from SSL.com, DigiCert, Sectigo
-2.  Generate CSR and submit
-3.  Download as .pfx
+1. Purchase from SSL.com, DigiCert, Sectigo
+2. Generate CSR and submit
+3. Download as .pfx
 
 **Rotation:** Annually (certificate expires)
 
@@ -511,7 +492,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 
 **Rotation:** 90 days
 
-***
+---
 
 ## Environment-Specific Configuration
 
@@ -540,11 +521,10 @@ GOOGLE_CLIENT_SECRET=your-dev-client-secret
 ```
 
 **Security:**
-
-*   Use localhost URLs
-*   Enable dev auth for faster iteration
-*   Use test OAuth apps (separate from production)
-*   Minimal secrets required
+- Use localhost URLs
+- Enable dev auth for faster iteration
+- Use test OAuth apps (separate from production)
+- Minimal secrets required
 
 ### Staging
 
@@ -574,11 +554,10 @@ SENTRY_DSN=https://xxx@xxx.ingest.sentry.io/staging
 ```
 
 **Security:**
-
-*   Use separate credentials from production
-*   Can use Stripe test mode
-*   Enable full monitoring
-*   Validate all integrations
+- Use separate credentials from production
+- Can use Stripe test mode
+- Enable full monitoring
+- Validate all integrations
 
 ### Production
 
@@ -631,16 +610,15 @@ LIVEKIT_API_SECRET=production-api-secret
 ```
 
 **Security Requirements:**
+- ✅ All URLs must use HTTPS (no localhost)
+- ✅ `NEXT_PUBLIC_USE_DEV_AUTH` must be `false`
+- ✅ All secrets minimum 32 characters
+- ✅ Separate credentials from staging/dev
+- ✅ Enable monitoring (Sentry, Analytics)
+- ✅ Use live payment credentials
+- ✅ Validate with `pnpm validate:secrets --env production --strict`
 
-*   ✅ All URLs must use HTTPS (no localhost)
-*   ✅ `NEXT_PUBLIC_USE_DEV_AUTH` must be `false`
-*   ✅ All secrets minimum 32 characters
-*   ✅ Separate credentials from staging/dev
-*   ✅ Enable monitoring (Sentry, Analytics)
-*   ✅ Use live payment credentials
-*   ✅ Validate with `pnpm validate:secrets --env production --strict`
-
-***
+---
 
 ## Validation
 
@@ -681,29 +659,28 @@ The validation script is integrated into CI/CD workflows:
 ```
 
 **Deployment is blocked if:**
-
-*   Required secrets are missing
-*   Secrets don't meet format requirements
-*   Using test credentials in production
-*   Using localhost URLs in production
-*   Dev auth is enabled in production
+- Required secrets are missing
+- Secrets don't meet format requirements
+- Using test credentials in production
+- Using localhost URLs in production
+- Dev auth is enabled in production
 
 ### Manual Validation Checklist
 
 Before production deployment:
 
-*   \[ ] All required secrets are set
-*   \[ ] Secrets are minimum length (32+ chars for sensitive data)
-*   \[ ] No placeholder values (your-\*, example, change-me)
-*   \[ ] No localhost URLs in production
-*   \[ ] Dev auth is disabled (`NEXT_PUBLIC_USE_DEV_AUTH=false`)
-*   \[ ] Using live Stripe keys (not test)
-*   \[ ] HTTPS for all external URLs
-*   \[ ] Monitoring is enabled (Sentry, Analytics)
-*   \[ ] Email is configured
-*   \[ ] Database backups are enabled
+- [ ] All required secrets are set
+- [ ] Secrets are minimum length (32+ chars for sensitive data)
+- [ ] No placeholder values (your-*, example, change-me)
+- [ ] No localhost URLs in production
+- [ ] Dev auth is disabled (`NEXT_PUBLIC_USE_DEV_AUTH=false`)
+- [ ] Using live Stripe keys (not test)
+- [ ] HTTPS for all external URLs
+- [ ] Monitoring is enabled (Sentry, Analytics)
+- [ ] Email is configured
+- [ ] Database backups are enabled
 
-***
+---
 
 ## Rotation Procedures
 
@@ -782,42 +759,42 @@ pnpm validate:secrets --env production
 
 **Immediate actions:**
 
-1.  **Revoke compromised secret immediately**
-    *   API keys: Revoke in provider dashboard
-    *   Database: Change password and kill all sessions
-    *   OAuth: Delete application
+1. **Revoke compromised secret immediately**
+   - API keys: Revoke in provider dashboard
+   - Database: Change password and kill all sessions
+   - OAuth: Delete application
 
-2.  **Generate new secret**
-    ```bash
-    openssl rand -base64 32  # Generate new value
-    ```
+2. **Generate new secret**
+   ```bash
+   openssl rand -base64 32  # Generate new value
+   ```
 
-3.  **Update all locations**
-    *   Environment variables
-    *   CI/CD secrets
-    *   Docker secrets
-    *   Kubernetes secrets
-    *   Global vault
+3. **Update all locations**
+   - Environment variables
+   - CI/CD secrets
+   - Docker secrets
+   - Kubernetes secrets
+   - Global vault
 
-4.  **Deploy ASAP**
-    ```bash
-    # Deploy with new secrets
-    vercel deploy --prod
-    # or
-    kubectl rollout restart deployment/nchat
-    ```
+4. **Deploy ASAP**
+   ```bash
+   # Deploy with new secrets
+   vercel deploy --prod
+   # or
+   kubectl rollout restart deployment/nchat
+   ```
 
-5.  **Audit access**
-    *   Check logs for unauthorized access
-    *   Review who had access to compromised secret
-    *   Update access controls
+5. **Audit access**
+   - Check logs for unauthorized access
+   - Review who had access to compromised secret
+   - Update access controls
 
-6.  **Document incident**
-    *   Create incident report
-    *   Update rotation schedule
-    *   Review security procedures
+6. **Document incident**
+   - Create incident report
+   - Update rotation schedule
+   - Review security procedures
 
-***
+---
 
 ## Emergency Recovery
 
@@ -827,64 +804,64 @@ pnpm validate:secrets --env production
 
 **Recovery Steps:**
 
-1.  **Access database directly** (requires server access)
-    ```bash
-    # SSH into database server
-    ssh prod-db-server
+1. **Access database directly** (requires server access)
+   ```bash
+   # SSH into database server
+   ssh prod-db-server
 
-    # Reset password
-    sudo -u postgres psql
-    ALTER USER nchat_user WITH PASSWORD 'new-password';
-    ```
+   # Reset password
+   sudo -u postgres psql
+   ALTER USER nchat_user WITH PASSWORD 'new-password';
+   ```
 
-2.  **Update all services**
-    *   Update DATABASE\_URL in all environments
-    *   Restart services
+2. **Update all services**
+   - Update DATABASE_URL in all environments
+   - Restart services
 
-3.  **Verify connectivity**
-    ```bash
-    psql $DATABASE_URL -c "SELECT 1;"
-    ```
+3. **Verify connectivity**
+   ```bash
+   psql $DATABASE_URL -c "SELECT 1;"
+   ```
 
 #### Scenario 2: Lost Hasura Admin Secret
 
 **Recovery Steps:**
 
-1.  **Update in environment**
-    ```bash
-    # Generate new secret
-    NEW_SECRET=$(openssl rand -base64 32)
+1. **Update in environment**
+   ```bash
+   # Generate new secret
+   NEW_SECRET=$(openssl rand -base64 32)
 
-    # Update in Docker/K8s
-    kubectl set env deployment/hasura HASURA_GRAPHQL_ADMIN_SECRET=$NEW_SECRET
+   # Update in Docker/K8s
+   kubectl set env deployment/hasura HASURA_GRAPHQL_ADMIN_SECRET=$NEW_SECRET
 
-    # Restart Hasura
-    kubectl rollout restart deployment/hasura
-    ```
+   # Restart Hasura
+   kubectl rollout restart deployment/hasura
+   ```
 
-2.  **Update all clients**
-    *   Update frontend environment variables
-    *   Update backend services
-    *   Update CI/CD
+2. **Update all clients**
+   - Update frontend environment variables
+   - Update backend services
+   - Update CI/CD
 
 #### Scenario 3: Lost OAuth Credentials
 
 **Recovery Steps:**
 
-1.  **Regenerate in provider dashboard**
-    *   Login to OAuth provider
-    *   Regenerate client secret (keep same client ID if possible)
+1. **Regenerate in provider dashboard**
+   - Login to OAuth provider
+   - Regenerate client secret (keep same client ID if possible)
 
-2.  **Update environment**
-    ```bash
-    # Update secret
-    export GOOGLE_CLIENT_SECRET=new-secret
+2. **Update environment**
+   ```bash
+   # Update secret
+   export GOOGLE_CLIENT_SECRET=new-secret
 
-    # Redeploy
-    vercel deploy --prod
-    ```
+   # Redeploy
+   vercel deploy --prod
+   ```
 
-3.  **Test OAuth flow**
+3. **Test OAuth flow**
 
 #### Scenario 4: Complete Environment Loss
 
@@ -962,11 +939,11 @@ Maintain list of people with access to secrets:
 
 | Role | Name | Access Level | Contact |
 |------|------|--------------|---------|
-| Lead Dev | \[Name] | Full (vault + all environments) | \[Email/Phone] |
-| DevOps | \[Name] | Production + CI/CD | \[Email/Phone] |
-| Security | \[Name] | Audit + rotation | \[Email/Phone] |
+| Lead Dev | [Name] | Full (vault + all environments) | [Email/Phone] |
+| DevOps | [Name] | Production + CI/CD | [Email/Phone] |
+| Security | [Name] | Audit + rotation | [Email/Phone] |
 
-***
+---
 
 ## Best Practices
 
@@ -1136,67 +1113,66 @@ aws cloudtrail lookup-events \
 ### 10. Document Everything
 
 Keep this documentation up to date:
+- Required secrets list
+- Rotation schedule
+- Access controls
+- Recovery procedures
+- Incident response plan
 
-*   Required secrets list
-*   Rotation schedule
-*   Access controls
-*   Recovery procedures
-*   Incident response plan
-
-***
+---
 
 ## Security Checklist
 
 ### Pre-Deployment
 
-*   \[ ] Run `pnpm validate:secrets --env production --strict`
-*   \[ ] No placeholder values (your-\*, example, change-me)
-*   \[ ] All URLs use HTTPS (no localhost)
-*   \[ ] Dev auth disabled (`NEXT_PUBLIC_USE_DEV_AUTH=false`)
-*   \[ ] Using live payment credentials (not test)
-*   \[ ] Minimum 32 characters for sensitive secrets
-*   \[ ] Separate credentials from dev/staging
-*   \[ ] Monitoring enabled (Sentry, Analytics)
-*   \[ ] Secrets not committed to git
-*   \[ ] CI/CD secrets configured
+- [ ] Run `pnpm validate:secrets --env production --strict`
+- [ ] No placeholder values (your-*, example, change-me)
+- [ ] All URLs use HTTPS (no localhost)
+- [ ] Dev auth disabled (`NEXT_PUBLIC_USE_DEV_AUTH=false`)
+- [ ] Using live payment credentials (not test)
+- [ ] Minimum 32 characters for sensitive secrets
+- [ ] Separate credentials from dev/staging
+- [ ] Monitoring enabled (Sentry, Analytics)
+- [ ] Secrets not committed to git
+- [ ] CI/CD secrets configured
 
 ### Post-Deployment
 
-*   \[ ] Verify application functionality
-*   \[ ] Test OAuth flows
-*   \[ ] Test payment processing
-*   \[ ] Check monitoring dashboards
-*   \[ ] Verify email delivery
-*   \[ ] Test file uploads
-*   \[ ] Check database connectivity
-*   \[ ] Review logs for errors
+- [ ] Verify application functionality
+- [ ] Test OAuth flows
+- [ ] Test payment processing
+- [ ] Check monitoring dashboards
+- [ ] Verify email delivery
+- [ ] Test file uploads
+- [ ] Check database connectivity
+- [ ] Review logs for errors
 
 ### Monthly
 
-*   \[ ] Review access logs
-*   \[ ] Check for expired certificates
-*   \[ ] Scan for leaked secrets
-*   \[ ] Update rotation schedule
-*   \[ ] Review team access
+- [ ] Review access logs
+- [ ] Check for expired certificates
+- [ ] Scan for leaked secrets
+- [ ] Update rotation schedule
+- [ ] Review team access
 
 ### Quarterly
 
-*   \[ ] Rotate API keys
-*   \[ ] Rotate database passwords
-*   \[ ] Review and update documentation
-*   \[ ] Conduct recovery drill
-*   \[ ] Audit secret usage
-*   \[ ] Update backup procedures
+- [ ] Rotate API keys
+- [ ] Rotate database passwords
+- [ ] Review and update documentation
+- [ ] Conduct recovery drill
+- [ ] Audit secret usage
+- [ ] Update backup procedures
 
 ### Annually
 
-*   \[ ] Renew code signing certificates
-*   \[ ] Review and update security policies
-*   \[ ] Conduct security audit
-*   \[ ] Update incident response plan
-*   \[ ] Review access controls
+- [ ] Renew code signing certificates
+- [ ] Review and update security policies
+- [ ] Conduct security audit
+- [ ] Update incident response plan
+- [ ] Review access controls
 
-***
+---
 
 ## Troubleshooting
 
@@ -1247,19 +1223,19 @@ NEXT_PUBLIC_GRAPHQL_URL=https://api.yourdomain.com/v1/graphql
 pnpm validate:secrets --verbose | grep GOOGLE_CLIENT_ID
 ```
 
-***
+---
 
 ## Support
 
 For issues or questions:
 
-1.  Check validation output: `pnpm validate:secrets --verbose`
-2.  Review this documentation
-3.  Check [Common Issues](troubleshooting/TROUBLESHOOTING)
-4.  Contact DevOps team
-5.  File security incident (if secret compromised)
+1. Check validation output: `pnpm validate:secrets --verbose`
+2. Review this documentation
+3. Check [Common Issues](troubleshooting/TROUBLESHOOTING.md)
+4. Contact DevOps team
+5. File security incident (if secret compromised)
 
-***
+---
 
 **Last Updated:** 2026-02-09
 **Version:** 1.0.0

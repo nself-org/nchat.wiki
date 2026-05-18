@@ -2,7 +2,7 @@
 
 Quick reference card for implementing accessible features in nself-chat.
 
-***
+---
 
 ## 🚀 Quick Start
 
@@ -79,43 +79,43 @@ return (
 )
 ```
 
-***
+---
 
 ## 🎯 Checklist
 
 ### Every Component
 
-*   \[ ] Semantic HTML (`<button>`, `<nav>`, `<main>`, etc.)
-*   \[ ] Proper ARIA labels
-*   \[ ] Keyboard accessible
-*   \[ ] Focus visible
-*   \[ ] Color contrast ≥ 4.5:1
-*   \[ ] Touch targets ≥ 44×44px
+- [ ] Semantic HTML (`<button>`, `<nav>`, `<main>`, etc.)
+- [ ] Proper ARIA labels
+- [ ] Keyboard accessible
+- [ ] Focus visible
+- [ ] Color contrast ≥ 4.5:1
+- [ ] Touch targets ≥ 44×44px
 
 ### Interactive Elements
 
-*   \[ ] Has accessible name (label, aria-label, or aria-labelledby)
-*   \[ ] Has appropriate role
-*   \[ ] States communicated (aria-expanded, aria-pressed, etc.)
-*   \[ ] Keyboard operable (Enter/Space for activation)
+- [ ] Has accessible name (label, aria-label, or aria-labelledby)
+- [ ] Has appropriate role
+- [ ] States communicated (aria-expanded, aria-pressed, etc.)
+- [ ] Keyboard operable (Enter/Space for activation)
 
 ### Forms
 
-*   \[ ] All inputs have labels
-*   \[ ] Required fields marked with aria-required
-*   \[ ] Errors linked with aria-describedby
-*   \[ ] Error messages have role="alert"
-*   \[ ] Loading states have aria-busy
+- [ ] All inputs have labels
+- [ ] Required fields marked with aria-required
+- [ ] Errors linked with aria-describedby
+- [ ] Error messages have role="alert"
+- [ ] Loading states have aria-busy
 
 ### Modals/Dialogs
 
-*   \[ ] Focus trap active
-*   \[ ] Focus returns on close
-*   \[ ] ESC key closes
-*   \[ ] role="dialog" and aria-modal="true"
-*   \[ ] Labeled with aria-labelledby
+- [ ] Focus trap active
+- [ ] Focus returns on close
+- [ ] ESC key closes
+- [ ] role="dialog" and aria-modal="true"
+- [ ] Labeled with aria-labelledby
 
-***
+---
 
 ## 📝 Common ARIA Attributes
 
@@ -132,7 +132,7 @@ return (
 | `aria-hidden`      | Decorative elements          | `<span aria-hidden="true">🎉</span>`    |
 | `aria-modal`       | Modal dialogs                | `<div role="dialog" aria-modal="true">` |
 
-***
+---
 
 ## 🎨 Color Contrast
 
@@ -159,7 +159,7 @@ const better = suggestAccessibleColor('#777777', '#FFFFFF', 4.5)
 // Returns adjusted color that meets ratio
 ```
 
-***
+---
 
 ## ⌨️ Keyboard Shortcuts
 
@@ -183,7 +183,7 @@ const better = suggestAccessibleColor('#777777', '#FFFFFF', 4.5)
 | `End`              | Last item                  |
 | `Enter` / `Space`  | Select item                |
 
-***
+---
 
 ## 🔊 Screen Reader
 
@@ -211,7 +211,7 @@ const label = getMessageLabel('Hello world', 'John Doe', new Date(), {
 // "Message from John Doe, just now, edited, 1 attachment: Hello world"
 ```
 
-***
+---
 
 ## 🎯 Focus Management
 
@@ -242,7 +242,7 @@ const handleOpen = () => {
 }
 ```
 
-***
+---
 
 ## 🎨 Styling
 
@@ -284,17 +284,17 @@ const prefersReducedMotion = usePrefersReducedMotion()
 </motion.div>
 ```
 
-***
+---
 
 ## 🧪 Testing
 
 ### Quick Manual Test
 
-1.  **Keyboard Only**: Unplug mouse, navigate with Tab
-2.  **Screen Reader**: Enable NVDA/VoiceOver
-3.  **High Contrast**: Enable in accessibility menu
-4.  **Zoom**: Test at 200% zoom
-5.  **Mobile**: Test touch targets
+1. **Keyboard Only**: Unplug mouse, navigate with Tab
+2. **Screen Reader**: Enable NVDA/VoiceOver
+3. **High Contrast**: Enable in accessibility menu
+4. **Zoom**: Test at 200% zoom
+5. **Mobile**: Test touch targets
 
 ### Automated Test
 
@@ -306,7 +306,7 @@ pnpm test:a11y
 pnpm test src/components/MyComponent.test.tsx
 ```
 
-***
+---
 
 ## 🚨 Common Mistakes
 
@@ -351,7 +351,7 @@ pnpm test src/components/MyComponent.test.tsx
 <img src="photo.jpg" alt="Team photo at 2026 retreat" />
 ```
 
-***
+---
 
 ## 📚 Resources
 
@@ -362,15 +362,15 @@ pnpm test src/components/MyComponent.test.tsx
 | **WCAG 2.1**       | https://www.w3.org/WAI/WCAG21/quickref/      |
 | **ARIA Practices** | https://www.w3.org/WAI/ARIA/apg/             |
 
-***
+---
 
 ## 🆘 Need Help?
 
-1.  Check `/docs/Accessibility-Guide.md`
-2.  Review `/src/components/accessibility/examples.tsx`
-3.  Test with screen reader
-4.  Ask team lead or accessibility expert
+1. Check `/docs/Accessibility-Guide.md`
+2. Review `/src/components/accessibility/examples.tsx`
+3. Test with screen reader
+4. Ask team lead or accessibility expert
 
-***
+---
 
 **Last Updated**: February 1, 2026

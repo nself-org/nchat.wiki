@@ -10,59 +10,61 @@ This implementation provides a complete Two-Factor Authentication system using T
 
 ### ✅ Core Features
 
-*   **TOTP-based authentication** using `speakeasy` library
-*   **QR code generation** for easy setup
-*   **Manual entry support** for devices that can't scan QR codes
-*   **Backup codes** (10 recovery codes) with bcrypt hashing
-*   **Remember device** functionality (30-day trust period)
-*   **Device fingerprinting** for trusted device management
-*   **Password verification** before critical operations
+- **TOTP-based authentication** using `speakeasy` library
+- **QR code generation** for easy setup
+- **Manual entry support** for devices that can't scan QR codes
+- **Backup codes** (10 recovery codes) with bcrypt hashing
+- **Remember device** functionality (30-day trust period)
+- **Device fingerprinting** for trusted device management
+- **Password verification** before critical operations
 
 ### ✅ User Experience
 
-*   **Multi-step setup wizard** with progress indication
-*   **Real-time code countdown** (30-second refresh)
-*   **Backup code management** (download, copy, print)
-*   **Trusted devices list** with expiry tracking
-*   **Activity logging** for security auditing
+- **Multi-step setup wizard** with progress indication
+- **Real-time code countdown** (30-second refresh)
+- **Backup code management** (download, copy, print)
+- **Trusted devices list** with expiry tracking
+- **Activity logging** for security auditing
 
 ### ✅ Security Features
 
-*   **Bcrypt-hashed backup codes** (never stored in plain text)
-*   **Device fingerprinting** using browser/system info
-*   **Time-based tokens** with drift tolerance (±30 seconds)
-*   **One-time backup codes** (invalidated after use)
-*   **Password verification** for disable/regenerate operations
-*   **Audit trail** of 2FA attempts
+- **Bcrypt-hashed backup codes** (never stored in plain text)
+- **Device fingerprinting** using browser/system info
+- **Time-based tokens** with drift tolerance (±30 seconds)
+- **One-time backup codes** (invalidated after use)
+- **Password verification** for disable/regenerate operations
+- **Audit trail** of 2FA attempts
 
 ## File Structure
 
-    src/
-    ├── components/
-    │   ├── auth/
-    │   │   ├── TwoFactorSetup.tsx       # Complete setup wizard
-    │   │   ├── TwoFactorVerify.tsx      # Login verification modal
-    │   │   └── index.ts                 # Exports
-    │   └── settings/
-    │       └── TwoFactorSettings.tsx    # 2FA management UI
-    ├── lib/
-    │   └── 2fa/
-    │       ├── totp.ts                  # TOTP utilities
-    │       ├── backup-codes.ts          # Backup code management
-    │       └── device-fingerprint.ts    # Device identification
-    ├── hooks/
-    │   └── use-2fa.ts                   # React hook for 2FA
-    └── app/
-        └── api/
-            └── auth/
-                └── 2fa/
-                    ├── setup/route.ts           # Initialize setup
-                    ├── verify-setup/route.ts    # Verify & enable
-                    ├── verify/route.ts          # Login verification
-                    ├── status/route.ts          # Get 2FA status
-                    ├── disable/route.ts         # Disable 2FA
-                    ├── backup-codes/route.ts    # Regenerate codes
-                    └── trusted-devices/route.ts # Manage devices
+```
+src/
+├── components/
+│   ├── auth/
+│   │   ├── TwoFactorSetup.tsx       # Complete setup wizard
+│   │   ├── TwoFactorVerify.tsx      # Login verification modal
+│   │   └── index.ts                 # Exports
+│   └── settings/
+│       └── TwoFactorSettings.tsx    # 2FA management UI
+├── lib/
+│   └── 2fa/
+│       ├── totp.ts                  # TOTP utilities
+│       ├── backup-codes.ts          # Backup code management
+│       └── device-fingerprint.ts    # Device identification
+├── hooks/
+│   └── use-2fa.ts                   # React hook for 2FA
+└── app/
+    └── api/
+        └── auth/
+            └── 2fa/
+                ├── setup/route.ts           # Initialize setup
+                ├── verify-setup/route.ts    # Verify & enable
+                ├── verify/route.ts          # Login verification
+                ├── status/route.ts          # Get 2FA status
+                ├── disable/route.ts         # Disable 2FA
+                ├── backup-codes/route.ts    # Regenerate codes
+                └── trusted-devices/route.ts # Manage devices
+```
 
 ## Database Schema
 
@@ -138,9 +140,9 @@ const response = await fetch('/api/auth/2fa/setup', {
 
 ### 2. User Scans QR Code
 
-*   Open authenticator app
-*   Scan QR code OR manually enter secret
-*   App generates 6-digit codes every 30 seconds
+- Open authenticator app
+- Scan QR code OR manually enter secret
+- App generates 6-digit codes every 30 seconds
 
 ### 3. Verify Code
 
@@ -160,9 +162,9 @@ const response = await fetch('/api/auth/2fa/verify-setup', {
 
 ### 4. Save Backup Codes
 
-*   User downloads or copies backup codes
-*   Each code can only be used once
-*   Codes are bcrypt-hashed in database
+- User downloads or copies backup codes
+- Each code can only be used once
+- Codes are bcrypt-hashed in database
 
 ## Login Flow
 
@@ -476,40 +478,40 @@ Remove trusted device
 
 ## Supported Authenticator Apps
 
-*   ✅ Google Authenticator (iOS, Android)
-*   ✅ Authy (iOS, Android, Desktop)
-*   ✅ Microsoft Authenticator (iOS, Android)
-*   ✅ 1Password (password manager with TOTP)
-*   ✅ Bitwarden (password manager with TOTP)
-*   ✅ LastPass Authenticator
-*   ✅ Any TOTP-compatible app
+- ✅ Google Authenticator (iOS, Android)
+- ✅ Authy (iOS, Android, Desktop)
+- ✅ Microsoft Authenticator (iOS, Android)
+- ✅ 1Password (password manager with TOTP)
+- ✅ Bitwarden (password manager with TOTP)
+- ✅ LastPass Authenticator
+- ✅ Any TOTP-compatible app
 
 ## Security Considerations
 
 ### Strengths
 
-1.  **Industry-standard TOTP** - Uses RFC 6238 time-based algorithm
-2.  **Secure secret generation** - 32-byte entropy (256 bits)
-3.  **Bcrypt-hashed backups** - Backup codes never stored in plain text
-4.  **Device fingerprinting** - Multiple signals for device identification
-5.  **Time drift tolerance** - ±30 second window for clock differences
-6.  **Audit logging** - All attempts logged with IP and user agent
+1. **Industry-standard TOTP** - Uses RFC 6238 time-based algorithm
+2. **Secure secret generation** - 32-byte entropy (256 bits)
+3. **Bcrypt-hashed backups** - Backup codes never stored in plain text
+4. **Device fingerprinting** - Multiple signals for device identification
+5. **Time drift tolerance** - ±30 second window for clock differences
+6. **Audit logging** - All attempts logged with IP and user agent
 
 ### Best Practices
 
-1.  **Always require password** for disable/regenerate operations
-2.  **Enforce backup code limits** - Warn when < 3 codes remain
-3.  **Expire trusted devices** - 30-day maximum trust period
-4.  **Monitor failed attempts** - Alert on repeated failures
-5.  **Secure QR transmission** - Only show during setup, never logged
-6.  **Rate limiting** - Prevent brute force attacks
+1. **Always require password** for disable/regenerate operations
+2. **Enforce backup code limits** - Warn when < 3 codes remain
+3. **Expire trusted devices** - 30-day maximum trust period
+4. **Monitor failed attempts** - Alert on repeated failures
+5. **Secure QR transmission** - Only show during setup, never logged
+6. **Rate limiting** - Prevent brute force attacks
 
 ### Known Limitations
 
-1.  **Device fingerprinting** is not foolproof (can be spoofed)
-2.  **QR code** must be transmitted securely (HTTPS only)
-3.  **Backup codes** - Users may lose them
-4.  **Time sync** - User devices must have accurate clocks
+1. **Device fingerprinting** is not foolproof (can be spoofed)
+2. **QR code** must be transmitted securely (HTTPS only)
+3. **Backup codes** - Users may lose them
+4. **Time sync** - User devices must have accurate clocks
 
 ## Testing
 
@@ -527,30 +529,30 @@ When `NEXT_PUBLIC_USE_DEV_AUTH=true`, you can test with:
 
 #### Setup Flow
 
-*   \[ ] Open setup wizard
-*   \[ ] Generate QR code and secret
-*   \[ ] Scan QR code with authenticator app
-*   \[ ] Verify 6-digit code
-*   \[ ] Save backup codes (download/copy)
-*   \[ ] Confirm setup completion
+- [ ] Open setup wizard
+- [ ] Generate QR code and secret
+- [ ] Scan QR code with authenticator app
+- [ ] Verify 6-digit code
+- [ ] Save backup codes (download/copy)
+- [ ] Confirm setup completion
 
 #### Login Flow
 
-*   \[ ] Sign in with 2FA-enabled account
-*   \[ ] See 2FA verification prompt
-*   \[ ] Enter correct code (success)
-*   \[ ] Enter incorrect code (failure)
-*   \[ ] Use backup code (success, code invalidated)
-*   \[ ] Remember device (skip 2FA on next login)
+- [ ] Sign in with 2FA-enabled account
+- [ ] See 2FA verification prompt
+- [ ] Enter correct code (success)
+- [ ] Enter incorrect code (failure)
+- [ ] Use backup code (success, code invalidated)
+- [ ] Remember device (skip 2FA on next login)
 
 #### Management
 
-*   \[ ] View 2FA status
-*   \[ ] View backup codes remaining
-*   \[ ] Regenerate backup codes
-*   \[ ] View trusted devices list
-*   \[ ] Remove trusted device
-*   \[ ] Disable 2FA
+- [ ] View 2FA status
+- [ ] View backup codes remaining
+- [ ] Regenerate backup codes
+- [ ] View trusted devices list
+- [ ] Remove trusted device
+- [ ] Disable 2FA
 
 ### Integration Testing
 
@@ -593,61 +595,61 @@ describe('2FA Flow', () => {
 
 ### "Invalid verification code" errors
 
-*   **Clock sync issue**: Ensure device time is accurate
-*   **Wrong secret**: Verify QR code was scanned correctly
-*   **Code expired**: TOTP codes change every 30 seconds
+- **Clock sync issue**: Ensure device time is accurate
+- **Wrong secret**: Verify QR code was scanned correctly
+- **Code expired**: TOTP codes change every 30 seconds
 
 ### Backup codes not working
 
-*   **Already used**: Each code is single-use
-*   **Wrong format**: Codes are 8 characters (XXXX-XXXX)
-*   **Case sensitive**: Codes are uppercase
+- **Already used**: Each code is single-use
+- **Wrong format**: Codes are 8 characters (XXXX-XXXX)
+- **Case sensitive**: Codes are uppercase
 
 ### Device not remembered
 
-*   **Cookies disabled**: Trust requires cookies/localStorage
-*   **Private browsing**: Trust data not persisted
-*   **Different browser**: Each browser is a different device
+- **Cookies disabled**: Trust requires cookies/localStorage
+- **Private browsing**: Trust data not persisted
+- **Different browser**: Each browser is a different device
 
 ### QR code not scanning
 
-*   **Camera permissions**: Check app has camera access
-*   **Display quality**: Ensure QR code is sharp and clear
-*   **Use manual entry**: Fall back to typing secret key
+- **Camera permissions**: Check app has camera access
+- **Display quality**: Ensure QR code is sharp and clear
+- **Use manual entry**: Fall back to typing secret key
 
 ## Migration Guide
 
 ### From No 2FA to 2FA
 
-1.  **Database migration**: Create 2FA tables
-2.  **Add UI components**: Setup wizard, verify modal
-3.  **Update login flow**: Check 2FA status, prompt for code
-4.  **Configure settings**: Add 2FA section to security settings
+1. **Database migration**: Create 2FA tables
+2. **Add UI components**: Setup wizard, verify modal
+3. **Update login flow**: Check 2FA status, prompt for code
+4. **Configure settings**: Add 2FA section to security settings
 
 ### From Different 2FA System
 
-1.  **Export user data**: Get list of users with 2FA enabled
-2.  **Disable old 2FA**: For each user
-3.  **Send re-setup emails**: Prompt users to re-enable
-4.  **Grace period**: Allow both systems temporarily
+1. **Export user data**: Get list of users with 2FA enabled
+2. **Disable old 2FA**: For each user
+3. **Send re-setup emails**: Prompt users to re-enable
+4. **Grace period**: Allow both systems temporarily
 
 ## Performance Considerations
 
-*   **QR generation**: ~50ms (cached on setup)
-*   **TOTP verification**: <1ms (no network calls)
-*   **Backup code verification**: ~100ms (bcrypt compare)
-*   **Device fingerprint**: ~10ms (client-side only)
+- **QR generation**: ~50ms (cached on setup)
+- **TOTP verification**: <1ms (no network calls)
+- **Backup code verification**: ~100ms (bcrypt compare)
+- **Device fingerprint**: ~10ms (client-side only)
 
 ## Future Enhancements
 
-*   \[ ] WebAuthn/FIDO2 support (hardware keys)
-*   \[ ] SMS-based 2FA (lower security, higher convenience)
-*   \[ ] Email-based 2FA codes
-*   \[ ] Biometric authentication
-*   \[ ] Risk-based authentication (adaptive 2FA)
-*   \[ ] Account recovery flow without backup codes
-*   \[ ] Admin force-enable 2FA for all users
-*   \[ ] 2FA grace period for new users
+- [ ] WebAuthn/FIDO2 support (hardware keys)
+- [ ] SMS-based 2FA (lower security, higher convenience)
+- [ ] Email-based 2FA codes
+- [ ] Biometric authentication
+- [ ] Risk-based authentication (adaptive 2FA)
+- [ ] Account recovery flow without backup codes
+- [ ] Admin force-enable 2FA for all users
+- [ ] 2FA grace period for new users
 
 ## License
 
@@ -657,8 +659,8 @@ This implementation is part of the nchat project. See main project LICENSE.
 
 Built using:
 
-*   `speakeasy` - TOTP implementation
-*   `qrcode` - QR code generation
-*   `bcryptjs` - Password/backup code hashing
-*   Radix UI - Component primitives
-*   Next.js 15 - App framework
+- `speakeasy` - TOTP implementation
+- `qrcode` - QR code generation
+- `bcryptjs` - Password/backup code hashing
+- Radix UI - Component primitives
+- Next.js 15 - App framework
