@@ -6,19 +6,19 @@
 
 This document maps every feature to its implementation artifacts: UI components, API endpoints, database tables, realtime events, test coverage, and feature flags.
 
-***
+---
 
 ## Table of Contents
 
-1.  [Legend](#legend)
-2.  [Messaging Features](#1-messaging-features)
-3.  [Channel & Community Features](#2-channel--community-features)
-4.  [Presence & Status Features](#3-presence--status-features)
-5.  [Media Features](#4-media-features)
-6.  [Search Features](#5-search-features)
-7.  [Notification Features](#6-notification-features)
-8.  [Authentication Features](#7-authentication-features)
-9.  [End-to-End Encryption Features](#8-end-to-end-encryption-features)
+1. [Legend](#legend)
+2. [Messaging Features](#1-messaging-features)
+3. [Channel & Community Features](#2-channel--community-features)
+4. [Presence & Status Features](#3-presence--status-features)
+5. [Media Features](#4-media-features)
+6. [Search Features](#5-search-features)
+7. [Notification Features](#6-notification-features)
+8. [Authentication Features](#7-authentication-features)
+9. [End-to-End Encryption Features](#8-end-to-end-encryption-features)
 10. [Moderation Features](#9-moderation-features)
 11. [Billing & Monetization Features](#10-billing--monetization-features)
 12. [Voice & Video Features](#11-voice--video-features)
@@ -28,7 +28,7 @@ This document maps every feature to its implementation artifacts: UI components,
 16. [Compliance Features](#15-compliance-features)
 17. [Platform Support](#16-platform-support)
 
-***
+---
 
 ## Legend
 
@@ -43,7 +43,7 @@ This document maps every feature to its implementation artifacts: UI components,
 | -      | Feature not supported |
 | P      | Partial support       |
 
-***
+---
 
 ## 1. Messaging Features
 
@@ -95,7 +95,7 @@ This document maps every feature to its implementation artifacts: UI components,
 | Polls                 | -   | Y   | Y   | Y   | Y   | `PollCreator`, `PollDisplay` | `POST /api/polls`                     | `nchat_polls`, `nchat_poll_options`, `nchat_poll_votes` | `poll:vote:added`   | `polls.test.ts`        | `messaging.enabled`      |
 | Quiz mode polls       | -   | Y   | -   | -   | Y   | `QuizPoll`                   | `POST /api/polls`                     | `nchat_polls`                                           | `poll:answered`     | `polls.test.ts`        | `messaging.enabled`      |
 
-***
+---
 
 ## 2. Channel & Community Features
 
@@ -144,7 +144,7 @@ This document maps every feature to its implementation artifacts: UI components,
 | Ban member          | -   | Y   | Y   | Y   | Y   | `BanModal`           | `POST /api/channels/:id/bans`              | `nchat_bans`            | `member:banned`  | `bans.test.ts`    | `channels.public`      |
 | Mute member         | Y   | Y   | Y   | Y   | Y   | `MuteModal`          | `POST /api/channels/:id/mutes`             | `nchat_mutes`           | `member:muted`   | `mutes.test.ts`   | `channels.public`      |
 
-***
+---
 
 ## 3. Presence & Status Features
 
@@ -172,7 +172,7 @@ This document maps every feature to its implementation artifacts: UI components,
 | Blue ticks         | Y   | -   | -   | -   | Y   | `MessageStatus`   | `GET /api/messages/:id/status`     | `nchat_read_receipts`     | `message:read`                     | `receipts.test.ts` | `presence.enabled` |
 | Who's online count | -   | -   | Y   | Y   | Y   | `OnlineCount`     | `GET /api/channels/:id/presence`   | `nchat_presence`          | `presence:updated`                 | `presence.test.ts` | `presence.enabled` |
 
-***
+---
 
 ## 4. Media Features
 
@@ -213,7 +213,7 @@ This document maps every feature to its implementation artifacts: UI components,
 | File previews             | -   | Y   | Y   | Y   | Y   | `FilePreview`                      | `GET /api/storage/:id/preview`  | `nchat_attachments` | -                     | `preview.test.ts`  | `media.fileUploads`        |
 | Cloud storage integration | -   | -   | Y   | -   | Y   | `CloudStoragePicker`               | `POST /api/integrations/drive`  | `nchat_attachments` | -                     | `drive.test.ts`    | `integrations.googleDrive` |
 
-***
+---
 
 ## 5. Search Features
 
@@ -232,7 +232,7 @@ This document maps every feature to its implementation artifacts: UI components,
 | AI-powered search      | -   | -   | Y   | -   | Y   | `AISearch`                   | `GET /api/ai/search`                       | `nchat_embeddings`                    | -               | `ai-search.test.ts`   | `ai.search`       |
 | Semantic search        | -   | -   | -   | -   | Y   | `SemanticSearch`             | `GET /api/ai/search`                       | `nchat_embeddings`                    | -               | `semantic.test.ts`    | `ai.search`       |
 
-***
+---
 
 ## 6. Notification Features
 
@@ -249,7 +249,7 @@ This document maps every feature to its implementation artifacts: UI components,
 | Digest notifications     | -   | -   | Y   | -   | Y   | `DigestSettings`                          | `PATCH /api/settings`               | `nchat_user_settings`      | -                      | `digest.test.ts`        | `notifications.email`   |
 | Reminders                | -   | Y   | Y   | -   | Y   | `ReminderModal`                           | `POST /api/reminders`               | `nchat_reminders`          | `reminder:triggered`   | `reminders.test.ts`     | `notifications.enabled` |
 
-***
+---
 
 ## 7. Authentication Features
 
@@ -297,7 +297,7 @@ This document maps every feature to its implementation artifacts: UI components,
 | Login history          | -   | Y   | Y   | Y   | Y   | `LoginHistory`                      | `GET /api/auth/sessions/activity`   | `nchat_login_history`   | -                 | `history.test.ts`  | `security.sessionManagement` |
 | Force logout           | -   | Y   | Y   | Y   | Y   | `LogoutAllButton`                   | `DELETE /api/auth/sessions`         | `nchat_sessions`        | `session:revoked` | `logout.test.ts`   | `security.sessionManagement` |
 
-***
+---
 
 ## 8. End-to-End Encryption Features
 
@@ -324,7 +324,7 @@ This document maps every feature to its implementation artifacts: UI components,
 | Wipe after failed attempts | Y   | Y   | -   | -   | Y   | `WipeSettings`     | `PATCH /api/settings` | `nchat_user_settings` | -               | `wipe.test.ts`              | `security.pinLock`       |
 | Encrypted local storage    | Y   | Y   | -   | -   | Y   | -                  | -                     | - (local)             | -               | `encrypted-storage.test.ts` | `security.e2eEncryption` |
 
-***
+---
 
 ## 9. Moderation Features
 
@@ -360,7 +360,7 @@ This document maps every feature to its implementation artifacts: UI components,
 | Auto-mute user    | -   | -   | Y   | Y   | Y   | `AutoMuteSettings` | `PATCH /api/moderation/settings` | `nchat_moderation_settings`, `nchat_mutes`    | `user:muted`      | `auto-mute.test.ts` | `moderation.autoActions.autoMute` |
 | Slowmode          | -   | Y   | Y   | Y   | Y   | `SlowmodeSettings` | `PATCH /api/channels/:id`        | `nchat_channels`                              | -                 | `slowmode.test.ts`  | `moderation.enabled`              |
 
-***
+---
 
 ## 10. Billing & Monetization Features
 
@@ -393,7 +393,7 @@ This document maps every feature to its implementation artifacts: UI components,
 | Usage limits         | -   | -   | Y   | Y   | Y   | `UsageLimitWarning` | - (server-side)                    | `nchat_usage_records`                | -               | `limits.test.ts`       | `payments.subscriptions` |
 | Paid tier channels   | -   | -   | Y   | Y   | Y   | `PaidChannelBadge`  | `POST /api/channels/:id/paid-tier` | `nchat_channels`                     | -               | `paid-tier.test.ts`    | `payments.subscriptions` |
 
-***
+---
 
 ## 11. Voice & Video Features
 
@@ -430,7 +430,7 @@ This document maps every feature to its implementation artifacts: UI components,
 | Call scheduling      | -   | -   | Y   | -   | Y   | `ScheduleCallModal` | `POST /api/calls/schedule`        | `nchat_scheduled_calls` | `call:scheduled`    | `schedule.test.ts`  | `voice.calls`            |
 | Calendar integration | -   | -   | Y   | -   | Y   | `CalendarSync`      | `POST /api/integrations/calendar` | `nchat_calendar_events` | -                   | `calendar.test.ts`  | `integrations.calendar`  |
 
-***
+---
 
 ## 12. Live Streaming Features
 
@@ -448,7 +448,7 @@ This document maps every feature to its implementation artifacts: UI components,
 | RTMP ingest          | -   | Y   | -   | -   | Y   | `RTMPSettings`          | `POST /api/streams/:id/rtmp`      | `nchat_streams`           | -                     | `rtmp.test.ts`             | `features.liveStreaming`    |
 | Stream moderation    | -   | Y   | -   | Y   | Y   | `StreamModerationTools` | `POST /api/streams/:id/moderate`  | `nchat_stream_bans`       | `stream:user:banned`  | `stream-mod.test.ts`       | `features.liveStreaming`    |
 
-***
+---
 
 ## 13. Integration Features
 
@@ -481,7 +481,7 @@ This document maps every feature to its implementation artifacts: UI components,
 | Instagram connection | -   | -   | -   | -   | Y   | `InstagramConnect`   | `GET /api/social/instagram/callback` | `nchat_social_accounts` | -               | `instagram.test.ts`   | `integrations.social` |
 | Social posting       | -   | -   | -   | -   | Y   | `SocialPostComposer` | `POST /api/social/post`              | `nchat_social_posts`    | -               | `social-post.test.ts` | `integrations.social` |
 
-***
+---
 
 ## 14. Admin & Analytics Features
 
@@ -515,7 +515,7 @@ This document maps every feature to its implementation artifacts: UI components,
 | Tamper-proof logs | -   | -   | Y   | -   | Y   | -                   | - (server-side)                    | `nchat_audit_logs`, `nchat_audit_hashes` | -               | `tamper-proof.test.ts` | `enterprise.audit.tamperProof`   |
 | Log retention     | -   | -   | Y   | -   | Y   | `RetentionSettings` | `PATCH /api/admin/audit/retention` | `nchat_audit_settings`                   | -               | `retention.test.ts`    | `enterprise.audit.retentionDays` |
 
-***
+---
 
 ## 15. Compliance Features
 
@@ -545,7 +545,7 @@ This document maps every feature to its implementation artifacts: UI components,
 | SOC 2 compliance   | -   | -   | Y   | -   | Y   | `SOC2Dashboard`     | `GET /api/compliance/soc2`    | Various                    | -               | `soc2.test.ts`    | `enterprise.compliance.mode` |
 | HIPAA compliance   | -   | -   | Y   | -   | Y   | `HIPAADashboard`    | `GET /api/compliance/hipaa`   | Various                    | -               | `hipaa.test.ts`   | `enterprise.compliance.mode` |
 
-***
+---
 
 ## 16. Platform Support
 
@@ -558,7 +558,7 @@ This document maps every feature to its implementation artifacts: UI components,
 | Windows (Desktop) | Y   | Y   | Y   | Y   | Y   | Tauri/Electron         | Native notifications, System tray | `e2e/desktop/*.spec.ts` | MSIX ready         |
 | Linux (Desktop)   | -   | Y   | Y   | Y   | Y   | Tauri/Electron         | Native notifications, System tray | `e2e/desktop/*.spec.ts` | AppImage, deb, rpm |
 
-***
+---
 
 ## Summary Statistics
 
@@ -581,7 +581,7 @@ This document maps every feature to its implementation artifacts: UI components,
 | Compliance      | 12             | 4        | 4        | 12      | 6       | 12      |
 | **TOTAL**       | **274**        | **132**  | **194**  | **250** | **246** | **274** |
 
-***
+---
 
 ## Appendix A: Database Tables Reference
 
@@ -605,7 +605,7 @@ This document maps every feature to its implementation artifacts: UI components,
 | `nchat_webhooks`      | Webhook configurations     | Integrations             |
 | `nchat_bots`          | Bot accounts               | Integrations             |
 
-***
+---
 
 ## Appendix B: Realtime Events Reference
 
@@ -628,12 +628,12 @@ This document maps every feature to its implementation artifacts: UI components,
 | `stream:ended`         | Stream ended          | `{ streamId, stats }`                       |
 | `notification:created` | New notification      | `{ notificationId, type, data }`            |
 
-***
+---
 
 ## Appendix C: Feature Flags Reference
 
 See `/src/config/feature-flags.ts` and `/src/config/feature-registry.ts` for the complete feature flag definitions and registry.
 
-***
+---
 
-*This document is auto-generated and should be kept in sync with the Feature Registry. Last updated: 2026-02-03*
+_This document is auto-generated and should be kept in sync with the Feature Registry. Last updated: 2026-02-03_

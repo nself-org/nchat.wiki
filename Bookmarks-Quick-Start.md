@@ -2,13 +2,13 @@
 
 Get started with bookmarks and saved messages in under 5 minutes!
 
-***
+---
 
 ## Installation
 
 The bookmarks feature is built-in. No installation required!
 
-***
+---
 
 ## Quick Start
 
@@ -101,7 +101,7 @@ await exportBookmarks('json', {
 await exportBookmarks('csv')
 ```
 
-***
+---
 
 ## Common Use Cases
 
@@ -194,7 +194,7 @@ const { jumpToMessage } = useJumpToMessage()
 jumpToMessage(bookmark.message_id, bookmark.message.channel_id)
 ```
 
-***
+---
 
 ## Component Examples
 
@@ -257,7 +257,7 @@ function BookmarkButton({ messageId }: { messageId: string }) {
 }
 ```
 
-***
+---
 
 ## GraphQL Examples
 
@@ -319,7 +319,7 @@ query SearchBookmarks($userId: uuid!, $query: String!) {
 }
 ```
 
-***
+---
 
 ## Keyboard Shortcuts (Planned)
 
@@ -331,7 +331,7 @@ query SearchBookmarks($userId: uuid!, $query: String!) {
 | `/bookmark`            | Quick bookmark command              |
 | `/save`                | Quick save to saved messages        |
 
-***
+---
 
 ## Tips & Tricks
 
@@ -397,56 +397,56 @@ await saveMessage({
 })
 ```
 
-***
+---
 
 ## Best Practices
 
-1.  **Add Notes**: Always add context to important bookmarks
-2.  **Use Tags Consistently**: Create a standard set of tags
-3.  **Regular Cleanup**: Review and remove outdated bookmarks
-4.  **Organize with Collections**: Group related bookmarks
-5.  **Export Periodically**: Backup your bookmarks regularly
+1. **Add Notes**: Always add context to important bookmarks
+2. **Use Tags Consistently**: Create a standard set of tags
+3. **Regular Cleanup**: Review and remove outdated bookmarks
+4. **Organize with Collections**: Group related bookmarks
+5. **Export Periodically**: Backup your bookmarks regularly
 
-***
+---
 
 ## Troubleshooting
 
 ### Bookmarks Not Showing Up?
 
-*   Check your filters - you might have active filters
-*   Clear search query
-*   Refresh the page
-*   Check network connection
+- Check your filters - you might have active filters
+- Clear search query
+- Refresh the page
+- Check network connection
 
 ### Can't Add Bookmark?
 
-*   Ensure you're authenticated
-*   Check if message still exists
-*   Verify permissions
+- Ensure you're authenticated
+- Check if message still exists
+- Verify permissions
 
 ### Export Not Working?
 
-*   Check browser popup blocker
-*   Try different format (JSON instead of CSV)
-*   Check browser console for errors
+- Check browser popup blocker
+- Try different format (JSON instead of CSV)
+- Check browser console for errors
 
-***
+---
 
 ## Next Steps
 
-*   Read the [Full Feature Documentation](./Bookmarks-Feature)
-*   Explore [Advanced Features](#)
-*   Check out [API Reference](#)
-*   Join the [Community](#)
+- Read the [Full Feature Documentation](./Bookmarks-Feature.md)
+- Explore [Advanced Features](#)
+- Check out [API Reference](#)
+- Join the [Community](#)
 
-***
+---
 
 **Need Help?**
 
-*   File an issue on GitHub
-*   Check the FAQ
-*   Ask in the community Discord
+- File an issue on GitHub
+- Check the FAQ
+- Ask in the community Discord
 
-***
+---
 
 **Last Updated**: 2026-02-01

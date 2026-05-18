@@ -6,11 +6,11 @@ Complete guide for WebRTC voice/video calling with LiveKit and email notificatio
 
 This guide covers the implementation of:
 
-*   **WebRTC UI Components**: CallWindow, StreamPlayer, CallControls, ParticipantGrid
-*   **Email Service**: SendGrid/SMTP integration with React Email templates
-*   **LiveKit Integration**: Voice and video call infrastructure
+- **WebRTC UI Components**: CallWindow, StreamPlayer, CallControls, ParticipantGrid
+- **Email Service**: SendGrid/SMTP integration with React Email templates
+- **LiveKit Integration**: Voice and video call infrastructure
 
-***
+---
 
 ## WebRTC UI Components
 
@@ -22,17 +22,17 @@ Full-featured video call interface supporting 1-100 participants.
 
 **Features**:
 
-*   ✅ Responsive grid layout (1x1, 2x1, 2x2, 3x3, etc.)
-*   ✅ Local video preview (mirrored)
-*   ✅ Remote participant videos
-*   ✅ Audio/video mute controls
-*   ✅ Screen sharing
-*   ✅ Call duration timer
-*   ✅ Connection quality indicators
-*   ✅ Speaking indicators (border highlight)
-*   ✅ Participant list sidebar
-*   ✅ Minimize/maximize
-*   ✅ Auto-hide controls
+- ✅ Responsive grid layout (1x1, 2x1, 2x2, 3x3, etc.)
+- ✅ Local video preview (mirrored)
+- ✅ Remote participant videos
+- ✅ Audio/video mute controls
+- ✅ Screen sharing
+- ✅ Call duration timer
+- ✅ Connection quality indicators
+- ✅ Speaking indicators (border highlight)
+- ✅ Participant list sidebar
+- ✅ Minimize/maximize
+- ✅ Auto-hide controls
 
 **Usage**:
 
@@ -67,13 +67,13 @@ Live streaming player with chat and reactions.
 
 **Features**:
 
-*   ✅ HLS/DASH playback
-*   ✅ Quality selector (Auto, 1080p, 720p, 480p, 360p)
-*   ✅ Live viewer count
-*   ✅ Reaction emojis (hearts, likes, smiles)
-*   ✅ Chat integration
-*   ✅ Fullscreen mode
-*   ✅ Auto-hide controls
+- ✅ HLS/DASH playback
+- ✅ Quality selector (Auto, 1080p, 720p, 480p, 360p)
+- ✅ Live viewer count
+- ✅ Reaction emojis (hearts, likes, smiles)
+- ✅ Chat integration
+- ✅ Fullscreen mode
+- ✅ Auto-hide controls
 
 **Usage**:
 
@@ -109,14 +109,14 @@ Bottom control bar for calls with all call actions.
 
 **Features**:
 
-*   ✅ Mute/unmute audio
-*   ✅ Enable/disable video
-*   ✅ Screen sharing toggle
-*   ✅ Recording (host only)
-*   ✅ Participant list
-*   ✅ Settings menu
-*   ✅ End call button
-*   ✅ Keyboard shortcuts
+- ✅ Mute/unmute audio
+- ✅ Enable/disable video
+- ✅ Screen sharing toggle
+- ✅ Recording (host only)
+- ✅ Participant list
+- ✅ Settings menu
+- ✅ End call button
+- ✅ Keyboard shortcuts
 
 **Usage**:
 
@@ -150,21 +150,21 @@ Dynamic grid layout with adaptive sizing and spotlight mode.
 
 **Features**:
 
-*   ✅ Auto-adaptive grid (1-100+ participants)
-*   ✅ Spotlight mode (single participant)
-*   ✅ Sidebar mode (screen share + thumbnails)
-*   ✅ Speaking indicators
-*   ✅ Pin participant
-*   ✅ Connection quality badges
-*   ✅ Host controls (mute, remove)
-*   ✅ Pagination for 100+ participants
+- ✅ Auto-adaptive grid (1-100+ participants)
+- ✅ Spotlight mode (single participant)
+- ✅ Sidebar mode (screen share + thumbnails)
+- ✅ Speaking indicators
+- ✅ Pin participant
+- ✅ Connection quality badges
+- ✅ Host controls (mute, remove)
+- ✅ Pagination for 100+ participants
 
 **Layouts**:
 
-*   `auto`: Automatically choose best layout
-*   `grid`: Equal-sized tiles (1x1, 2x1, 2x2, 3x3, 4x4, etc.)
-*   `spotlight`: One main participant
-*   `sidebar`: Main participant + vertical sidebar
+- `auto`: Automatically choose best layout
+- `grid`: Equal-sized tiles (1x1, 2x1, 2x2, 3x3, 4x4, etc.)
+- `spotlight`: One main participant
+- `sidebar`: Main participant + vertical sidebar
 
 **Usage**:
 
@@ -204,7 +204,7 @@ interface CallParticipant {
 }
 ```
 
-***
+---
 
 ## Email Service Integration
 
@@ -216,9 +216,9 @@ Multi-provider email service with automatic fallback.
 
 **Providers**:
 
-1.  **SendGrid** (Production) - `SENDGRID_API_KEY`
-2.  **SMTP** (Development) - Mailpit on `localhost:1025`
-3.  **Console** (Fallback) - Logs to console
+1. **SendGrid** (Production) - `SENDGRID_API_KEY`
+2. **SMTP** (Development) - Mailpit on `localhost:1025`
+3. **Console** (Fallback) - Logs to console
 
 **Provider Selection**:
 
@@ -238,14 +238,14 @@ All templates use React Email for beautiful, responsive emails.
 
 **Available Templates**:
 
-1.  `email-verification.tsx` - Verify email address
-2.  `password-reset.tsx` - Reset password link
-3.  `welcome.tsx` - Welcome new users
-4.  `new-login.tsx` - New device/location login alert
-5.  `password-changed.tsx` - Password change confirmation
-6.  `mention-notification.tsx` - User mentioned in channel
-7.  `dm-notification.tsx` - New direct message
-8.  `digest.tsx` - Daily/weekly activity summary
+1. `email-verification.tsx` - Verify email address
+2. `password-reset.tsx` - Reset password link
+3. `welcome.tsx` - Welcome new users
+4. `new-login.tsx` - New device/location login alert
+5. `password-changed.tsx` - Password change confirmation
+6. `mention-notification.tsx` - User mentioned in channel
+7. `dm-notification.tsx` - New direct message
+8. `digest.tsx` - Daily/weekly activity summary
 
 ### Email Service Methods
 
@@ -321,13 +321,13 @@ await emailService.sendPasswordChangedNotification({
 
 Email service is already integrated in these routes:
 
-1.  **`/api/auth/signup`** - Sends welcome + verification emails
-2.  **`/api/auth/password-reset`** - Sends reset link
-3.  **`/api/auth/verify-email`** - Sends verification email
-4.  **`/api/auth/resend-verification`** - Resends verification
-5.  **`/api/auth/change-password`** - Sends password changed notification
+1. **`/api/auth/signup`** - Sends welcome + verification emails
+2. **`/api/auth/password-reset`** - Sends reset link
+3. **`/api/auth/verify-email`** - Sends verification email
+4. **`/api/auth/resend-verification`** - Resends verification
+5. **`/api/auth/change-password`** - Sends password changed notification
 
-***
+---
 
 ## LiveKit Setup
 
@@ -386,19 +386,19 @@ curl http://localhost:7880/
 
 **`docker-compose.livekit.yml`**:
 
-*   LiveKit server container
-*   Port mappings (7880, 7881, 7882, 50000-60000)
-*   Volume mount for config
-*   Health checks
+- LiveKit server container
+- Port mappings (7880, 7881, 7882, 50000-60000)
+- Volume mount for config
+- Health checks
 
 **`livekit.yaml`**:
 
-*   Server configuration
-*   Room settings (max participants, timeouts)
-*   WebRTC port ranges
-*   Audio/video codecs
-*   TURN server settings
-*   Logging configuration
+- Server configuration
+- Room settings (max participants, timeouts)
+- WebRTC port ranges
+- Audio/video codecs
+- TURN server settings
+- Logging configuration
 
 ### 5. Production Configuration
 
@@ -424,7 +424,7 @@ turn:
   external_tls: true
 ```
 
-***
+---
 
 ## Email Configuration
 
@@ -434,8 +434,8 @@ Mailpit is included in the nself backend stack for local email testing.
 
 **Access**:
 
-*   SMTP: `localhost:1025`
-*   Web UI: http://localhost:8025
+- SMTP: `localhost:1025`
+- Web UI: http://localhost:8025
 
 **Configuration** (`.env.local`):
 
@@ -454,18 +454,18 @@ EMAIL_FROM_NAME=nChat
 
 **Testing**:
 
-1.  Start backend: `cd .backend && nself start`
-2.  Access Mailpit: http://localhost:8025
-3.  Trigger email (signup, password reset, etc.)
-4.  Check Mailpit UI for sent emails
+1. Start backend: `cd .backend && nself start`
+2. Access Mailpit: http://localhost:8025
+3. Trigger email (signup, password reset, etc.)
+4. Check Mailpit UI for sent emails
 
 ### Production Setup (SendGrid)
 
 **1. Get SendGrid API Key**:
 
-*   Sign up at https://sendgrid.com
-*   Create API key with "Mail Send" permission
-*   Verify sender email/domain
+- Sign up at https://sendgrid.com
+- Create API key with "Mail Send" permission
+- Verify sender email/domain
 
 **2. Configure Environment** (`.env.local`):
 
@@ -524,7 +524,7 @@ export default function MyEmail({ userName, actionUrl }) {
 }
 ```
 
-***
+---
 
 ## Integration Examples
 
@@ -616,7 +616,7 @@ function LiveStreamPage({ streamId }: { streamId: string }) {
 }
 ```
 
-***
+---
 
 ## Troubleshooting
 
@@ -624,55 +624,55 @@ function LiveStreamPage({ streamId }: { streamId: string }) {
 
 **Issue**: No video/audio
 
-*   Check browser permissions (camera/microphone)
-*   Verify LiveKit server is running
-*   Check WebRTC ports are open (50000-60000)
-*   Test with `chrome://webrtc-internals/`
+- Check browser permissions (camera/microphone)
+- Verify LiveKit server is running
+- Check WebRTC ports are open (50000-60000)
+- Test with `chrome://webrtc-internals/`
 
 **Issue**: Poor call quality
 
-*   Check network bandwidth
-*   Reduce max resolution in `livekit.yaml`
-*   Enable TURN server for NAT traversal
-*   Check `connectionQuality` metric
+- Check network bandwidth
+- Reduce max resolution in `livekit.yaml`
+- Enable TURN server for NAT traversal
+- Check `connectionQuality` metric
 
 **Issue**: Connection failed
 
-*   Verify `NEXT_PUBLIC_LIVEKIT_URL` is correct
-*   Check LiveKit API credentials
-*   Ensure network can reach LiveKit server
-*   Check firewall rules
+- Verify `NEXT_PUBLIC_LIVEKIT_URL` is correct
+- Check LiveKit API credentials
+- Ensure network can reach LiveKit server
+- Check firewall rules
 
 ### Email Issues
 
 **Issue**: Emails not sending
 
-*   Check email provider configuration
-*   Verify API keys are valid
-*   Check logs: `src/lib/email/email.service.ts`
-*   Test with Mailpit in development
+- Check email provider configuration
+- Verify API keys are valid
+- Check logs: `src/lib/email/email.service.ts`
+- Test with Mailpit in development
 
 **Issue**: Emails going to spam
 
-*   Configure SPF, DKIM, DMARC records
-*   Use verified sender domain
-*   Avoid spam trigger words
-*   Maintain low bounce rate
+- Configure SPF, DKIM, DMARC records
+- Use verified sender domain
+- Avoid spam trigger words
+- Maintain low bounce rate
 
 **Issue**: SendGrid errors
 
-*   Check API key permissions
-*   Verify sender is verified
-*   Check SendGrid dashboard for blocks
-*   Review rate limits
+- Check API key permissions
+- Verify sender is verified
+- Check SendGrid dashboard for blocks
+- Review rate limits
 
-***
+---
 
 ## Performance Optimization
 
 ### WebRTC Optimizations
 
-1.  **Adaptive Bitrate**:
+1. **Adaptive Bitrate**:
 
 ```yaml
 # livekit.yaml
@@ -680,14 +680,14 @@ limits:
   track_bitrate: 2500000 # 2.5 Mbps
 ```
 
-2.  **Participant Pagination**:
+2. **Participant Pagination**:
 
 ```typescript
 // ParticipantGrid automatically paginates at 16 participants
 const PARTICIPANTS_PER_PAGE = 16
 ```
 
-3.  **Video Resolution**:
+3. **Video Resolution**:
 
 ```typescript
 // Request lower resolution for thumbnails
@@ -698,30 +698,30 @@ const constraints = {
 
 ### Email Optimizations
 
-1.  **Queue System**: Use background jobs for bulk emails
-2.  **Rate Limiting**: Respect provider limits
-3.  **Batching**: Group notifications into digest emails
-4.  **Caching**: Cache rendered templates
+1. **Queue System**: Use background jobs for bulk emails
+2. **Rate Limiting**: Respect provider limits
+3. **Batching**: Group notifications into digest emails
+4. **Caching**: Cache rendered templates
 
-***
+---
 
 ## Security Best Practices
 
 ### WebRTC Security
 
-1.  **Token-Based Auth**: Generate LiveKit tokens server-side
-2.  **Room Access Control**: Verify permissions before joining
-3.  **Recording Consent**: Notify participants of recording
-4.  **E2EE**: Enable end-to-end encryption for sensitive calls
+1. **Token-Based Auth**: Generate LiveKit tokens server-side
+2. **Room Access Control**: Verify permissions before joining
+3. **Recording Consent**: Notify participants of recording
+4. **E2EE**: Enable end-to-end encryption for sensitive calls
 
 ### Email Security
 
-1.  **Rate Limiting**: Prevent email spam
-2.  **Verification**: Verify email addresses
-3.  **Unsubscribe**: Include unsubscribe links
-4.  **Content**: Sanitize user-generated content in emails
+1. **Rate Limiting**: Prevent email spam
+2. **Verification**: Verify email addresses
+3. **Unsubscribe**: Include unsubscribe links
+4. **Content**: Sanitize user-generated content in emails
 
-***
+---
 
 ## API Reference
 
@@ -748,53 +748,53 @@ export function generateToken(roomName: string, participantName: string, userId:
 }
 ```
 
-***
+---
 
 ## Next Steps
 
-1.  **Test WebRTC Components**:
+1. **Test WebRTC Components**:
 
-    ```bash
-    pnpm dev
-    # Navigate to /demo/video-call
-    ```
+   ```bash
+   pnpm dev
+   # Navigate to /demo/video-call
+   ```
 
-2.  **Test Email Service**:
+2. **Test Email Service**:
 
-    ```bash
-    # Start Mailpit
-    cd .backend && nself start
+   ```bash
+   # Start Mailpit
+   cd .backend && nself start
 
-    # Open Mailpit UI
-    open http://localhost:8025
+   # Open Mailpit UI
+   open http://localhost:8025
 
-    # Trigger test email
-    curl -X POST http://localhost:3000/api/auth/signup -d '{"email":"test@example.com","password":"Test123!"}'
-    ```
+   # Trigger test email
+   curl -X POST http://localhost:3000/api/auth/signup -d '{"email":"test@example.com","password":"Test123!"}'
+   ```
 
-3.  **Deploy LiveKit** (Production):
-    *   Use managed service: https://cloud.livekit.io
-    *   Or self-host with Kubernetes
-    *   Configure SSL/TLS
-    *   Set up monitoring
+3. **Deploy LiveKit** (Production):
+   - Use managed service: https://cloud.livekit.io
+   - Or self-host with Kubernetes
+   - Configure SSL/TLS
+   - Set up monitoring
 
-4.  **Configure SendGrid** (Production):
-    *   Verify domain
-    *   Configure DNS records (SPF, DKIM, DMARC)
-    *   Set up webhooks
-    *   Monitor deliverability
+4. **Configure SendGrid** (Production):
+   - Verify domain
+   - Configure DNS records (SPF, DKIM, DMARC)
+   - Set up webhooks
+   - Monitor deliverability
 
-***
+---
 
 ## Support
 
-*   **Documentation**: `/docs`
-*   **Examples**: `/examples`
-*   **LiveKit Docs**: https://docs.livekit.io
-*   **SendGrid Docs**: https://docs.sendgrid.com
-*   **React Email**: https://react.email
+- **Documentation**: `/docs`
+- **Examples**: `/examples`
+- **LiveKit Docs**: https://docs.livekit.io
+- **SendGrid Docs**: https://docs.sendgrid.com
+- **React Email**: https://react.email
 
-***
+---
 
 ## License
 

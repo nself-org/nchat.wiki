@@ -4,7 +4,7 @@
 **Version**: v0.9.1
 **Breaking Change**: ⚠️ Yes (for local development)
 
-***
+---
 
 ## Summary
 
@@ -18,29 +18,29 @@ Starting with v0.9.1, **production authentication (Nhost) is now the default**. 
 | Dev auth enabled by default               | Production auth enabled by default         |
 | Test users auto-login                     | Real Nhost authentication required         |
 
-***
+---
 
 ## Why This Change?
 
 ### Security Best Practices
 
-*   **Prevents accidental dev auth in production**: Previously, if someone forgot to set `NEXT_PUBLIC_USE_DEV_AUTH=false`, production deployments would use insecure test accounts
-*   **Secure by default**: New projects now start with production-ready authentication
-*   **Explicit opt-in for testing**: Developers must consciously enable test mode
+- **Prevents accidental dev auth in production**: Previously, if someone forgot to set `NEXT_PUBLIC_USE_DEV_AUTH=false`, production deployments would use insecure test accounts
+- **Secure by default**: New projects now start with production-ready authentication
+- **Explicit opt-in for testing**: Developers must consciously enable test mode
 
 ### Production Readiness
 
-*   v0.9.1 is production-ready, so production auth should be the default
-*   Aligns with industry best practices (secure by default)
-*   Reduces security risks from misconfiguration
+- v0.9.1 is production-ready, so production auth should be the default
+- Aligns with industry best practices (secure by default)
+- Reduces security risks from misconfiguration
 
 ### Compliance
 
-*   Meets security audit requirements
-*   Follows principle of least privilege
-*   Reduces attack surface by default
+- Meets security audit requirements
+- Follows principle of least privilege
+- Reduces attack surface by default
 
-***
+---
 
 ## Migration Guide
 
@@ -88,7 +88,7 @@ NEXT_PUBLIC_ENV=production
 NEXT_PUBLIC_USE_DEV_AUTH=true  # SECURITY RISK!
 ```
 
-***
+---
 
 ## Authentication Modes Explained
 
@@ -101,10 +101,10 @@ NEXT_PUBLIC_USE_DEV_AUTH=true  # SECURITY RISK!
 
 **Requirements**:
 
-*   `.backend` services running (`nself start`)
-*   PostgreSQL database with user tables
-*   Nhost Auth service configured
-*   Valid NEXT\_PUBLIC\_AUTH\_URL set
+- `.backend` services running (`nself start`)
+- PostgreSQL database with user tables
+- Nhost Auth service configured
+- Valid NEXT_PUBLIC_AUTH_URL set
 
 **Usage**:
 
@@ -143,12 +143,12 @@ NEXT_PUBLIC_ENV=development
 
 **Features**:
 
-*   Auto-login as owner@nself.org on app start
-*   Switch users programmatically: `useAuth().switchUser('admin@nself.org')`
-*   No database required
-*   Instant authentication (no network calls)
+- Auto-login as owner@nself.org on app start
+- Switch users programmatically: `useAuth().switchUser('admin@nself.org')`
+- No database required
+- Instant authentication (no network calls)
 
-***
+---
 
 ## Troubleshooting
 
@@ -188,20 +188,20 @@ NEXT_PUBLIC_USE_DEV_AUTH=true
 
 **Solution**: This should NOT happen with v0.9.1+, but if it does:
 
-1.  Check production environment variables:
+1. Check production environment variables:
 
 ```bash
 echo $NEXT_PUBLIC_USE_DEV_AUTH
 # Should be empty or "false"
 ```
 
-2.  Rebuild with production config:
+2. Rebuild with production config:
 
 ```bash
 pnpm build
 ```
 
-3.  Verify build output doesn't include dev auth:
+3. Verify build output doesn't include dev auth:
 
 ```bash
 grep -r "FauxAuthService" .next/
@@ -226,7 +226,7 @@ nself status
 # Look for "auth" service on port 4000
 ```
 
-***
+---
 
 ## Code Examples
 
@@ -286,21 +286,21 @@ function EnterpriseFeature() {
 }
 ```
 
-***
+---
 
 ## Rollback Instructions
 
 If you need to temporarily rollback to dev auth as default (not recommended):
 
-1.  Edit `.env.example`:
+1. Edit `.env.example`:
 
 ```bash
 NEXT_PUBLIC_USE_DEV_AUTH=true
 ```
 
-2.  Update `.claude/CLAUDE.md` documentation
+2. Update `.claude/CLAUDE.md` documentation
 
-3.  Rebuild:
+3. Rebuild:
 
 ```bash
 pnpm build
@@ -308,27 +308,27 @@ pnpm build
 
 **Note**: This is not recommended for security reasons. Instead, use `.env.local` for local development only.
 
-***
+---
 
 ## Security Considerations
 
 ### ✅ DO
 
-*   Use production auth in all public environments
-*   Enable dev auth ONLY in local development
-*   Keep dev auth credentials out of version control
-*   Audit environment variables before deployment
-*   Use `.env.local` for local overrides (gitignored)
+- Use production auth in all public environments
+- Enable dev auth ONLY in local development
+- Keep dev auth credentials out of version control
+- Audit environment variables before deployment
+- Use `.env.local` for local overrides (gitignored)
 
 ### ❌ DON'T
 
-*   Enable dev auth in production (CRITICAL SECURITY RISK)
-*   Commit `.env.local` to git
-*   Share dev auth credentials publicly
-*   Use test users for real data
-*   Skip environment variable validation in CI/CD
+- Enable dev auth in production (CRITICAL SECURITY RISK)
+- Commit `.env.local` to git
+- Share dev auth credentials publicly
+- Use test users for real data
+- Skip environment variable validation in CI/CD
 
-***
+---
 
 ## Environment Variable Reference
 
@@ -338,15 +338,15 @@ pnpm build
 | `NEXT_PUBLIC_ENV`          | -       | `production` | `development` | Environment name  |
 | `NEXT_PUBLIC_AUTH_URL`     | -       | Required     | Optional      | Auth service URL  |
 
-***
+---
 
 ## Related Documentation
 
-*   [.claude/CLAUDE.md](./ARCHITECTURE) - Main project documentation
-*   [docs/guides/setup/QUICK-START-PRODUCTION.md](guides/setup/QUICK-START-PRODUCTION) - Production deployment guide
-*   [src/services/auth/README.md](./AUTH-SYSTEM-COMPLETE) - Auth service documentation
+- [.claude/CLAUDE.md](./ARCHITECTURE.md) - Main project documentation
+- [docs/guides/setup/QUICK-START-PRODUCTION.md](guides/setup/QUICK-START-PRODUCTION.md) - Production deployment guide
+- [src/services/auth/README.md](./AUTH-SYSTEM-COMPLETE.md) - Auth service documentation
 
-***
+---
 
 ## Questions?
 
@@ -365,15 +365,15 @@ A: Use production auth mode (default) and configure OAuth in `.backend/.env`
 **Q: What if I forget to disable dev auth in production?**
 A: With v0.9.1+, this is much less likely since dev auth is opt-in, not default.
 
-***
+---
 
 ## Version History
 
-*   **v0.9.1** (2026-02-05): Production auth now default, dev auth opt-in
-*   **v0.9.0** (2026-02-03): Dev auth was default
-*   **v0.8.0** (2026-02-01): Dual auth system introduced
+- **v0.9.1** (2026-02-05): Production auth now default, dev auth opt-in
+- **v0.9.0** (2026-02-03): Dev auth was default
+- **v0.8.0** (2026-02-01): Dual auth system introduced
 
-***
+---
 
 **Status**: ✅ Complete
 **Impact**: Medium (local development only)
