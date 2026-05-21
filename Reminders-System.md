@@ -4,22 +4,22 @@
 **Last Updated**: February 1, 2026
 **Status**: Production Ready ✅
 
----
+***
 
 ## Table of Contents
 
-1. [Overview](#overview)
-2. [Features](#features)
-3. [Architecture](#architecture)
-4. [Components](#components)
-5. [API Reference](#api-reference)
-6. [GraphQL Schema](#graphql-schema)
-7. [Usage Examples](#usage-examples)
-8. [Bot Commands](#bot-commands)
-9. [Database Schema](#database-schema)
+1.  [Overview](#overview)
+2.  [Features](#features)
+3.  [Architecture](#architecture)
+4.  [Components](#components)
+5.  [API Reference](#api-reference)
+6.  [GraphQL Schema](#graphql-schema)
+7.  [Usage Examples](#usage-examples)
+8.  [Bot Commands](#bot-commands)
+9.  [Database Schema](#database-schema)
 10. [Testing](#testing)
 
----
+***
 
 ## Overview
 
@@ -27,17 +27,17 @@ The Reminders System provides a complete Slack-like reminder functionality for n
 
 ### Key Capabilities
 
-- **Message Reminders**: Set reminders on any message in any channel
-- **Custom Reminders**: Create standalone reminders with custom text
-- **Recurring Reminders**: Daily, weekly, monthly, or yearly recurrence
-- **Quick Time Selection**: Preset time options (20 minutes, 1 hour, tomorrow, etc.)
-- **Snooze Functionality**: Postpone reminders temporarily
-- **Multi-Channel Notifications**: In-app, desktop, and email notifications
-- **Natural Language**: `/remind` command with natural language parsing
-- **Timezone Support**: Full timezone awareness for global teams
-- **Bulk Operations**: Complete or delete multiple reminders at once
+*   **Message Reminders**: Set reminders on any message in any channel
+*   **Custom Reminders**: Create standalone reminders with custom text
+*   **Recurring Reminders**: Daily, weekly, monthly, or yearly recurrence
+*   **Quick Time Selection**: Preset time options (20 minutes, 1 hour, tomorrow, etc.)
+*   **Snooze Functionality**: Postpone reminders temporarily
+*   **Multi-Channel Notifications**: In-app, desktop, and email notifications
+*   **Natural Language**: `/remind` command with natural language parsing
+*   **Timezone Support**: Full timezone awareness for global teams
+*   **Bulk Operations**: Complete or delete multiple reminders at once
 
----
+***
 
 ## Features
 
@@ -45,152 +45,146 @@ The Reminders System provides a complete Slack-like reminder functionality for n
 
 #### Reminder Types
 
-1. **Message Reminder**
-   - Remind about a specific message
-   - Jump to message when reminder fires
-   - Shows message preview and author
+1.  **Message Reminder**
+    *   Remind about a specific message
+    *   Jump to message when reminder fires
+    *   Shows message preview and author
 
-2. **Custom Reminder**
-   - Standalone reminder with custom text
-   - No message association
-   - Flexible notes and descriptions
+2.  **Custom Reminder**
+    *   Standalone reminder with custom text
+    *   No message association
+    *   Flexible notes and descriptions
 
-3. **Follow-up Reminder**
-   - Special type for follow-up tasks
-   - Can be linked to channels or threads
-   - Optimized for task management
+3.  **Follow-up Reminder**
+    *   Special type for follow-up tasks
+    *   Can be linked to channels or threads
+    *   Optimized for task management
 
 #### Reminder Times
 
-- **Quick Presets**:
-  - In 20 minutes
-  - In 1 hour
-  - In 3 hours
-  - Tomorrow (9:00 AM)
-  - Next week (Monday 9:00 AM)
+*   **Quick Presets**:
+    *   In 20 minutes
+    *   In 1 hour
+    *   In 3 hours
+    *   Tomorrow (9:00 AM)
+    *   Next week (Monday 9:00 AM)
 
-- **Custom Date/Time**:
-  - Date picker with calendar
-  - Time picker with hours/minutes
-  - Timezone selector (IANA format)
-  - Future validation
+*   **Custom Date/Time**:
+    *   Date picker with calendar
+    *   Time picker with hours/minutes
+    *   Timezone selector (IANA format)
+    *   Future validation
 
 #### Recurring Reminders
 
-- **Frequencies**: Daily, Weekly, Monthly, Yearly
-- **Interval**: Repeat every N days/weeks/months/years
-- **Days of Week**: Select specific days (for weekly)
-- **End Conditions**: End date or occurrence count
-- **Auto-generation**: Creates next occurrence on completion
+*   **Frequencies**: Daily, Weekly, Monthly, Yearly
+*   **Interval**: Repeat every N days/weeks/months/years
+*   **Days of Week**: Select specific days (for weekly)
+*   **End Conditions**: End date or occurrence count
+*   **Auto-generation**: Creates next occurrence on completion
 
 #### Reminder Management
 
-- **List All Reminders**: View all upcoming and completed reminders
-- **Filter & Search**: Filter by status, type, channel; search content
-- **Group By**: Group by date (Today, This Week, Later) or by channel
-- **Edit Reminder**: Modify time, content, recurrence settings
-- **Delete Reminder**: Permanently remove a reminder
-- **Mark Complete**: Mark as done (keeps in history)
-- **Snooze Reminder**: Postpone for 10m, 30m, 1h, or custom duration
-- **Bulk Actions**: Complete or delete multiple reminders
+*   **List All Reminders**: View all upcoming and completed reminders
+*   **Filter & Search**: Filter by status, type, channel; search content
+*   **Group By**: Group by date (Today, This Week, Later) or by channel
+*   **Edit Reminder**: Modify time, content, recurrence settings
+*   **Delete Reminder**: Permanently remove a reminder
+*   **Mark Complete**: Mark as done (keeps in history)
+*   **Snooze Reminder**: Postpone for 10m, 30m, 1h, or custom duration
+*   **Bulk Actions**: Complete or delete multiple reminders
 
 #### Notifications
 
-1. **In-App Notification**
-   - Toast notification when reminder is due
-   - Shows content and quick actions
-   - Click to jump to message/channel
+1.  **In-App Notification**
+    *   Toast notification when reminder is due
+    *   Shows content and quick actions
+    *   Click to jump to message/channel
 
-2. **Desktop Notification**
-   - Native OS notification
-   - Requires permission
-   - Customizable sound and duration
+2.  **Desktop Notification**
+    *   Native OS notification
+    *   Requires permission
+    *   Customizable sound and duration
 
-3. **Email Notification** (Optional)
-   - Email sent when reminder is due
-   - Includes message preview and link
-   - Configurable in user preferences
+3.  **Email Notification** (Optional)
+    *   Email sent when reminder is due
+    *   Includes message preview and link
+    *   Configurable in user preferences
 
 #### Bot Integration
 
-- **`/remind` Command**: Natural language reminder creation
-- **Examples**:
-  - `/remind me in 2 hours to review the PR`
-  - `/remind me tomorrow at 9am to call John`
-  - `/remind @john in 1 hour about the meeting`
-  - `/remind #general in 30 minutes to join standup`
+*   **`/remind` Command**: Natural language reminder creation
+*   **Examples**:
+    *   `/remind me in 2 hours to review the PR`
+    *   `/remind me tomorrow at 9am to call John`
+    *   `/remind @john in 1 hour about the meeting`
+    *   `/remind #general in 30 minutes to join standup`
 
----
+***
 
 ## Architecture
 
 ### Tech Stack
 
-```
-Frontend:
-├── React 19.0.0 (with hooks)
-├── Zustand 5.0.3 (state management)
-├── Radix UI (components)
-├── TailwindCSS 3.4.17 (styling)
-└── Framer Motion 11.18.0 (animations)
+    Frontend:
+    ├── React 19.0.0 (with hooks)
+    ├── Zustand 5.0.3 (state management)
+    ├── Radix UI (components)
+    ├── TailwindCSS 3.4.17 (styling)
+    └── Framer Motion 11.18.0 (animations)
 
-Backend:
-├── Next.js 15.1.6 API Routes
-├── Hasura GraphQL Engine
-├── PostgreSQL (via nself CLI)
-└── GraphQL Subscriptions (real-time)
+    Backend:
+    ├── Next.js 15.1.6 API Routes
+    ├── Hasura GraphQL Engine
+    ├── PostgreSQL (via nself CLI)
+    └── GraphQL Subscriptions (real-time)
 
-Notifications:
-├── Browser Notification API
-├── Custom toast system
-└── Email service integration
-```
+    Notifications:
+    ├── Browser Notification API
+    ├── Custom toast system
+    └── Email service integration
 
 ### Data Flow
 
-```
-User Action (UI)
-    ↓
-Component (React)
-    ↓
-Hook (useReminders)
-    ↓
-Store (Zustand) ←→ GraphQL Client (Apollo)
-    ↓                    ↓
-Local State         Hasura GraphQL
-                         ↓
-                    PostgreSQL
-                         ↓
-                    Subscriptions
-                         ↓
-                    Real-time Updates
-```
+    User Action (UI)
+        ↓
+    Component (React)
+        ↓
+    Hook (useReminders)
+        ↓
+    Store (Zustand) ←→ GraphQL Client (Apollo)
+        ↓                    ↓
+    Local State         Hasura GraphQL
+                             ↓
+                        PostgreSQL
+                             ↓
+                        Subscriptions
+                             ↓
+                        Real-time Updates
 
 ### File Structure
 
-```
-src/
-├── components/reminders/
-│   ├── index.ts                    # Exports
-│   ├── set-reminder-modal.tsx      # Main creation/edit modal
-│   ├── reminders-list.tsx          # List view with filters
-│   ├── reminder-item.tsx           # Individual reminder card
-│   ├── reminder-notification.tsx   # Notification components
-│   ├── reminder-time-picker.tsx    # Date/time picker
-│   └── quick-remind.tsx            # Quick time selection
-├── lib/reminders/
-│   ├── index.ts                    # Exports
-│   ├── reminder-store.ts           # Zustand store
-│   └── use-reminders.ts            # Main React hook
-├── graphql/
-│   └── reminders.ts                # GraphQL queries/mutations
-├── app/api/reminders/
-│   └── route.ts                    # REST API endpoints
-└── types/
-    └── reminder.ts                 # TypeScript types
-```
+    src/
+    ├── components/reminders/
+    │   ├── index.ts                    # Exports
+    │   ├── set-reminder-modal.tsx      # Main creation/edit modal
+    │   ├── reminders-list.tsx          # List view with filters
+    │   ├── reminder-item.tsx           # Individual reminder card
+    │   ├── reminder-notification.tsx   # Notification components
+    │   ├── reminder-time-picker.tsx    # Date/time picker
+    │   └── quick-remind.tsx            # Quick time selection
+    ├── lib/reminders/
+    │   ├── index.ts                    # Exports
+    │   ├── reminder-store.ts           # Zustand store
+    │   └── use-reminders.ts            # Main React hook
+    ├── graphql/
+    │   └── reminders.ts                # GraphQL queries/mutations
+    ├── app/api/reminders/
+    │   └── route.ts                    # REST API endpoints
+    └── types/
+        └── reminder.ts                 # TypeScript types
 
----
+***
 
 ## Components
 
@@ -216,12 +210,12 @@ interface SetReminderModalProps {
 
 **Features**:
 
-- Quick time presets (tabs)
-- Custom date/time picker
-- Recurring reminder configuration
-- Message preview (for message reminders)
-- Real-time validation
-- Preview panel
+*   Quick time presets (tabs)
+*   Custom date/time picker
+*   Recurring reminder configuration
+*   Message preview (for message reminders)
+*   Real-time validation
+*   Preview panel
 
 **Usage**:
 
@@ -238,7 +232,7 @@ import { SetReminderModal } from '@/components/reminders'
 />
 ```
 
----
+***
 
 ### 2. RemindersList
 
@@ -263,12 +257,12 @@ interface RemindersListProps {
 
 **Features**:
 
-- Tabbed view (Upcoming / Completed)
-- Search and filter bar
-- Group by date or channel
-- Bulk actions (complete all, delete all)
-- Collapsible groups
-- Empty states
+*   Tabbed view (Upcoming / Completed)
+*   Search and filter bar
+*   Group by date or channel
+*   Bulk actions (complete all, delete all)
+*   Collapsible groups
+*   Empty states
 
 **Usage**:
 
@@ -283,7 +277,7 @@ import { RemindersList } from '@/components/reminders'
 />
 ```
 
----
+***
 
 ### 3. ReminderNotification
 
@@ -291,18 +285,18 @@ import { RemindersList } from '@/components/reminders'
 
 **Components**:
 
-- `ReminderNotification`: Full-featured notification
-- `ReminderToast`: Toast-style notification
-- `ReminderBell`: Badge with count
-- `ReminderNotificationContainer`: Container for active notifications
+*   `ReminderNotification`: Full-featured notification
+*   `ReminderToast`: Toast-style notification
+*   `ReminderBell`: Badge with count
+*   `ReminderNotificationContainer`: Container for active notifications
 
 **Features**:
 
-- Auto-dismiss or persistent
-- Quick actions (Complete, Snooze, Dismiss)
-- Sound alerts
-- Desktop notifications
-- Click to navigate
+*   Auto-dismiss or persistent
+*   Quick actions (Complete, Snooze, Dismiss)
+*   Sound alerts
+*   Desktop notifications
+*   Click to navigate
 
 **Usage**:
 
@@ -313,7 +307,7 @@ import { ReminderNotificationContainer } from '@/components/reminders'
 ;<ReminderNotificationContainer userId={currentUser.id} />
 ```
 
----
+***
 
 ### 4. QuickRemind
 
@@ -321,16 +315,16 @@ import { ReminderNotificationContainer } from '@/components/reminders'
 
 **Components**:
 
-- `QuickRemind`: Full dropdown menu
-- `QuickRemindButtons`: Button grid
-- `MessageQuickRemind`: Message action integration
+*   `QuickRemind`: Full dropdown menu
+*   `QuickRemindButtons`: Button grid
+*   `MessageQuickRemind`: Message action integration
 
 **Features**:
 
-- Preset time options
-- One-click reminder creation
-- Message context aware
-- Custom time option
+*   Preset time options
+*   One-click reminder creation
+*   Message context aware
+*   Custom time option
 
 **Usage**:
 
@@ -344,7 +338,7 @@ import { MessageQuickRemind } from '@/components/reminders'
 />
 ```
 
----
+***
 
 ## API Reference
 
@@ -358,11 +352,11 @@ Fetch reminders for authenticated user.
 
 **Query Parameters**:
 
-- `status`: Filter by status (`pending`, `completed`, `dismissed`, `snoozed`)
-- `channelId`: Filter by channel ID
-- `type`: Filter by type (`message`, `custom`, `followup`)
-- `limit`: Maximum results (default 50, max 100)
-- `offset`: Pagination offset
+*   `status`: Filter by status (`pending`, `completed`, `dismissed`, `snoozed`)
+*   `channelId`: Filter by channel ID
+*   `type`: Filter by type (`message`, `custom`, `followup`)
+*   `limit`: Maximum results (default 50, max 100)
+*   `offset`: Pagination offset
 
 **Response**:
 
@@ -458,9 +452,9 @@ Delete a reminder.
 
 **Query Parameters**:
 
-- `id`: Reminder ID
+*   `id`: Reminder ID
 
----
+***
 
 ## GraphQL Schema
 
@@ -563,7 +557,7 @@ subscription ReminderDue($userId: uuid!, $now: timestamptz!) {
 }
 ```
 
----
+***
 
 ## Usage Examples
 
@@ -683,7 +677,7 @@ function HeaderBell({ user }) {
 }
 ```
 
----
+***
 
 ## Bot Commands
 
@@ -693,51 +687,41 @@ Natural language reminder creation via bot commands.
 
 #### Basic Syntax
 
-```
-/remind [target] [time] [message]
-```
+    /remind [target] [time] [message]
 
 #### Examples
 
 **Personal Reminders**:
 
-```
-/remind me in 2 hours to review the PR
-/remind me tomorrow at 9am to call John
-/remind me next week about the deadline
-/remind me on Friday at 3pm to submit report
-```
+    /remind me in 2 hours to review the PR
+    /remind me tomorrow at 9am to call John
+    /remind me next week about the deadline
+    /remind me on Friday at 3pm to submit report
 
 **Mention Reminders**:
 
-```
-/remind @john in 1 hour about the meeting
-/remind @sarah tomorrow to review the document
-```
+    /remind @john in 1 hour about the meeting
+    /remind @sarah tomorrow to review the document
 
 **Channel Reminders**:
 
-```
-/remind #general in 30 minutes to join standup
-/remind #dev-team tomorrow at 10am about deployment
-```
+    /remind #general in 30 minutes to join standup
+    /remind #dev-team tomorrow at 10am about deployment
 
 #### Time Formats Supported
 
-- **Relative**: `in X minutes/hours/days/weeks`
-- **Specific Time**: `tomorrow at 9am`, `Friday at 3pm`
-- **Date**: `on February 15`, `on 2026-02-15`
-- **Combined**: `next Monday at 2pm`
+*   **Relative**: `in X minutes/hours/days/weeks`
+*   **Specific Time**: `tomorrow at 9am`, `Friday at 3pm`
+*   **Date**: `on February 15`, `on 2026-02-15`
+*   **Combined**: `next Monday at 2pm`
 
 #### Recurring Reminders
 
-```
-/remind me every day at 9am to check emails
-/remind #team every Monday at 10am for standup
-/remind me every week to submit timesheet
-```
+    /remind me every day at 9am to check emails
+    /remind #team every Monday at 10am for standup
+    /remind me every week to submit timesheet
 
----
+***
 
 ## Database Schema
 
@@ -824,7 +808,7 @@ permissions:
         user_id: { _eq: X-Hasura-User-Id }
 ```
 
----
+***
 
 ## Testing
 
@@ -890,41 +874,41 @@ describe('Reminder Creation Flow', () => {
 })
 ```
 
----
+***
 
 ## Next Steps
 
 ### Future Enhancements
 
-1. **Smart Reminders**: AI-powered suggestions based on message content
-2. **Team Reminders**: Remind multiple people at once
-3. **Follow-up Threads**: Auto-create thread on reminder
-4. **Integration**: Sync with Google Calendar, Outlook
-5. **Voice Reminders**: Voice command support
-6. **Geofencing**: Location-based reminders
-7. **Priority Queue**: Urgent vs. normal reminders
-8. **Templates**: Pre-configured reminder templates
+1.  **Smart Reminders**: AI-powered suggestions based on message content
+2.  **Team Reminders**: Remind multiple people at once
+3.  **Follow-up Threads**: Auto-create thread on reminder
+4.  **Integration**: Sync with Google Calendar, Outlook
+5.  **Voice Reminders**: Voice command support
+6.  **Geofencing**: Location-based reminders
+7.  **Priority Queue**: Urgent vs. normal reminders
+8.  **Templates**: Pre-configured reminder templates
 
 ### Migration Guide
 
 If upgrading from a previous system:
 
-1. **Database Migration**: Run schema migration
-2. **Data Migration**: Import existing reminders
-3. **Update Imports**: Update component imports
-4. **Test**: Verify all features work
-5. **Deploy**: Roll out to production
+1.  **Database Migration**: Run schema migration
+2.  **Data Migration**: Import existing reminders
+3.  **Update Imports**: Update component imports
+4.  **Test**: Verify all features work
+5.  **Deploy**: Roll out to production
 
----
+***
 
 ## Support
 
 For issues, questions, or feature requests:
 
-- GitHub Issues: [nself-chat/issues](https://github.com/nself/nself-chat/issues)
-- Documentation: [docs/Reminders-System.md](./Reminders-System.md)
-- Email: support@nself.org
+*   GitHub Issues: [nself-chat/issues](https://github.com/nself/nself-chat/issues)
+*   Documentation: [docs/Reminders-System.md](./Reminders-System)
+*   Email: support@nself.org
 
----
+***
 
 **Built with ❤️ by the nself-chat team**

@@ -14,14 +14,14 @@ The v0.7.0 Smart Search UI provides a comprehensive search experience with advan
 
 Enhanced search result card with:
 
-- Message preview with highlighted search terms
-- Author, channel, timestamp metadata
-- Quick actions (open, share, bookmark)
-- Thread preview indicator
-- Attachment indicators
-- Context preview (messages before/after)
-- Relevance score display
-- Reaction badges
+*   Message preview with highlighted search terms
+*   Author, channel, timestamp metadata
+*   Quick actions (open, share, bookmark)
+*   Thread preview indicator
+*   Attachment indicators
+*   Context preview (messages before/after)
+*   Relevance score display
+*   Reaction badges
 
 **Usage**:
 
@@ -42,8 +42,8 @@ import { SearchResultCard } from '@/components/search'
 
 **Variants**:
 
-- `SearchResultCard` - Full card with all features
-- `CompactSearchResultCard` - Minimal version for lists
+*   `SearchResultCard` - Full card with all features
+*   `CompactSearchResultCard` - Minimal version for lists
 
 ### 2. SearchHistory
 
@@ -51,13 +51,13 @@ import { SearchResultCard } from '@/components/search'
 
 Search history management with:
 
-- Recent searches list with timestamps
-- Clear all history
-- Remove individual searches
-- Re-run previous search
-- Filter count badges
-- Export history to JSON
-- Compact view option
+*   Recent searches list with timestamps
+*   Clear all history
+*   Remove individual searches
+*   Re-run previous search
+*   Filter count badges
+*   Export history to JSON
+*   Compact view option
 
 **Usage**:
 
@@ -72,8 +72,8 @@ import { SearchHistory } from '@/components/search'
 
 **Variants**:
 
-- `SearchHistory` - Full history manager
-- `CompactSearchHistory` - Minimal list for dropdowns
+*   `SearchHistory` - Full history manager
+*   `CompactSearchHistory` - Minimal list for dropdowns
 
 ### 3. SavedSearches
 
@@ -81,13 +81,13 @@ import { SearchHistory } from '@/components/search'
 
 Saved searches management with:
 
-- Save search with custom name
-- Edit saved search (enhanced version)
-- Delete saved search
-- Run saved search
-- Organize into folders/categories
-- Export/import saved searches
-- Usage tracking
+*   Save search with custom name
+*   Edit saved search (enhanced version)
+*   Delete saved search
+*   Run saved search
+*   Organize into folders/categories
+*   Export/import saved searches
+*   Usage tracking
 
 **Usage**:
 
@@ -102,9 +102,9 @@ import { SavedSearches } from '@/components/search'
 
 **Features**:
 
-- Category organization (Work, Personal, etc.)
-- Search statistics (usage count, last used)
-- Drag and drop reordering (future enhancement)
+*   Category organization (Work, Personal, etc.)
+*   Search statistics (usage count, last used)
+*   Drag and drop reordering (future enhancement)
 
 ### 4. AdvancedSearchBuilder
 
@@ -112,13 +112,13 @@ import { SavedSearches } from '@/components/search'
 
 Visual query builder with:
 
-- Visual query builder UI
-- Boolean operators (AND, OR, NOT)
-- Field-specific search (from:user, in:channel, has:link, is:pinned)
-- Real-time query preview
-- Exact phrase matching
-- Export/import queries
-- Code view with syntax highlighting
+*   Visual query builder UI
+*   Boolean operators (AND, OR, NOT)
+*   Field-specific search (from:user, in:channel, has:link, is:pinned)
+*   Real-time query preview
+*   Exact phrase matching
+*   Export/import queries
+*   Code view with syntax highlighting
 
 **Usage**:
 
@@ -133,16 +133,14 @@ import { AdvancedSearchBuilder } from '@/components/search'
 
 **Query Syntax**:
 
-```
-from:alice             # Messages from user alice
-in:general             # Messages in #general channel
-has:link               # Messages containing links
-is:pinned              # Pinned messages only
-"exact phrase"         # Exact phrase match
-term1 AND term2        # Both terms must appear
-term1 OR term2         # Either term can appear
-NOT term               # Exclude term
-```
+    from:alice             # Messages from user alice
+    in:general             # Messages in #general channel
+    has:link               # Messages containing links
+    is:pinned              # Pinned messages only
+    "exact phrase"         # Exact phrase match
+    term1 AND term2        # Both terms must appear
+    term1 OR term2         # Either term can appear
+    NOT term               # Exclude term
 
 ### 5. SearchAnalytics
 
@@ -150,15 +148,15 @@ NOT term               # Exclude term
 
 Admin analytics dashboard with:
 
-- Total searches and unique users
-- Average search time
-- Search success rate (clicks / searches)
-- Top searches with success rates
-- Zero-result searches tracking
-- Search trends over time
-- User behavior metrics
-- Most used filters
-- Export analytics data
+*   Total searches and unique users
+*   Average search time
+*   Search success rate (clicks / searches)
+*   Top searches with success rates
+*   Zero-result searches tracking
+*   Search trends over time
+*   User behavior metrics
+*   Most used filters
+*   Export analytics data
 
 **Usage**:
 
@@ -169,11 +167,11 @@ import { SearchAnalytics } from '@/components/admin/search'
 
 **Metrics Tracked**:
 
-- Overview: Total searches, unique users, avg time, success rate
-- Top Searches: Query, count, success rate, avg click position
-- Zero Results: Queries with no results (improvement opportunities)
-- Trends: Search volume and success over time
-- User Behavior: Avg queries per user, filter usage patterns
+*   Overview: Total searches, unique users, avg time, success rate
+*   Top Searches: Query, count, success rate, avg click position
+*   Zero Results: Queries with no results (improvement opportunities)
+*   Trends: Search volume and success over time
+*   User Behavior: Avg queries per user, filter usage patterns
 
 ### 6. DateRangePicker
 
@@ -181,12 +179,12 @@ import { SearchAnalytics } from '@/components/admin/search'
 
 Comprehensive date range picker with:
 
-- Calendar date picker
-- Quick presets (today, yesterday, last week, last month, etc.)
-- Custom date range selection
-- Visual range highlighting
-- Clear functionality
-- Keyboard navigation ready
+*   Calendar date picker
+*   Quick presets (today, yesterday, last week, last month, etc.)
+*   Custom date range selection
+*   Visual range highlighting
+*   Clear functionality
+*   Keyboard navigation ready
 
 **Usage**:
 
@@ -202,14 +200,14 @@ import { DateRangePicker } from '@/components/ui/date-range-picker'
 
 **Presets**:
 
-- Today
-- Yesterday
-- Last 7 days
-- Last 14 days
-- Last 30 days
-- This week
-- This month
-- Last month
+*   Today
+*   Yesterday
+*   Last 7 days
+*   Last 14 days
+*   Last 30 days
+*   This week
+*   This month
+*   Last month
 
 ### 7. Enhanced SmartSearch Features
 
@@ -217,10 +215,10 @@ import { DateRangePicker } from '@/components/ui/date-range-picker'
 
 The existing SmartSearch component provides AI-powered semantic search. It complements the v0.7.0 components with:
 
-- Natural language queries
-- Semantic search with embeddings
-- Contextual result highlighting
-- Intelligent ranking
+*   Natural language queries
+*   Semantic search with embeddings
+*   Contextual result highlighting
+*   Intelligent ranking
 
 ## Integration Guide
 
@@ -291,30 +289,30 @@ function AdminDashboard() {
 
 All search components support keyboard navigation:
 
-- `Cmd/Ctrl + K` - Open search modal
-- `Cmd/Ctrl + Shift + K` - Open search with filters
-- `Escape` - Close search modal
-- `↑/↓` - Navigate results
-- `Enter` - Select result
-- `Tab` - Switch between tabs
+*   `Cmd/Ctrl + K` - Open search modal
+*   `Cmd/Ctrl + Shift + K` - Open search with filters
+*   `Escape` - Close search modal
+*   `↑/↓` - Navigate results
+*   `Enter` - Select result
+*   `Tab` - Switch between tabs
 
 ## Mobile Optimization
 
 All components are mobile-responsive:
 
-- Touch-friendly targets (minimum 44px)
-- Swipe gestures for navigation
-- Simplified layouts on small screens
-- Progressive disclosure of advanced features
+*   Touch-friendly targets (minimum 44px)
+*   Swipe gestures for navigation
+*   Simplified layouts on small screens
+*   Progressive disclosure of advanced features
 
 ## Search Export Functionality
 
 All components support data export:
 
-1. **Search History**: Export as JSON
-2. **Saved Searches**: Export/import with categories
-3. **Search Analytics**: Export as JSON or CSV
-4. **Query Builder**: Export/import query definitions
+1.  **Search History**: Export as JSON
+2.  **Saved Searches**: Export/import with categories
+3.  **Search Analytics**: Export as JSON or CSV
+4.  **Query Builder**: Export/import query definitions
 
 **Export Format**:
 
@@ -333,19 +331,19 @@ All components support data export:
 
 ### Optimization Techniques
 
-1. **Virtual Scrolling**: Implemented in SearchResults for large result sets
-2. **Debounced Search**: 300ms debounce on query input
-3. **Lazy Loading**: Results load on scroll
-4. **Memoization**: React.memo on result cards
-5. **Code Splitting**: Lazy load advanced components
+1.  **Virtual Scrolling**: Implemented in SearchResults for large result sets
+2.  **Debounced Search**: 300ms debounce on query input
+3.  **Lazy Loading**: Results load on scroll
+4.  **Memoization**: React.memo on result cards
+5.  **Code Splitting**: Lazy load advanced components
 
 ### Bundle Size
 
-- SearchResultCard: ~8KB (gzipped)
-- SearchHistory: ~5KB (gzipped)
-- AdvancedSearchBuilder: ~12KB (gzipped)
-- SearchAnalytics: ~15KB (gzipped)
-- DateRangePicker: ~6KB (gzipped)
+*   SearchResultCard: ~8KB (gzipped)
+*   SearchHistory: ~5KB (gzipped)
+*   AdvancedSearchBuilder: ~12KB (gzipped)
+*   SearchAnalytics: ~15KB (gzipped)
+*   DateRangePicker: ~6KB (gzipped)
 
 Total addition: ~46KB (gzipped)
 
@@ -463,26 +461,26 @@ const SEARCH_ANALYTICS = gql`
 
 All components follow WCAG 2.1 Level AA guidelines:
 
-- Semantic HTML structure
-- ARIA labels and roles
-- Keyboard navigation
-- Screen reader support
-- Focus management
-- Color contrast ratios (minimum 4.5:1)
+*   Semantic HTML structure
+*   ARIA labels and roles
+*   Keyboard navigation
+*   Screen reader support
+*   Focus management
+*   Color contrast ratios (minimum 4.5:1)
 
 ## Browser Support
 
-- Chrome/Edge: Latest 2 versions
-- Firefox: Latest 2 versions
-- Safari: Latest 2 versions
-- iOS Safari: Latest 2 versions
-- Android Chrome: Latest 2 versions
+*   Chrome/Edge: Latest 2 versions
+*   Firefox: Latest 2 versions
+*   Safari: Latest 2 versions
+*   iOS Safari: Latest 2 versions
+*   Android Chrome: Latest 2 versions
 
 ## Migration Guide
 
 ### From v0.6.0 to v0.7.0
 
-1. **Update imports**:
+1.  **Update imports**:
 
 ```tsx
 // Old
@@ -492,7 +490,7 @@ import { SearchResult } from '@/components/search/search-results'
 import { SearchResultCard } from '@/components/search'
 ```
 
-2. **Update component usage**:
+2.  **Update component usage**:
 
 ```tsx
 // Old
@@ -506,7 +504,7 @@ import { SearchResultCard } from '@/components/search'
 />
 ```
 
-3. **Add date range picker**:
+3.  **Add date range picker**:
 
 ```tsx
 import { DateRangePicker } from '@/components/ui/date-range-picker'
@@ -519,24 +517,24 @@ import { DateRangePicker } from '@/components/ui/date-range-picker'
 
 Planned for v0.8.0:
 
-- [ ] Voice search improvements (speech-to-text refinements)
-- [ ] Search suggestions based on ML
-- [ ] Collaborative search (share searches with team)
-- [ ] Search templates library
-- [ ] Advanced analytics visualizations
-- [ ] Search performance profiling
-- [ ] Multi-language support
-- [ ] Fuzzy search tolerance settings
+*   \[ ] Voice search improvements (speech-to-text refinements)
+*   \[ ] Search suggestions based on ML
+*   \[ ] Collaborative search (share searches with team)
+*   \[ ] Search templates library
+*   \[ ] Advanced analytics visualizations
+*   \[ ] Search performance profiling
+*   \[ ] Multi-language support
+*   \[ ] Fuzzy search tolerance settings
 
 ## Support
 
 For issues or questions:
 
-- GitHub Issues: https://github.com/nself-chat/nself-chat/issues
-- Documentation: https://docs.nself.chat/search
-- Discord: https://discord.gg/nself-chat
+*   GitHub Issues: https://github.com/nself-chat/nself-chat/issues
+*   Documentation: https://docs.nself.chat/search
+*   Discord: https://discord.gg/nself-chat
 
----
+***
 
 **Version**: 0.7.0
 **Last Updated**: January 31, 2026
