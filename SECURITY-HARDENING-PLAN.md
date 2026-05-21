@@ -5,24 +5,24 @@
 **Last Updated**: February 3, 2026
 **Status**: Implementation Plan
 
-***
+---
 
 ## Table of Contents
 
-1.  [Executive Summary](#executive-summary)
-2.  [Current Security Posture](#current-security-posture)
-3.  [Rate Limiting (Task 124)](#1-rate-limiting-task-124)
-4.  [CSRF Protection (Task 125)](#2-csrf-protection-task-125)
-5.  [SSRF Protection (Task 126)](#3-ssrf-protection-task-126)
-6.  [XSS Protection](#4-xss-protection)
-7.  [Secrets Audit (Task 127)](#5-secrets-audit-task-127)
-8.  [Security Scans (Task 128)](#6-security-scans-task-128)
-9.  [Additional Hardening](#7-additional-hardening)
+1. [Executive Summary](#executive-summary)
+2. [Current Security Posture](#current-security-posture)
+3. [Rate Limiting (Task 124)](#1-rate-limiting-task-124)
+4. [CSRF Protection (Task 125)](#2-csrf-protection-task-125)
+5. [SSRF Protection (Task 126)](#3-ssrf-protection-task-126)
+6. [XSS Protection](#4-xss-protection)
+7. [Secrets Audit (Task 127)](#5-secrets-audit-task-127)
+8. [Security Scans (Task 128)](#6-security-scans-task-128)
+9. [Additional Hardening](#7-additional-hardening)
 10. [Implementation Checklist](#8-implementation-checklist)
 11. [Security Testing](#9-security-testing)
 12. [Monitoring & Alerting](#10-monitoring--alerting)
 
-***
+---
 
 ## Executive Summary
 
@@ -30,10 +30,10 @@ This document provides a comprehensive security hardening implementation plan fo
 
 ### Goals
 
-*   **Defense in Depth**: Multiple layers of security controls
-*   **Zero Trust**: Verify every request, assume breach
-*   **Compliance Ready**: Meet SOC 2, GDPR, and HIPAA requirements
-*   **Automated Security**: CI/CD integrated security scanning
+- **Defense in Depth**: Multiple layers of security controls
+- **Zero Trust**: Verify every request, assume breach
+- **Compliance Ready**: Meet SOC 2, GDPR, and HIPAA requirements
+- **Automated Security**: CI/CD integrated security scanning
 
 ### Key Metrics
 
@@ -45,7 +45,7 @@ This document provides a comprehensive security hardening implementation plan fo
 | CSRF Protection Coverage   | Partial    | 100% mutations  |
 | Security Scan Frequency    | Weekly     | Every PR        |
 
-***
+---
 
 ## Current Security Posture
 
@@ -66,15 +66,17 @@ This document provides a comprehensive security hardening implementation plan fo
 
 ### Security Headers (Current)
 
-    Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline'...
-    X-Frame-Options: SAMEORIGIN (next.config.js) / DENY (middleware)
-    X-Content-Type-Options: nosniff
-    Referrer-Policy: strict-origin-when-cross-origin
-    Permissions-Policy: camera=(), microphone=(), geolocation=()
-    Strict-Transport-Security: max-age=31536000; includeSubDomains
-    X-XSS-Protection: 1; mode=block
+```
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline'...
+X-Frame-Options: SAMEORIGIN (next.config.js) / DENY (middleware)
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-XSS-Protection: 1; mode=block
+```
 
-***
+---
 
 ## 1. Rate Limiting (Task 124)
 
@@ -82,10 +84,10 @@ This document provides a comprehensive security hardening implementation plan fo
 
 Rate limiting exists in `src/middleware/rate-limit.ts` with:
 
-*   In-memory sliding window algorithm
-*   Per-endpoint configurations
-*   User ID or IP-based tracking
-*   Penalty box for repeat offenders
+- In-memory sliding window algorithm
+- Per-endpoint configurations
+- User ID or IP-based tracking
+- Penalty box for repeat offenders
 
 ### Implementation Plan
 
@@ -256,7 +258,7 @@ done
 # Expected: 200 200 200 200 200 429 429 429 429 429
 ```
 
-***
+---
 
 ## 2. CSRF Protection (Task 125)
 
@@ -264,10 +266,10 @@ done
 
 CSRF protection is implemented in `src/lib/security/csrf.ts` with:
 
-*   Token generation and validation
-*   Double-submit cookie pattern
-*   HMAC signing
-*   Timing-safe comparison
+- Token generation and validation
+- Double-submit cookie pattern
+- HMAC signing
+- Timing-safe comparison
 
 ### Implementation Plan
 
@@ -427,7 +429,7 @@ export function createSecureFetch(csrfToken: string) {
 }
 ```
 
-***
+---
 
 ## 3. SSRF Protection (Task 126)
 
@@ -435,9 +437,9 @@ export function createSecureFetch(csrfToken: string) {
 
 Basic SSRF protection exists in `/api/unfurl/route.ts`:
 
-*   Private IP blocking
-*   Domain blocklist
-*   Timeout enforcement
+- Private IP blocking
+- Domain blocklist
+- Timeout enforcement
 
 ### Implementation Plan
 
@@ -735,7 +737,7 @@ class DnsCache {
 export const dnsCache = new DnsCache()
 ```
 
-***
+---
 
 ## 4. XSS Protection
 
@@ -743,9 +745,9 @@ export const dnsCache = new DnsCache()
 
 XSS protection is implemented via:
 
-*   DOMPurify (`isomorphic-dompurify`) for HTML sanitization
-*   CSP headers (with nonce support)
-*   Input validation schemas
+- DOMPurify (`isomorphic-dompurify`) for HTML sanitization
+- CSP headers (with nonce support)
+- Input validation schemas
 
 ### Implementation Plan
 
@@ -1004,7 +1006,7 @@ export function renderMarkdown(markdown: string): string {
 }
 ```
 
-***
+---
 
 ## 5. Secrets Audit (Task 127)
 
@@ -1136,27 +1138,27 @@ Document and implement secret rotation:
    ```
 ````
 
-2.  Update environment variable in all environments
+2. Update environment variable in all environments
 
-3.  Deploy with grace period (both secrets valid for 24h)
+3. Deploy with grace period (both secrets valid for 24h)
 
-4.  Remove old secret after grace period
+4. Remove old secret after grace period
 
-## HASURA\_ADMIN\_SECRET Rotation
+## HASURA_ADMIN_SECRET Rotation
 
-1.  Generate new secret
-2.  Update Hasura environment variable
-3.  Update application environment variable
-4.  Restart Hasura and application
-5.  Verify GraphQL connectivity
+1. Generate new secret
+2. Update Hasura environment variable
+3. Update application environment variable
+4. Restart Hasura and application
+5. Verify GraphQL connectivity
 
 ## OAuth Client Secret Rotation
 
-1.  Generate new secret in provider dashboard
-2.  Update environment variable
-3.  Deploy
-4.  Test OAuth flow
-5.  Revoke old secret in provider dashboard
+1. Generate new secret in provider dashboard
+2. Update environment variable
+3. Deploy
+4. Test OAuth flow
+5. Revoke old secret in provider dashboard
 
 ````
 
@@ -1192,7 +1194,7 @@ done
 echo "Done. Review output for any leaked secrets."
 ````
 
-***
+---
 
 ## 6. Security Scans (Task 128)
 
@@ -1462,7 +1464,7 @@ jobs:
         run: npx license-checker --production --onlyAllow "MIT;Apache-2.0;BSD-2-Clause;BSD-3-Clause;ISC;CC0-1.0;CC-BY-3.0;CC-BY-4.0;0BSD;Unlicense"
 ```
 
-***
+---
 
 ## 7. Additional Hardening
 
@@ -1675,68 +1677,68 @@ export class SessionManager {
 }
 ```
 
-***
+---
 
 ## 8. Implementation Checklist
 
 ### Phase 1: Critical (Week 1)
 
-*   \[ ] **Rate Limiting**
-    *   \[ ] Implement Redis-based rate limiter
-    *   \[ ] Apply rate limits to all API endpoints
-    *   \[ ] Add rate limit headers to responses
-    *   \[ ] Test rate limit bypass scenarios
+- [ ] **Rate Limiting**
+  - [ ] Implement Redis-based rate limiter
+  - [ ] Apply rate limits to all API endpoints
+  - [ ] Add rate limit headers to responses
+  - [ ] Test rate limit bypass scenarios
 
-*   \[ ] **CSRF Protection**
-    *   \[ ] Verify CSRF middleware covers all mutations
-    *   \[ ] Implement origin validation
-    *   \[ ] Update client to include CSRF tokens
+- [ ] **CSRF Protection**
+  - [ ] Verify CSRF middleware covers all mutations
+  - [ ] Implement origin validation
+  - [ ] Update client to include CSRF tokens
 
-*   \[ ] **SSRF Protection**
-    *   \[ ] Implement centralized URL validation
-    *   \[ ] Add DNS rebinding protection
-    *   \[ ] Update `/api/unfurl` to use secure fetch
+- [ ] **SSRF Protection**
+  - [ ] Implement centralized URL validation
+  - [ ] Add DNS rebinding protection
+  - [ ] Update `/api/unfurl` to use secure fetch
 
 ### Phase 2: High Priority (Week 2)
 
-*   \[ ] **XSS Protection**
-    *   \[ ] Audit all HTML rendering points
-    *   \[ ] Implement strict CSP with nonces
-    *   \[ ] Add CSP violation reporting
-    *   \[ ] Test with XSS payloads
+- [ ] **XSS Protection**
+  - [ ] Audit all HTML rendering points
+  - [ ] Implement strict CSP with nonces
+  - [ ] Add CSP violation reporting
+  - [ ] Test with XSS payloads
 
-*   \[ ] **Secrets Audit**
-    *   \[ ] Run detect-secrets scan
-    *   \[ ] Validate all environment variables
-    *   \[ ] Document secret rotation procedures
-    *   \[ ] Check git history for leaked secrets
+- [ ] **Secrets Audit**
+  - [ ] Run detect-secrets scan
+  - [ ] Validate all environment variables
+  - [ ] Document secret rotation procedures
+  - [ ] Check git history for leaked secrets
 
 ### Phase 3: Security Scanning (Week 3)
 
-*   \[ ] **CI Integration**
-    *   \[ ] Add Snyk to CI pipeline
-    *   \[ ] Add Semgrep SAST scanning
-    *   \[ ] Add container scanning
-    *   \[ ] Configure DAST with OWASP ZAP
+- [ ] **CI Integration**
+  - [ ] Add Snyk to CI pipeline
+  - [ ] Add Semgrep SAST scanning
+  - [ ] Add container scanning
+  - [ ] Configure DAST with OWASP ZAP
 
-*   \[ ] **Monitoring**
-    *   \[ ] Set up security event alerting
-    *   \[ ] Configure Sentry for security events
-    *   \[ ] Create security dashboard
+- [ ] **Monitoring**
+  - [ ] Set up security event alerting
+  - [ ] Configure Sentry for security events
+  - [ ] Create security dashboard
 
 ### Phase 4: Hardening (Week 4)
 
-*   \[ ] **Additional Headers**
-    *   \[ ] Add Cross-Origin policies
-    *   \[ ] Configure Expect-CT
-    *   \[ ] Review and tighten CSP
+- [ ] **Additional Headers**
+  - [ ] Add Cross-Origin policies
+  - [ ] Configure Expect-CT
+  - [ ] Review and tighten CSP
 
-*   \[ ] **Authentication**
-    *   \[ ] Implement enhanced password policies
-    *   \[ ] Add session management improvements
-    *   \[ ] Review JWT configuration
+- [ ] **Authentication**
+  - [ ] Implement enhanced password policies
+  - [ ] Add session management improvements
+  - [ ] Review JWT configuration
 
-***
+---
 
 ## 9. Security Testing
 
@@ -1828,7 +1830,7 @@ test.describe('CSRF Protection', () => {
 })
 ```
 
-***
+---
 
 ## 10. Monitoring & Alerting
 
@@ -1921,7 +1923,7 @@ const securityMetrics = {
 }
 ```
 
-***
+---
 
 ## Appendix A: Security Configuration Reference
 
@@ -1949,7 +1951,7 @@ SENTRY_DSN=<sentry dsn>              # For security monitoring
 | `ioredis`              | Redis client      | ^5.4.1  |
 | `bcryptjs`             | Password hashing  | ^3.0.2  |
 
-***
+---
 
 ## Appendix B: Compliance Mapping
 
@@ -1961,7 +1963,7 @@ SENTRY_DSN=<sentry dsn>              # For security monitoring
 | Data Retention      | CC6.5 | Art. 17 | Configurable retention   |
 | Breach Notification | CC7.4 | Art. 33 | Security monitoring      |
 
-***
+---
 
 ## Document History
 

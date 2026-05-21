@@ -145,20 +145,20 @@ export function MessageInput({ channelId }: { channelId: string }) {
 
 You now have:
 
-*   ✅ Offline indicator showing connection status
-*   ✅ Automatic message caching
-*   ✅ Offline message queueing
-*   ✅ Auto-sync on reconnect
-*   ✅ Background sync (on mobile)
+- ✅ Offline indicator showing connection status
+- ✅ Automatic message caching
+- ✅ Offline message queueing
+- ✅ Auto-sync on reconnect
+- ✅ Background sync (on mobile)
 
 ## Test It
 
-1.  Open DevTools → Network tab
-2.  Select "Offline" from the throttling dropdown
-3.  Send a message
-4.  See it appear with a pending indicator
-5.  Go back "Online"
-6.  Watch it sync automatically!
+1. Open DevTools → Network tab
+2. Select "Offline" from the throttling dropdown
+3. Send a message
+4. See it appear with a pending indicator
+5. Go back "Online"
+6. Watch it sync automatically!
 
 ## Advanced Features
 
@@ -337,18 +337,18 @@ console.log('Storage:', stats)
 
 ## Next Steps
 
-*   Read the [full documentation](./Offline-Mode-v0.8.0)
-*   Implement conflict resolution
-*   Add progress indicators
-*   Customize sync behavior
-*   Test on mobile devices
+- Read the [full documentation](./Offline-Mode-v0.8.0.md)
+- Implement conflict resolution
+- Add progress indicators
+- Customize sync behavior
+- Test on mobile devices
 
 ## Support
 
 For issues or questions:
 
-*   Check the troubleshooting section in the full docs
-*   Review the test files for examples
-*   Look at the integration tests
+- Check the troubleshooting section in the full docs
+- Review the test files for examples
+- Look at the integration tests
 
 Happy offline coding! 🚀

@@ -1,20 +1,20 @@
 # Build Errors Report - nself-chat
 
-**Generated:** 2026-01-30\
-**Build Command:** `pnpm build`\
+**Generated:** 2026-01-30  
+**Build Command:** `pnpm build`  
 **TypeCheck Command:** `pnpm type-check`
 
-***
+---
 
 ## Executive Summary
 
-**Total Errors:** 98 TypeScript compilation errors\
-**Build Status:** ❌ FAILED\
+**Total Errors:** 98 TypeScript compilation errors  
+**Build Status:** ❌ FAILED  
 **Blocking Issues:** 3 critical missing dependencies
 
 The build fails immediately due to missing `next-auth` dependency. TypeScript checking reveals 98 additional type errors across 30+ files.
 
-***
+---
 
 ## 1. Critical Errors (MUST FIX)
 
@@ -71,7 +71,7 @@ pnpm add @capacitor/push-notifications
 pnpm add mediasoup-client @types/mediasoup-client
 ```
 
-***
+---
 
 ## 2. Next.js 15 Breaking Changes (13 errors)
 
@@ -83,15 +83,17 @@ Next.js 15 changed route params from synchronous to async (Promise-based).
 
 **Affected Routes:**
 
-*   `/api/streams/[id]/chat/route.ts` (GET, POST)
-*   `/api/streams/[id]/end/route.ts` (POST)
-*   `/api/streams/[id]/reactions/route.ts` (POST)
-*   `/api/streams/[id]/route.ts` (GET, DELETE, PATCH)
-*   `/api/streams/[id]/start/route.ts` (POST)
+- `/api/streams/[id]/chat/route.ts` (GET, POST)
+- `/api/streams/[id]/end/route.ts` (POST)
+- `/api/streams/[id]/reactions/route.ts` (POST)
+- `/api/streams/[id]/route.ts` (GET, DELETE, PATCH)
+- `/api/streams/[id]/start/route.ts` (POST)
 
 **Example Error:**
 
-    Type '{ params: { id: string; }; }' is not assignable to type '{ params: Promise<{ id: string; }>; }'.
+```
+Type '{ params: { id: string; }; }' is not assignable to type '{ params: Promise<{ id: string; }>; }'.
+```
 
 **Current Pattern (v14):**
 
@@ -111,13 +113,13 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
 
 **Files to Update:**
 
-1.  `src/app/api/streams/[id]/chat/route.ts`
-2.  `src/app/api/streams/[id]/end/route.ts`
-3.  `src/app/api/streams/[id]/reactions/route.ts`
-4.  `src/app/api/streams/[id]/route.ts`
-5.  `src/app/api/streams/[id]/start/route.ts`
+1. `src/app/api/streams/[id]/chat/route.ts`
+2. `src/app/api/streams/[id]/end/route.ts`
+3. `src/app/api/streams/[id]/reactions/route.ts`
+4. `src/app/api/streams/[id]/route.ts`
+5. `src/app/api/streams/[id]/start/route.ts`
 
-***
+---
 
 ## 3. Type Errors by Category
 
@@ -125,24 +127,24 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
 
 **Files:**
 
-*   `src/lib/e2ee/crypto.ts` (8 errors)
-*   `src/lib/e2ee/session-manager.ts` (9 errors)
-*   `src/lib/e2ee/signal-client.ts` (6 errors)
+- `src/lib/e2ee/crypto.ts` (8 errors)
+- `src/lib/e2ee/session-manager.ts` (9 errors)
+- `src/lib/e2ee/signal-client.ts` (6 errors)
 
 **Common Issues:**
 
-1.  **ArrayBuffer type incompatibility** (8 occurrences)
-    *   `Uint8Array<ArrayBufferLike>` vs `BufferSource`
-    *   `ArrayBufferLike` vs `ArrayBuffer`
-    *   SharedArrayBuffer compatibility
+1. **ArrayBuffer type incompatibility** (8 occurrences)
+   - `Uint8Array<ArrayBufferLike>` vs `BufferSource`
+   - `ArrayBufferLike` vs `ArrayBuffer`
+   - SharedArrayBuffer compatibility
 
-2.  **Missing Signal Protocol methods** (7 occurrences)
-    *   `IdentityKeyPair.new` doesn't exist
-    *   `IdentityKeyStore.getIdentityKey()` returns wrong type
-    *   Expected `PrivateKey` but got `IdentityKeyPair`
+2. **Missing Signal Protocol methods** (7 occurrences)
+   - `IdentityKeyPair.new` doesn't exist
+   - `IdentityKeyStore.getIdentityKey()` returns wrong type
+   - Expected `PrivateKey` but got `IdentityKeyPair`
 
-3.  **Buffer vs Uint8Array confusion** (8 occurrences)
-    *   Signal library expects `Buffer` but code provides `Uint8Array`
+3. **Buffer vs Uint8Array confusion** (8 occurrences)
+   - Signal library expects `Buffer` but code provides `Uint8Array`
 
 **Example:**
 
@@ -165,18 +167,18 @@ PreKeyBundle.new(
 
 **Files:**
 
-*   `src/lib/calls/group-call-manager.ts` (11 errors)
-*   `src/lib/calls/background-blur.ts` (1 error)
-*   `src/lib/calls/virtual-background.ts` (1 error)
+- `src/lib/calls/group-call-manager.ts` (11 errors)
+- `src/lib/calls/background-blur.ts` (1 error)
+- `src/lib/calls/virtual-background.ts` (1 error)
 
 **Issues:**
 
-1.  **Implicit 'any' types** (8 errors)
-    *   `dtlsParameters`, `rtpParameters`, `kind`, `callback`, `errback`, `layers`
-    *   Missing type annotations for mediasoup callbacks
+1. **Implicit 'any' types** (8 errors)
+   - `dtlsParameters`, `rtpParameters`, `kind`, `callback`, `errback`, `layers`
+   - Missing type annotations for mediasoup callbacks
 
-2.  **GpuBuffer type errors** (2 errors)
-    *   Cannot assign `GpuBuffer` to `HTMLCanvasElement | ImageBitmap`
+2. **GpuBuffer type errors** (2 errors)
+   - Cannot assign `GpuBuffer` to `HTMLCanvasElement | ImageBitmap`
 
 **Example:**
 
@@ -225,20 +227,20 @@ toast({
 
 **Apollo Client:**
 
-*   `useQueryClient` doesn't exist (use `useApolloClient` instead)
+- `useQueryClient` doesn't exist (use `useApolloClient` instead)
 
 **Framer Motion:**
 
-*   `onDoubleTap` prop doesn't exist (removed in recent versions)
+- `onDoubleTap` prop doesn't exist (removed in recent versions)
 
 **Web APIs:**
 
-*   `ScreenOrientation.lock()` doesn't exist (check browser support)
+- `ScreenOrientation.lock()` doesn't exist (check browser support)
 
 **Security:**
 
-*   PIN lock passing `null` instead of `undefined`
-*   Crypto operations with `Uint8Array<ArrayBufferLike>` vs `BufferSource`
+- PIN lock passing `null` instead of `undefined`
+- Crypto operations with `Uint8Array<ArrayBufferLike>` vs `BufferSource`
 
 ### 3.6 Code Quality Issues (15 errors)
 
@@ -270,7 +272,7 @@ src / lib / social / poller.ts
 src / lib / webrtc / screen - annotator.ts
 ```
 
-***
+---
 
 ## 4. Files with Most Errors
 
@@ -286,48 +288,50 @@ src / lib / webrtc / screen - annotator.ts
 
 **High-Risk Modules:**
 
-1.  **E2EE Implementation** (33 errors) - Encryption likely broken
-2.  **WebRTC/Calls** (13 errors) - Video calls likely broken
-3.  **Next.js Routes** (13 errors) - API routes broken
+1. **E2EE Implementation** (33 errors) - Encryption likely broken
+2. **WebRTC/Calls** (13 errors) - Video calls likely broken
+3. **Next.js Routes** (13 errors) - API routes broken
 
-***
+---
 
 ## 5. Error Breakdown by Type
 
-    Category                    | Count | %
-    ----------------------------|-------|------
-    E2EE/Signal Protocol        |  33   | 34%
-    Next.js 15 Params           |  13   | 13%
-    WebRTC/Media                |  13   | 13%
-    Code Quality                |  15   | 15%
-    Missing Dependencies        |   6   |  6%
-    Hook/State Issues           |   8   |  8%
-    Component Props             |   4   |  4%
-    Library API Misuse          |   6   |  6%
-    ----------------------------|-------|------
-    TOTAL                       |  98   | 100%
+```
+Category                    | Count | %
+----------------------------|-------|------
+E2EE/Signal Protocol        |  33   | 34%
+Next.js 15 Params           |  13   | 13%
+WebRTC/Media                |  13   | 13%
+Code Quality                |  15   | 15%
+Missing Dependencies        |   6   |  6%
+Hook/State Issues           |   8   |  8%
+Component Props             |   4   |  4%
+Library API Misuse          |   6   |  6%
+----------------------------|-------|------
+TOTAL                       |  98   | 100%
+```
 
-***
+---
 
 ## 6. Recommended Fix Priority
 
 ### Priority 1: Critical Path (Blocks Build)
 
-1.  ✅ **Install next-auth** or remove 3 API route files
-2.  ✅ **Fix Next.js 15 async params** in 5 route files
+1. ✅ **Install next-auth** or remove 3 API route files
+2. ✅ **Fix Next.js 15 async params** in 5 route files
 
 ### Priority 2: Core Features (Breaks Functionality)
 
-3.  Fix E2EE Signal Protocol integration (33 errors)
-4.  Fix WebRTC group call manager (11 errors)
-5.  Fix missing mobile dependencies or add type guards
+3. Fix E2EE Signal Protocol integration (33 errors)
+4. Fix WebRTC group call manager (11 errors)
+5. Fix missing mobile dependencies or add type guards
 
 ### Priority 3: Quality (Warnings/Minor Issues)
 
-6.  Fix undefined variables (3 instances)
-7.  Fix toast API usage (2 instances)
-8.  Fix Apollo Client `useQueryClient` → `useApolloClient`
-9.  Remove framer-motion `onDoubleTap` usage
+6. Fix undefined variables (3 instances)
+7. Fix toast API usage (2 instances)
+8. Fix Apollo Client `useQueryClient` → `useApolloClient`
+9. Remove framer-motion `onDoubleTap` usage
 10. Fix null/undefined inconsistencies
 
 ### Priority 4: Nice to Have
@@ -336,51 +340,51 @@ src / lib / webrtc / screen - annotator.ts
 12. Fix duplicate object keys
 13. Add proper type guards for platform-specific code
 
-***
+---
 
 ## 7. Ignored Warnings
 
-*   Webpack cache failures (non-breaking)
-*   Next.js experimental features notice
+- Webpack cache failures (non-breaking)
+- Next.js experimental features notice
 
-***
+---
 
 ## 8. Quick Wins (Easy Fixes)
 
 These can be fixed with simple find/replace or one-line changes:
 
-1.  **Async params** (13 files):
+1. **Async params** (13 files):
 
-    ```typescript
-    - { params }: { params: { id: string } }
-    + { params }: { params: Promise<{ id: string }> }
+   ```typescript
+   - { params }: { params: { id: string } }
+   + { params }: { params: Promise<{ id: string }> }
 
-    - const { id } = params
-    + const { id } = await params
-    ```
+   - const { id } = params
+   + const { id } = await params
+   ```
 
-2.  **useQueryClient** (2 files):
+2. **useQueryClient** (2 files):
 
-    ```typescript
-    - import { useQueryClient } from '@apollo/client'
-    + import { useApolloClient } from '@apollo/client'
+   ```typescript
+   - import { useQueryClient } from '@apollo/client'
+   + import { useApolloClient } from '@apollo/client'
 
-    - const queryClient = useQueryClient()
-    + const client = useApolloClient()
-    ```
+   - const queryClient = useQueryClient()
+   + const client = useApolloClient()
+   ```
 
-3.  **Null to undefined** (2 files):
+3. **Null to undefined** (2 files):
 
-    ```typescript
-    ;-handleLock(null) + handleLock(undefined)
-    ```
+   ```typescript
+   ;-handleLock(null) + handleLock(undefined)
+   ```
 
-4.  **Remove duration from toast** (2 files):
-    ```typescript
-    ;-toast({ duration: 3000, title: '...' }) + toast({ title: '...' })
-    ```
+4. **Remove duration from toast** (2 files):
+   ```typescript
+   ;-toast({ duration: 3000, title: '...' }) + toast({ title: '...' })
+   ```
 
-***
+---
 
 ## 9. Testing Recommendations
 
@@ -403,43 +407,45 @@ pnpm test
 pnpm test:e2e
 ```
 
-***
+---
 
 ## 10. Next Steps
 
-1.  **Immediate:** Fix critical path (install next-auth, fix async params)
-2.  **Short-term:** Decide E2EE strategy (fix Signal integration or remove?)
-3.  **Medium-term:** Fix WebRTC issues or disable group calls
-4.  **Long-term:** Add proper CI type checking to prevent regressions
+1. **Immediate:** Fix critical path (install next-auth, fix async params)
+2. **Short-term:** Decide E2EE strategy (fix Signal integration or remove?)
+3. **Medium-term:** Fix WebRTC issues or disable group calls
+4. **Long-term:** Add proper CI type checking to prevent regressions
 
-***
+---
 
 ## Appendix: Full Error Log
 
 Complete output saved to:
 
-*   `/Users/admin/Sites/nself-chat/build-output.txt`
-*   `/Users/admin/Sites/nself-chat/typecheck-output.txt`
+- `/Users/admin/Sites/nself-chat/build-output.txt`
+- `/Users/admin/Sites/nself-chat/typecheck-output.txt`
 
 **Build Command Output:**
 
-    Failed to compile.
+```
+Failed to compile.
 
-    ./src/app/api/calls/accept/route.ts
-    Module not found: Can't resolve 'next-auth'
+./src/app/api/calls/accept/route.ts
+Module not found: Can't resolve 'next-auth'
 
-    ./src/app/api/calls/decline/route.ts
-    Module not found: Can't resolve 'next-auth'
+./src/app/api/calls/decline/route.ts
+Module not found: Can't resolve 'next-auth'
 
-    ./src/app/api/calls/end/route.ts
-    Module not found: Can't resolve 'next-auth'
+./src/app/api/calls/end/route.ts
+Module not found: Can't resolve 'next-auth'
 
-    > Build failed because of webpack errors
+> Build failed because of webpack errors
+```
 
-**Total TypeScript Errors:** 98\
-**Blocking Errors:** 6 (missing dependencies)\
+**Total TypeScript Errors:** 98  
+**Blocking Errors:** 6 (missing dependencies)  
 **Fixable Errors:** 92
 
-***
+---
 
-*Report generated by analyzing `pnpm build` and `pnpm type-check` output.*
+_Report generated by analyzing `pnpm build` and `pnpm type-check` output._

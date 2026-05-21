@@ -1,19 +1,19 @@
 # nchat Migration Inventory — P102 Baseline Snapshot
 
-**Generated:** 2026-05-14 (S20 audit, pre-P102 migration)\
-**Last verified:** 2026-05-14 (P102 Wave 6 S20-T01..T04 — extended route listing, CI/CD count confirmed, V08 flags verified from source)\
-**Current stack:** Electron 33.2.0 desktop + Next.js 15.5.15 web (React 19.0.0) + Capacitor 6.2.0 mobile\
-**Node.js requirement:** `>=20` (per `.node-version` in `frontend/`)\
-**Target stack (P102):** Tauri 2 desktop + React + Vite + shadcn/ui + @nself/\* shared packages\
-**App Router route count:** 35 segments (30 page routes + 5 root files)\
-**Electron main process files:** 7 (`frontend/platforms/desktop/src/main/`)\
-**IPC methods:** 20 (contextBridge DesktopAPI)\
-**CI/CD workflows:** 46 total (`.github/workflows/`)\
-**Dispositions:** keep | migrate | discard | replace
+**Generated:** 2026-05-14 (S20 audit, pre-P102 migration)  
+**Last verified:** 2026-05-14 (P102 Wave 6 S20-T01..T04 — extended route listing, CI/CD count confirmed, V08 flags verified from source)  
+**Current stack:** Electron 33.2.0 desktop + Next.js 15.5.15 web (React 19.0.0) + Capacitor 6.2.0 mobile  
+**Node.js requirement:** `>=20` (per `.node-version` in `frontend/`)  
+**Target stack (P102):** Tauri 2 desktop + React + Vite + shadcn/ui + @nself/* shared packages  
+**App Router route count:** 35 segments (30 page routes + 5 root files)  
+**Electron main process files:** 7 (`frontend/platforms/desktop/src/main/`)  
+**IPC methods:** 20 (contextBridge DesktopAPI)  
+**CI/CD workflows:** 46 total (`.github/workflows/`)  
+**Dispositions:** keep | migrate | discard | replace  
 
 **⚠ Clean Root violations:** `frontend/QA-REPORT.md` and `frontend/RESTRUCTURE-SUMMARY.md` — move to `.github/wiki/qa/` in S21. See §Clean Root Violations below.
 
-***
+---
 
 ## Electron Main Process (`frontend/platforms/desktop/src/main/`)
 
@@ -52,7 +52,7 @@
 | `clipboard.hasImage()` | migrate | clipboard-manager hasImage() |
 | `drag.startFile(path)` | migrate | Tauri 2 drag-and-drop emit (startDragging) |
 
-***
+---
 
 ## Desktop Renderer (`frontend/platforms/desktop/`)
 
@@ -63,7 +63,7 @@
 | `vite.config.ts` (desktop) | **migrate** | Adjust for Tauri 2 Vite plugin (`@tauri-apps/vite-plugin`) |
 | Workspace deps: @nself-chat/core, api, state, ui, config | **keep** | Shared package architecture survives migration |
 
-***
+---
 
 ## Next.js 15 Frontend (`frontend/`)
 
@@ -136,7 +136,7 @@ All 35 App Router route segments migrate to React Router v6 (SPA). Disposition: 
 | Apollo Client hooks | **keep** | Apollo 3.14 + React 19 compatible with Vite |
 | Zustand stores | **keep** | Zustand 5 framework-agnostic |
 
-***
+---
 
 ## Dependencies (`frontend/package.json`)
 
@@ -153,7 +153,7 @@ All 35 App Router route segments migrate to React Router v6 (SPA). Disposition: 
 | `@capacitor/core ^6.2.0` | 6.2.0 | **discard** | Replaced by Tauri 2 mobile (S22+) |
 | shadcn/ui + radix-ui | current | **keep** | No change needed |
 
-***
+---
 
 ## Brand Assets (`frontend/public/`)
 
@@ -169,21 +169,21 @@ All 35 App Router route segments migrate to React Router v6 (SPA). Disposition: 
 | `favicon-32x32.png` | **keep** | Favicon |
 | `favicon-48x48.png` | **keep** | Favicon |
 | `favicon.ico` | **keep** | Favicon |
-| `manifest.json` | **migrate** | Update theme\_color + icons for Tauri 2 web context |
+| `manifest.json` | **migrate** | Update theme_color + icons for Tauri 2 web context |
 | `sw.js` | **migrate** | Service worker — retain PWA offline support in Vite build |
 
-***
+---
 
 ## Mobile — Store Listings
 
 | File | Disposition | Notes |
 |------|------------|-------|
-| `platforms/mobile/app-store/metadata.json` | **keep** | bundleId: `com.nself.chat`; category: SOCIAL\_NETWORKING; contentRating: 4+ — no changes needed for P102 inventory phase |
+| `platforms/mobile/app-store/metadata.json` | **keep** | bundleId: `com.nself.chat`; category: SOCIAL_NETWORKING; contentRating: 4+ — no changes needed for P102 inventory phase |
 | `platforms/mobile/play-store/metadata.json` | **keep** | packageName: `com.nself.chat`; category: SOCIAL — no changes needed |
 
 **Note:** Both platforms use `com.nself.chat` — preserve through Tauri 2 mobile migration (S22).
 
-***
+---
 
 ## CI/CD Workflows (`.github/workflows/`)
 
@@ -247,7 +247,7 @@ All 35 App Router route segments migrate to React Router v6 (SPA). Disposition: 
 | `wiki-sync.yml` | No changes needed |
 | `clean-working-tree.yml` | No changes needed |
 
-***
+---
 
 ## Clean Root Violations
 
@@ -256,33 +256,31 @@ All 35 App Router route segments migrate to React Router v6 (SPA). Disposition: 
 | `frontend/QA-REPORT.md` | **discard from root** | Move to `frontend/.github/wiki/qa/QA-REPORT.md` in S21 cleanup |
 | `frontend/RESTRUCTURE-SUMMARY.md` | **discard from root** | Move to `frontend/.github/wiki/qa/RESTRUCTURE-SUMMARY.md` in S21 cleanup |
 
-***
+---
 
 ## Security Flags for S21
 
 ### V08-F03 — CRITICAL: IFrame Sandbox allow-same-origin Combo
-
-*   **File:** `frontend/src/components/white-label/Step6EmailTemplates.tsx`
-*   **Line:** 255
-*   **Issue:** `sandbox="allow-same-origin"` without explicit script denial. If any JavaScript executes inside the iframe, this attribute re-enables same-origin access (cookies, localStorage, sessionStorage).
-*   **Fix:** Change to `sandbox=""` (deny all) or `sandbox="allow-scripts"` (never combine with `allow-same-origin`).
+- **File:** `frontend/src/components/white-label/Step6EmailTemplates.tsx`
+- **Line:** 255
+- **Issue:** `sandbox="allow-same-origin"` without explicit script denial. If any JavaScript executes inside the iframe, this attribute re-enables same-origin access (cookies, localStorage, sessionStorage).
+- **Fix:** Change to `sandbox=""` (deny all) or `sandbox="allow-scripts"` (never combine with `allow-same-origin`).
 
 ### V08-F04 — HIGH: Markdown→DOM XSS via marked + dangerouslySetInnerHTML
+- **Dependency:** `marked ^17.0.4` (frontend/package.json)
+- **Unsafe sites (no DOMPurify):**
+  - `src/components/bot/bot-message.tsx` — `{ __html: formattedText }`
+  - `src/components/users/UserBio.tsx` — `{ __html: parsedBio }`
+  - `src/components/search/SearchResults.tsx` — source TBD
+  - `src/components/presence/TypingIndicator.tsx` — source TBD
+  - `src/components/dev/code-block.tsx` — source TBD
+- **Safe sites (DOMPurify present):**
+  - `src/components/chat/message-content.tsx` — uses DOMPurify ✓
+  - `src/components/chat/CodeBlock.tsx` — highlight.js output (confirm in S21)
+- **Changelog/release-notes component:** `marked(` call not pinpointed — S21 must `grep -r "marked\." src --include="*.tsx"` and audit all found files
+- **Fix:** Wrap all `marked.parse()` output in `DOMPurify.sanitize()` before passing to `dangerouslySetInnerHTML`.
 
-*   **Dependency:** `marked ^17.0.4` (frontend/package.json)
-*   **Unsafe sites (no DOMPurify):**
-    *   `src/components/bot/bot-message.tsx` — `{ __html: formattedText }`
-    *   `src/components/users/UserBio.tsx` — `{ __html: parsedBio }`
-    *   `src/components/search/SearchResults.tsx` — source TBD
-    *   `src/components/presence/TypingIndicator.tsx` — source TBD
-    *   `src/components/dev/code-block.tsx` — source TBD
-*   **Safe sites (DOMPurify present):**
-    *   `src/components/chat/message-content.tsx` — uses DOMPurify ✓
-    *   `src/components/chat/CodeBlock.tsx` — highlight.js output (confirm in S21)
-*   **Changelog/release-notes component:** `marked(` call not pinpointed — S21 must `grep -r "marked\." src --include="*.tsx"` and audit all found files
-*   **Fix:** Wrap all `marked.parse()` output in `DOMPurify.sanitize()` before passing to `dangerouslySetInnerHTML`.
-
-***
+---
 
 ## Migration Friction Assessment
 
