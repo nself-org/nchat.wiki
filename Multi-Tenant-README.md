@@ -4,12 +4,12 @@
 
 nself-chat now supports full multi-tenant SaaS deployment with:
 
-*   **Subdomain Routing**: `tenant1.nchat.app`, `tenant2.nchat.app`
-*   **Custom Domains**: `chat.acme.com` (optional)
-*   **Schema-Level Isolation**: Each tenant gets isolated PostgreSQL schema
-*   **Stripe Billing**: Integrated subscription management
-*   **Resource Limits**: Per-plan usage enforcement
-*   **Usage Tracking**: Real-time monitoring and analytics
+- **Subdomain Routing**: `tenant1.nchat.app`, `tenant2.nchat.app`
+- **Custom Domains**: `chat.acme.com` (optional)
+- **Schema-Level Isolation**: Each tenant gets isolated PostgreSQL schema
+- **Stripe Billing**: Integrated subscription management
+- **Resource Limits**: Per-plan usage enforcement
+- **Usage Tracking**: Real-time monitoring and analytics
 
 ## Quick Start
 
@@ -62,33 +62,37 @@ Or: `https://acme.nchat.app` (production)
 
 ### Database Structure
 
-    public (global)
-    ├── tenants              → Tenant metadata
-    ├── tenant_usage         → Usage statistics
-    ├── tenant_settings      → Configuration
-    ├── tenant_invitations   → Invite system
-    ├── tenant_audit_logs    → Audit trail
-    └── stripe_webhooks      → Billing events
+```
+public (global)
+├── tenants              → Tenant metadata
+├── tenant_usage         → Usage statistics
+├── tenant_settings      → Configuration
+├── tenant_invitations   → Invite system
+├── tenant_audit_logs    → Audit trail
+└── stripe_webhooks      → Billing events
 
-    tenant_acme (isolated)
-    ├── nchat_users          → Acme's users
-    ├── nchat_channels       → Acme's channels
-    ├── nchat_messages       → Acme's messages
-    └── ...                  → All chat tables
+tenant_acme (isolated)
+├── nchat_users          → Acme's users
+├── nchat_channels       → Acme's channels
+├── nchat_messages       → Acme's messages
+└── ...                  → All chat tables
 
-    tenant_demo (isolated)
-    ├── nchat_users
-    ├── nchat_channels
-    └── ...
+tenant_demo (isolated)
+├── nchat_users
+├── nchat_channels
+└── ...
+```
 
 ### Request Flow
 
-    1. User → acme.nchat.app
-    2. Middleware → Extract subdomain "acme"
-    3. Database → Fetch tenant metadata
-    4. Context → Set X-Tenant-Id, X-Tenant-Schema
-    5. Queries → All scoped to tenant_acme schema
-    6. Response → Tenant-branded UI
+```
+1. User → acme.nchat.app
+2. Middleware → Extract subdomain "acme"
+3. Database → Fetch tenant metadata
+4. Context → Set X-Tenant-Id, X-Tenant-Schema
+5. Queries → All scoped to tenant_acme schema
+6. Response → Tenant-branded UI
+```
 
 ## Key Components
 
@@ -175,51 +179,51 @@ function MyComponent() {
 
 ### Free Plan
 
-*   10 users
-*   5 channels
-*   1 GB storage
-*   1,000 API calls/month
-*   Basic features only
+- 10 users
+- 5 channels
+- 1 GB storage
+- 1,000 API calls/month
+- Basic features only
 
 ### Pro Plan ($15/month or $150/year)
 
-*   100 users
-*   50 channels
-*   100 GB storage
-*   50,000 API calls/month
-*   All features + analytics
+- 100 users
+- 50 channels
+- 100 GB storage
+- 50,000 API calls/month
+- All features + analytics
 
 ### Enterprise Plan ($99/month or $990/year)
 
-*   Unlimited users
-*   Unlimited channels
-*   Unlimited storage
-*   Unlimited API calls
-*   All features + SSO + priority support
+- Unlimited users
+- Unlimited channels
+- Unlimited storage
+- Unlimited API calls
+- All features + SSO + priority support
 
 ### Custom Plan (Contact Sales)
 
-*   Custom limits
-*   Custom features
-*   Dedicated support
-*   SLA guarantees
+- Custom limits
+- Custom features
+- Dedicated support
+- SLA guarantees
 
 ## API Routes
 
 ### Tenant Management
 
-*   `POST /api/tenants/create` - Create new tenant
-*   `GET /api/tenants/[id]` - Get tenant
-*   `PUT /api/tenants/[id]` - Update tenant
-*   `DELETE /api/tenants/[id]` - Delete tenant
-*   `GET /api/tenants/by-slug?slug=acme` - Get by subdomain
-*   `GET /api/tenants/by-domain?domain=chat.acme.com` - Get by custom domain
+- `POST /api/tenants/create` - Create new tenant
+- `GET /api/tenants/[id]` - Get tenant
+- `PUT /api/tenants/[id]` - Update tenant
+- `DELETE /api/tenants/[id]` - Delete tenant
+- `GET /api/tenants/by-slug?slug=acme` - Get by subdomain
+- `GET /api/tenants/by-domain?domain=chat.acme.com` - Get by custom domain
 
 ### Billing
 
-*   `POST /api/billing/checkout` - Create Stripe checkout
-*   `POST /api/billing/portal` - Access billing portal
-*   `POST /api/billing/webhook` - Stripe webhook endpoint
+- `POST /api/billing/checkout` - Create Stripe checkout
+- `POST /api/billing/portal` - Access billing portal
+- `POST /api/billing/webhook` - Stripe webhook endpoint
 
 ## Environment Variables
 
@@ -244,14 +248,14 @@ DATABASE_URL=postgresql://...
 
 ### Production Checklist
 
-*   \[ ] Wildcard DNS configured (`*.nchat.app`)
-*   \[ ] Wildcard SSL certificate installed
-*   \[ ] Stripe webhook endpoint configured
-*   \[ ] Database migration run
-*   \[ ] Redis cache configured
-*   \[ ] Environment variables set
-*   \[ ] Rate limiting enabled
-*   \[ ] Backups automated
+- [ ] Wildcard DNS configured (`*.nchat.app`)
+- [ ] Wildcard SSL certificate installed
+- [ ] Stripe webhook endpoint configured
+- [ ] Database migration run
+- [ ] Redis cache configured
+- [ ] Environment variables set
+- [ ] Rate limiting enabled
+- [ ] Backups automated
 
 ### Docker Deployment
 
@@ -297,18 +301,18 @@ CREATE POLICY tenants_owner_select ON public.tenants
 
 ### Tenant Isolation
 
-*   Each tenant schema completely isolated
-*   Middleware enforces schema scoping
-*   No shared tables between tenants
-*   Cross-tenant queries impossible
+- Each tenant schema completely isolated
+- Middleware enforces schema scoping
+- No shared tables between tenants
+- Cross-tenant queries impossible
 
 ### Rate Limiting
 
 Per-tenant rate limits based on plan:
 
-*   Free: 60 requests/minute
-*   Pro: 120 requests/minute
-*   Enterprise: 300 requests/minute
+- Free: 60 requests/minute
+- Pro: 120 requests/minute
+- Enterprise: 300 requests/minute
 
 ## Monitoring
 
@@ -343,20 +347,20 @@ curl https://acme.nchat.app/api/health
 
 ### Common Issues
 
-1.  **Tenant Not Found**
-    *   Check DNS propagation
-    *   Verify tenant exists in database
-    *   Check middleware logs
+1. **Tenant Not Found**
+   - Check DNS propagation
+   - Verify tenant exists in database
+   - Check middleware logs
 
-2.  **Stripe Webhook Failing**
-    *   Verify webhook secret
-    *   Check Stripe Dashboard events
-    *   Review webhook logs table
+2. **Stripe Webhook Failing**
+   - Verify webhook secret
+   - Check Stripe Dashboard events
+   - Review webhook logs table
 
-3.  **Cross-Tenant Data Leak**
-    *   CRITICAL: Suspend all tenants
-    *   Review RLS policies
-    *   Audit recent queries
+3. **Cross-Tenant Data Leak**
+   - CRITICAL: Suspend all tenants
+   - Review RLS policies
+   - Audit recent queries
 
 ## Migration Path
 
@@ -386,11 +390,11 @@ DEFAULT_TENANT_SLUG=default
 
 ## Support
 
-*   **Documentation**: `/docs/Multi-Tenant-Deployment.md`
-*   **GitHub Issues**: https://github.com/yourusername/nself-chat/issues
-*   **Email**: support@nchat.app
+- **Documentation**: `/docs/Multi-Tenant-Deployment.md`
+- **GitHub Issues**: https://github.com/yourusername/nself-chat/issues
+- **Email**: support@nchat.app
 
-***
+---
 
 **Version**: 0.5.0
 **Last Updated**: January 30, 2026

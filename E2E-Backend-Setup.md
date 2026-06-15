@@ -43,14 +43,14 @@ docker-compose.*.yml
 
 ## Provisioning steps in CI
 
-1.  Install nself CLI binary from GitHub release
-2.  Create `backend/.env` by copying `backend/.env.dev` (the nself CLI detects a project
-    via the presence of a bare `.env` file)
-3.  Create build-state marker so `--skip-build` skips the legacy artifact check
-4.  Run `nself start --skip-build --allow-legacy --quiet`
-5.  Wait for Hasura health (up to 120 s)
-6.  Wait for Auth health (up to 120 s)
-7.  Seed E2E test users via the Auth API
+1. Install nself CLI binary from GitHub release
+2. Create `backend/.env` by copying `backend/.env.dev` (the nself CLI detects a project
+   via the presence of a bare `.env` file)
+3. Create build-state marker so `--skip-build` skips the legacy artifact check
+4. Run `nself start --skip-build --allow-legacy --quiet`
+5. Wait for Hasura health (up to 120 s)
+6. Wait for Auth health (up to 120 s)
+7. Seed E2E test users via the Auth API
 
 ## Test users
 

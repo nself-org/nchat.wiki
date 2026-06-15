@@ -4,34 +4,34 @@ Complete guide to voice/video call and live streaming components in ɳChat v0.9.
 
 ## Table of Contents
 
-1.  [Overview](#overview)
-2.  [Core Components](#core-components)
-3.  [Supporting Components](#supporting-components)
-4.  [Hooks](#hooks)
-5.  [LiveKit Integration](#livekit-integration)
-6.  [Usage Examples](#usage-examples)
-7.  [Configuration](#configuration)
-8.  [Troubleshooting](#troubleshooting)
+1. [Overview](#overview)
+2. [Core Components](#core-components)
+3. [Supporting Components](#supporting-components)
+4. [Hooks](#hooks)
+5. [LiveKit Integration](#livekit-integration)
+6. [Usage Examples](#usage-examples)
+7. [Configuration](#configuration)
+8. [Troubleshooting](#troubleshooting)
 
-***
+---
 
 ## Overview
 
 ɳChat v0.9.1 includes production-ready WebRTC components built with **LiveKit** for:
 
-*   **Voice/Video Calls**: 1-on-1 and group calls (up to 100 participants)
-*   **Screen Sharing**: Share your screen with call participants
-*   **Live Streaming**: HLS/DASH streaming with chat and reactions
+- **Voice/Video Calls**: 1-on-1 and group calls (up to 100 participants)
+- **Screen Sharing**: Share your screen with call participants
+- **Live Streaming**: HLS/DASH streaming with chat and reactions
 
 ### Technology Stack
 
-*   **LiveKit**: WebRTC infrastructure (https://livekit.io)
-*   **LiveKit Client SDK**: `livekit-client` for browser WebRTC
-*   **LiveKit Server SDK**: `livekit-server-sdk` for token generation
-*   **LiveKit React Components**: `@livekit/components-react` for React integration
-*   **HLS.js**: For live streaming playback
+- **LiveKit**: WebRTC infrastructure (https://livekit.io)
+- **LiveKit Client SDK**: `livekit-client` for browser WebRTC
+- **LiveKit Server SDK**: `livekit-server-sdk` for token generation
+- **LiveKit React Components**: `@livekit/components-react` for React integration
+- **HLS.js**: For live streaming playback
 
-***
+---
 
 ## Core Components
 
@@ -43,16 +43,16 @@ Full-screen call window with video grid layout.
 
 **Features**:
 
-*   Dynamic grid sizing (1, 2, 4, 9, 16, 25 layouts)
-*   Local video preview (self-view)
-*   Remote participant videos
-*   Call controls integration
-*   Participant list sidebar
-*   Call duration timer
-*   Connection quality indicator
-*   Picture-in-picture support
-*   Fullscreen toggle
-*   Settings menu
+- Dynamic grid sizing (1, 2, 4, 9, 16, 25 layouts)
+- Local video preview (self-view)
+- Remote participant videos
+- Call controls integration
+- Participant list sidebar
+- Call duration timer
+- Connection quality indicator
+- Picture-in-picture support
+- Fullscreen toggle
+- Settings menu
 
 **Props**:
 
@@ -101,7 +101,7 @@ import { CallWindow } from '@/components/voice-video/CallWindow'
 />
 ```
 
-***
+---
 
 ### 2. StreamPlayer
 
@@ -111,16 +111,16 @@ HLS video player for live streaming.
 
 **Features**:
 
-*   HLS video playback
-*   Stream controls (play/pause, volume, seek)
-*   Viewer count display (real-time)
-*   Chat panel integration
-*   Stream reactions (hearts, likes, emojis)
-*   Quality selector (auto, 1080p, 720p, 480p, 360p)
-*   Fullscreen mode
-*   Picture-in-picture
-*   Share button
-*   Follow/subscribe button
+- HLS video playback
+- Stream controls (play/pause, volume, seek)
+- Viewer count display (real-time)
+- Chat panel integration
+- Stream reactions (hearts, likes, emojis)
+- Quality selector (auto, 1080p, 720p, 480p, 360p)
+- Fullscreen mode
+- Picture-in-picture
+- Share button
+- Follow/subscribe button
 
 **Props**:
 
@@ -161,7 +161,7 @@ import { StreamPlayer } from '@/components/voice-video/StreamPlayer'
 />
 ```
 
-***
+---
 
 ### 3. CallControls
 
@@ -171,16 +171,16 @@ Reusable control bar for voice/video calls.
 
 **Features**:
 
-*   Mute/unmute button with visual feedback
-*   Video on/off button
-*   Screen share button
-*   Recording button
-*   Participant count badge
-*   Settings button
-*   End call button (prominent red)
-*   More options menu
-*   Tooltips for all buttons
-*   **Keyboard shortcuts**: M (mute), V (video), Shift+S (screen share), C (chat), P (participants)
+- Mute/unmute button with visual feedback
+- Video on/off button
+- Screen share button
+- Recording button
+- Participant count badge
+- Settings button
+- End call button (prominent red)
+- More options menu
+- Tooltips for all buttons
+- **Keyboard shortcuts**: M (mute), V (video), Shift+S (screen share), C (chat), P (participants)
 
 **Props**:
 
@@ -210,7 +210,7 @@ interface CallControlsProps {
 }
 ```
 
-***
+---
 
 ### 4. ParticipantGrid
 
@@ -220,28 +220,28 @@ Dynamic grid layout for call participants.
 
 **Features**:
 
-*   Dynamic grid sizing based on participant count
-*   Participant video tiles
-*   Audio level indicators (speaking animation)
-*   Name labels
-*   Pin/unpin participants
-*   Spotlight mode (focus on one participant)
-*   Screen share layout (share + thumbnails)
-*   Empty states (no participants)
-*   Loading states (connecting)
-*   Muted/video-off indicators
+- Dynamic grid sizing based on participant count
+- Participant video tiles
+- Audio level indicators (speaking animation)
+- Name labels
+- Pin/unpin participants
+- Spotlight mode (focus on one participant)
+- Screen share layout (share + thumbnails)
+- Empty states (no participants)
+- Loading states (connecting)
+- Muted/video-off indicators
 
 **Layouts**:
 
-*   1 participant: 1x1
-*   2 participants: 2x1
-*   3-4 participants: 2x2
-*   5-6 participants: 3x2
-*   7-9 participants: 3x3
-*   10-16 participants: 4x4
-*   17+ participants: Paginated view
+- 1 participant: 1x1
+- 2 participants: 2x1
+- 3-4 participants: 2x2
+- 5-6 participants: 3x2
+- 7-9 participants: 3x3
+- 10-16 participants: 4x4
+- 17+ participants: Paginated view
 
-***
+---
 
 ## Supporting Components
 
@@ -253,17 +253,17 @@ Individual participant video tile.
 
 **Features**:
 
-*   Video stream display
-*   Audio level indicator (speaking animation)
-*   Name label
-*   Muted/video-off indicators
-*   Pin/unpin button
-*   Connection quality indicator
-*   Fallback avatar when video is off
-*   Hover actions menu
-*   Host controls (mute participant, remove from call)
+- Video stream display
+- Audio level indicator (speaking animation)
+- Name label
+- Muted/video-off indicators
+- Pin/unpin button
+- Connection quality indicator
+- Fallback avatar when video is off
+- Hover actions menu
+- Host controls (mute participant, remove from call)
 
-***
+---
 
 ### 6. ScreenShareView
 
@@ -273,16 +273,16 @@ Optimized layout for screen sharing.
 
 **Features**:
 
-*   Large screen share area
-*   Small participant thumbnails (sidebar or bottom)
-*   Auto-adjust layout based on screen aspect ratio
-*   Screen share controls overlay
-*   Quality indicator
-*   Presenter name badge
-*   Stop sharing button (for presenter)
-*   Fullscreen support
+- Large screen share area
+- Small participant thumbnails (sidebar or bottom)
+- Auto-adjust layout based on screen aspect ratio
+- Screen share controls overlay
+- Quality indicator
+- Presenter name badge
+- Stop sharing button (for presenter)
+- Fullscreen support
 
-***
+---
 
 ### 7. CallNotification
 
@@ -292,14 +292,14 @@ Incoming call notification modal.
 
 **Features**:
 
-*   Caller information display
-*   Accept with video/audio options
-*   Decline button
-*   Ringtone support (customizable)
-*   Auto-dismiss after timeout (default: 30 seconds)
-*   Call type indicator (voice/video)
-*   Multiple call queue handling
-*   Pulsing ring animation
+- Caller information display
+- Accept with video/audio options
+- Decline button
+- Ringtone support (customizable)
+- Auto-dismiss after timeout (default: 30 seconds)
+- Call type indicator (voice/video)
+- Multiple call queue handling
+- Pulsing ring animation
 
 **Usage**:
 
@@ -322,7 +322,7 @@ import { CallNotification } from '@/components/voice-video/CallNotification'
 />
 ```
 
-***
+---
 
 ## Hooks
 
@@ -334,11 +334,11 @@ Main hook for call management.
 
 **Features**:
 
-*   Connect to LiveKit room
-*   Manage participants
-*   Handle call state (connecting, connected, ended)
-*   Provide call controls
-*   Real-time updates via WebSocket
+- Connect to LiveKit room
+- Manage participants
+- Handle call state (connecting, connected, ended)
+- Provide call controls
+- Real-time updates via WebSocket
 
 **Usage**:
 
@@ -368,12 +368,12 @@ Hook for stream playback.
 
 **Features**:
 
-*   Connect to HLS stream
-*   Manage viewer count
-*   Handle stream state
-*   Real-time chat integration
+- Connect to HLS stream
+- Manage viewer count
+- Handle stream state
+- Real-time chat integration
 
-***
+---
 
 ## LiveKit Integration
 
@@ -383,13 +383,13 @@ Hook for stream playback.
 
 **Features**:
 
-*   Singleton client instance
-*   Room connection management
-*   Track publishing (audio/video/screen)
-*   Device control (mute, camera, screen share)
-*   Camera switching (front/back on mobile)
-*   Event listeners (participants, tracks, quality)
-*   Auto-reconnection
+- Singleton client instance
+- Room connection management
+- Track publishing (audio/video/screen)
+- Device control (mute, camera, screen share)
+- Camera switching (front/back on mobile)
+- Event listeners (participants, tracks, quality)
+- Auto-reconnection
 
 **Usage**:
 
@@ -456,7 +456,7 @@ Generates JWT tokens for LiveKit room access.
 }
 ```
 
-***
+---
 
 ## Usage Examples
 
@@ -535,7 +535,7 @@ const handleScreenShare = async () => {
 }
 ```
 
-***
+---
 
 ## Configuration
 
@@ -554,7 +554,7 @@ LIVEKIT_API_SECRET=your-api-secret
 
 ### LiveKit Server Setup
 
-1.  Install LiveKit server:
+1. Install LiveKit server:
 
 ```bash
 # macOS
@@ -565,7 +565,7 @@ docker run --rm -p 7880:7880 -p 7881:7881 -p 7882:7882/udp \
   livekit/livekit-server --dev
 ```
 
-2.  Generate API keys:
+2. Generate API keys:
 
 ```bash
 livekit-cli create-token \
@@ -576,7 +576,7 @@ livekit-cli create-token \
   --valid-for 24h
 ```
 
-***
+---
 
 ## Troubleshooting
 
@@ -584,34 +584,34 @@ livekit-cli create-token \
 
 **1. "Failed to connect to call"**
 
-*   Check LiveKit server is running: `livekit-server --dev`
-*   Verify `NEXT_PUBLIC_LIVEKIT_URL` in `.env.local`
-*   Check firewall/network restrictions
+- Check LiveKit server is running: `livekit-server --dev`
+- Verify `NEXT_PUBLIC_LIVEKIT_URL` in `.env.local`
+- Check firewall/network restrictions
 
 **2. "No video stream"**
 
-*   Browser permissions: Allow camera/microphone access
-*   Check device availability: `navigator.mediaDevices.enumerateDevices()`
-*   Verify video is enabled: `isVideoEnabled={true}`
+- Browser permissions: Allow camera/microphone access
+- Check device availability: `navigator.mediaDevices.enumerateDevices()`
+- Verify video is enabled: `isVideoEnabled={true}`
 
 **3. "Screen share not working"**
 
-*   Browser support: Chrome/Edge support screen sharing
-*   User cancelled: Handle `DOMException` errors
-*   Check permissions in browser settings
+- Browser support: Chrome/Edge support screen sharing
+- User cancelled: Handle `DOMException` errors
+- Check permissions in browser settings
 
 **4. "Poor call quality"**
 
-*   Check network connection quality
-*   Reduce video quality: Use lower presets
-*   Enable adaptive streaming: `adaptiveStream: true`
-*   Check CPU usage: Lower resolution if needed
+- Check network connection quality
+- Reduce video quality: Use lower presets
+- Enable adaptive streaming: `adaptiveStream: true`
+- Check CPU usage: Lower resolution if needed
 
 **5. "Token expired"**
 
-*   Default TTL is 6 hours
-*   Refresh token before expiry
-*   Handle `ConnectionStateChanged` event
+- Default TTL is 6 hours
+- Refresh token before expiry
+- Handle `ConnectionStateChanged` event
 
 ### Debug Mode
 
@@ -632,30 +632,30 @@ client.getRoom()?.on('*', (event) => {
 
 ### Network Requirements
 
-*   **Ports**: 7880 (WebSocket), 7881 (HTTP), 7882/UDP (WebRTC)
-*   **Bandwidth**:
-    *   Voice: 32-64 kbps
-    *   Video 360p: 500 kbps
-    *   Video 720p: 1.5 Mbps
-    *   Video 1080p: 3 Mbps
-    *   Screen share: 1-2 Mbps
-*   **Latency**: < 150ms for best quality
+- **Ports**: 7880 (WebSocket), 7881 (HTTP), 7882/UDP (WebRTC)
+- **Bandwidth**:
+  - Voice: 32-64 kbps
+  - Video 360p: 500 kbps
+  - Video 720p: 1.5 Mbps
+  - Video 1080p: 3 Mbps
+  - Screen share: 1-2 Mbps
+- **Latency**: < 150ms for best quality
 
-***
+---
 
 ## Additional Resources
 
-*   **LiveKit Docs**: https://docs.livekit.io
-*   **LiveKit React Components**: https://docs.livekit.io/reference/components/react
-*   **WebRTC Best Practices**: https://webrtc.org/getting-started/testing
-*   **HLS.js Docs**: https://github.com/video-dev/hls.js
+- **LiveKit Docs**: https://docs.livekit.io
+- **LiveKit React Components**: https://docs.livekit.io/reference/components/react
+- **WebRTC Best Practices**: https://webrtc.org/getting-started/testing
+- **HLS.js Docs**: https://github.com/video-dev/hls.js
 
-***
+---
 
 ## Support
 
 For issues or questions:
 
-*   GitHub Issues: https://github.com/nself-org/nself-chat/issues
-*   Discord: https://discord.gg/nself
-*   Email: support@nself.org
+- GitHub Issues: https://github.com/nself-org/nself-chat/issues
+- Discord: https://discord.gg/nself
+- Email: support@nself.org

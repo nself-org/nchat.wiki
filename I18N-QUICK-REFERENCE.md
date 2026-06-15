@@ -202,7 +202,7 @@ t('errors.tryAgain') // "Try again"
 
 ## Adding New Translations
 
-1.  **Add to English file** (`public/locales/en/common.json`):
+1. **Add to English file** (`public/locales/en/common.json`):
 
 ```json
 {
@@ -213,14 +213,14 @@ t('errors.tryAgain') // "Try again"
 }
 ```
 
-2.  **Use in component**:
+2. **Use in component**:
 
 ```typescript
 const { t } = useI18n()
 <h1>{t('myFeature.title')}</h1>
 ```
 
-3.  **Translate to other languages**:
+3. **Translate to other languages**:
 
 ```bash
 # Copy to all locales
@@ -231,7 +231,7 @@ done
 # Edit each file and translate
 ```
 
-4.  **Validate**:
+4. **Validate**:
 
 ```bash
 pnpm tsx scripts/validate-translations.ts
@@ -239,7 +239,7 @@ pnpm tsx scripts/validate-translations.ts
 
 ## Best Practices
 
-1.  **Always use translation keys, never hardcoded text**:
+1. **Always use translation keys, never hardcoded text**:
 
 ```typescript
 // Good ✅
@@ -249,7 +249,7 @@ pnpm tsx scripts/validate-translations.ts
 <button>Save</button>
 ```
 
-2.  **Provide context for translators**:
+2. **Provide context for translators**:
 
 ```json
 {
@@ -260,7 +260,7 @@ pnpm tsx scripts/validate-translations.ts
 }
 ```
 
-3.  **Use namespaces for organization**:
+3. **Use namespaces for organization**:
 
 ```json
 // common.json - general UI
@@ -269,7 +269,7 @@ pnpm tsx scripts/validate-translations.ts
 // errors.json - error messages
 ```
 
-4.  **Handle plurals correctly**:
+4. **Handle plurals correctly**:
 
 ```json
 {
@@ -278,7 +278,7 @@ pnpm tsx scripts/validate-translations.ts
 }
 ```
 
-5.  **Keep keys organized**:
+5. **Keep keys organized**:
 
 ```json
 {
@@ -333,8 +333,8 @@ console.log(config.numberLocale)
 
 ## Resources
 
-*   Full docs: `/docs/I18N-ACCESSIBILITY-IMPLEMENTATION.md`
-*   Locale config: `/src/lib/i18n/locales.ts`
-*   i18n config: `/src/lib/i18n/config.ts`
-*   Translation files: `/public/locales/`
-*   Validation: `/scripts/validate-translations.ts`
+- Full docs: `/docs/I18N-ACCESSIBILITY-IMPLEMENTATION.md`
+- Locale config: `/src/lib/i18n/locales.ts`
+- i18n config: `/src/lib/i18n/config.ts`
+- Translation files: `/public/locales/`
+- Validation: `/scripts/validate-translations.ts`
