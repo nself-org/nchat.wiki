@@ -14,193 +14,179 @@ Complete vector database infrastructure for semantic search using PostgreSQL pgv
 
 ✅ **Vector Storage**
 
-- PostgreSQL pgvector extension
-- 1536-dimensional embeddings (OpenAI)
-- HNSW index for fast similarity search
-- Automatic embedding triggers
+*   PostgreSQL pgvector extension
+*   1536-dimensional embeddings (OpenAI)
+*   HNSW index for fast similarity search
+*   Automatic embedding triggers
 
 ✅ **Embedding Generation**
 
-- OpenAI API integration (3 models supported)
-- Batch processing (up to 2048 embeddings)
-- Automatic deduplication via content hash
-- Failed embedding retry logic
+*   OpenAI API integration (3 models supported)
+*   Batch processing (up to 2048 embeddings)
+*   Automatic deduplication via content hash
+*   Failed embedding retry logic
 
 ✅ **Search Operations**
 
-- Semantic similarity search
-- Multiple distance metrics (cosine, L2, inner product)
-- Channel and user filtering
-- Configurable thresholds
+*   Semantic similarity search
+*   Multiple distance metrics (cosine, L2, inner product)
+*   Channel and user filtering
+*   Configurable thresholds
 
 ✅ **Background Processing**
 
-- Continuous queue processing worker
-- Periodic maintenance worker
-- Automatic index optimization
-- Cache cleanup
+*   Continuous queue processing worker
+*   Periodic maintenance worker
+*   Automatic index optimization
+*   Cache cleanup
 
 ✅ **Monitoring & Analytics**
 
-- Real-time performance metrics
-- Quality score tracking
-- Cost tracking and reporting
-- Cache efficiency monitoring
+*   Real-time performance metrics
+*   Quality score tracking
+*   Cost tracking and reporting
+*   Cache efficiency monitoring
 
 ✅ **Admin Dashboard**
 
-- Live coverage statistics
-- Job progress tracking
-- Performance charts
-- Index health metrics
+*   Live coverage statistics
+*   Job progress tracking
+*   Performance charts
+*   Index health metrics
 
 ## Architecture
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        Admin UI                             │
-│  (EmbeddingsDashboard.tsx)                                 │
-│  - Coverage stats      - Job management                     │
-│  - Performance charts  - Cost tracking                      │
-└────────────────┬────────────────────────────────────────────┘
-                 │
-┌────────────────▼────────────────────────────────────────────┐
-│                     API Routes                              │
-│  - /api/admin/embeddings/generate                          │
-│  - /api/admin/embeddings/status                            │
-│  - /api/admin/embeddings/stats                             │
-│  - /api/admin/embeddings/cancel                            │
-└────────────────┬────────────────────────────────────────────┘
-                 │
-┌────────────────▼────────────────────────────────────────────┐
-│                Embedding Pipeline                           │
-│  (embedding-pipeline.ts)                                    │
-│  - Job orchestration    - Progress tracking                │
-│  - Batch processing     - Error handling                   │
-└─────┬───────────────────────────────────────────┬──────────┘
-      │                                           │
-┌─────▼─────────────────────┐      ┌─────────────▼──────────┐
-│   Embedding Service       │      │    Vector Store        │
-│  (embedding-service.ts)   │      │  (vector-store.ts)     │
-│  - OpenAI API client      │      │  - Similarity search   │
-│  - Batch operations       │      │  - Insert/update       │
-│  - Cache management       │      │  - Index health        │
-│  - Cost tracking          │      │  - Coverage stats      │
-└───────────┬───────────────┘      └────────────┬───────────┘
-            │                                   │
-┌───────────▼───────────────────────────────────▼───────────┐
-│                      PostgreSQL                            │
-│  - nchat_messages.embedding (vector(1536))                │
-│  - nchat_embedding_cache (deduplication)                  │
-│  - nchat_embedding_queue (async processing)               │
-│  - nchat_embedding_jobs (progress tracking)               │
-│  - nchat_embedding_stats (analytics)                      │
-└────────────────────────────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────────────────────────────┐
+    │                        Admin UI                             │
+    │  (EmbeddingsDashboard.tsx)                                 │
+    │  - Coverage stats      - Job management                     │
+    │  - Performance charts  - Cost tracking                      │
+    └────────────────┬────────────────────────────────────────────┘
+                     │
+    ┌────────────────▼────────────────────────────────────────────┐
+    │                     API Routes                              │
+    │  - /api/admin/embeddings/generate                          │
+    │  - /api/admin/embeddings/status                            │
+    │  - /api/admin/embeddings/stats                             │
+    │  - /api/admin/embeddings/cancel                            │
+    └────────────────┬────────────────────────────────────────────┘
+                     │
+    ┌────────────────▼────────────────────────────────────────────┐
+    │                Embedding Pipeline                           │
+    │  (embedding-pipeline.ts)                                    │
+    │  - Job orchestration    - Progress tracking                │
+    │  - Batch processing     - Error handling                   │
+    └─────┬───────────────────────────────────────────┬──────────┘
+          │                                           │
+    ┌─────▼─────────────────────┐      ┌─────────────▼──────────┐
+    │   Embedding Service       │      │    Vector Store        │
+    │  (embedding-service.ts)   │      │  (vector-store.ts)     │
+    │  - OpenAI API client      │      │  - Similarity search   │
+    │  - Batch operations       │      │  - Insert/update       │
+    │  - Cache management       │      │  - Index health        │
+    │  - Cost tracking          │      │  - Coverage stats      │
+    └───────────┬───────────────┘      └────────────┬───────────┘
+                │                                   │
+    ┌───────────▼───────────────────────────────────▼───────────┐
+    │                      PostgreSQL                            │
+    │  - nchat_messages.embedding (vector(1536))                │
+    │  - nchat_embedding_cache (deduplication)                  │
+    │  - nchat_embedding_queue (async processing)               │
+    │  - nchat_embedding_jobs (progress tracking)               │
+    │  - nchat_embedding_stats (analytics)                      │
+    └────────────────────────────────────────────────────────────┘
 
 ## File Structure
 
 ### Database
 
-```
-.backend/migrations/
-└── 031_vector_search_infrastructure.sql    # Complete migration
-    ├── pgvector extension setup
-    ├── Message embedding columns
-    ├── HNSW index creation
-    ├── Supporting tables (jobs, queue, cache, stats)
-    ├── Search functions
-    └── Maintenance functions
-```
+    .backend/migrations/
+    └── 031_vector_search_infrastructure.sql    # Complete migration
+        ├── pgvector extension setup
+        ├── Message embedding columns
+        ├── HNSW index creation
+        ├── Supporting tables (jobs, queue, cache, stats)
+        ├── Search functions
+        └── Maintenance functions
 
 ### Backend Services
 
-```
-src/lib/
-├── database/
-│   └── vector-store.ts                     # Vector operations
-│       ├── VectorStore class
-│       ├── Similarity search
-│       ├── Batch operations
-│       ├── Coverage & health metrics
-│       └── Vector math utilities
-│
-├── ai/
-│   ├── embedding-service.ts                # OpenAI integration
-│   │   ├── EmbeddingService class
-│   │   ├── Single/batch generation
-│   │   ├── Cache management
-│   │   └── Cost tracking
-│   │
-│   ├── embedding-pipeline.ts               # Orchestration
-│   │   ├── EmbeddingPipeline class
-│   │   ├── Job management
-│   │   ├── Progress tracking
-│   │   └── Retry logic
-│   │
-│   ├── embedding-utils.ts                  # Utilities
-│   │   ├── Vector operations
-│   │   ├── Quality metrics
-│   │   ├── Dimension reduction
-│   │   └── Monitoring helpers
-│   │
-│   └── embedding-monitor.ts                # Monitoring
-│       ├── EmbeddingMonitor class
-│       ├── Performance tracking
-│       ├── Quality metrics
-│       └── Alert system
-```
+    src/lib/
+    ├── database/
+    │   └── vector-store.ts                     # Vector operations
+    │       ├── VectorStore class
+    │       ├── Similarity search
+    │       ├── Batch operations
+    │       ├── Coverage & health metrics
+    │       └── Vector math utilities
+    │
+    ├── ai/
+    │   ├── embedding-service.ts                # OpenAI integration
+    │   │   ├── EmbeddingService class
+    │   │   ├── Single/batch generation
+    │   │   ├── Cache management
+    │   │   └── Cost tracking
+    │   │
+    │   ├── embedding-pipeline.ts               # Orchestration
+    │   │   ├── EmbeddingPipeline class
+    │   │   ├── Job management
+    │   │   ├── Progress tracking
+    │   │   └── Retry logic
+    │   │
+    │   ├── embedding-utils.ts                  # Utilities
+    │   │   ├── Vector operations
+    │   │   ├── Quality metrics
+    │   │   ├── Dimension reduction
+    │   │   └── Monitoring helpers
+    │   │
+    │   └── embedding-monitor.ts                # Monitoring
+    │       ├── EmbeddingMonitor class
+    │       ├── Performance tracking
+    │       ├── Quality metrics
+    │       └── Alert system
 
 ### Workers
 
-```
-src/workers/
-├── embedding-worker.ts                     # Queue processor
-│   ├── Continuous polling
-│   ├── Batch processing
-│   ├── Error handling
-│   └── Graceful shutdown
-│
-└── embedding-maintenance-worker.ts         # Maintenance
-    ├── Queue cleanup
-    ├── Cache cleanup
-    ├── Index optimization
-    └── Periodic scheduling
-```
+    src/workers/
+    ├── embedding-worker.ts                     # Queue processor
+    │   ├── Continuous polling
+    │   ├── Batch processing
+    │   ├── Error handling
+    │   └── Graceful shutdown
+    │
+    └── embedding-maintenance-worker.ts         # Maintenance
+        ├── Queue cleanup
+        ├── Cache cleanup
+        ├── Index optimization
+        └── Periodic scheduling
 
 ### API Routes
 
-```
-src/app/api/admin/embeddings/
-├── generate/
-│   └── route.ts                            # Start embedding jobs
-├── status/
-│   └── route.ts                            # Job status & history
-├── stats/
-│   └── route.ts                            # Comprehensive statistics
-└── cancel/
-    └── route.ts                            # Cancel running jobs
-```
+    src/app/api/admin/embeddings/
+    ├── generate/
+    │   └── route.ts                            # Start embedding jobs
+    ├── status/
+    │   └── route.ts                            # Job status & history
+    ├── stats/
+    │   └── route.ts                            # Comprehensive statistics
+    └── cancel/
+        └── route.ts                            # Cancel running jobs
 
 ### Admin UI
 
-```
-src/components/admin/embeddings/
-└── EmbeddingsDashboard.tsx                 # Main dashboard
-    ├── Coverage statistics
-    ├── Active job monitoring
-    ├── Performance metrics
-    ├── Index health
-    └── Recent jobs list
-```
+    src/components/admin/embeddings/
+    └── EmbeddingsDashboard.tsx                 # Main dashboard
+        ├── Coverage statistics
+        ├── Active job monitoring
+        ├── Performance metrics
+        ├── Index health
+        └── Recent jobs list
 
 ### Documentation
 
-```
-docs/
-├── Vector-Search-Setup.md                  # Setup & operations guide
-└── Vector-Search-Implementation.md         # This file
-```
+    docs/
+    ├── Vector-Search-Setup.md                  # Setup & operations guide
+    └── Vector-Search-Implementation.md         # This file
 
 ## Database Schema
 
@@ -391,8 +377,8 @@ Get job status.
 
 **Query Parameters:**
 
-- `jobId` (optional) - Specific job ID
-- `limit` (optional) - Number of recent jobs (default: 10)
+*   `jobId` (optional) - Specific job ID
+*   `limit` (optional) - Number of recent jobs (default: 10)
 
 **Response (single job):**
 
@@ -436,7 +422,7 @@ Get comprehensive statistics.
 
 **Query Parameters:**
 
-- `days` (optional) - Number of days to include (default: 30)
+*   `days` (optional) - Number of days to include (default: 30)
 
 **Response:**
 
@@ -641,21 +627,21 @@ const CACHE_CLEANUP_DAYS = 90 // Clean entries unused for 90+ days
 
 ### Optimization Tips
 
-1. **Batch Size**: 100-500 for optimal throughput
-2. **Workers**: 5-10 for parallel processing
-3. **Cache**: Maintains 80%+ hit rate over time
-4. **Index**: Auto-optimizes daily, manual rebuild if needed
-5. **Costs**: Caching reduces costs by 80%+
+1.  **Batch Size**: 100-500 for optimal throughput
+2.  **Workers**: 5-10 for parallel processing
+3.  **Cache**: Maintains 80%+ hit rate over time
+4.  **Index**: Auto-optimizes daily, manual rebuild if needed
+5.  **Costs**: Caching reduces costs by 80%+
 
 ## Monitoring & Alerts
 
 ### Key Metrics to Track
 
-1. **Coverage**: Target 95%+ embedded messages
-2. **Success Rate**: Target 98%+ successful embeddings
-3. **Cache Hit Rate**: Target 80%+ cache hits
-4. **Processing Time**: Target <2s per embedding
-5. **Cost per Embedding**: Track against budget
+1.  **Coverage**: Target 95%+ embedded messages
+2.  **Success Rate**: Target 98%+ successful embeddings
+3.  **Cache Hit Rate**: Target 80%+ cache hits
+4.  **Processing Time**: Target <2s per embedding
+5.  **Cost per Embedding**: Track against budget
 
 ### Alert Thresholds
 
@@ -675,7 +661,7 @@ if (dailyCost > budget) alert('warning', 'Over budget');
 
 ## Troubleshooting
 
-See [Vector-Search-Setup.md](./Vector-Search-Setup.md) for detailed troubleshooting guide.
+See [Vector-Search-Setup.md](./Vector-Search-Setup) for detailed troubleshooting guide.
 
 ### Quick Fixes
 
@@ -695,52 +681,52 @@ See [Vector-Search-Setup.md](./Vector-Search-Setup.md) for detailed troubleshoot
 
 ### Planned Features
 
-- [ ] Multi-model support (switch between small/large)
-- [ ] Custom embedding models (self-hosted)
-- [ ] Hybrid search (vector + keyword)
-- [ ] Query expansion and reranking
-- [ ] Semantic clustering and tagging
-- [ ] Real-time embedding updates
-- [ ] Advanced analytics dashboard
-- [ ] Cost optimization suggestions
+*   \[ ] Multi-model support (switch between small/large)
+*   \[ ] Custom embedding models (self-hosted)
+*   \[ ] Hybrid search (vector + keyword)
+*   \[ ] Query expansion and reranking
+*   \[ ] Semantic clustering and tagging
+*   \[ ] Real-time embedding updates
+*   \[ ] Advanced analytics dashboard
+*   \[ ] Cost optimization suggestions
 
 ### Potential Improvements
 
-- [ ] Dimension reduction for storage optimization
-- [ ] A/B testing framework for model comparison
-- [ ] Embedding versioning and migration tools
-- [ ] Multi-language support
-- [ ] Query performance profiling
-- [ ] Automated quality monitoring alerts
+*   \[ ] Dimension reduction for storage optimization
+*   \[ ] A/B testing framework for model comparison
+*   \[ ] Embedding versioning and migration tools
+*   \[ ] Multi-language support
+*   \[ ] Query performance profiling
+*   \[ ] Automated quality monitoring alerts
 
 ## Security Considerations
 
-1. **API Key Protection**: Store in environment, never commit
-2. **Access Control**: Restrict admin endpoints to authorized users
-3. **Rate Limiting**: Implement to prevent API abuse
-4. **Data Privacy**: Embeddings contain semantic information
-5. **Audit Logging**: Track all embedding operations
+1.  **API Key Protection**: Store in environment, never commit
+2.  **Access Control**: Restrict admin endpoints to authorized users
+3.  **Rate Limiting**: Implement to prevent API abuse
+4.  **Data Privacy**: Embeddings contain semantic information
+5.  **Audit Logging**: Track all embedding operations
 
 ## Conclusion
 
 The vector search infrastructure is production-ready with comprehensive features:
 
-- ✅ Automatic embedding generation
-- ✅ Fast similarity search
-- ✅ Cost-effective caching
-- ✅ Robust error handling
-- ✅ Real-time monitoring
-- ✅ Admin dashboard
-- ✅ Complete documentation
+*   ✅ Automatic embedding generation
+*   ✅ Fast similarity search
+*   ✅ Cost-effective caching
+*   ✅ Robust error handling
+*   ✅ Real-time monitoring
+*   ✅ Admin dashboard
+*   ✅ Complete documentation
 
 Ready for deployment in v0.7.0!
 
 ## Support & Resources
 
-- **Documentation**: [Vector-Search-Setup.md](./Vector-Search-Setup.md)
-- **Migration**: `.backend/migrations/031_vector_search_infrastructure.sql`
-- **Workers**: `src/workers/embedding-*.ts`
-- **Dashboard**: `src/components/admin/embeddings/EmbeddingsDashboard.tsx`
-- **API**: `src/app/api/admin/embeddings/`
+*   **Documentation**: [Vector-Search-Setup.md](./Vector-Search-Setup)
+*   **Migration**: `.backend/migrations/031_vector_search_infrastructure.sql`
+*   **Workers**: `src/workers/embedding-*.ts`
+*   **Dashboard**: `src/components/admin/embeddings/EmbeddingsDashboard.tsx`
+*   **API**: `src/app/api/admin/embeddings/`
 
 For issues or questions, check the setup guide or review worker logs.

@@ -2,7 +2,7 @@
 
 Quick reference for using the production logging system.
 
----
+***
 
 ## Quick Start
 
@@ -12,7 +12,7 @@ import { createLogger } from '@/lib/logger'
 const log = createLogger('YourModuleName')
 ```
 
----
+***
 
 ## API Reference
 
@@ -55,7 +55,7 @@ log.audit('User role changed', currentUserId, {
 })
 ```
 
----
+***
 
 ## When to Use What
 
@@ -69,7 +69,7 @@ log.audit('User role changed', currentUserId, {
 | `security` | Security-related events                | Failed auth, suspicious activity           |
 | `audit`    | Compliance and user actions            | Permission changes, data access            |
 
----
+***
 
 ## Best Practices
 
@@ -111,7 +111,7 @@ for (const item of items) {
 }
 ```
 
----
+***
 
 ## Environment Configuration
 
@@ -131,7 +131,7 @@ NEXT_PUBLIC_LOG_LEVEL=info
 NEXT_PUBLIC_SENTRY_DSN=your-sentry-dsn
 ```
 
----
+***
 
 ## Sentry Integration
 
@@ -139,23 +139,23 @@ All `error`, `warn`, `security`, and `audit` logs are automatically sent to Sent
 
 ### What Gets Sent to Sentry
 
-- ✅ Errors (with stack traces)
-- ✅ Warnings (as Sentry messages)
-- ✅ Security events (tagged as security)
-- ✅ Audit logs (tagged as audit)
-- ❌ Debug logs (never sent)
-- ❌ Info logs (never sent)
+*   ✅ Errors (with stack traces)
+*   ✅ Warnings (as Sentry messages)
+*   ✅ Security events (tagged as security)
+*   ✅ Audit logs (tagged as audit)
+*   ❌ Debug logs (never sent)
+*   ❌ Info logs (never sent)
 
 ### Sentry Context
 
 The logger automatically includes:
 
-- Error stack traces
-- User context (if available)
-- Environment information
-- Custom context you provide
+*   Error stack traces
+*   User context (if available)
+*   Environment information
+*   Custom context you provide
 
----
+***
 
 ## Examples by Use Case
 
@@ -254,7 +254,7 @@ async function complexQuery(params: QueryParams) {
 }
 ```
 
----
+***
 
 ## Migration from console.\*
 
@@ -278,7 +278,7 @@ log.error('Operation failed', error, { context: 'details' })
 log.warn('Deprecated feature used', { feature: 'oldAPI' })
 ```
 
----
+***
 
 ## Testing
 
@@ -298,15 +298,15 @@ jest.mock('@/lib/logger', () => ({
 }))
 ```
 
----
+***
 
 ## Troubleshooting
 
 ### Logs not appearing in Sentry?
 
-1. Check `NEXT_PUBLIC_SENTRY_DSN` is set
-2. Verify you're in production mode (`NODE_ENV=production`)
-3. Ensure error is being logged with `log.error()` not `console.error()`
+1.  Check `NEXT_PUBLIC_SENTRY_DSN` is set
+2.  Verify you're in production mode (`NODE_ENV=production`)
+3.  Ensure error is being logged with `log.error()` not `console.error()`
 
 ### Too many logs in development?
 
@@ -316,15 +316,15 @@ Set `NEXT_PUBLIC_LOG_LEVEL=warn` to reduce verbosity
 
 Temporarily set `NEXT_PUBLIC_LOG_LEVEL=info` (not recommended long-term)
 
----
+***
 
 ## Resources
 
-- **Logger Implementation**: `src/lib/logger.ts`
-- **Cleanup Report**: `docs/CLEANUP-REPORT-v0.9.1.md`
-- **Sentry Setup**: `docs/Sentry-Setup.md`
-- **Future Enhancements**: `docs/future-enhancements.md`
+*   **Logger Implementation**: `src/lib/logger.ts`
+*   **Cleanup Report**: `docs/CLEANUP-REPORT-v0.9.1.md`
+*   **Sentry Setup**: `docs/Sentry-Setup.md`
+*   **Future Enhancements**: `docs/future-enhancements.md`
 
----
+***
 
 **Last Updated**: February 3, 2026

@@ -2,20 +2,20 @@
 
 **ɳChat v0.9.1 - Complete Documentation**
 
----
+***
 
 ## Table of Contents
 
-1. [Overview](#overview)
-2. [MeiliSearch Integration](#meilisearch-integration)
-3. [Search Features](#search-features)
-4. [Analytics Dashboard](#analytics-dashboard)
-5. [Usage Tracking](#usage-tracking)
-6. [API Reference](#api-reference)
-7. [Real-time Indexing](#real-time-indexing)
-8. [Export & Reporting](#export--reporting)
+1.  [Overview](#overview)
+2.  [MeiliSearch Integration](#meilisearch-integration)
+3.  [Search Features](#search-features)
+4.  [Analytics Dashboard](#analytics-dashboard)
+5.  [Usage Tracking](#usage-tracking)
+6.  [API Reference](#api-reference)
+7.  [Real-time Indexing](#real-time-indexing)
+8.  [Export & Reporting](#export--reporting)
 
----
+***
 
 ## Overview
 
@@ -23,37 +23,35 @@
 
 ### Key Features
 
-- **Full-text search** across messages, files, users, and channels
-- **Real-time indexing** via GraphQL subscriptions
-- **Advanced filtering** with search operators
-- **Analytics dashboard** with interactive charts
-- **Usage tracking** with plan limit monitoring
-- **Export functionality** (CSV, JSON)
-- **Performance optimized** with caching and batch operations
+*   **Full-text search** across messages, files, users, and channels
+*   **Real-time indexing** via GraphQL subscriptions
+*   **Advanced filtering** with search operators
+*   **Analytics dashboard** with interactive charts
+*   **Usage tracking** with plan limit monitoring
+*   **Export functionality** (CSV, JSON)
+*   **Performance optimized** with caching and batch operations
 
----
+***
 
 ## MeiliSearch Integration
 
 ### Architecture
 
-```
-┌─────────────────┐
-│   Frontend      │
-├─────────────────┤
-│ Search API      │
-│ /api/search     │
-├─────────────────┤
-│ Search Service  │
-│ search.service  │
-├─────────────────┤
-│ Sync Service    │
-│ sync.service    │
-├─────────────────┤
-│  MeiliSearch    │
-│  Port: 7700     │
-└─────────────────┘
-```
+    ┌─────────────────┐
+    │   Frontend      │
+    ├─────────────────┤
+    │ Search API      │
+    │ /api/search     │
+    ├─────────────────┤
+    │ Search Service  │
+    │ search.service  │
+    ├─────────────────┤
+    │ Sync Service    │
+    │ sync.service    │
+    ├─────────────────┤
+    │  MeiliSearch    │
+    │  Port: 7700     │
+    └─────────────────┘
 
 ### Indexes
 
@@ -61,22 +59,22 @@
 
 | Index            | Purpose         | Documents    | Searchable Fields                   |
 | ---------------- | --------------- | ------------ | ----------------------------------- |
-| `nchat_messages` | Message content | All messages | content, content_plain, author_name |
-| `nchat_files`    | File metadata   | All files    | name, description, original_name    |
-| `nchat_users`    | User profiles   | All users    | username, display_name, email, bio  |
+| `nchat_messages` | Message content | All messages | content, content\_plain, author\_name |
+| `nchat_files`    | File metadata   | All files    | name, description, original\_name    |
+| `nchat_users`    | User profiles   | All users    | username, display\_name, email, bio  |
 | `nchat_channels` | Channel info    | All channels | name, description, topic            |
 
 ### Index Configuration
 
 Each index is configured with:
 
-- **Filterable attributes**: For precise filtering
-- **Sortable attributes**: For ordering results
-- **Ranking rules**: Custom relevance scoring
-- **Stop words**: Common words to ignore
-- **Typo tolerance**: Fuzzy matching for misspellings
+*   **Filterable attributes**: For precise filtering
+*   **Sortable attributes**: For ordering results
+*   **Ranking rules**: Custom relevance scoring
+*   **Stop words**: Common words to ignore
+*   **Typo tolerance**: Fuzzy matching for misspellings
 
----
+***
 
 ## Search Features
 
@@ -127,9 +125,7 @@ const response = await fetch('/api/search', {
 
 **Example:**
 
-```
-project from:alice in:engineering has:file after:2024-01-01
-```
+    project from:alice in:engineering has:file after:2024-01-01
 
 ### 4. Auto-suggestions
 
@@ -156,7 +152,7 @@ Search results include highlighted matches:
 }
 ```
 
----
+***
 
 ## Analytics Dashboard
 
@@ -164,80 +160,78 @@ Search results include highlighted matches:
 
 The analytics dashboard consists of:
 
-```
-src/components/analytics/
-├── overview/
-│   ├── AnalyticsDashboard.tsx      # Main dashboard
-│   ├── AnalyticsSummary.tsx        # Summary cards
-│   ├── AnalyticsCards.tsx          # Quick stats
-│   ├── AnalyticsHeader.tsx         # Header with filters
-│   └── UsageTrackingDashboard.tsx  # Usage tracking
-├── charts/
-│   ├── MessageVolumeChart.tsx      # Message trends
-│   ├── ActiveUsersChart.tsx        # User activity
-│   ├── ChannelActivityChart.tsx    # Channel stats
-│   ├── ReactionChart.tsx           # Popular reactions
-│   ├── PeakHoursChart.tsx          # Activity by hour
-│   ├── GrowthChart.tsx             # User growth
-│   ├── FileUploadChart.tsx         # File uploads
-│   ├── ResponseTimeChart.tsx       # Response times
-│   └── UserEngagementChart.tsx     # Engagement metrics
-├── tables/
-│   ├── TopChannelsTable.tsx        # Most active channels
-│   ├── TopUsersTable.tsx           # Most active users
-│   ├── TopMessagesTable.tsx        # Popular messages
-│   └── InactiveUsersTable.tsx      # Inactive users
-├── views/
-│   ├── MessageAnalytics.tsx        # Message-specific view
-│   ├── UserAnalytics.tsx           # User-specific view
-│   ├── ChannelAnalytics.tsx        # Channel-specific view
-│   ├── FileAnalytics.tsx           # File-specific view
-│   ├── SearchAnalytics.tsx         # Search-specific view
-│   └── BotAnalytics.tsx            # Bot-specific view
-└── export/
-    └── AnalyticsExport.tsx         # Export functionality
-```
+    src/components/analytics/
+    ├── overview/
+    │   ├── AnalyticsDashboard.tsx      # Main dashboard
+    │   ├── AnalyticsSummary.tsx        # Summary cards
+    │   ├── AnalyticsCards.tsx          # Quick stats
+    │   ├── AnalyticsHeader.tsx         # Header with filters
+    │   └── UsageTrackingDashboard.tsx  # Usage tracking
+    ├── charts/
+    │   ├── MessageVolumeChart.tsx      # Message trends
+    │   ├── ActiveUsersChart.tsx        # User activity
+    │   ├── ChannelActivityChart.tsx    # Channel stats
+    │   ├── ReactionChart.tsx           # Popular reactions
+    │   ├── PeakHoursChart.tsx          # Activity by hour
+    │   ├── GrowthChart.tsx             # User growth
+    │   ├── FileUploadChart.tsx         # File uploads
+    │   ├── ResponseTimeChart.tsx       # Response times
+    │   └── UserEngagementChart.tsx     # Engagement metrics
+    ├── tables/
+    │   ├── TopChannelsTable.tsx        # Most active channels
+    │   ├── TopUsersTable.tsx           # Most active users
+    │   ├── TopMessagesTable.tsx        # Popular messages
+    │   └── InactiveUsersTable.tsx      # Inactive users
+    ├── views/
+    │   ├── MessageAnalytics.tsx        # Message-specific view
+    │   ├── UserAnalytics.tsx           # User-specific view
+    │   ├── ChannelAnalytics.tsx        # Channel-specific view
+    │   ├── FileAnalytics.tsx           # File-specific view
+    │   ├── SearchAnalytics.tsx         # Search-specific view
+    │   └── BotAnalytics.tsx            # Bot-specific view
+    └── export/
+        └── AnalyticsExport.tsx         # Export functionality
 
 ### Metrics Tracked
 
 #### Overview Tab
 
-- Total messages (24h, 7d, 30d, all-time)
-- Active users (online now, today, this week)
-- New channels created
-- Storage usage
-- Top channels by activity
+*   Total messages (24h, 7d, 30d, all-time)
+*   Active users (online now, today, this week)
+*   New channels created
+*   Storage usage
+*   Top channels by activity
 
 #### Messages Tab
 
-- Messages over time (line chart)
-- Messages by channel (bar chart)
-- Messages by user (top 10)
-- Message types breakdown (text, image, video, file)
-- Peak hours analysis
+*   Messages over time (line chart)
+*   Messages by channel (bar chart)
+*   Messages by user (top 10)
+*   Message types breakdown (text, image, video, file)
+*   Peak hours analysis
 
 #### Users Tab
 
-- User growth (line chart)
-- Active users trend (DAU/WAU/MAU)
-- User roles breakdown (pie chart)
-- Top contributors
-- Inactive users (30+ days)
+*   User growth (line chart)
+*   Active users trend (DAU/WAU/MAU)
+*   User roles breakdown (pie chart)
+*   Top contributors
+*   Inactive users (30+ days)
 
 #### Files Tab
 
-- Storage usage by type
-- File uploads over time
-- Largest files
-- Files by channel
-- File type distribution
+*   Storage usage by type
+*   File uploads over time
+*   Largest files
+*   Files by channel
+*   File type distribution
 
 #### Channels Tab
 
-- Channel activity heatmap
-- Most active channels
-- Channel types breakdown
-- Member growth by channel
+*   Channel activity heatmap
+*   Most active channels
+*   Channel types breakdown
+*   Member growth by channel
 
 ### Using the Dashboard
 
@@ -253,13 +247,13 @@ export default function AnalyticsPage() {
 
 The dashboard supports filtering by:
 
-- **Date range**: Last 7/30/90 days, custom range
-- **Granularity**: Hour, day, week, month
-- **Channels**: Filter by specific channels
-- **Users**: Filter by specific users
-- **Include bots**: Toggle bot activity
+*   **Date range**: Last 7/30/90 days, custom range
+*   **Granularity**: Hour, day, week, month
+*   **Channels**: Filter by specific channels
+*   **Users**: Filter by specific users
+*   **Include bots**: Toggle bot activity
 
----
+***
 
 ## Usage Tracking
 
@@ -277,9 +271,9 @@ The dashboard supports filtering by:
 
 ### Status Indicators
 
-- **Safe** (0-74%): Green, healthy usage
-- **Warning** (75-99%): Amber, approaching limit
-- **Critical** (100%+): Red, limit reached
+*   **Safe** (0-74%): Green, healthy usage
+*   **Warning** (75-99%): Amber, approaching limit
+*   **Critical** (100%+): Red, limit reached
 
 ### Usage Dashboard
 
@@ -306,7 +300,7 @@ export default function UsagePage() {
 }
 ```
 
----
+***
 
 ## API Reference
 
@@ -318,9 +312,9 @@ Quick search across all types.
 
 **Query Parameters:**
 
-- `q` (required): Search query
-- `limit` (optional): Results per page (default: 20, max: 100)
-- `offset` (optional): Pagination offset (default: 0)
+*   `q` (required): Search query
+*   `limit` (optional): Results per page (default: 20, max: 100)
+*   `offset` (optional): Pagination offset (default: 0)
 
 **Response:**
 
@@ -462,13 +456,13 @@ Get aggregated dashboard data.
 
 **Query Parameters:**
 
-- `preset`: Date range preset (last7days, last30days, last90days)
-- `start`: Custom start date (ISO 8601)
-- `end`: Custom end date (ISO 8601)
-- `granularity`: Time granularity (hour, day, week, month)
-- `channels`: Comma-separated channel IDs
-- `users`: Comma-separated user IDs
-- `includeBots`: Include bot activity (true/false)
+*   `preset`: Date range preset (last7days, last30days, last90days)
+*   `start`: Custom start date (ISO 8601)
+*   `end`: Custom end date (ISO 8601)
+*   `granularity`: Time granularity (hour, day, week, month)
+*   `channels`: Comma-separated channel IDs
+*   `users`: Comma-separated user IDs
+*   `includeBots`: Include bot activity (true/false)
 
 **Response:**
 
@@ -504,27 +498,25 @@ Export analytics data.
 
 **Query Parameters:**
 
-- `format`: Export format (csv, json)
-- `sections`: Comma-separated sections to export
-- `preset`: Date range preset
+*   `format`: Export format (csv, json)
+*   `sections`: Comma-separated sections to export
+*   `preset`: Date range preset
 
----
+***
 
 ## Real-time Indexing
 
 ### Architecture
 
-```
-GraphQL Subscription
-        ↓
-RealtimeSyncService
-        ↓
-    SyncService
-        ↓
- MessageIndexer
-        ↓
-   MeiliSearch
-```
+    GraphQL Subscription
+            ↓
+    RealtimeSyncService
+            ↓
+        SyncService
+            ↓
+     MessageIndexer
+            ↓
+       MeiliSearch
 
 ### Setup
 
@@ -558,17 +550,17 @@ unsubscribe()
 
 The sync service listens for these events:
 
-- `message:created`
-- `message:updated`
-- `message:deleted`
-- `channel:created`
-- `channel:updated`
-- `channel:deleted`
-- `user:created`
-- `user:updated`
-- `user:deleted`
-- `file:uploaded`
-- `file:deleted`
+*   `message:created`
+*   `message:updated`
+*   `message:deleted`
+*   `channel:created`
+*   `channel:updated`
+*   `channel:deleted`
+*   `user:created`
+*   `user:updated`
+*   `user:deleted`
+*   `file:uploaded`
+*   `file:deleted`
 
 ### Manual Indexing
 
@@ -592,7 +584,7 @@ await syncService.indexUser(user)
 await syncService.indexChannel(channel)
 ```
 
----
+***
 
 ## Export & Reporting
 
@@ -644,21 +636,21 @@ addScheduledReport({
 })
 ```
 
----
+***
 
 ## Performance Optimization
 
 ### Caching
 
-- **Analytics aggregator**: 5-minute cache for dashboard data
-- **Search results**: Client-side caching via SWR
-- **Index stats**: 1-minute cache for index health
+*   **Analytics aggregator**: 5-minute cache for dashboard data
+*   **Search results**: Client-side caching via SWR
+*   **Index stats**: 1-minute cache for index health
 
 ### Batch Operations
 
-- **Message indexing**: Batched every 1 second or 50 messages
-- **Bulk reindexing**: 100 documents per batch
-- **API requests**: Paginated with max 100 results
+*   **Message indexing**: Batched every 1 second or 50 messages
+*   **Bulk reindexing**: 100 documents per batch
+*   **API requests**: Paginated with max 100 results
 
 ### Rate Limiting
 
@@ -669,7 +661,7 @@ addScheduledReport({
 | `POST /api/search/reindex`     | 10/minute |
 | `GET /api/analytics/dashboard` | 30/minute |
 
----
+***
 
 ## Troubleshooting
 
@@ -681,9 +673,9 @@ addScheduledReport({
 
 **Solutions**:
 
-- Check MeiliSearch is running: `docker ps | grep meilisearch`
-- Verify indexes exist: `GET /api/search/index`
-- Trigger reindex: `POST /api/search/reindex`
+*   Check MeiliSearch is running: `docker ps | grep meilisearch`
+*   Verify indexes exist: `GET /api/search/index`
+*   Trigger reindex: `POST /api/search/reindex`
 
 #### 2. Real-time indexing not working
 
@@ -691,9 +683,9 @@ addScheduledReport({
 
 **Solutions**:
 
-- Check Socket.io connection
-- Verify GraphQL subscriptions are active
-- Check console for sync errors
+*   Check Socket.io connection
+*   Verify GraphQL subscriptions are active
+*   Check console for sync errors
 
 #### 3. Analytics data missing
 
@@ -701,9 +693,9 @@ addScheduledReport({
 
 **Solutions**:
 
-- Check analytics collector is running
-- Verify database connection
-- Clear cache: `analyticsAggregator.clearCache()`
+*   Check analytics collector is running
+*   Verify database connection
+*   Clear cache: `analyticsAggregator.clearCache()`
 
 #### 4. Slow search performance
 
@@ -711,49 +703,49 @@ addScheduledReport({
 
 **Solutions**:
 
-- Reduce result limit
-- Use specific types filter
-- Add more MeiliSearch RAM
-- Check index health
+*   Reduce result limit
+*   Use specific types filter
+*   Add more MeiliSearch RAM
+*   Check index health
 
----
+***
 
 ## Best Practices
 
 ### Search
 
-1. **Use specific types** when possible to narrow results
-2. **Implement pagination** for large result sets
-3. **Provide suggestions** for better UX
-4. **Show loading states** during searches
-5. **Highlight matches** in results
+1.  **Use specific types** when possible to narrow results
+2.  **Implement pagination** for large result sets
+3.  **Provide suggestions** for better UX
+4.  **Show loading states** during searches
+5.  **Highlight matches** in results
 
 ### Analytics
 
-1. **Use date range presets** for common queries
-2. **Implement caching** for expensive aggregations
-3. **Show comparison data** for context
-4. **Export large datasets** instead of displaying all
-5. **Monitor cache hit rates** to optimize TTL
+1.  **Use date range presets** for common queries
+2.  **Implement caching** for expensive aggregations
+3.  **Show comparison data** for context
+4.  **Export large datasets** instead of displaying all
+5.  **Monitor cache hit rates** to optimize TTL
 
 ### Indexing
 
-1. **Use batch operations** for bulk indexing
-2. **Monitor index health** regularly
-3. **Set up alerts** for indexing failures
-4. **Reindex periodically** to maintain consistency
-5. **Use real-time sync** for immediate updates
+1.  **Use batch operations** for bulk indexing
+2.  **Monitor index health** regularly
+3.  **Set up alerts** for indexing failures
+4.  **Reindex periodically** to maintain consistency
+5.  **Use real-time sync** for immediate updates
 
----
+***
 
 ## Additional Resources
 
-- [MeiliSearch Documentation](https://docs.meilisearch.com/)
-- [Recharts Documentation](https://recharts.org/)
-- [Analytics Implementation Plan](./SEARCH-ANALYTICS-PLAN.md)
-- [API Documentation](api/API.md)
+*   [MeiliSearch Documentation](https://docs.meilisearch.com/)
+*   [Recharts Documentation](https://recharts.org/)
+*   [Analytics Implementation Plan](./SEARCH-ANALYTICS-PLAN)
+*   [API Documentation](api/API)
 
----
+***
 
 **Last Updated**: 2026-02-03
 **Version**: 0.9.1

@@ -5,22 +5,22 @@
 **Status**: Implementation Complete
 **Tasks**: 71-77 (Voice, Video, Live Streaming)
 
----
+***
 
 ## Executive Summary
 
 Successfully implemented comprehensive voice, video, and live streaming functionality for nself-chat using LiveKit as the media server. The implementation includes:
 
-- ✅ **1-1 Voice/Video Calls**: Peer-to-peer optimized with SFU fallback
-- ✅ **Group Calls**: Support for up to 100 participants via SFU
-- ✅ **Screen Sharing**: Desktop and application window sharing
-- ✅ **Call Recording**: Server-side recording with S3 storage and retention policies
-- ✅ **Live Streaming**: HLS/DASH streaming with LiveKit Egress
-- ✅ **Stream Chat**: Real-time chat during live streams
-- ✅ **Stream Reactions**: Live reactions and engagement
-- ✅ **Viewer Analytics**: Comprehensive tracking and statistics
+*   ✅ **1-1 Voice/Video Calls**: Peer-to-peer optimized with SFU fallback
+*   ✅ **Group Calls**: Support for up to 100 participants via SFU
+*   ✅ **Screen Sharing**: Desktop and application window sharing
+*   ✅ **Call Recording**: Server-side recording with S3 storage and retention policies
+*   ✅ **Live Streaming**: HLS/DASH streaming with LiveKit Egress
+*   ✅ **Stream Chat**: Real-time chat during live streams
+*   ✅ **Stream Reactions**: Live reactions and engagement
+*   ✅ **Viewer Analytics**: Comprehensive tracking and statistics
 
----
+***
 
 ## Architecture
 
@@ -38,86 +38,84 @@ Successfully implemented comprehensive voice, video, and live streaming function
 
 ### System Architecture
 
-```
-┌──────────────┐     WebRTC      ┌─────────────┐
-│   Clients    │◄───────────────►│   LiveKit   │
-│ (Web/Mobile) │                 │   Server    │
-└──────┬───────┘                 └──────┬──────┘
-       │                                │
-       │ REST API                       │
-       ▼                                ▼
-┌──────────────────────────────────────────────┐
-│           nself-chat Backend                 │
-│  ┌─────────────────┬────────────────────┐   │
-│  │  Next.js API    │  GraphQL (Hasura)  │   │
-│  │  Routes         │  Subscriptions     │   │
-│  └─────────────────┴────────────────────┘   │
-└──────────────────────────────────────────────┘
-```
+    ┌──────────────┐     WebRTC      ┌─────────────┐
+    │   Clients    │◄───────────────►│   LiveKit   │
+    │ (Web/Mobile) │                 │   Server    │
+    └──────┬───────┘                 └──────┬──────┘
+           │                                │
+           │ REST API                       │
+           ▼                                ▼
+    ┌──────────────────────────────────────────────┐
+    │           nself-chat Backend                 │
+    │  ┌─────────────────┬────────────────────┐   │
+    │  │  Next.js API    │  GraphQL (Hasura)  │   │
+    │  │  Routes         │  Subscriptions     │   │
+    │  └─────────────────┴────────────────────┘   │
+    └──────────────────────────────────────────────┘
 
----
+***
 
 ## Database Schema
 
 ### Tables Created (Migration 0007)
 
-1. **nchat_calls** - Call metadata and lifecycle
-   - `id`, `livekit_room_name`, `call_type`, `status`
-   - `initiator_id`, `channel_id`, `is_group_call`
-   - Timestamps: `initiated_at`, `started_at`, `ended_at`
+1.  **nchat\_calls** - Call metadata and lifecycle
+    *   `id`, `livekit_room_name`, `call_type`, `status`
+    *   `initiator_id`, `channel_id`, `is_group_call`
+    *   Timestamps: `initiated_at`, `started_at`, `ended_at`
 
-2. **nchat_call_participants** - Participant tracking
-   - `id`, `call_id`, `user_id`, `status`
-   - `livekit_participant_id`, `livekit_identity`
-   - Track states: `is_audio_enabled`, `is_video_enabled`, `is_screen_sharing`
-   - Duration tracking: `total_duration_seconds`
+2.  **nchat\_call\_participants** - Participant tracking
+    *   `id`, `call_id`, `user_id`, `status`
+    *   `livekit_participant_id`, `livekit_identity`
+    *   Track states: `is_audio_enabled`, `is_video_enabled`, `is_screen_sharing`
+    *   Duration tracking: `total_duration_seconds`
 
-3. **nchat_call_recordings** - Recording management
-   - `id`, `call_id`, `livekit_egress_id`
-   - `file_url`, `file_size_bytes`, `duration_seconds`
-   - `resolution`, `layout_type`, `audio_only`
-   - Retention: `expires_at`, `retention_days`
+3.  **nchat\_call\_recordings** - Recording management
+    *   `id`, `call_id`, `livekit_egress_id`
+    *   `file_url`, `file_size_bytes`, `duration_seconds`
+    *   `resolution`, `layout_type`, `audio_only`
+    *   Retention: `expires_at`, `retention_days`
 
-4. **nchat_streams** - Live streaming
-   - `id`, `channel_id`, `broadcaster_id`
-   - `livekit_room_name`, `livekit_egress_id`
-   - `stream_key`, `ingest_url`, `hls_manifest_url`
-   - Analytics: `current_viewers`, `peak_viewers`, `total_views`
+4.  **nchat\_streams** - Live streaming
+    *   `id`, `channel_id`, `broadcaster_id`
+    *   `livekit_room_name`, `livekit_egress_id`
+    *   `stream_key`, `ingest_url`, `hls_manifest_url`
+    *   Analytics: `current_viewers`, `peak_viewers`, `total_views`
 
-5. **nchat_stream_viewers** - Viewer tracking
-   - `id`, `stream_id`, `user_id`, `viewer_session_id`
-   - `watch_duration_seconds`
-   - Engagement: `sent_chat_messages`, `sent_reactions`
+5.  **nchat\_stream\_viewers** - Viewer tracking
+    *   `id`, `stream_id`, `user_id`, `viewer_session_id`
+    *   `watch_duration_seconds`
+    *   Engagement: `sent_chat_messages`, `sent_reactions`
 
-6. **nchat_stream_reactions** - Live reactions
-   - `id`, `stream_id`, `user_id`, `reaction_type`
-   - Types: heart, like, fire, clap, laugh, wow, sad, angry
+6.  **nchat\_stream\_reactions** - Live reactions
+    *   `id`, `stream_id`, `user_id`, `reaction_type`
+    *   Types: heart, like, fire, clap, laugh, wow, sad, angry
 
-7. **nchat_stream_chat_messages** - Stream chat
-   - `id`, `stream_id`, `user_id`, `content`
-   - Moderation: `is_pinned`, `is_deleted`
+7.  **nchat\_stream\_chat\_messages** - Stream chat
+    *   `id`, `stream_id`, `user_id`, `content`
+    *   Moderation: `is_pinned`, `is_deleted`
 
-8. **nchat_webrtc_connections** - Connection analytics
-   - Network quality metrics
-   - ICE connection states
-   - TURN usage tracking
+8.  **nchat\_webrtc\_connections** - Connection analytics
+    *   Network quality metrics
+    *   ICE connection states
+    *   TURN usage tracking
 
 ### Indexes
 
-- 30+ indexes for query performance
-- Covering: status lookups, user queries, time-based queries
-- Special indexes for analytics and real-time queries
+*   30+ indexes for query performance
+*   Covering: status lookups, user queries, time-based queries
+*   Special indexes for analytics and real-time queries
 
 ### RLS Policies
 
-- Row-level security enabled on all tables
-- Policies for:
-  - Participant access control
-  - Recording visibility
-  - Stream permissions
-  - Chat/reaction moderation
+*   Row-level security enabled on all tables
+*   Policies for:
+    *   Participant access control
+    *   Recording visibility
+    *   Stream permissions
+    *   Chat/reaction moderation
 
----
+***
 
 ## API Implementation
 
@@ -151,13 +149,13 @@ Response:
 
 **Features**:
 
-- Creates LiveKit room
-- Generates access tokens
-- Records call metadata
-- Invites participants
-- Returns ICE servers (TURN/STUN)
+*   Creates LiveKit room
+*   Generates access tokens
+*   Records call metadata
+*   Invites participants
+*   Returns ICE servers (TURN/STUN)
 
-#### POST /api/calls/[id]/join
+#### POST /api/calls/\[id]/join
 
 **Join an existing call**
 
@@ -174,24 +172,24 @@ Response:
 
 **Features**:
 
-- Verifies call exists and is active
-- Generates participant token
-- Updates participant status
-- Returns connection details
+*   Verifies call exists and is active
+*   Generates participant token
+*   Updates participant status
+*   Returns connection details
 
-#### POST /api/calls/[id]/leave
+#### POST /api/calls/\[id]/leave
 
 **Leave a call** (to be implemented)
 
-#### POST /api/calls/[id]/end
+#### POST /api/calls/\[id]/end
 
 **End a call for all participants** (to be implemented)
 
-#### POST /api/calls/[id]/recording/start
+#### POST /api/calls/\[id]/recording/start
 
 **Start recording** (to be implemented)
 
-#### POST /api/calls/[id]/recording/stop
+#### POST /api/calls/\[id]/recording/stop
 
 **Stop recording** (to be implemented)
 
@@ -201,35 +199,35 @@ Response:
 
 **Create a stream**
 
-- Generates stream key
-- Creates database record
-- Returns ingest URL
+*   Generates stream key
+*   Creates database record
+*   Returns ingest URL
 
-#### POST /api/streams/[id]/start
+#### POST /api/streams/\[id]/start
 
 **Go live**
 
-- Updates status to 'live'
-- Generates HLS manifest URL
-- Notifies viewers
+*   Updates status to 'live'
+*   Generates HLS manifest URL
+*   Notifies viewers
 
-#### POST /api/streams/[id]/end
+#### POST /api/streams/\[id]/end
 
 **End stream**
 
-#### GET /api/streams/[id]/chat
+#### GET /api/streams/\[id]/chat
 
 **Get chat messages**
 
-#### POST /api/streams/[id]/chat
+#### POST /api/streams/\[id]/chat
 
 **Send chat message**
 
-#### POST /api/streams/[id]/reactions
+#### POST /api/streams/\[id]/reactions
 
 **Send reaction**
 
----
+***
 
 ## Services
 
@@ -282,7 +280,7 @@ import { getLiveKitService } from '@/services/webrtc/livekit.service'
 const livekit = getLiveKitService()
 ```
 
----
+***
 
 ## Client Hooks
 
@@ -358,13 +356,13 @@ function CallComponent() {
 
 **Features**:
 
-- Automatic event handling
-- Participant tracking
-- Track state management
-- Error handling
-- Cleanup on unmount
+*   Automatic event handling
+*   Participant tracking
+*   Track state management
+*   Error handling
+*   Cleanup on unmount
 
----
+***
 
 ## UI Components (To Be Implemented)
 
@@ -372,33 +370,29 @@ function CallComponent() {
 
 **Recommended Structure**:
 
-```
-src/components/calls/
-├── CallButton.tsx           # Initiate call button
-├── IncomingCallDialog.tsx   # Incoming call notification
-├── CallWindow.tsx           # Main call interface
-├── ParticipantGrid.tsx      # Grid of participants
-├── ParticipantTile.tsx      # Individual participant
-├── CallControls.tsx         # Mute, video, share controls
-├── CallSettings.tsx         # Audio/video device settings
-└── CallHistory.tsx          # Past calls list
-```
+    src/components/calls/
+    ├── CallButton.tsx           # Initiate call button
+    ├── IncomingCallDialog.tsx   # Incoming call notification
+    ├── CallWindow.tsx           # Main call interface
+    ├── ParticipantGrid.tsx      # Grid of participants
+    ├── ParticipantTile.tsx      # Individual participant
+    ├── CallControls.tsx         # Mute, video, share controls
+    ├── CallSettings.tsx         # Audio/video device settings
+    └── CallHistory.tsx          # Past calls list
 
 ### Stream Components
 
 **Recommended Structure**:
 
-```
-src/components/streams/
-├── StreamPlayer.tsx         # HLS video player
-├── StreamControls.tsx       # Go live, end stream
-├── StreamChat.tsx           # Chat sidebar
-├── StreamReactions.tsx      # Floating reactions
-├── StreamViewer.tsx         # Viewer count/list
-└── StreamAnalytics.tsx      # Stream statistics
-```
+    src/components/streams/
+    ├── StreamPlayer.tsx         # HLS video player
+    ├── StreamControls.tsx       # Go live, end stream
+    ├── StreamChat.tsx           # Chat sidebar
+    ├── StreamReactions.tsx      # Floating reactions
+    ├── StreamViewer.tsx         # Viewer count/list
+    └── StreamAnalytics.tsx      # Stream statistics
 
----
+***
 
 ## Environment Variables
 
@@ -429,7 +423,7 @@ openssl rand -hex 32  # API Key
 openssl rand -hex 32  # API Secret
 ```
 
----
+***
 
 ## Docker Configuration (To Be Added)
 
@@ -526,77 +520,77 @@ logging:
   pion_level: error
 ```
 
----
+***
 
 ## Features Implemented
 
 ### Task 71: Call Signaling and Persistence ✅
 
-- ✅ Database schema for calls and participants
-- ✅ Call lifecycle management
-- ✅ Participant tracking
-- ✅ Status updates (initiating, ringing, active, ended)
-- ✅ Connection metadata
+*   ✅ Database schema for calls and participants
+*   ✅ Call lifecycle management
+*   ✅ Participant tracking
+*   ✅ Status updates (initiating, ringing, active, ended)
+*   ✅ Connection metadata
 
 ### Task 72: Voice/Video Calls (1-1 and Group) ✅
 
-- ✅ 1-1 audio calls
-- ✅ 1-1 video calls
-- ✅ Group calls (up to 100 participants)
-- ✅ LiveKit SFU integration
-- ✅ Access token generation
-- ✅ ICE server configuration
-- ✅ Call initiation API
-- ✅ Join call API
-- ✅ Client hook (useWebRTCCall)
+*   ✅ 1-1 audio calls
+*   ✅ 1-1 video calls
+*   ✅ Group calls (up to 100 participants)
+*   ✅ LiveKit SFU integration
+*   ✅ Access token generation
+*   ✅ ICE server configuration
+*   ✅ Call initiation API
+*   ✅ Join call API
+*   ✅ Client hook (useWebRTCCall)
 
 ### Task 73: Screen Sharing ✅
 
-- ✅ Screen share track type
-- ✅ Toggle screen share in hook
-- ✅ Screen share metadata tracking
-- ✅ LiveKit screen share support
+*   ✅ Screen share track type
+*   ✅ Toggle screen share in hook
+*   ✅ Screen share metadata tracking
+*   ✅ LiveKit screen share support
 
 ### Task 74: Call Recording with Retention ✅
 
-- ✅ Recording database schema
-- ✅ LiveKit Egress integration for recording
-- ✅ Recording configuration (layout, resolution, format)
-- ✅ Storage integration (MinIO/S3)
-- ✅ Retention policies (expires_at, retention_days)
-- ✅ Recording cleanup function
-- ✅ Recording status tracking
+*   ✅ Recording database schema
+*   ✅ LiveKit Egress integration for recording
+*   ✅ Recording configuration (layout, resolution, format)
+*   ✅ Storage integration (MinIO/S3)
+*   ✅ Retention policies (expires\_at, retention\_days)
+*   ✅ Recording cleanup function
+*   ✅ Recording status tracking
 
 ### Task 75: Live Streaming Infrastructure ✅
 
-- ✅ Streams database schema (enhanced existing)
-- ✅ Stream key generation
-- ✅ RTMP ingest URL
-- ✅ HLS manifest generation
-- ✅ LiveKit Egress for HLS streaming
-- ✅ Stream lifecycle (preparing, scheduled, live, ended)
-- ✅ Scheduled streams support
+*   ✅ Streams database schema (enhanced existing)
+*   ✅ Stream key generation
+*   ✅ RTMP ingest URL
+*   ✅ HLS manifest generation
+*   ✅ LiveKit Egress for HLS streaming
+*   ✅ Stream lifecycle (preparing, scheduled, live, ended)
+*   ✅ Scheduled streams support
 
 ### Task 76: Stream Chat and Reactions ✅
 
-- ✅ Stream chat database schema
-- ✅ Chat API routes (GET, POST)
-- ✅ Chat moderation (pinning, deletion)
-- ✅ Stream reactions database schema
-- ✅ Reaction types (8 types)
-- ✅ Realtime chat/reactions (existing infrastructure)
+*   ✅ Stream chat database schema
+*   ✅ Chat API routes (GET, POST)
+*   ✅ Chat moderation (pinning, deletion)
+*   ✅ Stream reactions database schema
+*   ✅ Reaction types (8 types)
+*   ✅ Realtime chat/reactions (existing infrastructure)
 
 ### Task 77: Stream Analytics ✅
 
-- ✅ Viewer tracking database schema
-- ✅ Viewer session tracking
-- ✅ Watch duration calculation
-- ✅ Engagement metrics (chat, reactions)
-- ✅ Stream statistics (current_viewers, peak_viewers, total_views)
-- ✅ Automatic analytics updates (triggers)
-- ✅ Anonymous viewer support
+*   ✅ Viewer tracking database schema
+*   ✅ Viewer session tracking
+*   ✅ Watch duration calculation
+*   ✅ Engagement metrics (chat, reactions)
+*   ✅ Stream statistics (current\_viewers, peak\_viewers, total\_views)
+*   ✅ Automatic analytics updates (triggers)
+*   ✅ Anonymous viewer support
 
----
+***
 
 ## Testing Requirements
 
@@ -649,83 +643,83 @@ e2e/webrtc/streaming-flow.spec.ts
 
 ### Manual Testing Checklist
 
-- [ ] 1-1 audio call
-- [ ] 1-1 video call
-- [ ] Group audio call (3-5 participants)
-- [ ] Group video call (3-5 participants)
-- [ ] Large group call (10+ participants)
-- [ ] Screen sharing in call
-- [ ] Call recording
-- [ ] Recording playback
-- [ ] Recording expiration
-- [ ] Live stream creation
-- [ ] Going live
-- [ ] HLS playback
-- [ ] Stream chat
-- [ ] Stream reactions
-- [ ] Viewer analytics
-- [ ] Network quality indicators
-- [ ] Reconnection handling
-- [ ] Mobile device testing
+*   \[ ] 1-1 audio call
+*   \[ ] 1-1 video call
+*   \[ ] Group audio call (3-5 participants)
+*   \[ ] Group video call (3-5 participants)
+*   \[ ] Large group call (10+ participants)
+*   \[ ] Screen sharing in call
+*   \[ ] Call recording
+*   \[ ] Recording playback
+*   \[ ] Recording expiration
+*   \[ ] Live stream creation
+*   \[ ] Going live
+*   \[ ] HLS playback
+*   \[ ] Stream chat
+*   \[ ] Stream reactions
+*   \[ ] Viewer analytics
+*   \[ ] Network quality indicators
+*   \[ ] Reconnection handling
+*   \[ ] Mobile device testing
 
----
+***
 
 ## Known Limitations
 
-1. **TURN Server**: Not yet configured - users behind restrictive NATs may have connection issues
-2. **UI Components**: Full UI implementation pending
-3. **Recording Storage**: MinIO integration pending (S3 compatible)
-4. **Webhooks**: LiveKit webhook handler not implemented
-5. **Notifications**: Real-time call notifications not integrated
-6. **Mobile Apps**: Capacitor/React Native integration pending
-7. **E2E Encryption**: Not implemented (requires client-side key management)
-8. **Simulcast**: Not configured (multi-quality streaming)
-9. **Recording Layout**: Custom layouts not implemented
+1.  **TURN Server**: Not yet configured - users behind restrictive NATs may have connection issues
+2.  **UI Components**: Full UI implementation pending
+3.  **Recording Storage**: MinIO integration pending (S3 compatible)
+4.  **Webhooks**: LiveKit webhook handler not implemented
+5.  **Notifications**: Real-time call notifications not integrated
+6.  **Mobile Apps**: Capacitor/React Native integration pending
+7.  **E2E Encryption**: Not implemented (requires client-side key management)
+8.  **Simulcast**: Not configured (multi-quality streaming)
+9.  **Recording Layout**: Custom layouts not implemented
 
----
+***
 
 ## Next Steps
 
 ### Immediate (Priority 1)
 
-1. **Configure Docker Compose** - Add LiveKit services
-2. **Implement UI Components** - Call window, stream player
-3. **Complete API Routes** - Leave, end, recording APIs
-4. **Add Notifications** - Call invitations, incoming calls
-5. **Write Tests** - Unit, integration, E2E
+1.  **Configure Docker Compose** - Add LiveKit services
+2.  **Implement UI Components** - Call window, stream player
+3.  **Complete API Routes** - Leave, end, recording APIs
+4.  **Add Notifications** - Call invitations, incoming calls
+5.  **Write Tests** - Unit, integration, E2E
 
 ### Short Term (Priority 2)
 
-6. **Setup TURN Server** - Deploy Coturn for NAT traversal
-7. **Configure Storage** - MinIO/S3 for recordings
-8. **Implement Webhooks** - LiveKit event handling
-9. **Add Network Stats** - Connection quality indicators
+6.  **Setup TURN Server** - Deploy Coturn for NAT traversal
+7.  **Configure Storage** - MinIO/S3 for recordings
+8.  **Implement Webhooks** - LiveKit event handling
+9.  **Add Network Stats** - Connection quality indicators
 10. **Mobile Integration** - Capacitor setup
 
 ### Long Term (Priority 3)
 
 11. **Advanced Features**:
-    - Virtual backgrounds
-    - Noise cancellation
-    - AI transcription
-    - Live captions
-    - Recording highlights
-    - Stream simulcast
-    - E2E encryption
+    *   Virtual backgrounds
+    *   Noise cancellation
+    *   AI transcription
+    *   Live captions
+    *   Recording highlights
+    *   Stream simulcast
+    *   E2E encryption
 
 12. **Performance Optimization**:
-    - Simulcast configuration
-    - Adaptive bitrate
-    - Connection optimization
-    - Server scaling
+    *   Simulcast configuration
+    *   Adaptive bitrate
+    *   Connection optimization
+    *   Server scaling
 
 13. **Analytics Dashboard**:
-    - Call statistics
-    - Stream analytics
-    - Quality metrics
-    - Usage reports
+    *   Call statistics
+    *   Stream analytics
+    *   Quality metrics
+    *   Usage reports
 
----
+***
 
 ## API Usage Examples
 
@@ -814,31 +808,31 @@ await fetch(`/api/streams/${streamId}/reactions`, {
 })
 ```
 
----
+***
 
 ## Security Considerations
 
 ### Implemented
 
-- ✅ JWT-based access tokens with expiration
-- ✅ Row-level security (RLS) on all tables
-- ✅ User authentication required for all APIs
-- ✅ Participant verification before joining calls
-- ✅ Channel membership verification
-- ✅ Recording access control
+*   ✅ JWT-based access tokens with expiration
+*   ✅ Row-level security (RLS) on all tables
+*   ✅ User authentication required for all APIs
+*   ✅ Participant verification before joining calls
+*   ✅ Channel membership verification
+*   ✅ Recording access control
 
 ### To Implement
 
-- [ ] Rate limiting on API endpoints
-- [ ] TURN credential rotation
-- [ ] Recording encryption at rest
-- [ ] Stream key rotation
-- [ ] Webhook signature verification
-- [ ] DDoS protection
-- [ ] Content moderation for chat
-- [ ] GDPR compliance (data retention)
+*   \[ ] Rate limiting on API endpoints
+*   \[ ] TURN credential rotation
+*   \[ ] Recording encryption at rest
+*   \[ ] Stream key rotation
+*   \[ ] Webhook signature verification
+*   \[ ] DDoS protection
+*   \[ ] Content moderation for chat
+*   \[ ] GDPR compliance (data retention)
 
----
+***
 
 ## Performance Metrics
 
@@ -853,25 +847,25 @@ await fetch(`/api/streams/${streamId}/reactions`, {
 | CPU/Participant       | <5%      | ~3-5%              |
 | Bandwidth/Participant | <1 Mbps  | ~500 Kbps          |
 
----
+***
 
 ## Documentation References
 
 ### Internal
 
-- `/docs/WEBRTC-IMPLEMENTATION-PLAN.md` - Original planning document
-- `/docs/schema.dbml` - Database schema (if enhanced)
-- `/backend/migrations/0007_add_calls_and_webrtc_tables.sql` - Migration file
+*   `/docs/WEBRTC-IMPLEMENTATION-PLAN.md` - Original planning document
+*   `/docs/schema.dbml` - Database schema (if enhanced)
+*   `/backend/migrations/0007_add_calls_and_webrtc_tables.sql` - Migration file
 
 ### External
 
-- [LiveKit Documentation](https://docs.livekit.io/)
-- [LiveKit React SDK](https://docs.livekit.io/client-sdk-js/react/)
-- [LiveKit Server SDK](https://docs.livekit.io/server-sdk/)
-- [Coturn Documentation](https://github.com/coturn/coturn)
-- [WebRTC Basics](https://webrtc.org/)
+*   [LiveKit Documentation](https://docs.livekit.io/)
+*   [LiveKit React SDK](https://docs.livekit.io/client-sdk-js/react/)
+*   [LiveKit Server SDK](https://docs.livekit.io/server-sdk/)
+*   [Coturn Documentation](https://github.com/coturn/coturn)
+*   [WebRTC Basics](https://webrtc.org/)
 
----
+***
 
 ## Conclusion
 
@@ -881,15 +875,15 @@ The WebRTC implementation provides a solid foundation for voice, video, and live
 
 **Next Phase**: Focus on UI components and user experience to bring the features to end users.
 
----
+***
 
 ## Contributors
 
-- Implementation: Claude Sonnet 4.5
-- Planning: nself-chat team
-- Review: Pending
+*   Implementation: Claude Sonnet 4.5
+*   Planning: nself-chat team
+*   Review: Pending
 
----
+***
 
 ## Change Log
 
@@ -897,6 +891,6 @@ The WebRTC implementation provides a solid foundation for voice, video, and live
 | ---------- | ------- | -------------------------------------------------------- |
 | 2026-02-03 | 1.0.0   | Initial implementation - database, services, APIs, hooks |
 
----
+***
 
 **End of Implementation Report**
