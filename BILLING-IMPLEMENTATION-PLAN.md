@@ -5,31 +5,31 @@
 **Status:** Planning
 **Tasks:** TODO.md #96-100 (Phase 12)
 
-***
+---
 
 ## Executive Summary
 
 This document outlines the comprehensive implementation plan for billing, subscriptions, crypto payments, and token-gated access in nChat. The implementation leverages the existing nself Stripe plugin and builds upon the existing billing infrastructure already in place.
 
-***
+---
 
 ## Table of Contents
 
-1.  [Current State Analysis](#1-current-state-analysis)
-2.  [Plan Tiers and Feature Limits](#2-plan-tiers-and-feature-limits)
-3.  [Stripe Integration (Task #96)](#3-stripe-integration-task-96)
-4.  [Plan Restrictions - Server-Side (Task #97)](#4-plan-restrictions---server-side-task-97)
-5.  [Crypto Payments (Task #98)](#5-crypto-payments-task-98)
-6.  [Token-Gated Access (Task #99)](#6-token-gated-access-task-99)
-7.  [Paid Channel Restrictions (Task #100)](#7-paid-channel-restrictions-task-100)
-8.  [Database Schema](#8-database-schema)
-9.  [API Endpoints](#9-api-endpoints)
+1. [Current State Analysis](#1-current-state-analysis)
+2. [Plan Tiers and Feature Limits](#2-plan-tiers-and-feature-limits)
+3. [Stripe Integration (Task #96)](#3-stripe-integration-task-96)
+4. [Plan Restrictions - Server-Side (Task #97)](#4-plan-restrictions---server-side-task-97)
+5. [Crypto Payments (Task #98)](#5-crypto-payments-task-98)
+6. [Token-Gated Access (Task #99)](#6-token-gated-access-task-99)
+7. [Paid Channel Restrictions (Task #100)](#7-paid-channel-restrictions-task-100)
+8. [Database Schema](#8-database-schema)
+9. [API Endpoints](#9-api-endpoints)
 10. [UI Components](#10-ui-components)
 11. [Implementation Timeline](#11-implementation-timeline)
 12. [Testing Strategy](#12-testing-strategy)
 13. [Security Considerations](#13-security-considerations)
 
-***
+---
 
 ## 1. Current State Analysis
 
@@ -54,19 +54,19 @@ The Stripe plugin provides a solid foundation with:
 
 #### Plugin Features
 
-*   Full data sync service (`StripeSyncService`)
-*   24+ webhook event handlers
-*   REST API for querying synced data
-*   Analytics views (MRR, active subscriptions, failed payments)
-*   Incremental sync support
+- Full data sync service (`StripeSyncService`)
+- 24+ webhook event handlers
+- REST API for querying synced data
+- Analytics views (MRR, active subscriptions, failed payments)
+- Incremental sync support
 
 #### Webhook Events Handled
 
-*   `customer.*` (created, updated, deleted)
-*   `subscription.*` (created, updated, deleted, trial\_will\_end)
-*   `invoice.*` (created, paid, payment\_failed)
-*   `payment_intent.*` (succeeded, failed, canceled)
-*   `payment_method.*` (attached, detached, updated)
+- `customer.*` (created, updated, deleted)
+- `subscription.*` (created, updated, deleted, trial_will_end)
+- `invoice.*` (created, paid, payment_failed)
+- `payment_intent.*` (succeeded, failed, canceled)
+- `payment_method.*` (attached, detached, updated)
 
 ### 1.2 Existing nChat Billing Code
 
@@ -76,46 +76,46 @@ Current implementation includes:
 
 #### StripeBillingService (`stripe-service.ts`)
 
-*   Customer creation
-*   Subscription management (create, update, cancel, resume)
-*   Checkout session creation
-*   Billing portal integration
-*   Webhook processing
-*   Usage-based billing support
+- Customer creation
+- Subscription management (create, update, cancel, resume)
+- Checkout session creation
+- Billing portal integration
+- Webhook processing
+- Usage-based billing support
 
 #### SubscriptionManager (`subscription-manager.ts`)
 
-*   Plan tier management (free, pro, enterprise)
-*   Feature access control
-*   Usage tracking and limits
-*   Billing cycle management
-*   Upgrade/downgrade preview
+- Plan tier management (free, pro, enterprise)
+- Feature access control
+- Usage tracking and limits
+- Billing cycle management
+- Upgrade/downgrade preview
 
 #### Existing API Routes
 
-*   `POST /api/billing/checkout` - Create checkout session
-*   `POST /api/billing/portal` - Create billing portal session
-*   `POST /api/billing/webhook` - Stripe webhook endpoint
+- `POST /api/billing/checkout` - Create checkout session
+- `POST /api/billing/portal` - Create billing portal session
+- `POST /api/billing/webhook` - Stripe webhook endpoint
 
 ### 1.3 Existing Wallet/Crypto Infrastructure
 
 **Location:** `/Users/admin/Sites/nself-chat/src/lib/wallet/`
 
-*   `WalletConnector` - MetaMask, Coinbase Wallet, WalletConnect support
-*   `TokenGate` component - NFT/token ownership verification
-*   Multi-chain support (Ethereum, Polygon, Arbitrum, Optimism, Base, BSC)
-*   Transaction management
+- `WalletConnector` - MetaMask, Coinbase Wallet, WalletConnect support
+- `TokenGate` component - NFT/token ownership verification
+- Multi-chain support (Ethereum, Polygon, Arbitrum, Optimism, Base, BSC)
+- Transaction management
 
 ### 1.4 Gaps to Address
 
-1.  **Stripe plugin not installed** in nChat backend
-2.  **Server-side plan enforcement** not implemented
-3.  **Crypto payment processing** not connected to subscriptions
-4.  **Token-gated channels** not implemented
-5.  **Usage tracking** not persisted to database
-6.  **Plan restriction middleware** missing
+1. **Stripe plugin not installed** in nChat backend
+2. **Server-side plan enforcement** not implemented
+3. **Crypto payment processing** not connected to subscriptions
+4. **Token-gated channels** not implemented
+5. **Usage tracking** not persisted to database
+6. **Plan restriction middleware** missing
 
-***
+---
 
 ## 2. Plan Tiers and Feature Limits
 
@@ -174,7 +174,7 @@ const STRIPE_PRODUCTS = {
 }
 ```
 
-***
+---
 
 ## 3. Stripe Integration (Task #96)
 
@@ -545,7 +545,7 @@ export class InvoiceService {
 }
 ```
 
-***
+---
 
 ## 4. Plan Restrictions - Server-Side (Task #97)
 
@@ -928,7 +928,7 @@ export async function POST(request: NextRequest) {
 }
 ```
 
-***
+---
 
 ## 5. Crypto Payments (Task #98)
 
@@ -1378,7 +1378,7 @@ export class StablecoinPaymentService {
 }
 ```
 
-***
+---
 
 ## 6. Token-Gated Access (Task #99)
 
@@ -1766,7 +1766,7 @@ export async function tokenGateMiddleware(
 }
 ```
 
-***
+---
 
 ## 7. Paid Channel Restrictions (Task #100)
 
@@ -2159,7 +2159,7 @@ export async function GET(request: NextRequest, { params }: { params: { channelI
 }
 ```
 
-***
+---
 
 ## 8. Database Schema
 
@@ -2351,7 +2351,7 @@ ALTER TABLE nchat_users ADD COLUMN IF NOT EXISTS wallet_address VARCHAR(42);
 ALTER TABLE nchat_users ADD COLUMN IF NOT EXISTS wallet_chain_id VARCHAR(20);
 ```
 
-***
+---
 
 ## 9. API Endpoints
 
@@ -2406,37 +2406,39 @@ ALTER TABLE nchat_users ADD COLUMN IF NOT EXISTS wallet_chain_id VARCHAR(20);
 | **Webhooks**        |
 | POST                | `/api/billing/webhook`                     | Stripe webhook            | Public |
 
-***
+---
 
 ## 10. UI Components
 
 ### 10.1 Component List
 
-    src/components/billing/
-    ├── PricingTable.tsx           # Plan comparison table
-    ├── PlanCard.tsx               # Individual plan card
-    ├── SubscriptionStatus.tsx     # Current subscription status
-    ├── SubscriptionManager.tsx    # Manage subscription
-    ├── BillingDashboard.tsx       # Full billing dashboard
-    ├── UsageMeter.tsx             # Usage visualization
-    ├── UsageChart.tsx             # Usage over time
-    ├── InvoiceList.tsx            # Invoice history
-    ├── InvoiceDetail.tsx          # Single invoice view
-    ├── PaymentMethodList.tsx      # Saved payment methods
-    ├── AddPaymentMethod.tsx       # Add card form
-    ├── CheckoutModal.tsx          # Checkout flow
-    ├── UpgradePrompt.tsx          # Upgrade CTA
-    ├── LimitWarning.tsx           # Plan limit warning
-    ├── CryptoPayment.tsx          # Crypto payment flow
-    ├── CryptoPaymentStatus.tsx    # Payment confirmation
-    ├── WalletConnect.tsx          # Wallet connection
-    ├── TokenGateConfig.tsx        # Token gate setup
-    ├── TokenGateStatus.tsx        # Token gate verification
-    ├── PaidChannelConfig.tsx      # Channel monetization
-    ├── ChannelSubscribeButton.tsx # Subscribe to channel
-    ├── TipButton.tsx              # Send tip
-    ├── CreatorEarnings.tsx        # Creator earnings dashboard
-    └── PayoutSettings.tsx         # Creator payout config
+```
+src/components/billing/
+├── PricingTable.tsx           # Plan comparison table
+├── PlanCard.tsx               # Individual plan card
+├── SubscriptionStatus.tsx     # Current subscription status
+├── SubscriptionManager.tsx    # Manage subscription
+├── BillingDashboard.tsx       # Full billing dashboard
+├── UsageMeter.tsx             # Usage visualization
+├── UsageChart.tsx             # Usage over time
+├── InvoiceList.tsx            # Invoice history
+├── InvoiceDetail.tsx          # Single invoice view
+├── PaymentMethodList.tsx      # Saved payment methods
+├── AddPaymentMethod.tsx       # Add card form
+├── CheckoutModal.tsx          # Checkout flow
+├── UpgradePrompt.tsx          # Upgrade CTA
+├── LimitWarning.tsx           # Plan limit warning
+├── CryptoPayment.tsx          # Crypto payment flow
+├── CryptoPaymentStatus.tsx    # Payment confirmation
+├── WalletConnect.tsx          # Wallet connection
+├── TokenGateConfig.tsx        # Token gate setup
+├── TokenGateStatus.tsx        # Token gate verification
+├── PaidChannelConfig.tsx      # Channel monetization
+├── ChannelSubscribeButton.tsx # Subscribe to channel
+├── TipButton.tsx              # Send tip
+├── CreatorEarnings.tsx        # Creator earnings dashboard
+└── PayoutSettings.tsx         # Creator payout config
+```
 
 ### 10.2 Key Component Examples
 
@@ -2720,59 +2722,59 @@ export function CryptoPayment({
 }
 ```
 
-***
+---
 
 ## 11. Implementation Timeline
 
 ### Phase 1: Core Stripe Integration (Week 1-2)
 
-*   \[ ] Install and configure Stripe plugin in backend
-*   \[ ] Implement enhanced webhook processing
-*   \[ ] Add plan enforcement service
-*   \[ ] Create billing API endpoints
-*   \[ ] Build subscription management UI
+- [ ] Install and configure Stripe plugin in backend
+- [ ] Implement enhanced webhook processing
+- [ ] Add plan enforcement service
+- [ ] Create billing API endpoints
+- [ ] Build subscription management UI
 
 ### Phase 2: Plan Restrictions (Week 2-3)
 
-*   \[ ] Implement plan enforcement middleware
-*   \[ ] Add usage tracking to all relevant endpoints
-*   \[ ] Create usage analytics dashboard
-*   \[ ] Build upgrade prompts and limit warnings
-*   \[ ] Test all plan limits
+- [ ] Implement plan enforcement middleware
+- [ ] Add usage tracking to all relevant endpoints
+- [ ] Create usage analytics dashboard
+- [ ] Build upgrade prompts and limit warnings
+- [ ] Test all plan limits
 
 ### Phase 3: Crypto Payments (Week 3-4)
 
-*   \[ ] Integrate Coinbase Commerce
-*   \[ ] Implement direct USDC payments
-*   \[ ] Build crypto payment UI components
-*   \[ ] Add transaction verification
-*   \[ ] Test payment flows
+- [ ] Integrate Coinbase Commerce
+- [ ] Implement direct USDC payments
+- [ ] Build crypto payment UI components
+- [ ] Add transaction verification
+- [ ] Test payment flows
 
 ### Phase 4: Token Gates (Week 4-5)
 
-*   \[ ] Implement token verification service
-*   \[ ] Build token gate management API
-*   \[ ] Create token gate configuration UI
-*   \[ ] Integrate with channel access
-*   \[ ] Test across multiple chains
+- [ ] Implement token verification service
+- [ ] Build token gate management API
+- [ ] Create token gate configuration UI
+- [ ] Integrate with channel access
+- [ ] Test across multiple chains
 
 ### Phase 5: Paid Channels (Week 5-6)
 
-*   \[ ] Implement paid channel service
-*   \[ ] Build channel monetization UI
-*   \[ ] Add tip functionality
-*   \[ ] Create creator earnings dashboard
-*   \[ ] Test subscription and tip flows
+- [ ] Implement paid channel service
+- [ ] Build channel monetization UI
+- [ ] Add tip functionality
+- [ ] Create creator earnings dashboard
+- [ ] Test subscription and tip flows
 
 ### Phase 6: Testing and Documentation (Week 6-7)
 
-*   \[ ] Write unit tests for all services
-*   \[ ] Write integration tests for payment flows
-*   \[ ] Write E2E tests for user journeys
-*   \[ ] Update documentation
-*   \[ ] Security audit
+- [ ] Write unit tests for all services
+- [ ] Write integration tests for payment flows
+- [ ] Write E2E tests for user journeys
+- [ ] Update documentation
+- [ ] Security audit
 
-***
+---
 
 ## 12. Testing Strategy
 
@@ -2884,39 +2886,39 @@ test('user can pay with crypto', async ({ page }) => {
 })
 ```
 
-***
+---
 
 ## 13. Security Considerations
 
 ### 13.1 Stripe Security
 
-1.  **Webhook Verification**: Always verify Stripe webhook signatures
-2.  **API Keys**: Store in environment variables, never commit
-3.  **PCI Compliance**: Use Stripe Elements/Checkout to avoid handling card data
-4.  **Idempotency**: Use idempotency keys for critical operations
+1. **Webhook Verification**: Always verify Stripe webhook signatures
+2. **API Keys**: Store in environment variables, never commit
+3. **PCI Compliance**: Use Stripe Elements/Checkout to avoid handling card data
+4. **Idempotency**: Use idempotency keys for critical operations
 
 ### 13.2 Crypto Security
 
-1.  **Signature Verification**: Verify all webhook signatures from Coinbase
-2.  **Transaction Verification**: Always verify transactions on-chain
-3.  **Address Validation**: Validate wallet addresses before accepting payments
-4.  **Double-Spend Prevention**: Wait for sufficient confirmations
+1. **Signature Verification**: Verify all webhook signatures from Coinbase
+2. **Transaction Verification**: Always verify transactions on-chain
+3. **Address Validation**: Validate wallet addresses before accepting payments
+4. **Double-Spend Prevention**: Wait for sufficient confirmations
 
 ### 13.3 Token Gate Security
 
-1.  **Server-Side Verification**: Never trust client-side token ownership claims
-2.  **Caching with Expiry**: Cache verification results but expire them
-3.  **Rate Limiting**: Limit verification requests to prevent abuse
-4.  **Contract Verification**: Verify contract addresses are legitimate
+1. **Server-Side Verification**: Never trust client-side token ownership claims
+2. **Caching with Expiry**: Cache verification results but expire them
+3. **Rate Limiting**: Limit verification requests to prevent abuse
+4. **Contract Verification**: Verify contract addresses are legitimate
 
 ### 13.4 Plan Enforcement
 
-1.  **Server-Side Only**: All plan enforcement must happen server-side
-2.  **Atomic Operations**: Use transactions for usage updates
-3.  **Grace Periods**: Allow brief grace periods for failed payments
-4.  **Audit Logging**: Log all plan changes and enforcement actions
+1. **Server-Side Only**: All plan enforcement must happen server-side
+2. **Atomic Operations**: Use transactions for usage updates
+3. **Grace Periods**: Allow brief grace periods for failed payments
+4. **Audit Logging**: Log all plan changes and enforcement actions
 
-***
+---
 
 ## Appendix A: Environment Variables
 
@@ -2940,25 +2942,25 @@ ENABLE_TOKEN_GATES=true
 ENABLE_PAID_CHANNELS=true
 ```
 
-***
+---
 
 ## Appendix B: Related Files
 
 ### Existing Code Locations
 
-*   `/Users/admin/Sites/nself-plugins/plugins/stripe/` - nself Stripe plugin
-*   `/Users/admin/Sites/nself-chat/src/lib/billing/` - Billing services
-*   `/Users/admin/Sites/nself-chat/src/lib/payments/` - Payment client
-*   `/Users/admin/Sites/nself-chat/src/lib/wallet/` - Wallet connector
-*   `/Users/admin/Sites/nself-chat/src/components/wallet/` - Wallet UI
-*   `/Users/admin/Sites/nself-chat/src/lib/tenants/types.ts` - Plan definitions
+- `/Users/admin/Sites/nself-plugins/plugins/stripe/` - nself Stripe plugin
+- `/Users/admin/Sites/nself-chat/src/lib/billing/` - Billing services
+- `/Users/admin/Sites/nself-chat/src/lib/payments/` - Payment client
+- `/Users/admin/Sites/nself-chat/src/lib/wallet/` - Wallet connector
+- `/Users/admin/Sites/nself-chat/src/components/wallet/` - Wallet UI
+- `/Users/admin/Sites/nself-chat/src/lib/tenants/types.ts` - Plan definitions
 
 ### Documentation
 
-*   `/Users/admin/Sites/nself-chat/TODO.md` - Tasks #96-100
-*   `/Users/admin/Sites/nself-plugins/plugins/stripe/README.md` - Plugin docs
+- `/Users/admin/Sites/nself-chat/TODO.md` - Tasks #96-100
+- `/Users/admin/Sites/nself-plugins/plugins/stripe/README.md` - Plugin docs
 
-***
+---
 
 **Document Version:** 1.0
 **Last Updated:** February 3, 2026

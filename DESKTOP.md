@@ -5,35 +5,37 @@ It wraps the nChat web frontend in a native shell with full OS integration.
 
 ## Architecture
 
-    nchat/desktop/                  ← workspace package (@nself-chat/desktop)
-      src/                          ← React/Vite renderer (shares @nself-chat/web)
-      src-tauri/                    ← Rust shell
-        src/
-          commands/                 ← IPC command handlers (EIE layout)
-            app.rs                  ← app_get_version, app_get_name, app_get_path,
-                                       app_set_badge_count, toggle_autostart
-            window.rs               ← window_minimize, maximize, close, is_maximized
-            shell.rs                ← shell_open_external, shell_show_item_in_folder
-            clipboard.rs            ← clipboard_read/write_text/image, clipboard_has_image
-            notification.rs         ← notification_show
-            update.rs               ← update_check (with semver downgrade guard)
-            drag.rs                 ← drag_start_file
-          menu.rs                   ← Native menu builder + event handler
-          tray.rs                   ← System tray icon + context menu
-          state/                    ← App state (AppState)
-          lib.rs                    ← Tauri builder + plugin wiring
-        tauri.conf.json             ← Identifier: org.nself.chat
-        Cargo.toml
-        capabilities/
-          default.json              ← Core permissions
-          desktop.json              ← Tray permissions (macOS/Windows/Linux)
+```
+nchat/desktop/                  ← workspace package (@nself-chat/desktop)
+  src/                          ← React/Vite renderer (shares @nself-chat/web)
+  src-tauri/                    ← Rust shell
+    src/
+      commands/                 ← IPC command handlers (EIE layout)
+        app.rs                  ← app_get_version, app_get_name, app_get_path,
+                                   app_set_badge_count, toggle_autostart
+        window.rs               ← window_minimize, maximize, close, is_maximized
+        shell.rs                ← shell_open_external, shell_show_item_in_folder
+        clipboard.rs            ← clipboard_read/write_text/image, clipboard_has_image
+        notification.rs         ← notification_show
+        update.rs               ← update_check (with semver downgrade guard)
+        drag.rs                 ← drag_start_file
+      menu.rs                   ← Native menu builder + event handler
+      tray.rs                   ← System tray icon + context menu
+      state/                    ← App state (AppState)
+      lib.rs                    ← Tauri builder + plugin wiring
+    tauri.conf.json             ← Identifier: org.nself.chat
+    Cargo.toml
+    capabilities/
+      default.json              ← Core permissions
+      desktop.json              ← Tray permissions (macOS/Windows/Linux)
+```
 
 ## IPC Channel Registry
 
 All channels are registered in `src-tauri/src/lib.rs` via `tauri::generate_handler![]`.
 Run `pnpm ipc-parity` to verify all channels are present.
 
-| Channel (snake\_case) | Frontend invoke() | Status |
+| Channel (snake_case) | Frontend invoke() | Status |
 |---|---|---|
 | `app_get_version` | `invoke("app_get_version")` | Registered |
 | `app_get_name` | `invoke("app_get_name")` | Registered |
@@ -78,9 +80,9 @@ The app registers the `nchat://` URL scheme. Supported patterns:
 
 ## Auto-Updater
 
-*   Endpoint: `https://packages.nself.org/chat-desktop/latest-{{target}}-{{arch}}.json`
-*   Updater artifacts are published to S3 (`s3://packages.nself.org/chat-desktop/`) on every tag push
-*   Semver downgrade guard: updates with remote version ≤ current version are silently ignored
+- Endpoint: `https://packages.nself.org/chat-desktop/latest-{{target}}-{{arch}}.json`
+- Updater artifacts are published to S3 (`s3://packages.nself.org/chat-desktop/`) on every tag push
+- Semver downgrade guard: updates with remote version ≤ current version are silently ignored
 
 ## Window State Persistence
 
@@ -90,11 +92,10 @@ Window size, position, maximized state, and fullscreen state are restored across
 ## System Tray
 
 On macOS and Windows, a tray icon is shown with a context menu:
-
-*   Show nChat
-*   New Conversation
-*   Preferences
-*   Quit nChat
+- Show nChat
+- New Conversation
+- Preferences
+- Quit nChat
 
 On macOS, closing the window hides it to the tray (Command+Q quits).
 On Windows/Linux, closing the window exits the app.
