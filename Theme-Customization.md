@@ -6,80 +6,78 @@ Complete theme customization system for nself-chat with color pickers, typograph
 
 ### Color Customization
 
-- **16 customizable colors** organized by category:
-  - **Brand**: Primary, Secondary, Accent
-  - **Surfaces**: Background, Surface, Border
-  - **Text**: Text, Muted
-  - **Buttons**: Primary/Secondary Background and Text
-  - **Status**: Success, Warning, Error, Info
-- Visual color picker with preset swatches
-- Custom hex color input
-- Native color picker support
-- Live preview of changes
+*   **16 customizable colors** organized by category:
+    *   **Brand**: Primary, Secondary, Accent
+    *   **Surfaces**: Background, Surface, Border
+    *   **Text**: Text, Muted
+    *   **Buttons**: Primary/Secondary Background and Text
+    *   **Status**: Success, Warning, Error, Info
+*   Visual color picker with preset swatches
+*   Custom hex color input
+*   Native color picker support
+*   Live preview of changes
 
 ### Typography
 
-- **Font Family Selection**
-  - 17 pre-configured fonts
-  - Categorized by Sans-serif, Serif, Monospace
-  - Live preview with sample text
-- **Font Size Scale**
-  - Range: 75% to 150%
-  - Visual slider with labels
-  - Real-time preview
+*   **Font Family Selection**
+    *   17 pre-configured fonts
+    *   Categorized by Sans-serif, Serif, Monospace
+    *   Live preview with sample text
+*   **Font Size Scale**
+    *   Range: 75% to 150%
+    *   Visual slider with labels
+    *   Real-time preview
 
 ### Spacing & Layout
 
-- **Border Radius**
-  - 7 preset options (None to Full)
-  - Visual preview buttons
-- **Spacing Scale**
-  - Range: 75% to 150%
-  - Affects padding and gaps
-  - Live preview
+*   **Border Radius**
+    *   7 preset options (None to Full)
+    *   Visual preview buttons
+*   **Spacing Scale**
+    *   Range: 75% to 150%
+    *   Affects padding and gaps
+    *   Live preview
 
 ### Theme Presets
 
-- **25+ built-in presets**
-  - nself (Default)
-  - Slack, Discord
-  - Ocean, Sunset, Midnight
-  - All Tailwind colors
-- Each preset has **light AND dark variants**
-- Visual thumbnail previews
-- One-click application
+*   **25+ built-in presets**
+    *   nself (Default)
+    *   Slack, Discord
+    *   Ocean, Sunset, Midnight
+    *   All Tailwind colors
+*   Each preset has **light AND dark variants**
+*   Visual thumbnail previews
+*   One-click application
 
 ### Advanced Features
 
-- **Custom CSS Injection**
-  - Code editor for custom styles
-  - Syntax highlighting
-  - Override any theme property
-- **Import/Export**
-  - Export theme as JSON file
-  - Copy JSON to clipboard
-  - Import from JSON
-  - Generate shareable URL
-- **Live Preview**
-  - Real-time color updates
-  - Preview buttons, surfaces, status colors
-  - Toggle preview panel
+*   **Custom CSS Injection**
+    *   Code editor for custom styles
+    *   Syntax highlighting
+    *   Override any theme property
+*   **Import/Export**
+    *   Export theme as JSON file
+    *   Copy JSON to clipboard
+    *   Import from JSON
+    *   Generate shareable URL
+*   **Live Preview**
+    *   Real-time color updates
+    *   Preview buttons, surfaces, status colors
+    *   Toggle preview panel
 
 ## File Structure
 
-```
-src/
-├── components/settings/
-│   └── ThemeCustomizer.tsx          # Main UI component
-├── hooks/
-│   └── use-theme-customizer.ts      # Theme customization logic
-├── lib/theme/
-│   └── custom-theme.ts              # Theme utilities and types
-├── contexts/
-│   └── theme-context.tsx            # Enhanced theme context
-└── lib/
-    └── theme-presets.ts             # 25+ theme presets
-```
+    src/
+    ├── components/settings/
+    │   └── ThemeCustomizer.tsx          # Main UI component
+    ├── hooks/
+    │   └── use-theme-customizer.ts      # Theme customization logic
+    ├── lib/theme/
+    │   └── custom-theme.ts              # Theme utilities and types
+    ├── contexts/
+    │   └── theme-context.tsx            # Enhanced theme context
+    └── lib/
+        └── theme-presets.ts             # 25+ theme presets
 
 ## Usage
 
@@ -178,53 +176,53 @@ Returns an object with:
 
 #### State
 
-- `theme: CustomThemeConfig` - Current theme configuration
-- `isModified: boolean` - Whether theme has unsaved changes
-- `isLoading: boolean` - Whether theme is loading
+*   `theme: CustomThemeConfig` - Current theme configuration
+*   `isModified: boolean` - Whether theme has unsaved changes
+*   `isLoading: boolean` - Whether theme is loading
 
 #### Color Actions
 
-- `updateColor(key, value)` - Update a single color
-- `updateColors(colors)` - Update multiple colors at once
-- `resetColor(key)` - Reset a color to original
-- `resetAllColors()` - Reset all colors to original
+*   `updateColor(key, value)` - Update a single color
+*   `updateColors(colors)` - Update multiple colors at once
+*   `resetColor(key)` - Reset a color to original
+*   `resetAllColors()` - Reset all colors to original
 
 #### Typography Actions
 
-- `setFontFamily(font)` - Set font family
-- `setFontScale(scale)` - Set font size scale (0.75-1.5)
+*   `setFontFamily(font)` - Set font family
+*   `setFontScale(scale)` - Set font size scale (0.75-1.5)
 
 #### Spacing Actions
 
-- `setBorderRadius(radius)` - Set border radius
-- `setSpacingScale(scale)` - Set spacing scale (0.75-1.5)
+*   `setBorderRadius(radius)` - Set border radius
+*   `setSpacingScale(scale)` - Set spacing scale (0.75-1.5)
 
 #### Color Scheme
 
-- `setColorScheme(scheme)` - Set 'light', 'dark', or 'system'
+*   `setColorScheme(scheme)` - Set 'light', 'dark', or 'system'
 
 #### Custom CSS
 
-- `setCustomCSS(css)` - Set custom CSS string
+*   `setCustomCSS(css)` - Set custom CSS string
 
 #### Preset Actions
 
-- `loadPreset(key, colorScheme?)` - Load a theme preset
-- `resetToPreset()` - Reset to last saved preset
+*   `loadPreset(key, colorScheme?)` - Load a theme preset
+*   `resetToPreset()` - Reset to last saved preset
 
 #### Save/Load Actions
 
-- `saveTheme()` - Save to AppConfig and localStorage
-- `loadTheme()` - Load from localStorage
-- `resetTheme()` - Reset to default theme
+*   `saveTheme()` - Save to AppConfig and localStorage
+*   `loadTheme()` - Load from localStorage
+*   `resetTheme()` - Reset to default theme
 
 #### Import/Export
 
-- `exportJSON()` - Export theme as JSON string
-- `importJSON(json)` - Import theme from JSON string
-- `generateShareURL()` - Generate shareable URL
-- `downloadJSON()` - Download theme as JSON file
-- `copyJSON()` - Copy JSON to clipboard
+*   `exportJSON()` - Export theme as JSON string
+*   `importJSON(json)` - Import theme from JSON string
+*   `generateShareURL()` - Generate shareable URL
+*   `downloadJSON()` - Download theme as JSON file
+*   `copyJSON()` - Copy JSON to clipboard
 
 ### Type: `CustomThemeConfig`
 
@@ -513,25 +511,25 @@ await saveTheme()
 
 If theme changes don't appear:
 
-1. Check if custom CSS has syntax errors
-2. Verify colors are valid hex format (#RRGGBB)
-3. Clear localStorage and reload: `localStorage.removeItem('custom-theme')`
+1.  Check if custom CSS has syntax errors
+2.  Verify colors are valid hex format (#RRGGBB)
+3.  Clear localStorage and reload: `localStorage.removeItem('custom-theme')`
 
 ### Import Fails
 
 If importing a theme fails:
 
-1. Validate JSON format
-2. Ensure all required color properties exist
-3. Check console for specific error message
+1.  Validate JSON format
+2.  Ensure all required color properties exist
+3.  Check console for specific error message
 
 ### Colors Look Wrong
 
 If colors appear incorrect:
 
-1. Check browser developer tools for CSS variable values
-2. Verify no conflicting custom CSS
-3. Test in incognito mode to rule out browser extensions
+1.  Check browser developer tools for CSS variable values
+2.  Verify no conflicting custom CSS
+3.  Test in incognito mode to rule out browser extensions
 
 ## Migration from Old Theme System
 
@@ -552,21 +550,21 @@ await saveTheme()
 
 ## Performance
 
-- Theme changes apply instantly via CSS variables
-- No page reload required
-- Changes persist across sessions via localStorage
-- Syncs with database asynchronously
+*   Theme changes apply instantly via CSS variables
+*   No page reload required
+*   Changes persist across sessions via localStorage
+*   Syncs with database asynchronously
 
 ## Accessibility
 
-- All color pickers are keyboard accessible
-- ARIA labels provided for screen readers
-- Contrast warnings for accessibility issues
-- Focus indicators on all interactive elements
+*   All color pickers are keyboard accessible
+*   ARIA labels provided for screen readers
+*   Contrast warnings for accessibility issues
+*   Focus indicators on all interactive elements
 
 ## Browser Support
 
-- Modern browsers (Chrome, Firefox, Safari, Edge)
-- CSS variables support required
-- localStorage support required
-- ES6+ features used
+*   Modern browsers (Chrome, Firefox, Safari, Edge)
+*   CSS variables support required
+*   localStorage support required
+*   ES6+ features used

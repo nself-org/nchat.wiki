@@ -6,26 +6,26 @@ This guide covers performance testing for ɳChat with 10,000 concurrent users. I
 
 **Target Specifications:**
 
-- 10,000 concurrent WebSocket connections
-- 1,000 messages per second throughput
-- Sub-200ms message latency (p95)
-- Sub-500ms API response time (p95)
-- 99%+ delivery success rate
+*   10,000 concurrent WebSocket connections
+*   1,000 messages per second throughput
+*   Sub-200ms message latency (p95)
+*   Sub-500ms API response time (p95)
+*   99%+ delivery success rate
 
----
+***
 
 ## Table of Contents
 
-1. [Test Environment Setup](#test-environment-setup)
-2. [Load Testing Tools](#load-testing-tools)
-3. [Test Scenarios](#test-scenarios)
-4. [Running Tests](#running-tests)
-5. [Monitoring & Metrics](#monitoring--metrics)
-6. [Performance Targets](#performance-targets)
-7. [Optimization Guide](#optimization-guide)
-8. [Troubleshooting](#troubleshooting)
+1.  [Test Environment Setup](#test-environment-setup)
+2.  [Load Testing Tools](#load-testing-tools)
+3.  [Test Scenarios](#test-scenarios)
+4.  [Running Tests](#running-tests)
+5.  [Monitoring & Metrics](#monitoring--metrics)
+6.  [Performance Targets](#performance-targets)
+7.  [Optimization Guide](#optimization-guide)
+8.  [Troubleshooting](#troubleshooting)
 
----
+***
 
 ## Test Environment Setup
 
@@ -74,18 +74,18 @@ UV_THREADPOOL_SIZE=128
 
 **Minimum Hardware:**
 
-- CPU: 8 cores (16 recommended)
-- RAM: 16GB (32GB recommended)
-- Disk: 100GB SSD
-- Network: 1Gbps
+*   CPU: 8 cores (16 recommended)
+*   RAM: 16GB (32GB recommended)
+*   Disk: 100GB SSD
+*   Network: 1Gbps
 
 **Cloud Instance Recommendations:**
 
-- AWS: c6i.4xlarge or c6i.8xlarge
-- GCP: n2-highcpu-16 or n2-highcpu-32
-- Azure: F16s v2 or F32s v2
+*   AWS: c6i.4xlarge or c6i.8xlarge
+*   GCP: n2-highcpu-16 or n2-highcpu-32
+*   Azure: F16s v2 or F32s v2
 
----
+***
 
 ## Load Testing Tools
 
@@ -95,10 +95,10 @@ k6 is used for most load tests due to its powerful scripting capabilities and ac
 
 **Features:**
 
-- High-performance load generation
-- Custom metrics and thresholds
-- VU (Virtual User) scheduling
-- JSON output for analysis
+*   High-performance load generation
+*   Custom metrics and thresholds
+*   VU (Virtual User) scheduling
+*   JSON output for analysis
 
 **Installation:**
 
@@ -128,7 +128,7 @@ Autocannon for quick HTTP benchmarking.
 npm install -g autocannon
 ```
 
----
+***
 
 ## Test Scenarios
 
@@ -140,11 +140,11 @@ npm install -g autocannon
 
 **Metrics:**
 
-- Connection time (p95, p99)
-- Active connections
-- Message latency
-- Connection errors
-- Messages sent/received
+*   Connection time (p95, p99)
+*   Active connections
+*   Message latency
+*   Connection errors
+*   Messages sent/received
 
 **Run:**
 
@@ -162,7 +162,7 @@ k6 run \
   tests/load/websocket-connections.js
 ```
 
----
+***
 
 ### 2. Message Throughput (1,000 msg/sec)
 
@@ -172,11 +172,11 @@ k6 run \
 
 **Metrics:**
 
-- Messages sent per second
-- Delivery rate
-- Message latency (p50, p95, p99)
-- API response time
-- Failed message count
+*   Messages sent per second
+*   Delivery rate
+*   Message latency (p50, p95, p99)
+*   API response time
+*   Failed message count
 
 **Run:**
 
@@ -194,7 +194,7 @@ k6 run \
   tests/load/message-throughput.js
 ```
 
----
+***
 
 ### 3. API Endpoints Load Test
 
@@ -204,19 +204,19 @@ k6 run \
 
 **Endpoints Tested:**
 
-- `/api/auth/refresh`
-- `/api/channels`
-- `/api/messages`
-- `/api/search`
-- `/api/users/me`
-- `/api/notifications`
+*   `/api/auth/refresh`
+*   `/api/channels`
+*   `/api/messages`
+*   `/api/search`
+*   `/api/users/me`
+*   `/api/notifications`
 
 **Metrics:**
 
-- Request rate
-- Response time (p50, p95, p99)
-- Error rate
-- Endpoint-specific performance
+*   Request rate
+*   Response time (p50, p95, p99)
+*   Error rate
+*   Endpoint-specific performance
 
 **Run:**
 
@@ -224,7 +224,7 @@ k6 run \
 k6 run tests/load/api-endpoints.js
 ```
 
----
+***
 
 ### 4. File Upload Load Test
 
@@ -234,18 +234,18 @@ k6 run tests/load/api-endpoints.js
 
 **File Sizes:**
 
-- Small: 100KB
-- Medium: 1MB
-- Large: 10MB
-- X-Large: 50MB
+*   Small: 100KB
+*   Medium: 1MB
+*   Large: 10MB
+*   X-Large: 50MB
 
 **Metrics:**
 
-- Upload time (p95, p99)
-- Upload speed (Mbps)
-- Processing time
-- Success rate
-- Failed uploads
+*   Upload time (p95, p99)
+*   Upload speed (Mbps)
+*   Processing time
+*   Success rate
+*   Failed uploads
 
 **Run:**
 
@@ -253,7 +253,7 @@ k6 run tests/load/api-endpoints.js
 k6 run tests/load/file-uploads.js
 ```
 
----
+***
 
 ### 5. Search Performance Load Test
 
@@ -263,11 +263,11 @@ k6 run tests/load/file-uploads.js
 
 **Metrics:**
 
-- Query time (p95, p99)
-- Results count
-- Relevance score
-- Index time
-- Cache hit rate
+*   Query time (p95, p99)
+*   Results count
+*   Relevance score
+*   Index time
+*   Cache hit rate
 
 **Run:**
 
@@ -275,7 +275,7 @@ k6 run tests/load/file-uploads.js
 k6 run tests/load/search-queries.js
 ```
 
----
+***
 
 ## Running Tests
 
@@ -327,7 +327,7 @@ k6 run --env VUS=5000 tests/load/websocket-connections.js
 k6 run --env VUS=10000 tests/load/websocket-connections.js
 ```
 
----
+***
 
 ## Monitoring & Metrics
 
@@ -337,11 +337,11 @@ k6 run --env VUS=10000 tests/load/websocket-connections.js
 
 **Dashboards:**
 
-1. **Performance Overview** - Real-time performance metrics
-2. **System Resources** - CPU, memory, disk, network
-3. **Database Performance** - Query performance, connections
-4. **WebSocket Metrics** - Connections, messages, latency
-5. **Cache Performance** - Redis hit rate, memory usage
+1.  **Performance Overview** - Real-time performance metrics
+2.  **System Resources** - CPU, memory, disk, network
+3.  **Database Performance** - Query performance, connections
+4.  **WebSocket Metrics** - Connections, messages, latency
+5.  **Cache Performance** - Redis hit rate, memory usage
 
 **Setup:**
 
@@ -363,11 +363,11 @@ Password: admin
 
 **Key Metrics:**
 
-- `http_request_duration_seconds` - HTTP request latency
-- `websocket_connections_active` - Active WebSocket connections
-- `messages_sent_total` - Total messages sent
-- `pg_stat_database_numbackends` - Database connections
-- `redis_keyspace_hits_total` - Cache hits
+*   `http_request_duration_seconds` - HTTP request latency
+*   `websocket_connections_active` - Active WebSocket connections
+*   `messages_sent_total` - Total messages sent
+*   `pg_stat_database_numbackends` - Database connections
+*   `redis_keyspace_hits_total` - Cache hits
 
 ### Real-time Monitoring
 
@@ -384,7 +384,7 @@ watch -n 1 'curl -s http://localhost:9090/api/v1/query?query=rate(messages_sent_
 watch -n 1 'curl -s http://localhost:9090/api/v1/query?query=rate(http_requests_total{status=~\"5..\"}[1m]) | jq'
 ```
 
----
+***
 
 ## Performance Targets
 
@@ -425,7 +425,7 @@ These indicate system scaling capabilities:
 | Database Connections  | 200     | 150        |
 | WebSocket Connections | 15,000  | 10,000     |
 
----
+***
 
 ## Optimization Guide
 
@@ -603,7 +603,7 @@ export async function GET(request: Request) {
 }
 ```
 
----
+***
 
 ## Troubleshooting
 
@@ -611,87 +611,85 @@ export async function GET(request: Request) {
 
 **Symptoms:**
 
-- API response times increase
-- WebSocket connections drop
-- Database queries slow down
+*   API response times increase
+*   WebSocket connections drop
+*   Database queries slow down
 
 **Solutions:**
 
-1. Check for infinite loops or recursive queries
-2. Optimize database indexes
-3. Implement query caching
-4. Scale horizontally (add more instances)
+1.  Check for infinite loops or recursive queries
+2.  Optimize database indexes
+3.  Implement query caching
+4.  Scale horizontally (add more instances)
 
 ### Memory Leaks
 
 **Symptoms:**
 
-- Memory usage steadily increases
-- Application crashes with OOM errors
-- Slow performance over time
+*   Memory usage steadily increases
+*   Application crashes with OOM errors
+*   Slow performance over time
 
 **Solutions:**
 
-1. Use Node.js profiler: `node --inspect`
-2. Analyze heap snapshots
-3. Check for unclosed database connections
-4. Review event listener cleanup
+1.  Use Node.js profiler: `node --inspect`
+2.  Analyze heap snapshots
+3.  Check for unclosed database connections
+4.  Review event listener cleanup
 
 ### Database Connection Exhaustion
 
 **Symptoms:**
 
-- "Too many connections" errors
-- Slow database queries
-- Failed API requests
+*   "Too many connections" errors
+*   Slow database queries
+*   Failed API requests
 
 **Solutions:**
 
-1. Increase connection pool size
-2. Implement connection timeout
-3. Use connection pooler (PgBouncer)
-4. Monitor active connections
+1.  Increase connection pool size
+2.  Implement connection timeout
+3.  Use connection pooler (PgBouncer)
+4.  Monitor active connections
 
 ### WebSocket Connection Issues
 
 **Symptoms:**
 
-- Frequent disconnections
-- Message delivery failures
-- High latency
+*   Frequent disconnections
+*   Message delivery failures
+*   High latency
 
 **Solutions:**
 
-1. Increase heartbeat timeout
-2. Implement reconnection logic
-3. Use load balancer with sticky sessions
-4. Monitor network bandwidth
+1.  Increase heartbeat timeout
+2.  Implement reconnection logic
+3.  Use load balancer with sticky sessions
+4.  Monitor network bandwidth
 
----
+***
 
 ## Test Results Storage
 
 Test results are saved to:
 
-```
-tests/load/test-results/
-├── 20260203_120000/
-│   ├── raw/
-│   │   ├── websocket-connections.json
-│   │   ├── message-throughput.json
-│   │   ├── api-endpoints.json
-│   │   ├── file-uploads.json
-│   │   └── search-queries.json
-│   ├── logs/
-│   │   ├── websocket-connections.log
-│   │   ├── message-throughput.log
-│   │   ├── api-endpoints.log
-│   │   ├── file-uploads.log
-│   │   └── search-queries.log
-│   └── PERFORMANCE-REPORT.md
-```
+    tests/load/test-results/
+    ├── 20260203_120000/
+    │   ├── raw/
+    │   │   ├── websocket-connections.json
+    │   │   ├── message-throughput.json
+    │   │   ├── api-endpoints.json
+    │   │   ├── file-uploads.json
+    │   │   └── search-queries.json
+    │   ├── logs/
+    │   │   ├── websocket-connections.log
+    │   │   ├── message-throughput.log
+    │   │   ├── api-endpoints.log
+    │   │   ├── file-uploads.log
+    │   │   └── search-queries.log
+    │   └── PERFORMANCE-REPORT.md
 
----
+***
 
 ## CI/CD Integration
 
@@ -726,16 +724,16 @@ jobs:
           path: tests/load/test-results/
 ```
 
----
+***
 
 ## Additional Resources
 
-- **k6 Documentation:** https://k6.io/docs/
-- **Artillery Documentation:** https://www.artillery.io/docs
-- **Grafana Dashboards:** https://grafana.com/grafana/dashboards
-- **Prometheus Query Language:** https://prometheus.io/docs/prometheus/latest/querying/basics/
+*   **k6 Documentation:** https://k6.io/docs/
+*   **Artillery Documentation:** https://www.artillery.io/docs
+*   **Grafana Dashboards:** https://grafana.com/grafana/dashboards
+*   **Prometheus Query Language:** https://prometheus.io/docs/prometheus/latest/querying/basics/
 
----
+***
 
-_Last Updated: February 3, 2026_
-_Version: 0.9.1_
+*Last Updated: February 3, 2026*
+*Version: 0.9.1*

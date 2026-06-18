@@ -165,41 +165,41 @@ const results = await processInChunks(items, processItem, 10)
 
 When building mobile UI:
 
-- [ ] Use `VirtualMessageList` for lists >50 items
-- [ ] Add `SkeletonLoader` for all async content
-- [ ] Use `TouchButton` / `TouchListItem` for interactive elements
-- [ ] Implement `LongPressMenu` for context actions
-- [ ] Add `PullToRefresh` for list views
-- [ ] Use `PinchZoom` for images
-- [ ] Respect `useReducedMotion()` for animations
-- [ ] Test with `useAnnounce()` for screen readers
-- [ ] Ensure all touch targets ≥44pt/48dp
-- [ ] Add proper `aria-label` to icon buttons
+*   \[ ] Use `VirtualMessageList` for lists >50 items
+*   \[ ] Add `SkeletonLoader` for all async content
+*   \[ ] Use `TouchButton` / `TouchListItem` for interactive elements
+*   \[ ] Implement `LongPressMenu` for context actions
+*   \[ ] Add `PullToRefresh` for list views
+*   \[ ] Use `PinchZoom` for images
+*   \[ ] Respect `useReducedMotion()` for animations
+*   \[ ] Test with `useAnnounce()` for screen readers
+*   \[ ] Ensure all touch targets ≥44pt/48dp
+*   \[ ] Add proper `aria-label` to icon buttons
 
 ## Performance Checklist
 
-- [ ] Lazy load heavy components
-- [ ] Preload on route change
-- [ ] Use virtual scrolling for long lists
-- [ ] Debounce search inputs
-- [ ] Memoize expensive calculations
-- [ ] Optimize images (lazy load, srcset)
-- [ ] Check bundle size (<200KB main)
-- [ ] Test on low-end devices
-- [ ] Measure with Lighthouse mobile
+*   \[ ] Lazy load heavy components
+*   \[ ] Preload on route change
+*   \[ ] Use virtual scrolling for long lists
+*   \[ ] Debounce search inputs
+*   \[ ] Memoize expensive calculations
+*   \[ ] Optimize images (lazy load, srcset)
+*   \[ ] Check bundle size (<200KB main)
+*   \[ ] Test on low-end devices
+*   \[ ] Measure with Lighthouse mobile
 
 ## Accessibility Checklist (WCAG 2.1 AA)
 
-- [ ] All text has 4.5:1 contrast ratio
-- [ ] All interactive elements have focus indicators
-- [ ] Keyboard navigation works
-- [ ] Screen reader announces important changes
-- [ ] Forms have proper labels and error messages
-- [ ] Touch targets ≥44pt/48dp
-- [ ] Supports high contrast mode
-- [ ] Respects reduced motion preference
-- [ ] Color is not the only indicator
-- [ ] Images have alt text
+*   \[ ] All text has 4.5:1 contrast ratio
+*   \[ ] All interactive elements have focus indicators
+*   \[ ] Keyboard navigation works
+*   \[ ] Screen reader announces important changes
+*   \[ ] Forms have proper labels and error messages
+*   \[ ] Touch targets ≥44pt/48dp
+*   \[ ] Supports high contrast mode
+*   \[ ] Respects reduced motion preference
+*   \[ ] Color is not the only indicator
+*   \[ ] Images have alt text
 
 ## Touch Target Sizes
 
@@ -293,37 +293,37 @@ pnpm check-all
 
 ### Virtual Scroll Not Smooth
 
-- Reduce `overscan` prop
-- Check message render performance
-- Ensure `estimateSize` is accurate
+*   Reduce `overscan` prop
+*   Check message render performance
+*   Ensure `estimateSize` is accurate
 
 ### Dark Mode Flashing
 
-- Use `next-themes` ThemeProvider
-- Add `suppressHydrationWarning` to html tag
-- Ensure localStorage loads before render
+*   Use `next-themes` ThemeProvider
+*   Add `suppressHydrationWarning` to html tag
+*   Ensure localStorage loads before render
 
 ### Touch Targets Too Small
 
-- Use `TouchButton` instead of `Button`
-- Wrap small elements in `TouchArea`
-- Check with browser inspector (show rulers)
+*   Use `TouchButton` instead of `Button`
+*   Wrap small elements in `TouchArea`
+*   Check with browser inspector (show rulers)
 
 ### Skeleton Not Matching Content
 
-- Adjust skeleton heights
-- Use multiple skeleton types
-- Match skeleton structure to content
+*   Adjust skeleton heights
+*   Use multiple skeleton types
+*   Match skeleton structure to content
 
 ### Performance Issues
 
-- Check bundle size with `pnpm build:analyze`
-- Lazy load heavy components
-- Use virtual scrolling
-- Debounce expensive operations
+*   Check bundle size with `pnpm build:analyze`
+*   Lazy load heavy components
+*   Use virtual scrolling
+*   Debounce expensive operations
 
 ## Resources
 
-- Full docs: `/docs/Mobile-UI-v0.8.0.md`
-- Component demos: `/src/app/mobile-demo`
-- Storybook: `pnpm storybook` (if configured)
+*   Full docs: `/docs/Mobile-UI-v0.8.0.md`
+*   Component demos: `/src/app/mobile-demo`
+*   Storybook: `pnpm storybook` (if configured)
