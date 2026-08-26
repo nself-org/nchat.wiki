@@ -39,13 +39,13 @@ Then update the Sessions tab content:
 
 The new `SessionManagement` component includes:
 
-*   All features from `ActiveSessions`
-*   Enhanced security notifications
-*   Suspicious activity detection
-*   Geographic anomaly alerts
-*   Real-time security score
-*   Notification panel
-*   Better UX with cards and badges
+- All features from `ActiveSessions`
+- Enhanced security notifications
+- Suspicious activity detection
+- Geographic anomaly alerts
+- Real-time security score
+- Notification panel
+- Better UX with cards and badges
 
 ## Option 2: Keep Both Components
 
@@ -356,52 +356,52 @@ http://localhost:3000/settings/security
 
 Before deploying to production:
 
-*   \[ ] Database tables created with indexes
-*   \[ ] Hasura permissions configured
-*   \[ ] GraphQL endpoint accessible
-*   \[ ] Session timeouts configured appropriately
-*   \[ ] Security thresholds adjusted for your use case
-*   \[ ] Geolocation API configured (optional)
-*   \[ ] Email notifications set up (optional)
-*   \[ ] Monitoring/alerts configured
-*   \[ ] Rate limiting on API endpoints
-*   \[ ] HTTPS enforced
-*   \[ ] CORS configured properly
-*   \[ ] Session cleanup cron job scheduled
-*   \[ ] Load testing performed
-*   \[ ] Security audit completed
+- [ ] Database tables created with indexes
+- [ ] Hasura permissions configured
+- [ ] GraphQL endpoint accessible
+- [ ] Session timeouts configured appropriately
+- [ ] Security thresholds adjusted for your use case
+- [ ] Geolocation API configured (optional)
+- [ ] Email notifications set up (optional)
+- [ ] Monitoring/alerts configured
+- [ ] Rate limiting on API endpoints
+- [ ] HTTPS enforced
+- [ ] CORS configured properly
+- [ ] Session cleanup cron job scheduled
+- [ ] Load testing performed
+- [ ] Security audit completed
 
 ## Troubleshooting
 
 ### Sessions Not Loading
 
-1.  Check GraphQL endpoint in browser console
-2.  Verify user is authenticated
-3.  Check Hasura permissions
-4.  Review database table structure
+1. Check GraphQL endpoint in browser console
+2. Verify user is authenticated
+3. Check Hasura permissions
+4. Review database table structure
 
 ### Activity Not Updating
 
-1.  Check `/api/auth/sessions/activity` endpoint
-2.  Verify session ID is valid
-3.  Check browser console for errors
-4.  Ensure throttling is working (only 1 update/minute)
+1. Check `/api/auth/sessions/activity` endpoint
+2. Verify session ID is valid
+3. Check browser console for errors
+4. Ensure throttling is working (only 1 update/minute)
 
 ### Notifications Not Appearing
 
-1.  Check suspicious activity threshold setting
-2.  Verify notification features are enabled in config
-3.  Review browser console for errors
-4.  Ensure sessions have enough history for comparison
+1. Check suspicious activity threshold setting
+2. Verify notification features are enabled in config
+3. Review browser console for errors
+4. Ensure sessions have enough history for comparison
 
 ### High Security Scores
 
 This is expected if:
 
-*   Testing from multiple locations rapidly
-*   Using different browsers/devices
-*   Logging in at unusual times
-*   Creating many sessions quickly
+- Testing from multiple locations rapidly
+- Using different browsers/devices
+- Logging in at unusual times
+- Creating many sessions quickly
 
 Lower thresholds in dev mode if needed.
 
@@ -409,19 +409,19 @@ Lower thresholds in dev mode if needed.
 
 For issues or questions:
 
-1.  Check `/docs/Session-Management.md` for full documentation
-2.  Review implementation details in source files
-3.  Check browser console for errors
-4.  Review GraphQL queries in Network tab
-5.  Check Hasura logs for permission issues
+1. Check `/docs/Session-Management.md` for full documentation
+2. Review implementation details in source files
+3. Check browser console for errors
+4. Review GraphQL queries in Network tab
+5. Check Hasura logs for permission issues
 
 ## Next Steps
 
 After integration:
 
-1.  **Monitor Usage**: Track session metrics in your analytics
-2.  **Tune Thresholds**: Adjust security settings based on real usage
-3.  **Add Tests**: Write E2E tests for session flows
-4.  **Configure Alerts**: Set up monitoring for security events
-5.  **User Education**: Inform users about security features
-6.  **Compliance**: Ensure GDPR/CCPA compliance for data retention
+1. **Monitor Usage**: Track session metrics in your analytics
+2. **Tune Thresholds**: Adjust security settings based on real usage
+3. **Add Tests**: Write E2E tests for session flows
+4. **Configure Alerts**: Set up monitoring for security events
+5. **User Education**: Inform users about security features
+6. **Compliance**: Ensure GDPR/CCPA compliance for data retention

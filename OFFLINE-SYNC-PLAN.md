@@ -5,7 +5,7 @@
 **Status:** Implementation Plan
 **Tasks:** TODO.md Tasks 118-120 (Phase 17: Offline & Sync)
 
-***
+---
 
 ## Executive Summary
 
@@ -26,14 +26,14 @@ This document outlines the comprehensive implementation plan for completing offl
 
 ### Gaps Identified
 
-1.  **Backend Integration** - Sync methods have placeholder implementations
-2.  **File Upload Queue** - Basic structure exists, chunked/resumable uploads missing
-3.  **Settings Sync** - settingsStorage exists but no sync logic
-4.  **Conflict Resolution UI** - Components exist but not integrated
-5.  **Service Worker** - Basic caching, no Background Sync API integration
-6.  **E2E Testing** - Offline scenario tests not implemented
+1. **Backend Integration** - Sync methods have placeholder implementations
+2. **File Upload Queue** - Basic structure exists, chunked/resumable uploads missing
+3. **Settings Sync** - settingsStorage exists but no sync logic
+4. **Conflict Resolution UI** - Components exist but not integrated
+5. **Service Worker** - Basic caching, no Background Sync API integration
+6. **E2E Testing** - Offline scenario tests not implemented
 
-***
+---
 
 ## Task 118: Offline Message Queueing
 
@@ -41,10 +41,10 @@ This document outlines the comprehensive implementation plan for completing offl
 
 The existing implementation in `/src/lib/offline/` provides:
 
-*   `offline-queue.ts` - Message queuing with priority
-*   `sync-queue.ts` - Queue processing with retry logic
-*   `offline-storage.ts` - IndexedDB persistence
-*   `useOfflineQueue.ts` - React hook integration
+- `offline-queue.ts` - Message queuing with priority
+- `sync-queue.ts` - Queue processing with retry logic
+- `offline-storage.ts` - IndexedDB persistence
+- `useOfflineQueue.ts` - React hook integration
 
 ### Remaining Work
 
@@ -549,7 +549,7 @@ export function MessageStatusIndicator({
 }
 ```
 
-***
+---
 
 ## Task 119: Conflict Resolution for Offline Edits
 
@@ -557,10 +557,10 @@ export function MessageStatusIndicator({
 
 The existing `/src/lib/offline/conflict-resolver.ts` provides:
 
-*   ConflictResolver class with multiple strategies
-*   Last-write-wins, local-wins, remote-wins, merge
-*   TombstoneStore for deletion tracking
-*   Message merge logic
+- ConflictResolver class with multiple strategies
+- Last-write-wins, local-wins, remote-wins, merge
+- TombstoneStore for deletion tracking
+- Message merge logic
 
 ### Remaining Work
 
@@ -1138,14 +1138,14 @@ export function ConflictResolutionDialog({
 }
 ```
 
-***
+---
 
 ## Task 120: Settings Sync
 
 ### Current Implementation
 
-*   `settingsStorage` in `/src/lib/offline/offline-storage.ts` - basic key-value storage
-*   `AppConfigContext` uses localStorage + API sync
+- `settingsStorage` in `/src/lib/offline/offline-storage.ts` - basic key-value storage
+- `AppConfigContext` uses localStorage + API sync
 
 ### Remaining Work
 
@@ -1693,7 +1693,7 @@ export function useUserPreferences(): UseUserPreferencesReturn {
 }
 ```
 
-***
+---
 
 ## Offline File Uploads
 
@@ -2083,7 +2083,7 @@ export function getUploadManager(): ChunkedUploadManager {
 }
 ```
 
-***
+---
 
 ## Service Worker Enhancements
 
@@ -2372,7 +2372,7 @@ async function performFullSync() {
 console.log('[SW] Service worker loaded v1.1.0')
 ```
 
-***
+---
 
 ## Testing Strategy
 
@@ -2662,7 +2662,7 @@ describe('TombstoneStore', () => {
 })
 ```
 
-***
+---
 
 ## Implementation Timeline
 
@@ -2711,78 +2711,82 @@ describe('TombstoneStore', () => {
 | E2E tests           | High     | 3d     | Test infrastructure |
 | Performance testing | Medium   | 1d     | -                   |
 
-***
+---
 
 ## Success Metrics
 
 ### Functional Requirements
 
-*   \[ ] 100% of queued messages sync successfully when online
-*   \[ ] 0% data loss during offline-to-online transitions
-*   \[ ] Conflicts detected and resolved within 5 seconds
-*   \[ ] Settings sync across all user devices within 30 seconds
+- [ ] 100% of queued messages sync successfully when online
+- [ ] 0% data loss during offline-to-online transitions
+- [ ] Conflicts detected and resolved within 5 seconds
+- [ ] Settings sync across all user devices within 30 seconds
 
 ### Performance Requirements
 
-*   \[ ] Queue operations < 10ms
-*   \[ ] IndexedDB reads < 5ms
-*   \[ ] Full sync < 5 seconds for 1000 messages
-*   \[ ] Memory usage < 50MB for cached data
+- [ ] Queue operations < 10ms
+- [ ] IndexedDB reads < 5ms
+- [ ] Full sync < 5 seconds for 1000 messages
+- [ ] Memory usage < 50MB for cached data
 
 ### Reliability Requirements
 
-*   \[ ] 99.9% sync success rate
-*   \[ ] 0 orphaned queue items after 24 hours
-*   \[ ] Automatic recovery from all error states
-*   \[ ] Graceful degradation when storage quota exceeded
+- [ ] 99.9% sync success rate
+- [ ] 0 orphaned queue items after 24 hours
+- [ ] Automatic recovery from all error states
+- [ ] Graceful degradation when storage quota exceeded
 
-***
+---
 
 ## Appendix: File Inventory
 
 ### New Files to Create
 
-    /src/lib/sync/
-      processors.ts                    # Queue processors
-      settings-sync.ts                 # Settings sync service
+```
+/src/lib/sync/
+  processors.ts                    # Queue processors
+  settings-sync.ts                 # Settings sync service
 
-    /src/lib/offline/
-      retry-strategies.ts              # Enhanced retry logic
-      queue-persistence.ts             # Queue persistence guarantees
-      version-vector.ts                # CRDT version vectors
-      merge-strategies.ts              # Advanced merge logic
-      chunked-upload.ts                # Chunked file uploads
+/src/lib/offline/
+  retry-strategies.ts              # Enhanced retry logic
+  queue-persistence.ts             # Queue persistence guarantees
+  version-vector.ts                # CRDT version vectors
+  merge-strategies.ts              # Advanced merge logic
+  chunked-upload.ts                # Chunked file uploads
 
-    /src/hooks/
-      use-user-preferences.ts          # Preferences hook
+/src/hooks/
+  use-user-preferences.ts          # Preferences hook
 
-    /src/components/sync/
-      conflict-resolution-dialog.tsx   # Conflict UI
+/src/components/sync/
+  conflict-resolution-dialog.tsx   # Conflict UI
 
-    /src/components/chat/
-      message-status-indicator.tsx     # Message status
+/src/components/chat/
+  message-status-indicator.tsx     # Message status
 
-    /e2e/offline/
-      offline-messaging.spec.ts        # E2E tests
+/e2e/offline/
+  offline-messaging.spec.ts        # E2E tests
+```
 
 ### Files to Update
 
-    /public/sw.js                      # Enhanced service worker
-    /src/lib/offline/conflict-resolver.ts  # Additional tests
-    /src/lib/offline/sync-manager.ts   # Backend integration
-    /src/app/settings/page.tsx         # Settings sync UI
+```
+/public/sw.js                      # Enhanced service worker
+/src/lib/offline/conflict-resolver.ts  # Additional tests
+/src/lib/offline/sync-manager.ts   # Backend integration
+/src/app/settings/page.tsx         # Settings sync UI
+```
 
-***
+---
 
 ## References
 
-*   Existing Implementation: `/src/lib/offline/`
-*   Current Documentation: `/docs/OFFLINE-SYNC-IMPLEMENTATION.md`
-*   Integration Guide: `/docs/OFFLINE-INTEGRATION-GUIDE.md`
-*   TODO.md Tasks: 118-120 (Phase 17)
-*   CLAUDE.md: Project architecture and patterns
+- Existing Implementation: `/src/lib/offline/`
+- Current Documentation: `/docs/OFFLINE-SYNC-IMPLEMENTATION.md`
+- Integration Guide: `/docs/OFFLINE-INTEGRATION-GUIDE.md`
+- TODO.md Tasks: 118-120 (Phase 17)
+- CLAUDE.md: Project architecture and patterns
 
-***
+---
 
 **Document Status:** Complete Implementation Plan
 **Next Steps:** Begin Phase 1 implementation with queue processors

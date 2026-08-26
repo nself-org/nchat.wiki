@@ -7,19 +7,19 @@
 
 This document provides a comprehensive implementation plan for achieving feature parity with WhatsApp, Telegram, Slack, and Discord for core messaging functionality.
 
-***
+---
 
 ## Table of Contents
 
-1.  [Overview](#overview)
-2.  [Task 48: Message CRUD](#task-48-message-crud)
-3.  [Task 49: Threads and Replies](#task-49-threads-and-replies)
-4.  [Task 50: Message Edit History](#task-50-message-edit-history)
-5.  [Task 51: Pinning and Bookmarking](#task-51-pinning-and-bookmarking)
-6.  [Task 52: Forwarding and Quoting](#task-52-forwarding-and-quoting)
-7.  [Task 53: Scheduled Messages](#task-53-scheduled-messages)
-8.  [Task 54: Disappearing Messages](#task-54-disappearing-messages)
-9.  [Task 55: Reactions](#task-55-reactions)
+1. [Overview](#overview)
+2. [Task 48: Message CRUD](#task-48-message-crud)
+3. [Task 49: Threads and Replies](#task-49-threads-and-replies)
+4. [Task 50: Message Edit History](#task-50-message-edit-history)
+5. [Task 51: Pinning and Bookmarking](#task-51-pinning-and-bookmarking)
+6. [Task 52: Forwarding and Quoting](#task-52-forwarding-and-quoting)
+7. [Task 53: Scheduled Messages](#task-53-scheduled-messages)
+8. [Task 54: Disappearing Messages](#task-54-disappearing-messages)
+9. [Task 55: Reactions](#task-55-reactions)
 10. [Task 56: Mentions](#task-56-mentions)
 11. [Task 57: Link Unfurling](#task-57-link-unfurling)
 12. [Task 58: Markdown Sanitization](#task-58-markdown-sanitization)
@@ -28,7 +28,7 @@ This document provides a comprehensive implementation plan for achieving feature
 15. [Testing Strategy](#testing-strategy)
 16. [Parity Matrix](#parity-matrix)
 
-***
+---
 
 ## Overview
 
@@ -53,13 +53,13 @@ The codebase has significant scaffolding in place:
 
 ### Implementation Principles
 
-1.  **Backend First**: All features must be server-enforced, not client-only
-2.  **Plugin Integration**: Use nself plugins for jobs, notifications, file-processing
-3.  **Real-time**: All mutations must trigger appropriate subscriptions
-4.  **RBAC**: Every action must check user permissions
-5.  **Audit Trail**: All modifications must be logged
+1. **Backend First**: All features must be server-enforced, not client-only
+2. **Plugin Integration**: Use nself plugins for jobs, notifications, file-processing
+3. **Real-time**: All mutations must trigger appropriate subscriptions
+4. **RBAC**: Every action must check user permissions
+5. **Audit Trail**: All modifications must be logged
 
-***
+---
 
 ## Task 48: Message CRUD
 
@@ -333,7 +333,7 @@ describe('Message CRUD', () => {
 })
 ```
 
-***
+---
 
 ## Task 49: Threads and Replies
 
@@ -478,7 +478,7 @@ describe('Threads', () => {
 })
 ```
 
-***
+---
 
 ## Task 50: Message Edit History
 
@@ -593,14 +593,14 @@ describe('Edit History', () => {
 })
 ```
 
-***
+---
 
 ## Task 51: Pinning and Bookmarking
 
 ### Requirements
 
-*   **Pinning**: Channel-level feature for important messages (moderator action)
-*   **Bookmarking**: User-level feature for personal saved messages
+- **Pinning**: Channel-level feature for important messages (moderator action)
+- **Bookmarking**: User-level feature for personal saved messages
 
 ### Database Schema
 
@@ -724,14 +724,14 @@ describe('Bookmarking', () => {
 })
 ```
 
-***
+---
 
 ## Task 52: Forwarding and Quoting
 
 ### Requirements
 
-*   **Forwarding**: Send message to other channels/users with attribution
-*   **Quoting**: Include quoted text in reply with visual distinction
+- **Forwarding**: Send message to other channels/users with attribution
+- **Quoting**: Include quoted text in reply with visual distinction
 
 ### Database Schema
 
@@ -854,7 +854,7 @@ describe('Quoting', () => {
 })
 ```
 
-***
+---
 
 ## Task 53: Scheduled Messages
 
@@ -1027,7 +1027,7 @@ describe('Scheduled Messages', () => {
 })
 ```
 
-***
+---
 
 ## Task 54: Disappearing Messages
 
@@ -1207,7 +1207,7 @@ describe('Disappearing Messages', () => {
 })
 ```
 
-***
+---
 
 ## Task 55: Reactions
 
@@ -1318,7 +1318,7 @@ describe('Reactions', () => {
 })
 ```
 
-***
+---
 
 ## Task 56: Mentions
 
@@ -1555,7 +1555,7 @@ describe('Mentions', () => {
 })
 ```
 
-***
+---
 
 ## Task 57: Link Unfurling
 
@@ -1829,7 +1829,7 @@ describe('Link Unfurling', () => {
 })
 ```
 
-***
+---
 
 ## Task 58: Markdown Sanitization
 
@@ -2032,7 +2032,7 @@ export function stripFormatting(content: string): string {
 | Format        | Markdown                 | Result                     |
 | ------------- | ------------------------ | -------------------------- |
 | Bold          | `**text**` or `__text__` | **text**                   |
-| Italic        | `*text*` or `_text_`     | *text*                     |
+| Italic        | `*text*` or `_text_`     | _text_                     |
 | Strikethrough | `~~text~~`               | ~~text~~                   |
 | Code          | `` `code` ``             | `code`                     |
 | Code block    | ` ```lang ... ``` `      | Syntax highlighted         |
@@ -2074,7 +2074,7 @@ describe('Markdown Sanitization', () => {
 })
 ```
 
-***
+---
 
 ## Task 59: Attachments
 
@@ -2365,7 +2365,7 @@ describe('Attachments', () => {
 })
 ```
 
-***
+---
 
 ## Cross-Cutting Concerns
 
@@ -2422,25 +2422,27 @@ interface AuditLogEntry {
 }
 ```
 
-***
+---
 
 ## Testing Strategy
 
 ### Test Pyramid
 
-                        /\
-                       /  \  E2E Tests (10%)
-                      /----\  - User journeys
-                     /      \  - Cross-feature flows
-                    /--------\
-                   /  Integ.  \  Integration Tests (30%)
-                  /   Tests    \  - API endpoints
-                 /              \  - Database operations
-                /----------------\
-               /    Unit Tests    \  Unit Tests (60%)
-              /                    \  - Functions
-             /                      \  - Components
-            /--------------------------\
+```
+                    /\
+                   /  \  E2E Tests (10%)
+                  /----\  - User journeys
+                 /      \  - Cross-feature flows
+                /--------\
+               /  Integ.  \  Integration Tests (30%)
+              /   Tests    \  - API endpoints
+             /              \  - Database operations
+            /----------------\
+           /    Unit Tests    \  Unit Tests (60%)
+          /                    \  - Functions
+         /                      \  - Components
+        /--------------------------\
+```
 
 ### Test Coverage Requirements
 
@@ -2487,7 +2489,7 @@ describe('Core Messaging E2E', () => {
 })
 ```
 
-***
+---
 
 ## Parity Matrix
 
@@ -2511,27 +2513,27 @@ describe('Core Messaging E2E', () => {
 | File uploads        | Yes      | Yes      | Yes   | Yes     | Implementing |
 | Voice messages      | Yes      | Yes      | No    | No      | Future       |
 
-***
+---
 
 ## Implementation Order
 
 ### Phase 1: Foundation (Week 1-2)
 
-1.  Task 48: Message CRUD (base for everything)
-2.  Task 58: Markdown Sanitization (needed for all content)
-3.  Task 56: Mentions (core feature)
+1. Task 48: Message CRUD (base for everything)
+2. Task 58: Markdown Sanitization (needed for all content)
+3. Task 56: Mentions (core feature)
 
 ### Phase 2: Interactions (Week 3-4)
 
-4.  Task 55: Reactions
-5.  Task 49: Threads and Replies
-6.  Task 50: Message Edit History
+4. Task 55: Reactions
+5. Task 49: Threads and Replies
+6. Task 50: Message Edit History
 
 ### Phase 3: Organization (Week 5-6)
 
-7.  Task 51: Pinning and Bookmarking
-8.  Task 52: Forwarding and Quoting
-9.  Task 57: Link Unfurling
+7. Task 51: Pinning and Bookmarking
+8. Task 52: Forwarding and Quoting
+9. Task 57: Link Unfurling
 
 ### Phase 4: Advanced (Week 7-8)
 
@@ -2539,7 +2541,7 @@ describe('Core Messaging E2E', () => {
 11. Task 53: Scheduled Messages
 12. Task 54: Disappearing Messages
 
-***
+---
 
 ## Dependencies
 
@@ -2558,24 +2560,24 @@ describe('Core Messaging E2E', () => {
 
 ### nself Plugins Required
 
-*   `@nself/plugins/realtime` - Real-time message delivery
-*   `@nself/plugins/notifications` - Push/email notifications
-*   `@nself/plugins/jobs` - Scheduled messages, cleanup
-*   `@nself/plugins/file-processing` - Thumbnail, virus scan
+- `@nself/plugins/realtime` - Real-time message delivery
+- `@nself/plugins/notifications` - Push/email notifications
+- `@nself/plugins/jobs` - Scheduled messages, cleanup
+- `@nself/plugins/file-processing` - Thumbnail, virus scan
 
-***
+---
 
 ## Success Criteria
 
-1.  All 12 messaging features fully implemented and tested
-2.  100% test coverage for backend functions
-3.  Real-time sync working across all clients
-4.  RBAC enforced for all operations
-5.  Feature flags working correctly
-6.  Audit logging for all modifications
-7.  Performance benchmarks met:
-    *   Message send: < 100ms
-    *   Message list load: < 500ms
-    *   Real-time delivery: < 200ms
-8.  Zero known security vulnerabilities
-9.  Documentation updated and complete
+1. All 12 messaging features fully implemented and tested
+2. 100% test coverage for backend functions
+3. Real-time sync working across all clients
+4. RBAC enforced for all operations
+5. Feature flags working correctly
+6. Audit logging for all modifications
+7. Performance benchmarks met:
+   - Message send: < 100ms
+   - Message list load: < 500ms
+   - Real-time delivery: < 200ms
+8. Zero known security vulnerabilities
+9. Documentation updated and complete
