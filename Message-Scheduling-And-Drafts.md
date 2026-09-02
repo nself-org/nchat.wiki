@@ -4,85 +4,83 @@ Complete production-ready implementation for message scheduling and drafts with 
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Architecture](#architecture)
-- [Features](#features)
-- [Components](#components)
-- [Hooks](#hooks)
-- [Libraries](#libraries)
-- [Usage Examples](#usage-examples)
-- [API Routes](#api-routes)
-- [Configuration](#configuration)
-- [Testing](#testing)
-- [Troubleshooting](#troubleshooting)
+*   [Overview](#overview)
+*   [Architecture](#architecture)
+*   [Features](#features)
+*   [Components](#components)
+*   [Hooks](#hooks)
+*   [Libraries](#libraries)
+*   [Usage Examples](#usage-examples)
+*   [API Routes](#api-routes)
+*   [Configuration](#configuration)
+*   [Testing](#testing)
+*   [Troubleshooting](#troubleshooting)
 
 ## Overview
 
 The Message Scheduling & Drafts system provides:
 
-1. **Draft Messages**
-   - Auto-save as you type (debounced)
-   - Multiple drafts per channel
-   - Draft indicators in channel list
-   - Restore drafts on channel switch
-   - localStorage persistence
+1.  **Draft Messages**
+    *   Auto-save as you type (debounced)
+    *   Multiple drafts per channel
+    *   Draft indicators in channel list
+    *   Restore drafts on channel switch
+    *   localStorage persistence
 
-2. **Scheduled Messages**
-   - Schedule messages for future delivery
-   - Quick schedule presets (30min, 1hr, tomorrow, etc.)
-   - Custom date/time picker
-   - Timezone handling
-   - Edit/cancel scheduled messages
-   - Send scheduled messages immediately
-   - Automatic retry on failure
+2.  **Scheduled Messages**
+    *   Schedule messages for future delivery
+    *   Quick schedule presets (30min, 1hr, tomorrow, etc.)
+    *   Custom date/time picker
+    *   Timezone handling
+    *   Edit/cancel scheduled messages
+    *   Send scheduled messages immediately
+    *   Automatic retry on failure
 
-3. **Job Queue**
-   - Background message processor
-   - Automatic sending at scheduled time
-   - Configurable retry logic
-   - Failure notifications
-   - Queue persistence
+3.  **Job Queue**
+    *   Background message processor
+    *   Automatic sending at scheduled time
+    *   Configurable retry logic
+    *   Failure notifications
+    *   Queue persistence
 
 ## Architecture
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        User Interface                        │
-├─────────────────────────────────────────────────────────────┤
-│  ScheduleMessageModal  │  MessageInputWithDrafts            │
-│  ScheduledMessagesList │  Draft Indicators                  │
-└─────────────────────────────────────────────────────────────┘
-                              │
-┌─────────────────────────────────────────────────────────────┐
-│                          Hooks Layer                         │
-├─────────────────────────────────────────────────────────────┤
-│  useDrafts              │  useMessageScheduler              │
-│  useScheduledMessage    │  useScheduledMessagesList         │
-└─────────────────────────────────────────────────────────────┘
-                              │
-┌─────────────────────────────────────────────────────────────┐
-│                       Business Logic                         │
-├─────────────────────────────────────────────────────────────┤
-│  DraftManager           │  MessageScheduler                 │
-│  - Auto-save            │  - Job queue                      │
-│  - Multi-draft          │  - Retry logic                    │
-│  - localStorage         │  - Failure handling               │
-└─────────────────────────────────────────────────────────────┘
-                              │
-┌─────────────────────────────────────────────────────────────┐
-│                      State Management                        │
-├─────────────────────────────────────────────────────────────┤
-│  Zustand Store (scheduled-messages)                         │
-│  localStorage (drafts, scheduled queue)                     │
-└─────────────────────────────────────────────────────────────┘
-                              │
-┌─────────────────────────────────────────────────────────────┐
-│                        API / Database                        │
-├─────────────────────────────────────────────────────────────┤
-│  /api/messages/schedule │  GraphQL Mutations               │
-│  GET, POST, PATCH, DELETE                                   │
-└─────────────────────────────────────────────────────────────┘
-```
+    ┌─────────────────────────────────────────────────────────────┐
+    │                        User Interface                        │
+    ├─────────────────────────────────────────────────────────────┤
+    │  ScheduleMessageModal  │  MessageInputWithDrafts            │
+    │  ScheduledMessagesList │  Draft Indicators                  │
+    └─────────────────────────────────────────────────────────────┘
+                                  │
+    ┌─────────────────────────────────────────────────────────────┐
+    │                          Hooks Layer                         │
+    ├─────────────────────────────────────────────────────────────┤
+    │  useDrafts              │  useMessageScheduler              │
+    │  useScheduledMessage    │  useScheduledMessagesList         │
+    └─────────────────────────────────────────────────────────────┘
+                                  │
+    ┌─────────────────────────────────────────────────────────────┐
+    │                       Business Logic                         │
+    ├─────────────────────────────────────────────────────────────┤
+    │  DraftManager           │  MessageScheduler                 │
+    │  - Auto-save            │  - Job queue                      │
+    │  - Multi-draft          │  - Retry logic                    │
+    │  - localStorage         │  - Failure handling               │
+    └─────────────────────────────────────────────────────────────┘
+                                  │
+    ┌─────────────────────────────────────────────────────────────┐
+    │                      State Management                        │
+    ├─────────────────────────────────────────────────────────────┤
+    │  Zustand Store (scheduled-messages)                         │
+    │  localStorage (drafts, scheduled queue)                     │
+    └─────────────────────────────────────────────────────────────┘
+                                  │
+    ┌─────────────────────────────────────────────────────────────┐
+    │                        API / Database                        │
+    ├─────────────────────────────────────────────────────────────┤
+    │  /api/messages/schedule │  GraphQL Mutations               │
+    │  GET, POST, PATCH, DELETE                                   │
+    └─────────────────────────────────────────────────────────────┘
 
 ## Features
 
@@ -90,9 +88,9 @@ The Message Scheduling & Drafts system provides:
 
 #### Auto-Save
 
-- Debounced auto-save (default: 1 second delay)
-- Saves to localStorage automatically
-- No manual save required
+*   Debounced auto-save (default: 1 second delay)
+*   Saves to localStorage automatically
+*   No manual save required
 
 ```typescript
 import { useDrafts } from '@/hooks/use-drafts'
@@ -105,9 +103,9 @@ updateDraft(content)
 
 #### Multi-Draft Support
 
-- Multiple drafts per channel (default: 5)
-- Separate drafts for replies and threads
-- Draft indicators in channel list
+*   Multiple drafts per channel (default: 5)
+*   Separate drafts for replies and threads
+*   Draft indicators in channel list
 
 ```typescript
 // Main channel draft
@@ -122,9 +120,9 @@ const threadDraft = useDrafts({ channelId, threadId })
 
 #### Draft Restoration
 
-- Automatically restored on channel switch
-- Callback when draft is restored
-- Manual restore available
+*   Automatically restored on channel switch
+*   Callback when draft is restored
+*   Manual restore available
 
 ```typescript
 const { restoreDraft } = useDrafts({
@@ -142,13 +140,13 @@ const draft = restoreDraft()
 
 #### Quick Schedules
 
-- 30 minutes
-- 1 hour
-- 2 hours
-- 4 hours
-- Tomorrow 9 AM
-- Tomorrow 2 PM
-- 1 week
+*   30 minutes
+*   1 hour
+*   2 hours
+*   4 hours
+*   Tomorrow 9 AM
+*   Tomorrow 2 PM
+*   1 week
 
 ```typescript
 <ScheduleMessageModal
@@ -161,16 +159,16 @@ const draft = restoreDraft()
 
 #### Custom Scheduling
 
-- Date picker
-- Time picker
-- Timezone aware
-- Validation (min 5 minutes future)
+*   Date picker
+*   Time picker
+*   Timezone aware
+*   Validation (min 5 minutes future)
 
 #### Edit Scheduled Messages
 
-- Update content
-- Change scheduled time
-- Cannot edit sent messages
+*   Update content
+*   Change scheduled time
+*   Cannot edit sent messages
 
 ```typescript
 const { updateMessage } = useScheduledMessage(messageId)
@@ -183,9 +181,9 @@ updateMessage({
 
 #### Cancel/Delete
 
-- Cancel pending messages
-- Delete any message
-- Confirmation dialog
+*   Cancel pending messages
+*   Delete any message
+*   Confirmation dialog
 
 ```typescript
 const { cancelMessage, deleteMessage } = useScheduledMessage(messageId)
@@ -199,9 +197,9 @@ deleteMessage()
 
 #### Send Now
 
-- Send scheduled message immediately
-- Bypasses scheduled time
-- Marks as sent
+*   Send scheduled message immediately
+*   Bypasses scheduled time
+*   Marks as sent
 
 ```typescript
 const { sendNow } = useMessageScheduler()
@@ -213,10 +211,10 @@ await sendNow(messageId)
 
 #### Automatic Processing
 
-- Polls every 30 seconds (configurable)
-- Processes messages due for sending
-- Batch processing (10 messages per cycle)
-- Grace period (5 seconds before scheduled time)
+*   Polls every 30 seconds (configurable)
+*   Processes messages due for sending
+*   Batch processing (10 messages per cycle)
+*   Grace period (5 seconds before scheduled time)
 
 ```typescript
 const { start, stop } = useMessageScheduler({
@@ -227,10 +225,10 @@ const { start, stop } = useMessageScheduler({
 
 #### Retry Logic
 
-- Maximum 3 retry attempts (configurable)
-- 1-minute delay between retries (configurable)
-- Exponential backoff available
-- Failure notifications
+*   Maximum 3 retry attempts (configurable)
+*   1-minute delay between retries (configurable)
+*   Exponential backoff available
+*   Failure notifications
 
 ```typescript
 // Scheduler config
@@ -244,10 +242,10 @@ const { start, stop } = useMessageScheduler({
 
 #### Failure Handling
 
-- Error tracking
-- User notifications
-- Manual retry option
-- Error messages displayed
+*   Error tracking
+*   User notifications
+*   Manual retry option
+*   Error messages displayed
 
 ```typescript
 const { retryMessage } = useScheduledMessage(messageId)
@@ -280,13 +278,13 @@ import { ScheduleMessageModal } from '@/components/chat/ScheduleMessageModal'
 
 **Props:**
 
-- `channelId` (required): Channel to send message to
-- `isOpen` (required): Modal open state
-- `onClose` (required): Close handler
-- `defaultContent`: Pre-fill message content
-- `replyToId`: Reply to message ID
-- `threadId`: Thread ID
-- `onMessageScheduled`: Callback when message is scheduled
+*   `channelId` (required): Channel to send message to
+*   `isOpen` (required): Modal open state
+*   `onClose` (required): Close handler
+*   `defaultContent`: Pre-fill message content
+*   `replyToId`: Reply to message ID
+*   `threadId`: Thread ID
+*   `onMessageScheduled`: Callback when message is scheduled
 
 ### ScheduledMessagesList
 
@@ -304,14 +302,14 @@ import { ScheduledMessagesList } from '@/components/chat/ScheduledMessagesList'
 
 **Features:**
 
-- View all scheduled messages
-- Edit scheduled messages
-- Cancel scheduled messages
-- Delete scheduled messages
-- Send now
-- Retry failed messages
-- Status indicators
-- Stats (pending, failed, upcoming, overdue)
+*   View all scheduled messages
+*   Edit scheduled messages
+*   Cancel scheduled messages
+*   Delete scheduled messages
+*   Send now
+*   Retry failed messages
+*   Status indicators
+*   Stats (pending, failed, upcoming, overdue)
 
 ### MessageInputWithDrafts
 
@@ -332,12 +330,12 @@ import { MessageInputWithDrafts } from '@/components/chat/MessageInputWithDrafts
 
 **Features:**
 
-- Auto-save drafts
-- Draft indicator
-- Character count
-- Schedule button
-- Send button
-- Reply/thread badges
+*   Auto-save drafts
+*   Draft indicator
+*   Character count
+*   Schedule button
+*   Send button
+*   Reply/thread badges
 
 ## Hooks
 
@@ -377,10 +375,10 @@ const {
 
 **Methods:**
 
-- `updateDraft(content, options)`: Update draft with auto-save
-- `saveDraft(content, options)`: Save draft immediately
-- `clearDraft()`: Clear current draft
-- `restoreDraft()`: Restore draft from storage
+*   `updateDraft(content, options)`: Update draft with auto-save
+*   `saveDraft(content, options)`: Save draft immediately
+*   `clearDraft()`: Clear current draft
+*   `restoreDraft()`: Restore draft from storage
 
 ### useAllDrafts
 
@@ -654,9 +652,9 @@ Get scheduled messages.
 
 **Query Parameters:**
 
-- `channelId` (optional): Filter by channel
-- `userId` (optional): Filter by user
-- `status` (optional): Filter by status (pending, sent, failed, cancelled)
+*   `channelId` (optional): Filter by channel
+*   `userId` (optional): Filter by user
+*   `status` (optional): Filter by status (pending, sent, failed, cancelled)
 
 **Response:**
 
@@ -724,7 +722,7 @@ Cancel/delete a scheduled message.
 
 **Query Parameters:**
 
-- `messageId` (required): Message ID to cancel
+*   `messageId` (required): Message ID to cancel
 
 **Response:**
 
@@ -812,48 +810,48 @@ describe('MessageScheduler', () => {
 
 ### Drafts not saving
 
-1. Check localStorage is available
-2. Check browser console for errors
-3. Verify `useDrafts` hook is being called
-4. Check auto-save delay configuration
+1.  Check localStorage is available
+2.  Check browser console for errors
+3.  Verify `useDrafts` hook is being called
+4.  Check auto-save delay configuration
 
 ### Scheduled messages not sending
 
-1. Check scheduler is running (`isRunning = true`)
-2. Check scheduled time is in the future
-3. Check browser console for errors
-4. Verify `sendMessage` function is working
-5. Check retry count hasn't exceeded max
+1.  Check scheduler is running (`isRunning = true`)
+2.  Check scheduled time is in the future
+3.  Check browser console for errors
+4.  Verify `sendMessage` function is working
+5.  Check retry count hasn't exceeded max
 
 ### Drafts not restoring
 
-1. Check `channelId` matches exactly
-2. Check `userId` is correct
-3. Check draft hasn't expired (7 days default)
-4. Check `onDraftRestored` callback is firing
+1.  Check `channelId` matches exactly
+2.  Check `userId` is correct
+3.  Check draft hasn't expired (7 days default)
+4.  Check `onDraftRestored` callback is firing
 
 ### Performance issues
 
-1. Reduce `pollInterval` (default 30s)
-2. Reduce `batchSize` (default 10)
-3. Clear old drafts regularly
-4. Clear completed scheduled messages
+1.  Reduce `pollInterval` (default 30s)
+2.  Reduce `batchSize` (default 10)
+3.  Clear old drafts regularly
+4.  Clear completed scheduled messages
 
 ## Best Practices
 
-1. **Always handle errors** in callbacks
-2. **Clear drafts** after sending messages
-3. **Validate content** before scheduling
-4. **Use debounced updates** for drafts
-5. **Show feedback** to users (toasts, indicators)
-6. **Clean up** old data regularly
-7. **Test edge cases** (timezone changes, clock skew)
-8. **Monitor performance** with logging
-9. **Handle offline scenarios** gracefully
+1.  **Always handle errors** in callbacks
+2.  **Clear drafts** after sending messages
+3.  **Validate content** before scheduling
+4.  **Use debounced updates** for drafts
+5.  **Show feedback** to users (toasts, indicators)
+6.  **Clean up** old data regularly
+7.  **Test edge cases** (timezone changes, clock skew)
+8.  **Monitor performance** with logging
+9.  **Handle offline scenarios** gracefully
 10. **Provide manual controls** (retry, cancel, delete)
 
 ## Additional Resources
 
-- [Zustand Documentation](https://github.com/pmndrs/zustand)
-- [date-fns Documentation](https://date-fns.org/)
-- [React Hooks Best Practices](https://react.dev/reference/react)
+*   [Zustand Documentation](https://github.com/pmndrs/zustand)
+*   [date-fns Documentation](https://date-fns.org/)
+*   [React Hooks Best Practices](https://react.dev/reference/react)
