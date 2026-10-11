@@ -2,7 +2,7 @@
 
 **Version**: 1.0.0 | **Status**: Production Ready ✅
 
----
+***
 
 ## 🚀 Quick Start (30 seconds)
 
@@ -17,7 +17,7 @@ import { useReminders } from '@/lib/reminders/use-reminders'
 const { createReminder, reminders } = useReminders({ userId: user.id })
 ```
 
----
+***
 
 ## 📦 Import Cheat Sheet
 
@@ -47,7 +47,7 @@ import { useReminderStore } from '@/lib/reminders/reminder-store'
 import type { Reminder, ReminderDraft } from '@/graphql/reminders'
 ```
 
----
+***
 
 ## 🎯 Common Use Cases
 
@@ -108,7 +108,7 @@ await createReminder({
 <RemindersList userId={user.id} showFilters showSearch onEdit={(r) => openEditModal(r)} />
 ```
 
----
+***
 
 ## 🔧 Hook API Reference
 
@@ -150,7 +150,7 @@ const {
 } = useReminders({ userId: user.id })
 ```
 
----
+***
 
 ## 🎨 Component Props
 
@@ -186,7 +186,7 @@ const {
 />
 ```
 
----
+***
 
 ## 📊 Quick Time Presets
 
@@ -203,7 +203,7 @@ const presets = {
 // Use in QuickRemind component automatically
 ```
 
----
+***
 
 ## 🔔 Notification Types
 
@@ -219,7 +219,7 @@ await requestDesktopPermission()
 // Handled by backend automatically
 ```
 
----
+***
 
 ## 🗄️ GraphQL Operations
 
@@ -266,7 +266,7 @@ mutation CompleteReminder($id: uuid!) {
 }
 ```
 
----
+***
 
 ## 🌐 REST API
 
@@ -309,7 +309,7 @@ PUT /api/reminders
 DELETE /api/reminders?id=uuid
 ```
 
----
+***
 
 ## 🎯 Status Values
 
@@ -321,7 +321,7 @@ type ReminderType = 'message' | 'custom' | 'followup'
 type RecurrenceFrequency = 'daily' | 'weekly' | 'monthly' | 'yearly'
 ```
 
----
+***
 
 ## 🔍 Filtering Examples
 
@@ -352,17 +352,17 @@ setFilter({
 })
 ```
 
----
+***
 
 ## ⚡ Performance Tips
 
-1. **Use Subscriptions** for real-time updates (already configured)
-2. **Pagination**: Use `limit` and `offset` for large lists
-3. **Memoization**: Components use `useMemo` internally
-4. **Lazy Load**: Modal loads only when opened
-5. **Batch Operations**: Use `bulkComplete`/`bulkDelete` for multiple items
+1.  **Use Subscriptions** for real-time updates (already configured)
+2.  **Pagination**: Use `limit` and `offset` for large lists
+3.  **Memoization**: Components use `useMemo` internally
+4.  **Lazy Load**: Modal loads only when opened
+5.  **Batch Operations**: Use `bulkComplete`/`bulkDelete` for multiple items
 
----
+***
 
 ## 🐛 Debugging
 
@@ -385,7 +385,7 @@ const { fetchReminders } = useReminders({ userId: user.id })
 await fetchReminders()
 ```
 
----
+***
 
 ## 📱 Mobile/Desktop Compatibility
 
@@ -402,7 +402,7 @@ if (window.electron) {
 // Both handled automatically by ReminderNotificationContainer
 ```
 
----
+***
 
 ## 🔐 Permissions
 
@@ -417,29 +417,29 @@ if (Notification.permission === 'default') {
 // Enforced by Hasura permissions (user_id = X-Hasura-User-Id)
 ```
 
----
+***
 
 ## ✅ Pre-flight Checklist
 
 Before using reminders:
 
-- [ ] Feature flag enabled: `FEATURES.REMINDERS`
-- [ ] Database table exists: `nchat_reminders`
-- [ ] Hasura permissions configured
-- [ ] GraphQL endpoint accessible
-- [ ] User authenticated
+*   \[ ] Feature flag enabled: `FEATURES.REMINDERS`
+*   \[ ] Database table exists: `nchat_reminders`
+*   \[ ] Hasura permissions configured
+*   \[ ] GraphQL endpoint accessible
+*   \[ ] User authenticated
 
----
+***
 
 ## 📚 More Resources
 
-- **Full Documentation**: `/docs/Reminders-System.md`
-- **Component Guide**: `/src/components/reminders/README.md`
-- **Implementation**: `/REMINDERS-IMPLEMENTATION.md`
-- **GraphQL Schema**: `/src/graphql/reminders.ts`
-- **API Route**: `/src/app/api/reminders/route.ts`
+*   **Full Documentation**: `/docs/Reminders-System.md`
+*   **Component Guide**: `/src/components/reminders/README.md`
+*   **Implementation**: `/REMINDERS-IMPLEMENTATION.md`
+*   **GraphQL Schema**: `/src/graphql/reminders.ts`
+*   **API Route**: `/src/app/api/reminders/route.ts`
 
----
+***
 
 ## 🆘 Common Issues
 
@@ -474,20 +474,20 @@ const tz = Intl.DateTimeFormat().resolvedOptions().timeZone
 const tz = 'America/New_York'
 ```
 
----
+***
 
 ## 💡 Pro Tips
 
-1. **Combine with Message Actions**: Add to message dropdown menu
-2. **Keyboard Shortcuts**: Use `Cmd+Shift+R` to open modal (if configured)
-3. **Default Times**: Most users prefer 1 hour, tomorrow 9am, next week
-4. **Batch Creating**: Use CSV import for bulk reminders (custom implementation)
-5. **Analytics**: Track reminder completion rate for insights
+1.  **Combine with Message Actions**: Add to message dropdown menu
+2.  **Keyboard Shortcuts**: Use `Cmd+Shift+R` to open modal (if configured)
+3.  **Default Times**: Most users prefer 1 hour, tomorrow 9am, next week
+4.  **Batch Creating**: Use CSV import for bulk reminders (custom implementation)
+5.  **Analytics**: Track reminder completion rate for insights
 
----
+***
 
 **Print this page and keep it handy! 📄**
 
----
+***
 
-_Last updated: February 1, 2026_
+*Last updated: February 1, 2026*

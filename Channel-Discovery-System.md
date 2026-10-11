@@ -6,7 +6,7 @@ Version: 1.0.0
 Date: February 1, 2026
 Status: Production Ready
 
----
+***
 
 ## Overview
 
@@ -16,40 +16,38 @@ The Channel Discovery System provides a comprehensive solution for users to disc
 
 ### Components
 
-```
-Channel Discovery System
-├── Components
-│   ├── ChannelBrowser.tsx          - Main browsing interface
-│   ├── ChannelDirectory.tsx        - Tree/grid/list directory view
-│   ├── ChannelCard.tsx             - Channel display card
-│   ├── ChannelPreview.tsx          - Channel preview modal
-│   ├── ChannelInvite.tsx           - Invitation dialog
-│   ├── ChannelSearch.tsx           - Search interface
-│   ├── ChannelFilters.tsx          - Filter controls
-│   ├── ChannelCategories.tsx       - Category navigation
-│   ├── ChannelSuggestions.tsx      - AI recommendations
-│   ├── FeaturedChannels.tsx        - Featured section
-│   ├── PopularChannels.tsx         - Popular section
-│   ├── TrendingChannels.tsx        - Trending section
-│   └── RecentChannels.tsx          - Recent activity section
-│
-├── Hooks
-│   └── use-channel-discovery.ts    - Discovery hook with filtering/sorting
-│
-├── Library Functions
-│   ├── channel-discovery.ts        - Discovery logic
-│   ├── channel-stats.ts            - Statistics calculation
-│   ├── channel-categories.ts       - Category definitions
-│   └── channel-suggestions.ts      - Recommendation engine
-│
-├── API Routes
-│   └── /api/channels/discover      - RESTful discovery endpoint
-│
-└── GraphQL Queries
-    └── channel-discovery.ts         - Discovery queries
-```
+    Channel Discovery System
+    ├── Components
+    │   ├── ChannelBrowser.tsx          - Main browsing interface
+    │   ├── ChannelDirectory.tsx        - Tree/grid/list directory view
+    │   ├── ChannelCard.tsx             - Channel display card
+    │   ├── ChannelPreview.tsx          - Channel preview modal
+    │   ├── ChannelInvite.tsx           - Invitation dialog
+    │   ├── ChannelSearch.tsx           - Search interface
+    │   ├── ChannelFilters.tsx          - Filter controls
+    │   ├── ChannelCategories.tsx       - Category navigation
+    │   ├── ChannelSuggestions.tsx      - AI recommendations
+    │   ├── FeaturedChannels.tsx        - Featured section
+    │   ├── PopularChannels.tsx         - Popular section
+    │   ├── TrendingChannels.tsx        - Trending section
+    │   └── RecentChannels.tsx          - Recent activity section
+    │
+    ├── Hooks
+    │   └── use-channel-discovery.ts    - Discovery hook with filtering/sorting
+    │
+    ├── Library Functions
+    │   ├── channel-discovery.ts        - Discovery logic
+    │   ├── channel-stats.ts            - Statistics calculation
+    │   ├── channel-categories.ts       - Category definitions
+    │   └── channel-suggestions.ts      - Recommendation engine
+    │
+    ├── API Routes
+    │   └── /api/channels/discover      - RESTful discovery endpoint
+    │
+    └── GraphQL Queries
+        └── channel-discovery.ts         - Discovery queries
 
----
+***
 
 ## Features
 
@@ -61,18 +59,18 @@ Comprehensive channel browsing interface with multiple views and features.
 
 **Features**:
 
-- ✅ Tabbed interface (Discover, Browse All, Categories)
-- ✅ Grid and list layout toggle
-- ✅ Search integration
-- ✅ Filter integration
-- ✅ Category navigation
-- ✅ Featured channels section
-- ✅ Popular channels section
-- ✅ Trending channels section
-- ✅ Recent channels section
-- ✅ Personalized suggestions
-- ✅ Create channel button
-- ✅ Refresh functionality
+*   ✅ Tabbed interface (Discover, Browse All, Categories)
+*   ✅ Grid and list layout toggle
+*   ✅ Search integration
+*   ✅ Filter integration
+*   ✅ Category navigation
+*   ✅ Featured channels section
+*   ✅ Popular channels section
+*   ✅ Trending channels section
+*   ✅ Recent channels section
+*   ✅ Personalized suggestions
+*   ✅ Create channel button
+*   ✅ Refresh functionality
 
 **Usage**:
 
@@ -106,15 +104,15 @@ Hierarchical channel directory with tree, grid, and list views.
 
 **Features**:
 
-- ✅ Tree view with collapsible categories
-- ✅ Grid view with category grouping
-- ✅ List view with flat display
-- ✅ Search channels
-- ✅ Sort by name, members, activity
-- ✅ Category filtering
-- ✅ Join/leave buttons
-- ✅ Member counts
-- ✅ Activity indicators
+*   ✅ Tree view with collapsible categories
+*   ✅ Grid view with category grouping
+*   ✅ List view with flat display
+*   ✅ Search channels
+*   ✅ Sort by name, members, activity
+*   ✅ Category filtering
+*   ✅ Join/leave buttons
+*   ✅ Member counts
+*   ✅ Activity indicators
 
 **Usage**:
 
@@ -140,20 +138,20 @@ Reusable channel display card with multiple variants.
 
 **Variants**:
 
-- **default**: Full card with stats
-- **compact**: Condensed horizontal layout
-- **featured**: Highlighted with gradient background
+*   **default**: Full card with stats
+*   **compact**: Condensed horizontal layout
+*   **featured**: Highlighted with gradient background
 
 **Features**:
 
-- ✅ Channel name, icon, description
-- ✅ Member count
-- ✅ Activity level badge
-- ✅ Trending indicator
-- ✅ New channel badge
-- ✅ Join/leave button
-- ✅ Featured star icon
-- ✅ Click to navigate
+*   ✅ Channel name, icon, description
+*   ✅ Member count
+*   ✅ Activity level badge
+*   ✅ Trending indicator
+*   ✅ New channel badge
+*   ✅ Join/leave button
+*   ✅ Featured star icon
+*   ✅ Click to navigate
 
 **Usage**:
 
@@ -181,14 +179,14 @@ Complete invitation system with multiple invite methods.
 
 **Features**:
 
-- ✅ Invite users from directory
-- ✅ Generate invite links
-- ✅ Email invitations
-- ✅ Link expiry settings
-- ✅ Max uses tracking
-- ✅ Copy to clipboard
-- ✅ Search users
-- ✅ Bulk selection
+*   ✅ Invite users from directory
+*   ✅ Generate invite links
+*   ✅ Email invitations
+*   ✅ Link expiry settings
+*   ✅ Max uses tracking
+*   ✅ Copy to clipboard
+*   ✅ Search users
+*   ✅ Bulk selection
 
 **Usage**:
 
@@ -205,17 +203,17 @@ React hook for channel discovery with comprehensive state management.
 
 **Features**:
 
-- ✅ Auto-fetch channels
-- ✅ Real-time updates (optional)
-- ✅ Advanced filtering
-- ✅ Multi-criteria sorting
-- ✅ Search functionality
-- ✅ Pagination support
-- ✅ Statistics calculation
-- ✅ Recommendation engine
-- ✅ Quick filters
-- ✅ Error handling
-- ✅ Loading states
+*   ✅ Auto-fetch channels
+*   ✅ Real-time updates (optional)
+*   ✅ Advanced filtering
+*   ✅ Multi-criteria sorting
+*   ✅ Search functionality
+*   ✅ Pagination support
+*   ✅ Statistics calculation
+*   ✅ Recommendation engine
+*   ✅ Quick filters
+*   ✅ Error handling
+*   ✅ Loading states
 
 **Usage**:
 
@@ -266,16 +264,16 @@ RESTful API endpoint for channel discovery.
 
 **Query Parameters**:
 
-- `q` - Search query
-- `category` - Category ID filter
-- `type` - Channel type (public, private, all)
-- `sort` - Sort by (name, memberCount, activity, created, trending)
-- `order` - Sort order (asc, desc)
-- `limit` - Results per page (default: 50)
-- `offset` - Pagination offset (default: 0)
-- `excludeJoined` - Exclude joined channels (boolean)
-- `includeStats` - Include statistics (boolean, default: true)
-- `includeRecommendations` - Include recommendations (boolean)
+*   `q` - Search query
+*   `category` - Category ID filter
+*   `type` - Channel type (public, private, all)
+*   `sort` - Sort by (name, memberCount, activity, created, trending)
+*   `order` - Sort order (asc, desc)
+*   `limit` - Results per page (default: 50)
+*   `offset` - Pagination offset (default: 0)
+*   `excludeJoined` - Exclude joined channels (boolean)
+*   `includeStats` - Include statistics (boolean, default: true)
+*   `includeRecommendations` - Include recommendations (boolean)
 
 **Response**:
 
@@ -303,7 +301,7 @@ RESTful API endpoint for channel discovery.
 }
 ```
 
----
+***
 
 ## Channel Categories
 
@@ -320,7 +318,7 @@ Predefined categories for channel organization:
 | Resources     | BookOpen      | #06b6d4 | Shared resources and documentation   |
 | Archived      | Archive       | #64748b | Archived and inactive channels       |
 
----
+***
 
 ## Filtering & Sorting
 
@@ -345,12 +343,12 @@ interface DiscoveryFilters {
 
 ### Sort Options
 
-- **name** - Alphabetical by name
-- **memberCount** - By number of members
-- **activity** - By last message time
-- **created** - By creation date
-- **trending** - By recent activity and growth
-- **relevance** - By search relevance (when searching)
+*   **name** - Alphabetical by name
+*   **memberCount** - By number of members
+*   **activity** - By last message time
+*   **created** - By creation date
+*   **trending** - By recent activity and growth
+*   **relevance** - By search relevance (when searching)
 
 ### Quick Filters
 
@@ -367,7 +365,7 @@ type QuickFilterType =
   | 'trending' // Trending now
 ```
 
----
+***
 
 ## Recommendations
 
@@ -411,7 +409,7 @@ Personalized recommendations based on user context.
 const suggestions = getSuggested(limit)
 ```
 
----
+***
 
 ## Statistics
 
@@ -428,7 +426,7 @@ interface DiscoveryStats {
 }
 ```
 
----
+***
 
 ## Channel Preview
 
@@ -436,13 +434,13 @@ interface DiscoveryStats {
 
 Preview a channel before joining:
 
-- Channel information
-- Recent messages
-- Member list preview
-- Join button
-- Activity stats
+*   Channel information
+*   Recent messages
+*   Member list preview
+*   Join button
+*   Activity stats
 
----
+***
 
 ## Integration Guide
 
@@ -499,13 +497,13 @@ const { search, clearSearch, filteredChannels } = useChannelDiscovery()
 />
 ```
 
----
+***
 
 ## Database Schema
 
 The system expects the following Hasura tables:
 
-### nchat_channels
+### nchat\_channels
 
 ```sql
 CREATE TABLE nchat_channels (
@@ -530,7 +528,7 @@ CREATE TABLE nchat_channels (
 );
 ```
 
-### nchat_channel_members
+### nchat\_channel\_members
 
 ```sql
 CREATE TABLE nchat_channel_members (
@@ -547,7 +545,7 @@ CREATE TABLE nchat_channel_members (
 );
 ```
 
-### nchat_channel_invites
+### nchat\_channel\_invites
 
 ```sql
 CREATE TABLE nchat_channel_invites (
@@ -564,7 +562,7 @@ CREATE TABLE nchat_channel_invites (
 );
 ```
 
----
+***
 
 ## Performance Considerations
 
@@ -603,7 +601,7 @@ useChannelDiscovery({
 })
 ```
 
----
+***
 
 ## Testing
 
@@ -627,54 +625,54 @@ npm test src/app/api/channels/discover/route.test.ts
 npm run test:e2e -- --grep "channel discovery"
 ```
 
----
+***
 
 ## Future Enhancements
 
 ### Phase 1 (Current)
 
-- ✅ Basic discovery
-- ✅ Filtering and sorting
-- ✅ Categories
-- ✅ Search
-- ✅ Invitations
+*   ✅ Basic discovery
+*   ✅ Filtering and sorting
+*   ✅ Categories
+*   ✅ Search
+*   ✅ Invitations
 
 ### Phase 2 (Planned)
 
-- [ ] AI-powered recommendations
-- [ ] Channel analytics dashboard
-- [ ] Advanced search (boolean operators)
-- [ ] Saved searches
-- [ ] Channel collections
+*   \[ ] AI-powered recommendations
+*   \[ ] Channel analytics dashboard
+*   \[ ] Advanced search (boolean operators)
+*   \[ ] Saved searches
+*   \[ ] Channel collections
 
 ### Phase 3 (Future)
 
-- [ ] Channel ratings/reviews
-- [ ] Channel verification badges
-- [ ] Cross-workspace discovery
-- [ ] Channel import/export
-- [ ] Discovery widgets
+*   \[ ] Channel ratings/reviews
+*   \[ ] Channel verification badges
+*   \[ ] Cross-workspace discovery
+*   \[ ] Channel import/export
+*   \[ ] Discovery widgets
 
----
+***
 
 ## Related Documentation
 
-- [Channel Management](./Channel-Discovery-System.md)
-- [Channel Permissions](./Channel-Discovery-System.md)
-- [GraphQL API](api/API-DOCUMENTATION.md)
-- [Component Library](Architecture-Overview.md)
+*   [Channel Management](./Channel-Discovery-System)
+*   [Channel Permissions](./Channel-Discovery-System)
+*   [GraphQL API](api/API-DOCUMENTATION)
+*   [Component Library](Architecture-Overview)
 
----
+***
 
 ## Support
 
 For issues or questions:
 
-- GitHub Issues: [nself-chat/issues](https://github.com/nself-chat/issues)
-- Documentation: [nself-chat.dev/docs](https://nself-chat.dev/docs)
-- Discord: [nself-chat Discord](https://discord.gg/nself-chat)
+*   GitHub Issues: [nself-chat/issues](https://github.com/nself-chat/issues)
+*   Documentation: [nself-chat.dev/docs](https://nself-chat.dev/docs)
+*   Discord: [nself-chat Discord](https://discord.gg/nself-chat)
 
----
+***
 
 **Last Updated**: February 1, 2026
 **Version**: 1.0.0

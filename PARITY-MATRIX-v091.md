@@ -5,24 +5,24 @@
 
 **Key Principle**: Every row describes a feature behavior that exists in at least one competitor. Each task ID references the specific `.claude/TODO.md` work item. Acceptance tests are deterministic, non-flaky, and platform-specific.
 
----
+***
 
 ## Table of Contents
 
-1. [Authentication & Account Security](#authentication--account-security)
-2. [Core Messaging](#core-messaging)
-3. [Channels & Organization](#channels--organization)
-4. [Direct Messaging & Contacts](#direct-messaging--contacts)
-5. [Calls & Real-time Communication](#calls--real-time-communication)
-6. [Media & Files](#media--files)
-7. [Search & Discovery](#search--discovery)
-8. [Moderation & Trust & Safety](#moderation--trust--safety)
-9. [Security & Privacy (E2EE)](#security--privacy-e2ee)
+1.  [Authentication & Account Security](#authentication--account-security)
+2.  [Core Messaging](#core-messaging)
+3.  [Channels & Organization](#channels--organization)
+4.  [Direct Messaging & Contacts](#direct-messaging--contacts)
+5.  [Calls & Real-time Communication](#calls--real-time-communication)
+6.  [Media & Files](#media--files)
+7.  [Search & Discovery](#search--discovery)
+8.  [Moderation & Trust & Safety](#moderation--trust--safety)
+9.  [Security & Privacy (E2EE)](#security--privacy-e2ee)
 10. [Integrations & Bots](#integrations--bots)
 11. [Monetization & Access Control](#monetization--access-control)
 12. [Compliance & Governance](#compliance--governance)
 
----
+***
 
 ## Authentication & Account Security
 
@@ -52,7 +52,7 @@
 | **Account deletion (GDPR right to be forgotten)** | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes | 69 | User requests account deletion, all messages/media purged, account locked, deletion confirmed via email |
 | **Username change/rename policy** | ✅ Anytime | ✅ Once per 7d | ✅ No rename | ❌ Unique, can change | ✅ Unique, can change | ✅ Can change | 32 | Telegram: rename throttled to 1 per week per user; Discord: rename allowed anytime; nChat enforces preset policy |
 
----
+***
 
 ## Core Messaging
 
@@ -69,7 +69,7 @@
 | **Starred / Saved messages (personal)** | ❌ "Starred" not common | ✅ Saved | ✅ Saved | ❌ No | ✅ Save to self | ✅ Bookmarks | 39 | User saves M1, appears in personal "Saved" view, persists across sessions, only user can see |
 | **Message reactions / emoji reactions** | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes (multi-emoji) | ✅ Yes | ✅ Yes | 38 | User adds 👍 reaction to M1, reaction appears instantly, duplicate reactions from same user rejected, can remove |
 | **Thread / conversation branching** | ❌ No | ❌ No | ❌ No | ✅ Yes | ✅ Yes | ✅ Yes | 35, 47 | User replies in thread to M1, thread message does not appear in channel, thread unread count increments, reply notification sent to thread subscribers |
-| **Poll messages** | ❌ No | ✅ Yes | ❌ No | ✅ Yes | ✅ Yes | ✅ Yes | 36 | User creates poll "Lunch spot?" with options ["Tacos", "Pizza"], options render, votes tallied, results update real-time |
+| **Poll messages** | ❌ No | ✅ Yes | ❌ No | ✅ Yes | ✅ Yes | ✅ Yes | 36 | User creates poll "Lunch spot?" with options \["Tacos", "Pizza"], options render, votes tallied, results update real-time |
 
 ### Message Actions & State
 
@@ -92,7 +92,7 @@
 | **Cancel scheduled message** | ❌ No | ✅ Yes | ❌ No | ❌ No | ❌ No | ✅ Yes | 45 | User cancels scheduled message, does not send, removed from scheduled list |
 | **Message reminders / notification scheduling** | ❌ No | ❌ No | ❌ No | ❌ No | ✅ Remind me feature | ✅ Reminders plugin | 45 | Slack: user clicks "Remind me about this", reminder sent at specified time, clicking reminder navigates to message |
 
----
+***
 
 ## Channels & Organization
 
@@ -100,7 +100,7 @@
 
 | Feature | WhatsApp | Telegram | Signal | Discord | Slack | Rocket.Chat | Task ID(s) | Acceptance Test |
 |---------|----------|----------|--------|---------|-------|-------------|-----------|-----------------|
-| **Public channels (discoverable)** | ❌ No | ✅ Yes (@channel_name) | ❌ No | ✅ Yes (#channel) | ✅ Yes (#channel) | ✅ Yes | 34, 35 | User searches for public channel, finds it, joins, can post if permissions allow, discovery respects age/category filters |
+| **Public channels (discoverable)** | ❌ No | ✅ Yes (@channel\_name) | ❌ No | ✅ Yes (#channel) | ✅ Yes (#channel) | ✅ Yes | 34, 35 | User searches for public channel, finds it, joins, can post if permissions allow, discovery respects age/category filters |
 | **Private channels (invite-only)** | ✅ Group creation | ✅ Yes (private groups) | ✅ Group creation | ✅ Yes (#private) | ✅ Yes (#private) | ✅ Yes | 34, 35 | User creates private channel, invites members, non-members cannot see/search, invite link controls who can join |
 | **Direct messages (1-on-1)** | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes | 34 | User DMs contact, conversation persists, messages encrypted by default, DM list shows unread count |
 | **Group chats (3-50 members)** | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes (channels) | ✅ Yes | 34 | User creates group chat with 5 people, group name settable, group photo settable, member list visible to all |
@@ -108,7 +108,7 @@
 | **Communities / Server meta-hierarchy** | ✅ Yes (Communities) | ✅ Yes (Topics in supergroups) | ❌ No | ✅ Yes (Guild) | ✅ Yes (Workspace) | ✅ Yes (Teams) | 34, 35, 62 | Discord: creates Guild, adds Channels, Channel Folders; User navigates hierarchy, unread counts per category |
 | **Channel categories / folders** | ❌ No | ✅ Yes (Topics) | ❌ No | ✅ Yes (Category) | ❌ No | ✅ Yes | 35 | User organizes 10 channels into "Projects" folder, folder collapses/expands, unread count aggregates |
 | **Archived channels** | ✅ Yes | ✅ Yes | ❌ No | ✅ Yes | ✅ Yes | ✅ Yes | 35, 63 | User archives channel, channel hidden from main list, accessible from "Archived Channels" view, read-only for non-owners |
-| **Channel topics / channel descriptions** | ✅ Group desc | ✅ Yes | ✅ Yes | ✅ Yes (#topic) | ✅ Yes (channel topic) | ✅ Yes | 35 | User sets channel description to "Q&A for #projects", description appears in channel header, updatable by mods |
+| **Channel topics / channel descriptions** | ✅ Group desc | ✅ Yes | ✅ Yes | ✅ Yes (#topic) | ✅ Yes (channel topic) | ✅ Yes | 35 | User sets channel description to "Q\&A for #projects", description appears in channel header, updatable by mods |
 
 ### Channel Governance & Roles
 
@@ -122,7 +122,7 @@
 | **Default channel (onboarding members to #welcome)** | ❌ No | ❌ No | ❌ No | ✅ Yes | ✅ Yes | ✅ Yes | 63 | New team member auto-added to #welcome, sees pinned onboarding messages, can leave if desired |
 | **Member request to join (pending approval)** | ❌ No | ❌ No | ❌ No | ✅ Yes | ✅ No | ✅ Yes | 35 | Rocket.Chat: user requests to join private channel, owner/mod sees pending request, approves, member joins |
 
----
+***
 
 ## Direct Messaging & Contacts
 
@@ -139,7 +139,7 @@
 | **Mute DM notifications** | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes | 46 | User mutes DM with @dave, no notifications, DM still visible in list but marked muted, unmuting re-enables notifications |
 | **DM request / message request (optional)** | ✅ Yes (Optional) | ❌ No | ✅ Message requests | ✅ No | ✅ No | ✅ Yes | 34 | Signal: user has unknown sender message in "Message Requests", user can accept (move to inbox) or decline (delete) |
 
----
+***
 
 ## Calls & Real-time Communication
 
@@ -181,7 +181,7 @@
 | **Viewer reactions during livestream** | ❌ No | ✅ Yes | ❌ No | ❌ No | ❌ No | ✅ Yes | 57 | Viewers send emoji reactions, reactions appear in stream UI with counts, streamer can mute reactions, reactions logged |
 | **Live chat during broadcast** | ❌ No | ✅ Yes | ❌ No | ❌ No | ❌ No | ✅ Yes | 57 | Chat messages appear alongside broadcast, streamer can read/respond, slow chat mode available, message moderation tools available |
 
----
+***
 
 ## Media & Files
 
@@ -220,7 +220,7 @@
 | **File size limits & quota** | ✅ Yes (per preset) | ✅ Yes (2GB file) | ✅ Yes | ✅ Yes (8MB free) | ✅ Yes (quota) | ✅ Yes | 42 | User attempts to upload 100MB file when limit is 50MB, upload rejected, error message shows remaining quota |
 | **File sharing expiry / ephemeral files** | ❌ No | ✅ Yes (timer) | ❌ No | ❌ No | ❌ No | ❌ No | 42 | Telegram: file shared with expiry, recipient can download, after expiry link broken, file deleted server-side |
 
----
+***
 
 ## Search & Discovery
 
@@ -253,7 +253,7 @@
 | **Trending channels / popular content** | ❌ No | ❌ No | ❌ No | ❌ No | ✅ Yes | ❌ No | 41 | Slack: trending tab shows popular channels by activity/members, helps discovery for new users |
 | **Command palette (Cmd+K)** | ❌ No | ❌ No | ❌ No | ✅ Yes | ✅ Yes | ✅ Yes | 41 | User presses Cmd+K, fuzzy search appears, searches channels/users/commands, Enter navigates or executes, ESC closes |
 
----
+***
 
 ## Moderation & Trust & Safety
 
@@ -279,9 +279,9 @@
 | **Evidence collection / moderation evidence logs** | ❌ No | ❌ No | ❌ No | ✅ Yes | ✅ Yes | ✅ Yes | 66 | Moderator submits report with evidence (message link, context), report stored immutably, appeal referenced to evidence, tamper-evident |
 | **Audit trail for moderation actions** | ❌ No | ❌ No | ❌ No | ✅ Yes | ✅ Yes | ✅ Yes | 67 | Moderator views moderation log, shows "User @bob muted in #general at 2026-02-08 10:30 UTC by @alice", reason logged |
 | **Legal hold / evidence preservation** | ❌ No | ❌ No | ❌ No | ❌ No | ✅ Yes (Compliance) | ✅ Yes | 66 | Admin marks channel for legal hold, messages cannot be deleted, deletion attempts blocked, hold logged |
-| **Trust & safety escalation workflow** | ❌ No | ❌ No | ❌ No | ❌ No | ❌ No | ✅ Yes | 64 | Moderator escalates report to T&S team, report automatically forwarded, ticket created, SLA enforcement available |
+| **Trust & safety escalation workflow** | ❌ No | ❌ No | ❌ No | ❌ No | ❌ No | ✅ Yes | 64 | Moderator escalates report to T\&S team, report automatically forwarded, ticket created, SLA enforcement available |
 
----
+***
 
 ## Security & Privacy (E2EE)
 
@@ -336,7 +336,7 @@
 | **Metadata minimization (reduce server-side data)** | ✅ Limited | ❌ No | ✅ Yes | ❌ No | ❌ No | ✅ Optional | 85 | User disables metadata logging, server stores only timestamp/user-ID (no message content), deletion requests honored, server-logs privacy audit |
 | **Sealed sender / sender privacy mode** | ❌ No | ❌ No | ✅ Yes (optional) | ❌ No | ❌ No | ❌ No | 86 | Signal: sender privacy enabled, recipient cannot see sender identity in transport layer (only E2EE decryption reveals), attacker-on-network sees user≠sender |
 
----
+***
 
 ## Integrations & Bots
 
@@ -374,7 +374,7 @@
 | **Jira issue tracking integration** | ❌ No | ❌ No | ❌ No | ❌ No | ✅ Yes (native) | ✅ Yes | 106 | Jira issue created, notification posted in Slack, issue link clickable, status transitions notify channel, comments sync optional |
 | **Google Drive / file storage integration** | ❌ No | ❌ No | ❌ No | ❌ No | ✅ Yes | ✅ Yes | 106 | User shares Google Drive folder, preview appears in chat, file updates sync, collaborative editing link included |
 
----
+***
 
 ## Monetization & Access Control
 
@@ -385,7 +385,7 @@
 | **Free tier** | ✅ Yes (forever) | ✅ Yes (forever) | ✅ Yes (forever) | ✅ Yes | ❌ 7-day trial | ✅ Yes | 91 | User creates account, all features free, no prompts to upgrade unless feature is paywall-locked |
 | **Paid subscription tier (monthly)** | ❌ No | ✅ Yes (Telegram Premium) | ❌ No | ❌ No | ✅ Yes (Pro) | ❌ No | 92 | User subscribes to Premium ($5/mo), monthly charge auto-renews on card, subscription active immediately, can cancel anytime |
 | **Trial period (free trial)** | ❌ No | ✅ 7 days (Premium) | ❌ No | ❌ No | ✅ 7 days (Pro) | ❌ No | 92 | User starts Pro trial, 7-day countdown shown, trial expires, subscription auto-converts to paid (with payment method), can cancel before conversion |
-| **Proration (partial refund for mid-cycle upgrades)** | ❌ No | ❌ No | ❌ No | ❌ No | ✅ Yes | ❌ No | 92 | User on Free tier, upgrades to Pro on day 5 of cycle, pro-rated charge = $5 * (25/30), next charge day 1 of new cycle |
+| **Proration (partial refund for mid-cycle upgrades)** | ❌ No | ❌ No | ❌ No | ❌ No | ✅ Yes | ❌ No | 92 | User on Free tier, upgrades to Pro on day 5 of cycle, pro-rated charge = $5 \* (25/30), next charge day 1 of new cycle |
 | **Graceful degradation (expired card)** | ❌ No | ❌ No | ❌ No | ❌ No | ✅ Yes | ❌ No | 92 | User's subscription payment fails, user moves to "Past Due" state, limited features (no creation), payment retried, success re-enables features |
 | **One-time payments / credits** | ❌ No | ✅ Yes (in-app purchases) | ❌ No | ❌ No | ❌ No | ❌ No | 91 | Telegram: user purchases emoji pack for $0.99 via one-time IAP, emoji available immediately, not recurring |
 | **Usage-metered billing (overage charges)** | ❌ No | ❌ No | ❌ No | ❌ No | ✅ Yes (per workspace overage) | ❌ No | 93 | User on Pro plan with 100 seats, adds 110 members, overage charges $5/seat/month, next invoice includes overage |
@@ -409,7 +409,7 @@
 | **NFT verification & proof-of-ownership** | ❌ No | ❌ No | ❌ No | ❌ No | ❌ No | ❌ No | 28 | User claims NFT ownership, chain/collection/token ID verified, verified badge added to profile, can be revoked if transfer detected |
 | **Crypto payment for subscription** | ❌ No | ❌ No | ❌ No | ❌ No | ❌ No | ❌ No | 96 | User subscribes to Pro with cryptocurrency, invoice generated, user transfers amount to address, payment detected <5 confirmations, subscription activated |
 
----
+***
 
 ## Compliance & Governance
 
@@ -441,7 +441,7 @@
 | **Billing reconciliation reports** | ❌ No | ❌ No | ❌ No | ❌ No | ✅ Yes | ✅ Yes | 99 | Finance team exports billing report: invoice count, MRR, ARPU, churn rate, matches accounting ledger, signed audit trail |
 | **Entitlement drift analysis** | ❌ No | ❌ No | ❌ No | ❌ No | ✅ Yes | ❌ No | 99 | System detects users with features above entitlement (overage), flags for reconciliation, billing adjustment applied, notification sent |
 
----
+***
 
 ## Implementation Notes
 
@@ -451,11 +451,11 @@ All task IDs reference `.claude/TODO.md` tasks 31-147 (Phase C through Release).
 
 ### Acceptance Test Properties
 
-1. **Deterministic**: No wall-clock dependency, use fixed timestamps/IDs
-2. **Isolated**: No external service calls without mocks
-3. **Idempotent**: Repeat runs produce same result
-4. **Cross-platform**: Works on web, mobile, desktop with platform-specific assertions
-5. **Auditable**: Failure output includes file/line/timestamp for investigation
+1.  **Deterministic**: No wall-clock dependency, use fixed timestamps/IDs
+2.  **Isolated**: No external service calls without mocks
+3.  **Idempotent**: Repeat runs produce same result
+4.  **Cross-platform**: Works on web, mobile, desktop with platform-specific assertions
+5.  **Auditable**: Failure output includes file/line/timestamp for investigation
 
 ### Preset-Specific Behavior
 
@@ -463,19 +463,19 @@ Behaviors differ by preset (WhatsApp/Telegram/Signal/Discord/Slack/Rocket.Chat).
 
 ### Key Assumptions
 
-1. **Task completion enables multi-preset support** - Feature matrix applies to whichever presets nChat enables
-2. **Feature parity measured by preset semantics** - E.g., Discord "stage channel" behavior differs from Slack "huddle", both in feature matrix
-3. **Security baseline applies to all presets** - E2EE, audit logging, anti-abuse required universally (unless preset disables category)
+1.  **Task completion enables multi-preset support** - Feature matrix applies to whichever presets nChat enables
+2.  **Feature parity measured by preset semantics** - E.g., Discord "stage channel" behavior differs from Slack "huddle", both in feature matrix
+3.  **Security baseline applies to all presets** - E2EE, audit logging, anti-abuse required universally (unless preset disables category)
 
----
+***
 
 ## Next Steps
 
-1. **Review & validate** this matrix with stakeholders and competitive research
-2. **Map coverage gaps** - Identify features not yet in TODO.md, create new task IDs
-3. **Prioritize by preset** - e.g., if "Signal preset" is priority, order Task IDs by Signal feature criticality
-4. **Dependency chain** - Feed into Task 7 (dependency graph creation)
+1.  **Review & validate** this matrix with stakeholders and competitive research
+2.  **Map coverage gaps** - Identify features not yet in TODO.md, create new task IDs
+3.  **Prioritize by preset** - e.g., if "Signal preset" is priority, order Task IDs by Signal feature criticality
+4.  **Dependency chain** - Feed into Task 7 (dependency graph creation)
 
----
+***
 
 **Document Status**: CANONICAL - All future parity claims must reference this matrix with evidence from TODO.md and test results.
