@@ -5,19 +5,19 @@
 **Tasks Covered**: TODO.md Tasks 60-65 (Phase 6)
 **Last Updated**: 2026-02-03
 
-***
+---
 
 ## Table of Contents
 
-1.  [Executive Summary](#executive-summary)
-2.  [Platform Research Summary](#platform-research-summary)
-3.  [Channel Types (Task 60)](#1-channel-types-task-60)
-4.  [Channel CRUD](#2-channel-crud)
-5.  [Categories/Sections (Task 61)](#3-categoriessections-task-61)
-6.  [Discord-Style Servers (Task 62)](#4-discord-style-servers-task-62)
-7.  [Telegram/WhatsApp Structures (Task 63)](#5-telegramwhatsapp-structures-task-63)
-8.  [Broadcast Lists (Task 64)](#6-broadcast-lists-task-64)
-9.  [Channel Permissions (Task 65)](#7-channel-permissions-task-65)
+1. [Executive Summary](#executive-summary)
+2. [Platform Research Summary](#platform-research-summary)
+3. [Channel Types (Task 60)](#1-channel-types-task-60)
+4. [Channel CRUD](#2-channel-crud)
+5. [Categories/Sections (Task 61)](#3-categoriessections-task-61)
+6. [Discord-Style Servers (Task 62)](#4-discord-style-servers-task-62)
+7. [Telegram/WhatsApp Structures (Task 63)](#5-telegramwhatsapp-structures-task-63)
+8. [Broadcast Lists (Task 64)](#6-broadcast-lists-task-64)
+9. [Channel Permissions (Task 65)](#7-channel-permissions-task-65)
 10. [Database Schema](#8-database-schema)
 11. [API Endpoints](#9-api-endpoints)
 12. [Real-time Events](#10-real-time-events)
@@ -26,7 +26,7 @@
 15. [Testing Requirements](#13-testing-requirements)
 16. [Migration Strategy](#14-migration-strategy)
 
-***
+---
 
 ## Executive Summary
 
@@ -34,67 +34,67 @@ This document provides a comprehensive implementation plan for channels and comm
 
 ### Goals
 
-*   Support all major channel types (public, private, DM, group DM, broadcast)
-*   Implement Discord-style server/guild hierarchy
-*   Support Telegram-style channels, groups, and supergroups
-*   Support WhatsApp-style communities with sub-groups
-*   Granular permission system with role and user-level overrides
-*   Real-time synchronization across all clients
+- Support all major channel types (public, private, DM, group DM, broadcast)
+- Implement Discord-style server/guild hierarchy
+- Support Telegram-style channels, groups, and supergroups
+- Support WhatsApp-style communities with sub-groups
+- Granular permission system with role and user-level overrides
+- Real-time synchronization across all clients
 
 ### Existing Infrastructure
 
 The codebase already has foundational types and components:
 
-*   `/src/types/channel.ts` - Core channel type definitions
-*   `/src/stores/channel-store.ts` - Zustand store for channel state
-*   `/src/lib/rbac/channel-permissions.ts` - Permission management
-*   `/src/lib/channels/channel-categories.ts` - Category definitions
-*   `/src/graphql/mutations/channels.ts` - GraphQL mutations
+- `/src/types/channel.ts` - Core channel type definitions
+- `/src/stores/channel-store.ts` - Zustand store for channel state
+- `/src/lib/rbac/channel-permissions.ts` - Permission management
+- `/src/lib/channels/channel-categories.ts` - Category definitions
+- `/src/graphql/mutations/channels.ts` - GraphQL mutations
 
-***
+---
 
 ## Platform Research Summary
 
 ### Slack Conversations API
 
-*   **Unified API**: Single `conversations.*` API handles all channel-like entities
-*   **Channel Types**: public\_channel, private\_channel, mpim (group DM), im (DM)
-*   **Channel IDs**: Prefix indicates type (C=channel, G=group, D=DM)
-*   **Workspaces**: Enterprise Grid supports multi-workspace channels
-*   **Permissions**: Scoped by type (channels:read, groups:read, mpim:read, im:read)
+- **Unified API**: Single `conversations.*` API handles all channel-like entities
+- **Channel Types**: public_channel, private_channel, mpim (group DM), im (DM)
+- **Channel IDs**: Prefix indicates type (C=channel, G=group, D=DM)
+- **Workspaces**: Enterprise Grid supports multi-workspace channels
+- **Permissions**: Scoped by type (channels:read, groups:read, mpim:read, im:read)
 
 **Reference**: [Slack Conversations API](https://api.slack.com/docs/conversations-api)
 
 ### Discord Guilds/Servers
 
-*   **Guild Hierarchy**: Guild > Categories > Channels > Threads
-*   **Channel Types**: Text, Voice, Announcement, Stage, Forum
-*   **Permission Overwrites**: 53-bit integer with bitwise operations
-*   **Hierarchy**: Channel(User) > Channel(Role) > Channel(@everyone) > Server(@everyone) > Server(Role)
-*   **Categories**: Channels can inherit or override category permissions
+- **Guild Hierarchy**: Guild > Categories > Channels > Threads
+- **Channel Types**: Text, Voice, Announcement, Stage, Forum
+- **Permission Overwrites**: 53-bit integer with bitwise operations
+- **Hierarchy**: Channel(User) > Channel(Role) > Channel(@everyone) > Server(@everyone) > Server(Role)
+- **Categories**: Channels can inherit or override category permissions
 
 **Reference**: [Discord Permissions](https://discordjs.guide/popular-topics/permissions)
 
 ### Telegram Channels & Groups
 
-*   **Basic Groups**: Up to 200 members, shared message ID sequence
-*   **Supergroups**: Up to 200,000 members, separate message sequence
-*   **Gigagroups**: No member limit, admin-only posting
-*   **Channels**: One-way broadcast, admin posting only
-*   **Forums**: Supergroups split into distinct topics
+- **Basic Groups**: Up to 200 members, shared message ID sequence
+- **Supergroups**: Up to 200,000 members, separate message sequence
+- **Gigagroups**: No member limit, admin-only posting
+- **Channels**: One-way broadcast, admin posting only
+- **Forums**: Supergroups split into distinct topics
 
 **Reference**: [Telegram API Channels](https://core.telegram.org/api/channel)
 
 ### WhatsApp Communities
 
-*   **Structure**: Community > Announcement Group + Sub-groups
-*   **Limits**: 100 sub-groups, 2,000 members total, 1,024 per sub-group
-*   **Channels**: One-way broadcast, unlimited followers
-*   **Broadcast Lists**: Up to 256 contacts, requires mutual contact
+- **Structure**: Community > Announcement Group + Sub-groups
+- **Limits**: 100 sub-groups, 2,000 members total, 1,024 per sub-group
+- **Channels**: One-way broadcast, unlimited followers
+- **Broadcast Lists**: Up to 256 contacts, requires mutual contact
 
 **Reference**: [WhatsApp Communities](https://respond.io/blog/whatsapp-communities)
 
-***
+---
 
 ## 1. Channel Types (Task 60)
 
@@ -200,7 +200,7 @@ export interface Channel {
 | Implement type-specific behaviors  | P1       | 8h     | Validators        |
 | Add broadcast channel restrictions | P1       | 4h     | Type behaviors    |
 
-***
+---
 
 ## 2. Channel CRUD
 
@@ -236,10 +236,10 @@ interface CreateChannelResult {
 
 **Validation Rules**:
 
-*   Name: 1-100 chars, no excessive spaces
-*   Slug: Auto-generated, unique within workspace
-*   Type-specific: DM requires 2 members, Group DM requires 2-10
-*   Permission check: user must have `channel.create` permission
+- Name: 1-100 chars, no excessive spaces
+- Slug: Auto-generated, unique within workspace
+- Type-specific: DM requires 2 members, Group DM requires 2-10
+- Permission check: user must have `channel.create` permission
 
 ### 2.2 Update Channel
 
@@ -263,9 +263,9 @@ interface UpdateChannelInput {
 
 **Restrictions**:
 
-*   Cannot change channel type (except supergroup promotions)
-*   Cannot change DM participants (create new instead)
-*   Slug regeneration on name change (optional)
+- Cannot change channel type (except supergroup promotions)
+- Cannot change DM participants (create new instead)
+- Slug regeneration on name change (optional)
 
 ### 2.3 Archive/Delete Channel
 
@@ -285,9 +285,9 @@ interface DeleteChannelInput {
 
 **Deletion Policy**:
 
-*   DMs: Hide from list, preserve messages (per user)
-*   Regular channels: Archive first, delete after 30 days
-*   Cascade: Delete messages, memberships, invites, pins
+- DMs: Hide from list, preserve messages (per user)
+- Regular channels: Archive first, delete after 30 days
+- Cascade: Delete messages, memberships, invites, pins
 
 ### 2.4 Membership Management
 
@@ -333,7 +333,7 @@ interface ChannelMember {
 | Update member role       | P1       | 2h     | Add/remove        |
 | Bulk member operations   | P2       | 4h     | Member CRUD       |
 
-***
+---
 
 ## 3. Categories/Sections (Task 61)
 
@@ -369,23 +369,23 @@ interface ChannelCategory {
 
 **Ordering**:
 
-*   Categories have positions (0-indexed)
-*   Channels have positions within categories
-*   Drag-and-drop reordering
-*   Channels without category go to "Uncategorized"
+- Categories have positions (0-indexed)
+- Channels have positions within categories
+- Drag-and-drop reordering
+- Channels without category go to "Uncategorized"
 
 **Collapsible Sections**:
 
-*   Per-user collapse state (stored in localStorage + synced)
-*   Show unread badge on collapsed category
-*   Keyboard navigation support
+- Per-user collapse state (stored in localStorage + synced)
+- Show unread badge on collapsed category
+- Keyboard navigation support
 
 **Permission Inheritance**:
 
-*   Channels can "sync" with category permissions
-*   Sync status: `synced | not_synced`
-*   Sync toggle in channel settings
-*   Breaking sync on permission edit shows warning
+- Channels can "sync" with category permissions
+- Sync status: `synced | not_synced`
+- Sync toggle in channel settings
+- Breaking sync on permission edit shows warning
 
 ### 3.3 Default Categories
 
@@ -413,7 +413,7 @@ const DEFAULT_CATEGORIES = [
 | Category unread badges   | P1       | 4h     | Read state tracking |
 | Drag-and-drop UI         | P1       | 8h     | Categories/channels |
 
-***
+---
 
 ## 4. Discord-Style Servers (Task 62)
 
@@ -576,7 +576,7 @@ interface WorkspaceRole {
 | Role permissions         | P0       | 8h     | Role management     |
 | Boost system             | P3       | 16h    | Billing integration |
 
-***
+---
 
 ## 5. Telegram/WhatsApp Structures (Task 63)
 
@@ -610,18 +610,20 @@ interface TelegramStyleSettings {
 
 **Group Types**:
 
-1.  **Basic Group**: Up to 200 members, basic features
-2.  **Supergroup**: Up to 200,000 members, advanced features
-3.  **Gigagroup**: Unlimited members, admin-only posting
-4.  **Forum**: Supergroup with topic threads
+1. **Basic Group**: Up to 200 members, basic features
+2. **Supergroup**: Up to 200,000 members, advanced features
+3. **Gigagroup**: Unlimited members, admin-only posting
+4. **Forum**: Supergroup with topic threads
 
 **Promotion Flow**:
 
-    BasicGroup (type: 'group')
-        ↓ (auto at 200 members OR manual)
-    Supergroup (type: 'group', subtype: 'supergroup')
-        ↓ (manual, one-way)
-    Gigagroup (type: 'group', subtype: 'gigagroup')
+```
+BasicGroup (type: 'group')
+    ↓ (auto at 200 members OR manual)
+Supergroup (type: 'group', subtype: 'supergroup')
+    ↓ (manual, one-way)
+Gigagroup (type: 'group', subtype: 'gigagroup')
+```
 
 ### 5.2 Telegram-Style Channels
 
@@ -644,10 +646,10 @@ interface BroadcastChannel extends Channel {
 
 **Features**:
 
-*   One-way communication (admin posts only)
-*   Unlimited subscribers
-*   Optional discussion group linkage
-*   Message signatures (show which admin posted)
+- One-way communication (admin posts only)
+- Unlimited subscribers
+- Optional discussion group linkage
+- Message signatures (show which admin posted)
 
 ### 5.3 WhatsApp-Style Communities
 
@@ -696,11 +698,13 @@ interface CommunitySettings {
 
 **Community Structure**:
 
-    Community
-    ├── Announcement Channel (one-way, admin only)
-    ├── Sub-Group 1 (two-way chat)
-    ├── Sub-Group 2 (two-way chat)
-    └── Sub-Group N (up to 100)
+```
+Community
+├── Announcement Channel (one-way, admin only)
+├── Sub-Group 1 (two-way chat)
+├── Sub-Group 2 (two-way chat)
+└── Sub-Group N (up to 100)
+```
 
 ### 5.4 Implementation Tasks
 
@@ -716,7 +720,7 @@ interface CommunitySettings {
 | Announcement channel       | P1       | 4h     | Community CRUD |
 | Sub-group management       | P1       | 8h     | Community      |
 
-***
+---
 
 ## 6. Broadcast Lists (Task 64)
 
@@ -822,7 +826,7 @@ interface BroadcastSubscriber {
 | Analytics dashboard    | P3       | 12h    | Tracking     |
 | Unsubscribe flow       | P1       | 4h     | Subscribers  |
 
-***
+---
 
 ## 7. Channel Permissions (Task 65)
 
@@ -830,12 +834,12 @@ interface BroadcastSubscriber {
 
 **Permission Resolution Order** (Discord-style):
 
-1.  Channel user override (highest priority)
-2.  Channel role overrides
-3.  Channel @everyone override
-4.  Category permissions (if synced)
-5.  Workspace role permissions
-6.  Workspace @everyone permissions (lowest)
+1. Channel user override (highest priority)
+2. Channel role overrides
+3. Channel @everyone override
+4. Category permissions (if synced)
+5. Workspace role permissions
+6. Workspace @everyone permissions (lowest)
 
 ### 7.2 Permission Flags
 
@@ -1035,7 +1039,7 @@ const PERMISSION_TEMPLATES = {
 | Temporary permission overrides     | P2       | 4h     | Override schema |
 | Permission audit log               | P2       | 6h     | All above       |
 
-***
+---
 
 ## 8. Database Schema
 
@@ -1444,7 +1448,7 @@ CREATE POLICY channel_member_read ON nchat_channel_members
   );
 ```
 
-***
+---
 
 ## 9. API Endpoints
 
@@ -1556,7 +1560,7 @@ GET    /api/broadcast-lists/:id/messages     // List messages
 GET    /api/broadcast-lists/:id/messages/:msgId/stats  // Get delivery stats
 ```
 
-***
+---
 
 ## 10. Real-time Events
 
@@ -1650,7 +1654,7 @@ socket.on('channel:member_joined', (data) => {
 })
 ```
 
-***
+---
 
 ## 11. UI Components
 
@@ -1676,12 +1680,12 @@ interface ChannelListProps {
 
 **Features**:
 
-*   Drag-and-drop reordering
-*   Collapse/expand categories
-*   Unread badges
-*   Mute indicators
-*   Context menu on right-click
-*   Quick actions on hover
+- Drag-and-drop reordering
+- Collapse/expand categories
+- Unread badges
+- Mute indicators
+- Context menu on right-click
+- Quick actions on hover
 
 ### 11.2 Channel Settings Modal
 
@@ -1689,12 +1693,12 @@ interface ChannelListProps {
 
 **Tabs**:
 
-1.  **Overview**: Name, topic, description, icon
-2.  **Permissions**: Role/user permission editor
-3.  **Integrations**: Webhooks, bots
-4.  **Members**: Member list with role management
-5.  **Invites**: Active invites, create new
-6.  **Danger Zone**: Archive, delete, transfer
+1. **Overview**: Name, topic, description, icon
+2. **Permissions**: Role/user permission editor
+3. **Integrations**: Webhooks, bots
+4. **Members**: Member list with role management
+5. **Invites**: Active invites, create new
+6. **Danger Zone**: Archive, delete, transfer
 
 ### 11.3 Member List Panel
 
@@ -1710,11 +1714,11 @@ interface ChannelMembersProps {
 
 **Features**:
 
-*   Online/offline grouping
-*   Role-based grouping
-*   Search/filter members
-*   Quick actions (DM, kick, ban)
-*   Member count display
+- Online/offline grouping
+- Role-based grouping
+- Search/filter members
+- Quick actions (DM, kick, ban)
+- Member count display
 
 ### 11.4 Permission Editor
 
@@ -1730,11 +1734,11 @@ interface PermissionEditorProps {
 
 **Features**:
 
-*   Visual permission grid
-*   Role/user toggle views
-*   Allow/Deny/Inherit states
-*   Permission inheritance visualization
-*   Sync with category toggle
+- Visual permission grid
+- Role/user toggle views
+- Allow/Deny/Inherit states
+- Permission inheritance visualization
+- Sync with category toggle
 
 ### 11.5 Category Management
 
@@ -1742,11 +1746,11 @@ interface PermissionEditorProps {
 
 **Features**:
 
-*   Create/edit categories
-*   Drag-drop reorder
-*   Set default permissions
-*   Collapse all / expand all
-*   Category context menu
+- Create/edit categories
+- Drag-drop reorder
+- Set default permissions
+- Collapse all / expand all
+- Category context menu
 
 ### 11.6 Component Inventory
 
@@ -1767,7 +1771,7 @@ interface PermissionEditorProps {
 | CommunityManager     | New    | `/src/components/community/community-manager.tsx`    |
 | BroadcastComposer    | New    | `/src/components/broadcast/broadcast-composer.tsx`   |
 
-***
+---
 
 ## 12. Implementation Phases
 
@@ -1786,9 +1790,9 @@ interface PermissionEditorProps {
 
 **Deliverables**:
 
-*   All channel types can be created/updated/deleted
-*   Basic membership management works
-*   Permissions are checked server-side
+- All channel types can be created/updated/deleted
+- Basic membership management works
+- Permissions are checked server-side
 
 ### Phase 2: Categories & Organization (Week 3)
 
@@ -1804,9 +1808,9 @@ interface PermissionEditorProps {
 
 **Deliverables**:
 
-*   Categories can be created/edited/deleted
-*   Channels can be moved between categories
-*   Permission sync works correctly
+- Categories can be created/edited/deleted
+- Channels can be moved between categories
+- Permission sync works correctly
 
 ### Phase 3: Workspaces & Roles (Week 4-5)
 
@@ -1822,9 +1826,9 @@ interface PermissionEditorProps {
 
 **Deliverables**:
 
-*   Workspaces with full settings
-*   Role-based permissions working
-*   Permission editor functional
+- Workspaces with full settings
+- Role-based permissions working
+- Permission editor functional
 
 ### Phase 4: Communities & Broadcast (Week 6)
 
@@ -1840,9 +1844,9 @@ interface PermissionEditorProps {
 
 **Deliverables**:
 
-*   Communities with sub-groups
-*   Broadcast lists functional
-*   Delivery analytics working
+- Communities with sub-groups
+- Broadcast lists functional
+- Delivery analytics working
 
 ### Phase 5: Real-time & Polish (Week 7-8)
 
@@ -1859,11 +1863,11 @@ interface PermissionEditorProps {
 
 **Deliverables**:
 
-*   All events sync in real-time
-*   Smooth UX with loading states
-*   WCAG AA compliance
+- All events sync in real-time
+- Smooth UX with loading states
+- WCAG AA compliance
 
-***
+---
 
 ## 13. Testing Requirements
 
@@ -1940,7 +1944,7 @@ describe('Community Features', () => {
 | E2E critical paths | 100%   |
 | Edge cases         | 90%+   |
 
-***
+---
 
 ## 14. Migration Strategy
 
@@ -1982,10 +1986,10 @@ WHERE r.is_default = TRUE;
 
 ### 14.2 API Versioning
 
-*   New endpoints: `/api/v2/channels`
-*   Deprecated endpoints: Mark `/api/channels` as deprecated
-*   Migration period: 6 months
-*   Breaking changes documented in changelog
+- New endpoints: `/api/v2/channels`
+- Deprecated endpoints: Mark `/api/channels` as deprecated
+- Migration period: 6 months
+- Breaking changes documented in changelog
 
 ### 14.3 Rollback Plan
 
@@ -1998,60 +2002,60 @@ ALTER TABLE nchat_channels DROP COLUMN workspace_id;
 COMMIT;
 ```
 
-***
+---
 
 ## References
 
 ### Platform Documentation
 
-*   [Slack Conversations API](https://api.slack.com/docs/conversations-api)
-*   [Discord Permissions](https://discordjs.guide/popular-topics/permissions)
-*   [Telegram API Channels](https://core.telegram.org/api/channel)
-*   [WhatsApp Communities](https://respond.io/blog/whatsapp-communities)
+- [Slack Conversations API](https://api.slack.com/docs/conversations-api)
+- [Discord Permissions](https://discordjs.guide/popular-topics/permissions)
+- [Telegram API Channels](https://core.telegram.org/api/channel)
+- [WhatsApp Communities](https://respond.io/blog/whatsapp-communities)
 
 ### Internal Documentation
 
-*   `/src/types/channel.ts` - Existing channel types
-*   `/src/lib/rbac/channel-permissions.ts` - Permission system
-*   `/src/stores/channel-store.ts` - Zustand store
-*   `/TODO.md` - Tasks 60-65
+- `/src/types/channel.ts` - Existing channel types
+- `/src/lib/rbac/channel-permissions.ts` - Permission system
+- `/src/stores/channel-store.ts` - Zustand store
+- `/TODO.md` - Tasks 60-65
 
-***
+---
 
 ## Appendix A: Permission Bitfield Reference
 
 | Permission               | Bit | Value     | Description                    |
 | ------------------------ | --- | --------- | ------------------------------ |
-| VIEW\_CHANNEL             | 0   | 1         | View channel and read messages |
-| READ\_MESSAGE\_HISTORY     | 1   | 2         | Read message history           |
-| SEND\_MESSAGES            | 2   | 4         | Send messages                  |
-| SEND\_MESSAGES\_IN\_THREADS | 3   | 8         | Send in threads                |
-| EMBED\_LINKS              | 4   | 16        | Embed links                    |
-| ATTACH\_FILES             | 5   | 32        | Attach files                   |
-| ADD\_REACTIONS            | 6   | 64        | Add reactions                  |
-| USE\_EXTERNAL\_EMOJIS      | 7   | 128       | Use external emojis            |
-| USE\_EXTERNAL\_STICKERS    | 8   | 256       | Use external stickers          |
-| MENTION\_EVERYONE         | 9   | 512       | @everyone and @here            |
-| MENTION\_ROLES            | 10  | 1024      | @role mentions                 |
-| CREATE\_PUBLIC\_THREADS    | 11  | 2048      | Create public threads          |
-| CREATE\_PRIVATE\_THREADS   | 12  | 4096      | Create private threads         |
+| VIEW_CHANNEL             | 0   | 1         | View channel and read messages |
+| READ_MESSAGE_HISTORY     | 1   | 2         | Read message history           |
+| SEND_MESSAGES            | 2   | 4         | Send messages                  |
+| SEND_MESSAGES_IN_THREADS | 3   | 8         | Send in threads                |
+| EMBED_LINKS              | 4   | 16        | Embed links                    |
+| ATTACH_FILES             | 5   | 32        | Attach files                   |
+| ADD_REACTIONS            | 6   | 64        | Add reactions                  |
+| USE_EXTERNAL_EMOJIS      | 7   | 128       | Use external emojis            |
+| USE_EXTERNAL_STICKERS    | 8   | 256       | Use external stickers          |
+| MENTION_EVERYONE         | 9   | 512       | @everyone and @here            |
+| MENTION_ROLES            | 10  | 1024      | @role mentions                 |
+| CREATE_PUBLIC_THREADS    | 11  | 2048      | Create public threads          |
+| CREATE_PRIVATE_THREADS   | 12  | 4096      | Create private threads         |
 | CONNECT                  | 13  | 8192      | Connect to voice               |
 | SPEAK                    | 14  | 16384     | Speak in voice                 |
 | VIDEO                    | 15  | 32768     | Use video                      |
-| USE\_SOUNDBOARD           | 16  | 65536     | Use soundboard                 |
-| USE\_VOICE\_ACTIVITY       | 17  | 131072    | Use voice activity             |
-| PRIORITY\_SPEAKER         | 18  | 262144    | Priority speaker               |
-| MUTE\_MEMBERS             | 19  | 524288    | Mute others                    |
-| DEAFEN\_MEMBERS           | 20  | 1048576   | Deafen others                  |
-| MOVE\_MEMBERS             | 21  | 2097152   | Move others                    |
-| MANAGE\_MESSAGES          | 22  | 4194304   | Delete others' messages        |
-| MANAGE\_THREADS           | 23  | 8388608   | Manage threads                 |
-| MANAGE\_CHANNEL           | 24  | 16777216  | Edit channel settings          |
-| SEND\_VOICE\_MESSAGES      | 25  | 33554432  | Send voice messages            |
-| SEND\_POLLS               | 26  | 67108864  | Create polls                   |
-| USE\_APPLICATION\_COMMANDS | 27  | 134217728 | Use slash commands             |
+| USE_SOUNDBOARD           | 16  | 65536     | Use soundboard                 |
+| USE_VOICE_ACTIVITY       | 17  | 131072    | Use voice activity             |
+| PRIORITY_SPEAKER         | 18  | 262144    | Priority speaker               |
+| MUTE_MEMBERS             | 19  | 524288    | Mute others                    |
+| DEAFEN_MEMBERS           | 20  | 1048576   | Deafen others                  |
+| MOVE_MEMBERS             | 21  | 2097152   | Move others                    |
+| MANAGE_MESSAGES          | 22  | 4194304   | Delete others' messages        |
+| MANAGE_THREADS           | 23  | 8388608   | Manage threads                 |
+| MANAGE_CHANNEL           | 24  | 16777216  | Edit channel settings          |
+| SEND_VOICE_MESSAGES      | 25  | 33554432  | Send voice messages            |
+| SEND_POLLS               | 26  | 67108864  | Create polls                   |
+| USE_APPLICATION_COMMANDS | 27  | 134217728 | Use slash commands             |
 
-***
+---
 
 ## Appendix B: Feature Flag Reference
 
@@ -2085,7 +2089,7 @@ const CHANNEL_FEATURE_FLAGS = {
 }
 ```
 
-***
+---
 
-*Document generated: 2026-02-03*
-*Last updated by: Claude Code*
+_Document generated: 2026-02-03_
+_Last updated by: Claude Code_

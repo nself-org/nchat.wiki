@@ -4,25 +4,25 @@
 **Last Updated**: January 30, 2026
 **Audience**: DevOps Engineers, System Administrators
 
-***
+---
 
 ## Table of Contents
 
-1.  [Overview](#overview)
-2.  [Development Environment](#development-environment)
-3.  [Staging Environment](#staging-environment)
-4.  [Production Environment](#production-environment)
-5.  [Database Architecture](#database-architecture)
-6.  [Storage Strategy](#storage-strategy)
-7.  [CDN & Caching](#cdn--caching)
-8.  [Monitoring & Observability](#monitoring--observability)
-9.  [Backup & Disaster Recovery](#backup--disaster-recovery)
+1. [Overview](#overview)
+2. [Development Environment](#development-environment)
+3. [Staging Environment](#staging-environment)
+4. [Production Environment](#production-environment)
+5. [Database Architecture](#database-architecture)
+6. [Storage Strategy](#storage-strategy)
+7. [CDN & Caching](#cdn--caching)
+8. [Monitoring & Observability](#monitoring--observability)
+9. [Backup & Disaster Recovery](#backup--disaster-recovery)
 10. [Security Infrastructure](#security-infrastructure)
 11. [CI/CD Pipeline](#cicd-pipeline)
 12. [Cost Optimization](#cost-optimization)
 13. [Scaling Strategy](#scaling-strategy)
 
-***
+---
 
 ## Overview
 
@@ -37,7 +37,7 @@ This document provides comprehensive infrastructure recommendations for deployin
 | **Large**      | 10,000-100,000 | $3,000-10,000 | High       |
 | **Enterprise** | 100,000+       | $10,000+      | Very High  |
 
-***
+---
 
 ## Development Environment
 
@@ -68,10 +68,10 @@ Services (via nself CLI):
 
 **Development Tools:**
 
-*   **IDE**: VSCode with recommended extensions
-*   **API Testing**: Postman or Insomnia
-*   **Database GUI**: pgAdmin 4 or TablePlus
-*   **Git**: GitHub Desktop or CLI
+- **IDE**: VSCode with recommended extensions
+- **API Testing**: Postman or Insomnia
+- **Database GUI**: pgAdmin 4 or TablePlus
+- **Git**: GitHub Desktop or CLI
 
 ### CI/CD for Development
 
@@ -82,59 +82,63 @@ GitHub Actions Workflows:
   - Automated Testing: Jest + Playwright
 ```
 
-***
+---
 
 ## Staging Environment
 
 ### Purpose
 
-*   Pre-production testing
-*   Client demos
-*   QA validation
-*   Performance testing
+- Pre-production testing
+- Client demos
+- QA validation
+- Performance testing
 
 ### Recommended Architecture
 
 **Single-Server Setup** (Cost-effective):
 
-    Server Specifications:
-      Provider: DigitalOcean, Linode, or Hetzner
-      Type: 4 vCPUs, 8GB RAM, 160GB SSD
-      OS: Ubuntu 24.04 LTS
-      Monthly Cost: ~$40-80
+```
+Server Specifications:
+  Provider: DigitalOcean, Linode, or Hetzner
+  Type: 4 vCPUs, 8GB RAM, 160GB SSD
+  OS: Ubuntu 24.04 LTS
+  Monthly Cost: ~$40-80
 
-    Services (Docker Compose):
-      - nself-chat (Next.js app)
-      - PostgreSQL 16
-      - Hasura GraphQL Engine
-      - Nhost Auth
-      - MinIO
-      - Redis
-      - Nginx (reverse proxy + SSL)
+Services (Docker Compose):
+  - nself-chat (Next.js app)
+  - PostgreSQL 16
+  - Hasura GraphQL Engine
+  - Nhost Auth
+  - MinIO
+  - Redis
+  - Nginx (reverse proxy + SSL)
 
-    SSL:
-      - Let's Encrypt (automatic via Certbot)
+SSL:
+  - Let's Encrypt (automatic via Certbot)
 
-    Backups:
-      - Daily database snapshots
-      - Weekly file storage backups
-      - Retention: 7 days
+Backups:
+  - Daily database snapshots
+  - Weekly file storage backups
+  - Retention: 7 days
+```
 
 **Kubernetes Setup** (Production-like):
 
-    Provider: DigitalOcean Kubernetes, GKE, EKS
-    Cluster:
-      - 2-3 nodes (2 vCPUs, 4GB RAM each)
-      - Auto-scaling disabled
-      - Monthly Cost: ~$100-150
+```
+Provider: DigitalOcean Kubernetes, GKE, EKS
+Cluster:
+  - 2-3 nodes (2 vCPUs, 4GB RAM each)
+  - Auto-scaling disabled
+  - Monthly Cost: ~$100-150
 
-    Features:
-      - Matches production architecture
-      - SSL via cert-manager
-      - Persistent volumes for data
-      - Ingress with nginx-ingress
+Features:
+  - Matches production architecture
+  - SSL via cert-manager
+  - Persistent volumes for data
+  - Ingress with nginx-ingress
+```
 
-***
+---
 
 ## Production Environment
 
@@ -142,128 +146,136 @@ GitHub Actions Workflows:
 
 **Serverless Deployment** (Recommended):
 
-    Frontend:
-      Provider: Vercel or Netlify
-      Plan: Pro ($20-40/month)
-      Features:
-        - Global CDN
-        - Automatic SSL
-        - Preview deployments
-        - Edge Functions
+```
+Frontend:
+  Provider: Vercel or Netlify
+  Plan: Pro ($20-40/month)
+  Features:
+    - Global CDN
+    - Automatic SSL
+    - Preview deployments
+    - Edge Functions
 
-    Backend:
-      Option 1 - Managed Services:
-        - Database: Neon, Supabase, or PlanetScale ($25/month)
-        - Storage: Cloudflare R2 or Backblaze B2 ($5/month)
-        - GraphQL: Self-hosted on Railway ($5-10/month)
-        - Total: ~$60-100/month
+Backend:
+  Option 1 - Managed Services:
+    - Database: Neon, Supabase, or PlanetScale ($25/month)
+    - Storage: Cloudflare R2 or Backblaze B2 ($5/month)
+    - GraphQL: Self-hosted on Railway ($5-10/month)
+    - Total: ~$60-100/month
 
-      Option 2 - Single VPS:
-        - Provider: Hetzner Cloud
-        - Type: CX31 (2 vCPUs, 8GB RAM)
-        - Cost: €8.79/month (~$10)
-        - Run everything in Docker Compose
+  Option 2 - Single VPS:
+    - Provider: Hetzner Cloud
+    - Type: CX31 (2 vCPUs, 8GB RAM)
+    - Cost: €8.79/month (~$10)
+    - Run everything in Docker Compose
+```
 
 ### Medium Production (1,000 - 10,000 users)
 
 **Kubernetes Cluster**:
 
-    Infrastructure:
-      Provider: DigitalOcean Kubernetes, GKE, or EKS
+```
+Infrastructure:
+  Provider: DigitalOcean Kubernetes, GKE, or EKS
 
-      Cluster Configuration:
-        Node Pool 1 (Apps):
-          - 3-5 nodes
-          - 4 vCPUs, 16GB RAM each
-          - Auto-scaling: min 3, max 10
+  Cluster Configuration:
+    Node Pool 1 (Apps):
+      - 3-5 nodes
+      - 4 vCPUs, 16GB RAM each
+      - Auto-scaling: min 3, max 10
 
-        Node Pool 2 (Database):
-          - 1 dedicated node
-          - 8 vCPUs, 32GB RAM
-          - SSD storage, no auto-scaling
+    Node Pool 2 (Database):
+      - 1 dedicated node
+      - 8 vCPUs, 32GB RAM
+      - SSD storage, no auto-scaling
 
-      Estimated Cost: $500-800/month
+  Estimated Cost: $500-800/month
 
-    Services:
-      - nself-chat (3-5 replicas)
-      - PostgreSQL 16 (managed or self-hosted)
-      - Hasura GraphQL Engine (2-3 replicas)
-      - Redis Cluster (3 nodes)
-      - MinIO/S3
-      - Nginx Ingress Controller
+Services:
+  - nself-chat (3-5 replicas)
+  - PostgreSQL 16 (managed or self-hosted)
+  - Hasura GraphQL Engine (2-3 replicas)
+  - Redis Cluster (3 nodes)
+  - MinIO/S3
+  - Nginx Ingress Controller
 
-    External Services:
-      - CDN: Cloudflare (Free/Pro)
-      - Monitoring: Sentry ($26/month)
-      - Logs: Better Stack ($15/month)
-      - Email: SendGrid ($15/month)
-      - Total External: ~$60-100/month
+External Services:
+  - CDN: Cloudflare (Free/Pro)
+  - Monitoring: Sentry ($26/month)
+  - Logs: Better Stack ($15/month)
+  - Email: SendGrid ($15/month)
+  - Total External: ~$60-100/month
 
-    Total Cost: $600-1,000/month
+Total Cost: $600-1,000/month
+```
 
 ### Large Production (10,000 - 100,000 users)
 
 **Multi-Region Architecture**:
 
-    Primary Region (US/EU):
-      Kubernetes Cluster:
-        - 10-20 app nodes (8 vCPUs, 32GB RAM)
-        - 3 database nodes (16 vCPUs, 64GB RAM)
-        - Auto-scaling enabled
-        - Cost: $3,000-5,000/month
+```
+Primary Region (US/EU):
+  Kubernetes Cluster:
+    - 10-20 app nodes (8 vCPUs, 32GB RAM)
+    - 3 database nodes (16 vCPUs, 64GB RAM)
+    - Auto-scaling enabled
+    - Cost: $3,000-5,000/month
 
-      Database:
-        - PostgreSQL 16 (managed)
-        - Multi-zone deployment
-        - Read replicas (3-5)
-        - Connection pooling (PgBouncer)
-        - Cost: $1,000-2,000/month
+  Database:
+    - PostgreSQL 16 (managed)
+    - Multi-zone deployment
+    - Read replicas (3-5)
+    - Connection pooling (PgBouncer)
+    - Cost: $1,000-2,000/month
 
-      Storage:
-        - S3/MinIO with CDN
-        - Multi-region replication
-        - Cost: $500-1,000/month
+  Storage:
+    - S3/MinIO with CDN
+    - Multi-region replication
+    - Cost: $500-1,000/month
 
-    Secondary Region (Asia/Other):
-      - Read replicas
-      - CDN edge nodes
-      - Cost: $1,000-2,000/month
+Secondary Region (Asia/Other):
+  - Read replicas
+  - CDN edge nodes
+  - Cost: $1,000-2,000/month
 
-    Total Infrastructure: $5,000-10,000/month
+Total Infrastructure: $5,000-10,000/month
+```
 
 ### Enterprise Production (100,000+ users)
 
 **Global Multi-Cloud Architecture**:
 
-    Requirements:
-      - 99.99% uptime SLA
-      - Multi-region active-active
-      - SOC 2 / HIPAA compliance
-      - 24/7 support
+```
+Requirements:
+  - 99.99% uptime SLA
+  - Multi-region active-active
+  - SOC 2 / HIPAA compliance
+  - 24/7 support
 
-    Architecture:
-      Primary Cloud: AWS or GCP
-      Failover Cloud: Azure or alternative
+Architecture:
+  Primary Cloud: AWS or GCP
+  Failover Cloud: Azure or alternative
 
-      Each Region:
-        - Kubernetes cluster (30-50 nodes)
-        - Managed PostgreSQL with HA
-        - Redis Cluster (10+ nodes)
-        - Object Storage with CDN
-        - Load Balancers
-        - WAF (Web Application Firewall)
+  Each Region:
+    - Kubernetes cluster (30-50 nodes)
+    - Managed PostgreSQL with HA
+    - Redis Cluster (10+ nodes)
+    - Object Storage with CDN
+    - Load Balancers
+    - WAF (Web Application Firewall)
 
-    Additional Services:
-      - Monitoring: Datadog ($500-2,000/month)
-      - Logging: Elastic Cloud ($1,000+/month)
-      - APM: New Relic ($500+/month)
-      - Security: Cloudflare Enterprise ($2,000+/month)
-      - DDoS Protection: Cloudflare/AWS Shield
-      - Secrets Management: HashiCorp Vault
+Additional Services:
+  - Monitoring: Datadog ($500-2,000/month)
+  - Logging: Elastic Cloud ($1,000+/month)
+  - APM: New Relic ($500+/month)
+  - Security: Cloudflare Enterprise ($2,000+/month)
+  - DDoS Protection: Cloudflare/AWS Shield
+  - Secrets Management: HashiCorp Vault
 
-    Estimated Total: $15,000-50,000+/month
+Estimated Total: $15,000-50,000+/month
+```
 
-***
+---
 
 ## Database Architecture
 
@@ -330,20 +342,24 @@ Performance Optimizations:
 
 **Vertical Scaling** (Recommended first):
 
-    1. Monitor query performance
-    2. Identify slow queries (pg_stat_statements)
-    3. Add indexes
-    4. Increase resources (CPU/RAM/Storage)
-    5. Optimize queries
+```
+1. Monitor query performance
+2. Identify slow queries (pg_stat_statements)
+3. Add indexes
+4. Increase resources (CPU/RAM/Storage)
+5. Optimize queries
+```
 
 **Horizontal Scaling** (When vertical scaling maxes out):
 
-    1. Add read replicas for read-heavy workloads
-    2. Implement sharding for write-heavy workloads
-    3. Use Citus for distributed PostgreSQL
-    4. Consider time-series database (TimescaleDB) for analytics
+```
+1. Add read replicas for read-heavy workloads
+2. Implement sharding for write-heavy workloads
+3. Use Citus for distributed PostgreSQL
+4. Consider time-series database (TimescaleDB) for analytics
+```
 
-***
+---
 
 ## Storage Strategy
 
@@ -351,35 +367,39 @@ Performance Optimizations:
 
 **Small Deployments**:
 
-    Option 1: MinIO (Self-hosted S3)
-      - Easy to deploy
-      - S3-compatible API
-      - Cost-effective
-      - Requires server storage
+```
+Option 1: MinIO (Self-hosted S3)
+  - Easy to deploy
+  - S3-compatible API
+  - Cost-effective
+  - Requires server storage
 
-    Option 2: Managed Object Storage
-      - Cloudflare R2 ($0.015/GB/month, no egress fees)
-      - Backblaze B2 ($0.005/GB/month)
-      - AWS S3 (pay as you go)
+Option 2: Managed Object Storage
+  - Cloudflare R2 ($0.015/GB/month, no egress fees)
+  - Backblaze B2 ($0.005/GB/month)
+  - AWS S3 (pay as you go)
+```
 
 **Medium/Large Deployments**:
 
-    Primary: AWS S3, Google Cloud Storage, or Azure Blob
-      - Multi-region replication
-      - Versioning enabled
-      - Lifecycle policies (auto-delete old files)
-      - Encryption at rest
+```
+Primary: AWS S3, Google Cloud Storage, or Azure Blob
+  - Multi-region replication
+  - Versioning enabled
+  - Lifecycle policies (auto-delete old files)
+  - Encryption at rest
 
-    CDN: CloudFront, Cloudflare, or Fastly
-      - Cache static assets
-      - Reduce origin load
-      - Improve global performance
+CDN: CloudFront, Cloudflare, or Fastly
+  - Cache static assets
+  - Reduce origin load
+  - Improve global performance
 
-    Optimization:
-      - Image compression (Sharp, ImageMagick)
-      - Lazy loading
-      - Progressive JPEGs
-      - WebP format
+Optimization:
+  - Image compression (Sharp, ImageMagick)
+  - Lazy loading
+  - Progressive JPEGs
+  - WebP format
+```
 
 ### Storage Quotas
 
@@ -403,7 +423,7 @@ Retention Policies:
   - Compress images on upload
 ```
 
-***
+---
 
 ## CDN & Caching
 
@@ -411,23 +431,25 @@ Retention Policies:
 
 **Recommended CDN Providers**:
 
-    Tier 1: Cloudflare (Recommended)
-      - Free plan includes CDN
-      - DDoS protection
-      - Web Application Firewall (WAF)
-      - SSL certificates
-      - Workers for edge computing
-      - Cost: $0-200/month
+```
+Tier 1: Cloudflare (Recommended)
+  - Free plan includes CDN
+  - DDoS protection
+  - Web Application Firewall (WAF)
+  - SSL certificates
+  - Workers for edge computing
+  - Cost: $0-200/month
 
-    Tier 2: CloudFront (AWS)
-      - Best AWS integration
-      - Low latency worldwide
-      - Cost: Pay per use
+Tier 2: CloudFront (AWS)
+  - Best AWS integration
+  - Low latency worldwide
+  - Cost: Pay per use
 
-    Tier 3: Fastly
-      - Real-time purging
-      - Advanced VCL configuration
-      - Cost: ~$50-500/month
+Tier 3: Fastly
+  - Real-time purging
+  - Advanced VCL configuration
+  - Cost: ~$50-500/month
+```
 
 ### Caching Strategy
 
@@ -467,7 +489,7 @@ Redis Configuration:
   Persistence: AOF + RDB snapshots
 ```
 
-***
+---
 
 ## Monitoring & Observability
 
@@ -551,21 +573,25 @@ Storage:
 
 **Critical Alerts** (Page on-call):
 
-    - Service down (>5 minutes)
-    - Database unavailable
-    - 5xx error rate >5%
-    - Disk usage >90%
-    - Certificate expiring <7 days
+```
+- Service down (>5 minutes)
+- Database unavailable
+- 5xx error rate >5%
+- Disk usage >90%
+- Certificate expiring <7 days
+```
 
 **Warning Alerts** (Email/Slack):
 
-    - High CPU/memory usage (>80%)
-    - Slow response times (>2s)
-    - 4xx error rate spike
-    - Disk usage >80%
-    - Backup failure
+```
+- High CPU/memory usage (>80%)
+- Slow response times (>2s)
+- 4xx error rate spike
+- Disk usage >80%
+- Backup failure
+```
 
-***
+---
 
 ## Backup & Disaster Recovery
 
@@ -625,33 +651,37 @@ Storage: Git repository (private)
 
 **Recovery Time Objectives**:
 
-    Tier 1 (Critical): RTO 1 hour, RPO 5 minutes
-      - Database
-      - Authentication
-      - Core API
+```
+Tier 1 (Critical): RTO 1 hour, RPO 5 minutes
+  - Database
+  - Authentication
+  - Core API
 
-    Tier 2 (Important): RTO 4 hours, RPO 1 hour
-      - File storage
-      - Search
-      - Analytics
+Tier 2 (Important): RTO 4 hours, RPO 1 hour
+  - File storage
+  - Search
+  - Analytics
 
-    Tier 3 (Nice to have): RTO 24 hours, RPO 24 hours
-      - Historical data
-      - Archived content
+Tier 3 (Nice to have): RTO 24 hours, RPO 24 hours
+  - Historical data
+  - Archived content
+```
 
 **Disaster Recovery Steps**:
 
-    1. Assess the situation (incident severity)
-    2. Activate DR team
-    3. Switch to backup region (if multi-region)
-    4. Restore database from latest backup
-    5. Restore file storage from replication
-    6. Update DNS to point to DR environment
-    7. Verify all services are operational
-    8. Monitor for issues
-    9. Post-mortem after recovery
+```
+1. Assess the situation (incident severity)
+2. Activate DR team
+3. Switch to backup region (if multi-region)
+4. Restore database from latest backup
+5. Restore file storage from replication
+6. Update DNS to point to DR environment
+7. Verify all services are operational
+8. Monitor for issues
+9. Post-mortem after recovery
+```
 
-***
+---
 
 ## Security Infrastructure
 
@@ -753,7 +783,7 @@ Compliance:
   - Regular penetration testing
 ```
 
-***
+---
 
 ## CI/CD Pipeline
 
@@ -849,7 +879,7 @@ Benefits:
   - Reduced blast radius
 ```
 
-***
+---
 
 ## Cost Optimization
 
@@ -933,7 +963,7 @@ Example Savings:
   Savings: $700/month (87%)
 ```
 
-***
+---
 
 ## Scaling Strategy
 
@@ -1009,7 +1039,7 @@ Latency Targets:
   - Intercontinental: <500ms
 ```
 
-***
+---
 
 ## Infrastructure as Code
 
@@ -1017,24 +1047,26 @@ Latency Targets:
 
 **Recommended Structure**:
 
-    infrastructure/
-    ├── terraform/
-    │   ├── modules/
-    │   │   ├── vpc/
-    │   │   ├── kubernetes/
-    │   │   ├── database/
-    │   │   ├── storage/
-    │   │   └── monitoring/
-    │   ├── environments/
-    │   │   ├── staging/
-    │   │   │   ├── main.tf
-    │   │   │   ├── variables.tf
-    │   │   │   └── terraform.tfvars
-    │   │   └── production/
-    │   │       ├── main.tf
-    │   │       ├── variables.tf
-    │   │       └── terraform.tfvars
-    │   └── README.md
+```
+infrastructure/
+├── terraform/
+│   ├── modules/
+│   │   ├── vpc/
+│   │   ├── kubernetes/
+│   │   ├── database/
+│   │   ├── storage/
+│   │   └── monitoring/
+│   ├── environments/
+│   │   ├── staging/
+│   │   │   ├── main.tf
+│   │   │   ├── variables.tf
+│   │   │   └── terraform.tfvars
+│   │   └── production/
+│   │       ├── main.tf
+│   │       ├── variables.tf
+│   │       └── terraform.tfvars
+│   └── README.md
+```
 
 **Example Module** (Kubernetes):
 
@@ -1072,20 +1104,22 @@ module "kubernetes" {
 
 **Recommended Structure**:
 
-    charts/
-    └── nself-chat/
-        ├── Chart.yaml
-        ├── values.yaml
-        ├── values-staging.yaml
-        ├── values-production.yaml
-        └── templates/
-            ├── deployment.yaml
-            ├── service.yaml
-            ├── ingress.yaml
-            ├── configmap.yaml
-            ├── secret.yaml
-            ├── hpa.yaml
-            └── pdb.yaml
+```
+charts/
+└── nself-chat/
+    ├── Chart.yaml
+    ├── values.yaml
+    ├── values-staging.yaml
+    ├── values-production.yaml
+    └── templates/
+        ├── deployment.yaml
+        ├── service.yaml
+        ├── ingress.yaml
+        ├── configmap.yaml
+        ├── secret.yaml
+        ├── hpa.yaml
+        └── pdb.yaml
+```
 
 **Deployment**:
 
@@ -1101,7 +1135,7 @@ helm upgrade --install nself-chat ./charts/nself-chat \
   --values charts/nself-chat/values-production.yaml
 ```
 
-***
+---
 
 ## Compliance & Regulations
 
@@ -1172,7 +1206,7 @@ Type II (Over time):
   Cost: $50,000-150,000
 ```
 
-***
+---
 
 ## Recommended Providers
 
@@ -1244,7 +1278,7 @@ AWS RDS:
   Cost: $100-5,000+/month
 ```
 
-***
+---
 
 ## Support & Operations
 
@@ -1273,16 +1307,18 @@ Alert Levels:
 
 **Required Runbooks**:
 
-    1. Service Degradation Response
-    2. Database Failure Recovery
-    3. Certificate Renewal
-    4. Scaling Up/Down
-    5. Rollback Deployment
-    6. Database Migration
-    7. User Data Export
-    8. Security Incident Response
-    9. DDoS Mitigation
-    10. Backup Restoration
+```
+1. Service Degradation Response
+2. Database Failure Recovery
+3. Certificate Renewal
+4. Scaling Up/Down
+5. Rollback Deployment
+6. Database Migration
+7. User Data Export
+8. Security Incident Response
+9. DDoS Mitigation
+10. Backup Restoration
+```
 
 ### Documentation
 
@@ -1311,7 +1347,7 @@ Business Docs:
   - Security policies
 ```
 
-***
+---
 
 ## Conclusion
 
@@ -1321,38 +1357,38 @@ This infrastructure guide provides comprehensive recommendations for deploying a
 
 **Small Team (<1,000 users)**:
 
-*   Cost: $50-200/month
-*   Deploy: Vercel + Managed DB
-*   Time to deploy: 1-2 hours
+- Cost: $50-200/month
+- Deploy: Vercel + Managed DB
+- Time to deploy: 1-2 hours
 
 **Medium Team (1,000-10,000 users)**:
 
-*   Cost: $500-2,000/month
-*   Deploy: Kubernetes + Managed Services
-*   Time to deploy: 1-2 days
+- Cost: $500-2,000/month
+- Deploy: Kubernetes + Managed Services
+- Time to deploy: 1-2 days
 
 **Large Organization (10,000+ users)**:
 
-*   Cost: $3,000-10,000+/month
-*   Deploy: Multi-region Kubernetes
-*   Time to deploy: 1-2 weeks
+- Cost: $3,000-10,000+/month
+- Deploy: Multi-region Kubernetes
+- Time to deploy: 1-2 weeks
 
 **Enterprise (100,000+ users)**:
 
-*   Cost: $10,000-50,000+/month
-*   Deploy: Multi-cloud, Multi-region
-*   Time to deploy: 1-3 months
+- Cost: $10,000-50,000+/month
+- Deploy: Multi-cloud, Multi-region
+- Time to deploy: 1-3 months
 
 ### Next Steps
 
-1.  Review your requirements
-2.  Choose the appropriate tier
-3.  Follow the deployment guide (docs/DEPLOYMENT.md)
-4.  Set up monitoring and alerts
-5.  Configure backups
-6.  Test disaster recovery
-7.  Document your setup
+1. Review your requirements
+2. Choose the appropriate tier
+3. Follow the deployment guide (docs/DEPLOYMENT.md)
+4. Set up monitoring and alerts
+5. Configure backups
+6. Test disaster recovery
+7. Document your setup
 
-***
+---
 
 **Questions or need help?** File an issue on GitHub or reach out to the community.
