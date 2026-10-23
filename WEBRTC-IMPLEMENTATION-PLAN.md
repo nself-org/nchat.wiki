@@ -5,36 +5,36 @@
 **Status**: Planning
 **Related Tasks**: TODO.md Tasks 71-77 (Phase 8)
 
-***
+---
 
 ## Table of Contents
 
-1.  [Executive Summary](#1-executive-summary)
-2.  [Architecture Overview](#2-architecture-overview)
-3.  [Media Server Selection](#3-media-server-selection)
-4.  [Required Components](#4-required-components)
-5.  [API Endpoints](#5-api-endpoints)
-6.  [Database Schema](#6-database-schema)
-7.  [Client Implementation](#7-client-implementation)
-8.  [Recording & Storage](#8-recording--storage)
-9.  [Live Streaming](#9-live-streaming)
+1. [Executive Summary](#1-executive-summary)
+2. [Architecture Overview](#2-architecture-overview)
+3. [Media Server Selection](#3-media-server-selection)
+4. [Required Components](#4-required-components)
+5. [API Endpoints](#5-api-endpoints)
+6. [Database Schema](#6-database-schema)
+7. [Client Implementation](#7-client-implementation)
+8. [Recording & Storage](#8-recording--storage)
+9. [Live Streaming](#9-live-streaming)
 10. [Scaling Considerations](#10-scaling-considerations)
 11. [nself Plugin Architecture](#11-nself-plugin-architecture)
 12. [Implementation Phases](#12-implementation-phases)
 13. [Security Considerations](#13-security-considerations)
 14. [Testing Strategy](#14-testing-strategy)
 
-***
+---
 
 ## 1. Executive Summary
 
 This document outlines the implementation strategy for voice/video calls and live streaming in nchat. The solution addresses:
 
-*   **1:1 Voice/Video Calls**: Peer-to-peer with fallback to media server
-*   **Group Calls**: SFU-based architecture for 2-100+ participants
-*   **Screen Sharing**: Desktop and application window sharing
-*   **Call Recording**: Server-side recording with S3-compatible storage
-*   **Live Streaming**: Broadcast to unlimited viewers via HLS/DASH
+- **1:1 Voice/Video Calls**: Peer-to-peer with fallback to media server
+- **Group Calls**: SFU-based architecture for 2-100+ participants
+- **Screen Sharing**: Desktop and application window sharing
+- **Call Recording**: Server-side recording with S3-compatible storage
+- **Live Streaming**: Broadcast to unlimited viewers via HLS/DASH
 
 ### Key Technology Decisions
 
@@ -46,53 +46,55 @@ This document outlines the implementation strategy for voice/video calls and liv
 | Live Streaming    | **LiveKit Egress** + HLS | Unified platform, low latency                |
 | Recording Storage | **MinIO/S3**             | Existing nself infrastructure                |
 
-***
+---
 
 ## 2. Architecture Overview
 
 ### 2.1 High-Level Architecture
 
-    ┌─────────────────────────────────────────────────────────────────────────────┐
-    │                              nchat Clients                                   │
-    │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐      │
-    │  │   Web    │  │   iOS    │  │ Android  │  │ Desktop  │  │  Tauri   │      │
-    │  └────┬─────┘  └────┬─────┘  └────┬─────┘  └────┬─────┘  └────┬─────┘      │
-    │       │             │             │             │             │             │
-    │       └─────────────┴─────────────┴──────┬──────┴─────────────┘             │
-    │                                          │                                   │
-    │                                   ┌──────▼──────┐                           │
-    │                                   │  LiveKit    │                           │
-    │                                   │  Client SDK │                           │
-    │                                   └──────┬──────┘                           │
-    └──────────────────────────────────────────┼──────────────────────────────────┘
-                                               │
-                                  WebRTC (DTLS-SRTP)
-                                               │
-    ┌──────────────────────────────────────────┼──────────────────────────────────┐
-    │                              Backend Infrastructure                          │
-    │                                          │                                   │
-    │  ┌───────────────────────────────────────▼───────────────────────────────┐  │
-    │  │                         LiveKit Media Server                           │  │
-    │  │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐   │  │
-    │  │  │     SFU     │  │   Egress    │  │   Ingress   │  │   Room      │   │  │
-    │  │  │   Router    │  │  (Record)   │  │  (RTMP In)  │  │   Service   │   │  │
-    │  │  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘   │  │
-    │  └───────────────────────────────────────────────────────────────────────┘  │
-    │                                          │                                   │
-    │       ┌──────────────────────────────────┼──────────────────────────────┐   │
-    │       │                                  │                              │   │
-    │  ┌────▼────┐  ┌──────────┐  ┌───────────▼───────────┐  ┌─────────────┐ │   │
-    │  │ Coturn  │  │  Redis   │  │    nself Backend      │  │   MinIO     │ │   │
-    │  │TURN/STUN│  │ (State)  │  │  ┌─────────────────┐  │  │ (Storage)   │ │   │
-    │  └─────────┘  └──────────┘  │  │  Hasura GraphQL │  │  └─────────────┘ │   │
-    │                             │  ├─────────────────┤  │                   │   │
-    │                             │  │  Realtime WS    │  │                   │   │
-    │                             │  ├─────────────────┤  │                   │   │
-    │                             │  │  PostgreSQL     │  │                   │   │
-    │                             │  └─────────────────┘  │                   │   │
-    │                             └───────────────────────┘                   │   │
-    │                                                                         │   │
-    └─────────────────────────────────────────────────────────────────────────────┘
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                              nchat Clients                                   │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐      │
+│  │   Web    │  │   iOS    │  │ Android  │  │ Desktop  │  │  Tauri   │      │
+│  └────┬─────┘  └────┬─────┘  └────┬─────┘  └────┬─────┘  └────┬─────┘      │
+│       │             │             │             │             │             │
+│       └─────────────┴─────────────┴──────┬──────┴─────────────┘             │
+│                                          │                                   │
+│                                   ┌──────▼──────┐                           │
+│                                   │  LiveKit    │                           │
+│                                   │  Client SDK │                           │
+│                                   └──────┬──────┘                           │
+└──────────────────────────────────────────┼──────────────────────────────────┘
+                                           │
+                              WebRTC (DTLS-SRTP)
+                                           │
+┌──────────────────────────────────────────┼──────────────────────────────────┐
+│                              Backend Infrastructure                          │
+│                                          │                                   │
+│  ┌───────────────────────────────────────▼───────────────────────────────┐  │
+│  │                         LiveKit Media Server                           │  │
+│  │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐   │  │
+│  │  │     SFU     │  │   Egress    │  │   Ingress   │  │   Room      │   │  │
+│  │  │   Router    │  │  (Record)   │  │  (RTMP In)  │  │   Service   │   │  │
+│  │  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘   │  │
+│  └───────────────────────────────────────────────────────────────────────┘  │
+│                                          │                                   │
+│       ┌──────────────────────────────────┼──────────────────────────────┐   │
+│       │                                  │                              │   │
+│  ┌────▼────┐  ┌──────────┐  ┌───────────▼───────────┐  ┌─────────────┐ │   │
+│  │ Coturn  │  │  Redis   │  │    nself Backend      │  │   MinIO     │ │   │
+│  │TURN/STUN│  │ (State)  │  │  ┌─────────────────┐  │  │ (Storage)   │ │   │
+│  └─────────┘  └──────────┘  │  │  Hasura GraphQL │  │  └─────────────┘ │   │
+│                             │  ├─────────────────┤  │                   │   │
+│                             │  │  Realtime WS    │  │                   │   │
+│                             │  ├─────────────────┤  │                   │   │
+│                             │  │  PostgreSQL     │  │                   │   │
+│                             │  └─────────────────┘  │                   │   │
+│                             └───────────────────────┘                   │   │
+│                                                                         │   │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
 
 ### 2.2 Network Topology
 
@@ -109,34 +111,36 @@ This document outlines the implementation strategy for voice/video calls and liv
 
 ### 2.3 Signaling Flow
 
-    ┌────────┐                    ┌──────────┐                    ┌────────┐
-    │Client A│                    │  Server  │                    │Client B│
-    └───┬────┘                    └────┬─────┘                    └───┬────┘
-        │                              │                              │
-        │  1. initiate_call           │                              │
-        │─────────────────────────────>│                              │
-        │                              │  2. call_incoming            │
-        │                              │─────────────────────────────>│
-        │                              │                              │
-        │                              │  3. call_accepted            │
-        │                              │<─────────────────────────────│
-        │  4. call_accepted           │                              │
-        │<─────────────────────────────│                              │
-        │                              │                              │
-        │  5. Get LiveKit token       │                              │
-        │─────────────────────────────>│                              │
-        │  6. LiveKit room token      │                              │
-        │<─────────────────────────────│                              │
-        │                              │  7. Get LiveKit token        │
-        │                              │<─────────────────────────────│
-        │                              │  8. LiveKit room token       │
-        │                              │─────────────────────────────>│
-        │                              │                              │
-        ├──────────────────────────────┼──────────────────────────────┤
-        │         WebRTC Media Flow (via LiveKit SFU)                 │
-        ├──────────────────────────────┼──────────────────────────────┤
+```
+┌────────┐                    ┌──────────┐                    ┌────────┐
+│Client A│                    │  Server  │                    │Client B│
+└───┬────┘                    └────┬─────┘                    └───┬────┘
+    │                              │                              │
+    │  1. initiate_call           │                              │
+    │─────────────────────────────>│                              │
+    │                              │  2. call_incoming            │
+    │                              │─────────────────────────────>│
+    │                              │                              │
+    │                              │  3. call_accepted            │
+    │                              │<─────────────────────────────│
+    │  4. call_accepted           │                              │
+    │<─────────────────────────────│                              │
+    │                              │                              │
+    │  5. Get LiveKit token       │                              │
+    │─────────────────────────────>│                              │
+    │  6. LiveKit room token      │                              │
+    │<─────────────────────────────│                              │
+    │                              │  7. Get LiveKit token        │
+    │                              │<─────────────────────────────│
+    │                              │  8. LiveKit room token       │
+    │                              │─────────────────────────────>│
+    │                              │                              │
+    ├──────────────────────────────┼──────────────────────────────┤
+    │         WebRTC Media Flow (via LiveKit SFU)                 │
+    ├──────────────────────────────┼──────────────────────────────┤
+```
 
-***
+---
 
 ## 3. Media Server Selection
 
@@ -161,28 +165,28 @@ This document outlines the implementation strategy for voice/video calls and liv
 
 **Primary Reasons**:
 
-1.  **Complete Framework**: Signaling, SFU, recording, streaming in one package
-2.  **Developer Experience**: Best-in-class SDKs and documentation
-3.  **AI Ready**: Agents framework for voice AI, transcription, translation
-4.  **Performance**: Go/Pion-based, highly optimized
-5.  **Future Proof**: Active development, Media over QUIC (MoQ) roadmap
-6.  **Flexible Deployment**: Self-hosted or managed cloud
+1. **Complete Framework**: Signaling, SFU, recording, streaming in one package
+2. **Developer Experience**: Best-in-class SDKs and documentation
+3. **AI Ready**: Agents framework for voice AI, transcription, translation
+4. **Performance**: Go/Pion-based, highly optimized
+5. **Future Proof**: Active development, Media over QUIC (MoQ) roadmap
+6. **Flexible Deployment**: Self-hosted or managed cloud
 
 **Trade-offs**:
 
-*   Slightly higher memory usage than pure mediasoup
-*   GPL dependency concerns resolved (Apache 2.0 licensed)
+- Slightly higher memory usage than pure mediasoup
+- GPL dependency concerns resolved (Apache 2.0 licensed)
 
 ### 3.3 Alternative: mediasoup (If Custom Control Required)
 
 Use mediasoup if:
 
-*   Maximum control over media routing is required
-*   Custom SFU behavior needed
-*   Team has deep WebRTC expertise
-*   Performance is critical (2x more efficient than LiveKit in some benchmarks)
+- Maximum control over media routing is required
+- Custom SFU behavior needed
+- Team has deep WebRTC expertise
+- Performance is critical (2x more efficient than LiveKit in some benchmarks)
 
-***
+---
 
 ## 4. Required Components
 
@@ -327,7 +331,7 @@ log-file=/var/log/turnserver.log
 verbose
 ```
 
-***
+---
 
 ## 5. API Endpoints
 
@@ -604,7 +608,7 @@ interface LiveKitWebhook {
 }
 ```
 
-***
+---
 
 ## 6. Database Schema
 
@@ -1051,45 +1055,47 @@ Table nchat_ice_servers {
                       user_id: { _eq: X-Hasura-User-Id }
 ```
 
-***
+---
 
 ## 7. Client Implementation
 
 ### 7.1 WebRTC Service Architecture
 
-    src/
-    ├── lib/
-    │   └── webrtc/
-    │       ├── index.ts                 # Main exports
-    │       ├── livekit-client.ts        # LiveKit wrapper
-    │       ├── media-devices.ts         # Device enumeration
-    │       ├── media-constraints.ts     # Media constraints factory
-    │       ├── connection-quality.ts    # Quality monitoring
-    │       └── __tests__/
-    │           └── *.test.ts
-    ├── hooks/
-    │   └── webrtc/
-    │       ├── use-room.ts              # Room connection hook
-    │       ├── use-participants.ts      # Participant management
-    │       ├── use-local-participant.ts # Local user media
-    │       ├── use-tracks.ts            # Track management
-    │       ├── use-screen-share.ts      # Screen sharing
-    │       ├── use-recording.ts         # Recording controls
-    │       └── use-media-devices.ts     # Device selection
-    ├── components/
-    │   └── call/
-    │       ├── CallProvider.tsx         # Call context provider
-    │       ├── CallOverlay.tsx          # In-call UI overlay
-    │       ├── CallControls.tsx         # Mute, camera, hang up
-    │       ├── ParticipantGrid.tsx      # Video grid layout
-    │       ├── ParticipantTile.tsx      # Single participant video
-    │       ├── ScreenShareView.tsx      # Screen share display
-    │       ├── CallTimer.tsx            # Duration display
-    │       ├── DeviceSelector.tsx       # Audio/video device picker
-    │       ├── IncomingCallDialog.tsx   # Incoming call UI
-    │       └── CallQualityIndicator.tsx # Connection quality
-    └── stores/
-        └── call-store.ts                # Already exists, extend
+```
+src/
+├── lib/
+│   └── webrtc/
+│       ├── index.ts                 # Main exports
+│       ├── livekit-client.ts        # LiveKit wrapper
+│       ├── media-devices.ts         # Device enumeration
+│       ├── media-constraints.ts     # Media constraints factory
+│       ├── connection-quality.ts    # Quality monitoring
+│       └── __tests__/
+│           └── *.test.ts
+├── hooks/
+│   └── webrtc/
+│       ├── use-room.ts              # Room connection hook
+│       ├── use-participants.ts      # Participant management
+│       ├── use-local-participant.ts # Local user media
+│       ├── use-tracks.ts            # Track management
+│       ├── use-screen-share.ts      # Screen sharing
+│       ├── use-recording.ts         # Recording controls
+│       └── use-media-devices.ts     # Device selection
+├── components/
+│   └── call/
+│       ├── CallProvider.tsx         # Call context provider
+│       ├── CallOverlay.tsx          # In-call UI overlay
+│       ├── CallControls.tsx         # Mute, camera, hang up
+│       ├── ParticipantGrid.tsx      # Video grid layout
+│       ├── ParticipantTile.tsx      # Single participant video
+│       ├── ScreenShareView.tsx      # Screen share display
+│       ├── CallTimer.tsx            # Duration display
+│       ├── DeviceSelector.tsx       # Audio/video device picker
+│       ├── IncomingCallDialog.tsx   # Incoming call UI
+│       └── CallQualityIndicator.tsx # Connection quality
+└── stores/
+    └── call-store.ts                # Already exists, extend
+```
 
 ### 7.2 LiveKit Client Wrapper
 
@@ -1643,47 +1649,49 @@ export class ConnectionQualityMonitor {
 }
 ```
 
-***
+---
 
 ## 8. Recording & Storage
 
 ### 8.1 Recording Architecture
 
-                                        ┌──────────────────┐
-                                        │   LiveKit Room   │
-                                        │   (Active Call)  │
-                                        └────────┬─────────┘
-                                                 │
-                                        ┌────────▼─────────┐
-                                        │  LiveKit Egress  │
-                                        │    Service       │
-                                        └────────┬─────────┘
-                                                 │
-                        ┌────────────────────────┼────────────────────────┐
-                        │                        │                        │
-               ┌────────▼────────┐     ┌─────────▼────────┐     ┌────────▼────────┐
-               │  Room Composite │     │ Track Composite  │     │ Individual      │
-               │  (Grid Layout)  │     │ (Custom Layout)  │     │ Track Export    │
-               └────────┬────────┘     └─────────┬────────┘     └────────┬────────┘
-                        │                        │                        │
-                        └────────────────────────┼────────────────────────┘
-                                                 │
-                                        ┌────────▼─────────┐
-                                        │  Transcoding     │
-                                        │  (VP8→H.264)     │
-                                        └────────┬─────────┘
-                                                 │
-                                        ┌────────▼─────────┐
-                                        │   MinIO/S3       │
-                                        │   Storage        │
-                                        └────────┬─────────┘
-                                                 │
-                                   ┌─────────────┼─────────────┐
-                                   │             │             │
-                          ┌────────▼───┐  ┌──────▼─────┐  ┌────▼─────────┐
-                          │   Video    │  │  Thumbnail │  │   Metadata   │
-                          │   File     │  │   Images   │  │    JSON      │
-                          └────────────┘  └────────────┘  └──────────────┘
+```
+                                    ┌──────────────────┐
+                                    │   LiveKit Room   │
+                                    │   (Active Call)  │
+                                    └────────┬─────────┘
+                                             │
+                                    ┌────────▼─────────┐
+                                    │  LiveKit Egress  │
+                                    │    Service       │
+                                    └────────┬─────────┘
+                                             │
+                    ┌────────────────────────┼────────────────────────┐
+                    │                        │                        │
+           ┌────────▼────────┐     ┌─────────▼────────┐     ┌────────▼────────┐
+           │  Room Composite │     │ Track Composite  │     │ Individual      │
+           │  (Grid Layout)  │     │ (Custom Layout)  │     │ Track Export    │
+           └────────┬────────┘     └─────────┬────────┘     └────────┬────────┘
+                    │                        │                        │
+                    └────────────────────────┼────────────────────────┘
+                                             │
+                                    ┌────────▼─────────┐
+                                    │  Transcoding     │
+                                    │  (VP8→H.264)     │
+                                    └────────┬─────────┘
+                                             │
+                                    ┌────────▼─────────┐
+                                    │   MinIO/S3       │
+                                    │   Storage        │
+                                    └────────┬─────────┘
+                                             │
+                               ┌─────────────┼─────────────┐
+                               │             │             │
+                      ┌────────▼───┐  ┌──────▼─────┐  ┌────▼─────────┐
+                      │   Video    │  │  Thumbnail │  │   Metadata   │
+                      │   File     │  │   Images   │  │    JSON      │
+                      └────────────┘  └────────────┘  └──────────────┘
+```
 
 ### 8.2 Egress Configuration
 
@@ -1878,52 +1886,54 @@ export class RecordingRetentionService {
 }
 ```
 
-***
+---
 
 ## 9. Live Streaming
 
 ### 9.1 Streaming Architecture
 
-    ┌─────────────────────────────────────────────────────────────────────────┐
-    │                           BROADCASTER                                    │
-    │  ┌─────────────┐      ┌─────────────┐      ┌─────────────────────────┐  │
-    │  │   Browser   │──────│  LiveKit    │──────│   LiveKit Server        │  │
-    │  │   (WebRTC)  │      │  Client SDK │      │   (Room: stream_123)    │  │
-    │  └─────────────┘      └─────────────┘      └───────────┬─────────────┘  │
-    │                                                        │                │
-    │  ┌─────────────┐                          ┌───────────▼─────────────┐  │
-    │  │   OBS/Wire  │──────────────────────────│   LiveKit Ingress       │  │
-    │  │   cast      │         RTMP/WHIP        │   (RTMP/WHIP Input)     │  │
-    │  └─────────────┘                          └───────────┬─────────────┘  │
-    └───────────────────────────────────────────────────────┼─────────────────┘
-                                                            │
-                                                ┌───────────▼─────────────┐
-                                                │   LiveKit Egress        │
-                                                │   (HLS/DASH Output)     │
-                                                └───────────┬─────────────┘
-                                                            │
-                             ┌──────────────────────────────┼──────────────────────────────┐
-                             │                              │                              │
-                    ┌────────▼────────┐           ┌────────▼────────┐           ┌─────────▼────────┐
-                    │   HLS Stream    │           │  DASH Stream    │           │  RTMP Simulcast  │
-                    │   (CDN Ready)   │           │  (CDN Ready)    │           │  (YouTube/Twitch)│
-                    └────────┬────────┘           └────────┬────────┘           └──────────────────┘
-                             │                             │
-                             └──────────────┬──────────────┘
-                                            │
-    ┌───────────────────────────────────────┼───────────────────────────────────────┐
-    │                                VIEWERS (Unlimited Scale)                       │
-    │                                       │                                        │
-    │  ┌────────────────┐  ┌────────────────┼────────────────┐  ┌────────────────┐  │
-    │  │ Video.js/HLS.js│  │ Video.js/HLS.js│ Video.js/HLS.js│  │ Video.js/HLS.js│  │
-    │  │    Web         │  │   iOS App      │  Android App   │  │    Desktop     │  │
-    │  └────────────────┘  └────────────────┘  └─────────────┘  └────────────────┘  │
-    │                                       │                                        │
-    │  ┌────────────────────────────────────▼────────────────────────────────────┐  │
-    │  │                         Stream Chat (WebSocket)                          │  │
-    │  │                         Reactions (WebSocket)                            │  │
-    │  └──────────────────────────────────────────────────────────────────────────┘  │
-    └────────────────────────────────────────────────────────────────────────────────┘
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│                           BROADCASTER                                    │
+│  ┌─────────────┐      ┌─────────────┐      ┌─────────────────────────┐  │
+│  │   Browser   │──────│  LiveKit    │──────│   LiveKit Server        │  │
+│  │   (WebRTC)  │      │  Client SDK │      │   (Room: stream_123)    │  │
+│  └─────────────┘      └─────────────┘      └───────────┬─────────────┘  │
+│                                                        │                │
+│  ┌─────────────┐                          ┌───────────▼─────────────┐  │
+│  │   OBS/Wire  │──────────────────────────│   LiveKit Ingress       │  │
+│  │   cast      │         RTMP/WHIP        │   (RTMP/WHIP Input)     │  │
+│  └─────────────┘                          └───────────┬─────────────┘  │
+└───────────────────────────────────────────────────────┼─────────────────┘
+                                                        │
+                                            ┌───────────▼─────────────┐
+                                            │   LiveKit Egress        │
+                                            │   (HLS/DASH Output)     │
+                                            └───────────┬─────────────┘
+                                                        │
+                         ┌──────────────────────────────┼──────────────────────────────┐
+                         │                              │                              │
+                ┌────────▼────────┐           ┌────────▼────────┐           ┌─────────▼────────┐
+                │   HLS Stream    │           │  DASH Stream    │           │  RTMP Simulcast  │
+                │   (CDN Ready)   │           │  (CDN Ready)    │           │  (YouTube/Twitch)│
+                └────────┬────────┘           └────────┬────────┘           └──────────────────┘
+                         │                             │
+                         └──────────────┬──────────────┘
+                                        │
+┌───────────────────────────────────────┼───────────────────────────────────────┐
+│                                VIEWERS (Unlimited Scale)                       │
+│                                       │                                        │
+│  ┌────────────────┐  ┌────────────────┼────────────────┐  ┌────────────────┐  │
+│  │ Video.js/HLS.js│  │ Video.js/HLS.js│ Video.js/HLS.js│  │ Video.js/HLS.js│  │
+│  │    Web         │  │   iOS App      │  Android App   │  │    Desktop     │  │
+│  └────────────────┘  └────────────────┘  └─────────────┘  └────────────────┘  │
+│                                       │                                        │
+│  ┌────────────────────────────────────▼────────────────────────────────────┐  │
+│  │                         Stream Chat (WebSocket)                          │  │
+│  │                         Reactions (WebSocket)                            │  │
+│  └──────────────────────────────────────────────────────────────────────────┘  │
+└────────────────────────────────────────────────────────────────────────────────┘
+```
 
 ### 9.2 HLS Configuration
 
@@ -2308,45 +2318,47 @@ export function StreamReactions({ streamId, disabled }: StreamReactionsProps) {
 }
 ```
 
-***
+---
 
 ## 10. Scaling Considerations
 
 ### 10.1 Horizontal Scaling Architecture
 
-    ┌──────────────────────────────────────────────────────────────────────────────┐
-    │                              LOAD BALANCER                                    │
-    │                         (Geographic DNS / Anycast)                            │
-    └───────────────────────────────────┬──────────────────────────────────────────┘
-                                        │
-            ┌───────────────────────────┼───────────────────────────┐
-            │                           │                           │
-            ▼                           ▼                           ▼
-    ┌───────────────┐          ┌───────────────┐          ┌───────────────┐
-    │   US-East     │          │   EU-West     │          │   APAC        │
-    │   Region      │          │   Region      │          │   Region      │
-    ├───────────────┤          ├───────────────┤          ├───────────────┤
-    │               │          │               │          │               │
-    │ ┌───────────┐ │          │ ┌───────────┐ │          │ ┌───────────┐ │
-    │ │ LiveKit   │ │◄────────►│ │ LiveKit   │ │◄────────►│ │ LiveKit   │ │
-    │ │ Server 1  │ │  Cascade │ │ Server 1  │ │  Cascade │ │ Server 1  │ │
-    │ └───────────┘ │          │ └───────────┘ │          │ └───────────┘ │
-    │ ┌───────────┐ │          │ ┌───────────┐ │          │ ┌───────────┐ │
-    │ │ LiveKit   │ │          │ │ LiveKit   │ │          │ │ LiveKit   │ │
-    │ │ Server 2  │ │          │ │ Server 2  │ │          │ │ Server 2  │ │
-    │ └───────────┘ │          │ └───────────┘ │          │ └───────────┘ │
-    │               │          │               │          │               │
-    │ ┌───────────┐ │          │ ┌───────────┐ │          │ ┌───────────┐ │
-    │ │  Coturn   │ │          │ │  Coturn   │ │          │ │  Coturn   │ │
-    │ │  TURN     │ │          │ │  TURN     │ │          │ │  TURN     │ │
-    │ └───────────┘ │          │ └───────────┘ │          │ └───────────┘ │
-    │               │          │               │          │               │
-    │ ┌───────────┐ │          │ ┌───────────┐ │          │ ┌───────────┐ │
-    │ │  Redis    │◄┼──────────┼►│  Redis    │◄┼──────────┼►│  Redis    │ │
-    │ │  Cluster  │ │  Sync    │ │  Cluster  │ │  Sync    │ │  Cluster  │ │
-    │ └───────────┘ │          │ └───────────┘ │          │ └───────────┘ │
-    │               │          │               │          │               │
-    └───────────────┘          └───────────────┘          └───────────────┘
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                              LOAD BALANCER                                    │
+│                         (Geographic DNS / Anycast)                            │
+└───────────────────────────────────┬──────────────────────────────────────────┘
+                                    │
+        ┌───────────────────────────┼───────────────────────────┐
+        │                           │                           │
+        ▼                           ▼                           ▼
+┌───────────────┐          ┌───────────────┐          ┌───────────────┐
+│   US-East     │          │   EU-West     │          │   APAC        │
+│   Region      │          │   Region      │          │   Region      │
+├───────────────┤          ├───────────────┤          ├───────────────┤
+│               │          │               │          │               │
+│ ┌───────────┐ │          │ ┌───────────┐ │          │ ┌───────────┐ │
+│ │ LiveKit   │ │◄────────►│ │ LiveKit   │ │◄────────►│ │ LiveKit   │ │
+│ │ Server 1  │ │  Cascade │ │ Server 1  │ │  Cascade │ │ Server 1  │ │
+│ └───────────┘ │          │ └───────────┘ │          │ └───────────┘ │
+│ ┌───────────┐ │          │ ┌───────────┐ │          │ ┌───────────┐ │
+│ │ LiveKit   │ │          │ │ LiveKit   │ │          │ │ LiveKit   │ │
+│ │ Server 2  │ │          │ │ Server 2  │ │          │ │ Server 2  │ │
+│ └───────────┘ │          │ └───────────┘ │          │ └───────────┘ │
+│               │          │               │          │               │
+│ ┌───────────┐ │          │ ┌───────────┐ │          │ ┌───────────┐ │
+│ │  Coturn   │ │          │ │  Coturn   │ │          │ │  Coturn   │ │
+│ │  TURN     │ │          │ │  TURN     │ │          │ │  TURN     │ │
+│ └───────────┘ │          │ └───────────┘ │          │ └───────────┘ │
+│               │          │               │          │               │
+│ ┌───────────┐ │          │ ┌───────────┐ │          │ ┌───────────┐ │
+│ │  Redis    │◄┼──────────┼►│  Redis    │◄┼──────────┼►│  Redis    │ │
+│ │  Cluster  │ │  Sync    │ │  Cluster  │ │  Sync    │ │  Cluster  │ │
+│ └───────────┘ │          │ └───────────┘ │          │ └───────────┘ │
+│               │          │               │          │               │
+└───────────────┘          └───────────────┘          └───────────────┘
+```
 
 ### 10.2 Capacity Planning
 
@@ -2451,7 +2463,7 @@ spec:
     app: livekit-server
 ```
 
-***
+---
 
 ## 11. nself Plugin Architecture
 
@@ -2461,35 +2473,37 @@ spec:
 
 ### 11.2 Plugin Structure
 
-    nself-plugins/
-    ├── packages/
-    │   └── webrtc/
-    │       ├── package.json
-    │       ├── README.md
-    │       ├── src/
-    │       │   ├── index.ts           # Main plugin entry
-    │       │   ├── config.ts          # Plugin configuration
-    │       │   ├── livekit/
-    │       │   │   ├── server.ts      # LiveKit server management
-    │       │   │   ├── tokens.ts      # Token generation
-    │       │   │   └── webhooks.ts    # Webhook handlers
-    │       │   ├── coturn/
-    │       │   │   ├── server.ts      # TURN server management
-    │       │   │   └── credentials.ts # Credential generation
-    │       │   ├── recordings/
-    │       │   │   ├── service.ts     # Recording management
-    │       │   │   └── retention.ts   # Retention policies
-    │       │   └── streaming/
-    │       │       ├── service.ts     # Streaming management
-    │       │       └── simulcast.ts   # RTMP destinations
-    │       ├── migrations/
-    │       │   └── 001_webrtc_tables.sql
-    │       ├── docker/
-    │       │   ├── livekit.yaml
-    │       │   ├── egress.yaml
-    │       │   └── turnserver.conf
-    │       └── tests/
-    │           └── *.test.ts
+```
+nself-plugins/
+├── packages/
+│   └── webrtc/
+│       ├── package.json
+│       ├── README.md
+│       ├── src/
+│       │   ├── index.ts           # Main plugin entry
+│       │   ├── config.ts          # Plugin configuration
+│       │   ├── livekit/
+│       │   │   ├── server.ts      # LiveKit server management
+│       │   │   ├── tokens.ts      # Token generation
+│       │   │   └── webhooks.ts    # Webhook handlers
+│       │   ├── coturn/
+│       │   │   ├── server.ts      # TURN server management
+│       │   │   └── credentials.ts # Credential generation
+│       │   ├── recordings/
+│       │   │   ├── service.ts     # Recording management
+│       │   │   └── retention.ts   # Retention policies
+│       │   └── streaming/
+│       │       ├── service.ts     # Streaming management
+│       │       └── simulcast.ts   # RTMP destinations
+│       ├── migrations/
+│       │   └── 001_webrtc_tables.sql
+│       ├── docker/
+│       │   ├── livekit.yaml
+│       │   ├── egress.yaml
+│       │   └── turnserver.conf
+│       └── tests/
+│           └── *.test.ts
+```
 
 ### 11.3 Plugin Configuration
 
@@ -2630,67 +2644,67 @@ export const WEBRTC_EVENTS = {
 }
 ```
 
-***
+---
 
 ## 12. Implementation Phases
 
 ### Phase 1: Foundation (Week 1-2)
 
-*   \[ ] Set up LiveKit server in Docker
-*   \[ ] Configure Coturn TURN server
-*   \[ ] Create database migrations
-*   \[ ] Implement token generation service
-*   \[ ] Set up webhook handling
+- [ ] Set up LiveKit server in Docker
+- [ ] Configure Coturn TURN server
+- [ ] Create database migrations
+- [ ] Implement token generation service
+- [ ] Set up webhook handling
 
 ### Phase 2: Core Calling (Week 3-4)
 
-*   \[ ] Implement call initiation API
-*   \[ ] Create LiveKit client wrapper
-*   \[ ] Build call UI components
-*   \[ ] Implement call store updates
-*   \[ ] Add signaling events to realtime plugin
+- [ ] Implement call initiation API
+- [ ] Create LiveKit client wrapper
+- [ ] Build call UI components
+- [ ] Implement call store updates
+- [ ] Add signaling events to realtime plugin
 
 ### Phase 3: Call Features (Week 5-6)
 
-*   \[ ] Implement mute/unmute
-*   \[ ] Add video toggle
-*   \[ ] Implement screen sharing
-*   \[ ] Add device selection
-*   \[ ] Build connection quality monitoring
+- [ ] Implement mute/unmute
+- [ ] Add video toggle
+- [ ] Implement screen sharing
+- [ ] Add device selection
+- [ ] Build connection quality monitoring
 
 ### Phase 4: Recording (Week 7-8)
 
-*   \[ ] Implement recording service
-*   \[ ] Configure egress for S3/MinIO
-*   \[ ] Build recording UI
-*   \[ ] Implement retention policies
-*   \[ ] Add recording playback
+- [ ] Implement recording service
+- [ ] Configure egress for S3/MinIO
+- [ ] Build recording UI
+- [ ] Implement retention policies
+- [ ] Add recording playback
 
 ### Phase 5: Live Streaming (Week 9-10)
 
-*   \[ ] Implement streaming service
-*   \[ ] Configure HLS output
-*   \[ ] Build streaming UI (host)
-*   \[ ] Build viewer experience
-*   \[ ] Implement stream chat and reactions
+- [ ] Implement streaming service
+- [ ] Configure HLS output
+- [ ] Build streaming UI (host)
+- [ ] Build viewer experience
+- [ ] Implement stream chat and reactions
 
 ### Phase 6: Mobile Integration (Week 11-12)
 
-*   \[ ] Implement CallKit (iOS)
-*   \[ ] Implement ConnectionService (Android)
-*   \[ ] Add VoIP push notifications
-*   \[ ] Test on physical devices
-*   \[ ] Optimize for battery/performance
+- [ ] Implement CallKit (iOS)
+- [ ] Implement ConnectionService (Android)
+- [ ] Add VoIP push notifications
+- [ ] Test on physical devices
+- [ ] Optimize for battery/performance
 
 ### Phase 7: Production Hardening (Week 13-14)
 
-*   \[ ] Load testing (10k+ concurrent)
-*   \[ ] Failover testing
-*   \[ ] Security audit
-*   \[ ] Documentation
-*   \[ ] Final QA
+- [ ] Load testing (10k+ concurrent)
+- [ ] Failover testing
+- [ ] Security audit
+- [ ] Documentation
+- [ ] Final QA
 
-***
+---
 
 ## 13. Security Considerations
 
@@ -2713,10 +2727,10 @@ export async function validateWebRTCAccess(
 
 ### 13.2 TURN Server Security
 
-*   **Ephemeral credentials**: Generate time-limited credentials per user
-*   **IP allowlisting**: Restrict relay to known IP ranges
-*   **Rate limiting**: Prevent abuse/DoS
-*   **TLS**: Always use TURNS (TLS-encrypted TURN)
+- **Ephemeral credentials**: Generate time-limited credentials per user
+- **IP allowlisting**: Restrict relay to known IP ranges
+- **Rate limiting**: Prevent abuse/DoS
+- **TLS**: Always use TURNS (TLS-encrypted TURN)
 
 ### 13.3 E2EE Considerations
 
@@ -2756,7 +2770,7 @@ const startRecordingSchema = z.object({
 })
 ```
 
-***
+---
 
 ## 14. Testing Strategy
 
@@ -2908,39 +2922,39 @@ export default function () {
 }
 ```
 
-***
+---
 
 ## Appendix A: References
 
 ### WebRTC Resources
 
-*   [WebRTC Signaling Best Practices](https://webrtc.ventures/2026/01/webrtc-tech-stack-guide-architecture-for-scalable-real-time-applications/)
-*   [MDN WebRTC API](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Signaling_and_video_calling)
-*   [WebRTC STUN/TURN Setup](https://webrtc.ventures/2025/01/how-to-set-up-self-hosted-stun-turn-servers-for-webrtc-applications/)
+- [WebRTC Signaling Best Practices](https://webrtc.ventures/2026/01/webrtc-tech-stack-guide-architecture-for-scalable-real-time-applications/)
+- [MDN WebRTC API](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Signaling_and_video_calling)
+- [WebRTC STUN/TURN Setup](https://webrtc.ventures/2025/01/how-to-set-up-self-hosted-stun-turn-servers-for-webrtc-applications/)
 
 ### LiveKit Documentation
 
-*   [LiveKit Overview](https://docs.livekit.io/)
-*   [LiveKit Server APIs](https://docs.livekit.io/reference/server/server-apis/)
-*   [LiveKit Client SDKs](https://docs.livekit.io/reference/)
+- [LiveKit Overview](https://docs.livekit.io/)
+- [LiveKit Server APIs](https://docs.livekit.io/reference/server/server-apis/)
+- [LiveKit Client SDKs](https://docs.livekit.io/reference/)
 
 ### Media Server Comparisons
 
-*   [Janus vs mediasoup vs LiveKit](https://trembit.com/blog/choosing-the-right-sfu-janus-vs-mediasoup-vs-livekit-for-telemedicine-platforms/)
-*   [WebRTC Open Source Media Servers](https://bloggeek.me/webrtc-open-source-media-servers-github-2024/)
+- [Janus vs mediasoup vs LiveKit](https://trembit.com/blog/choosing-the-right-sfu-janus-vs-mediasoup-vs-livekit-for-telemedicine-platforms/)
+- [WebRTC Open Source Media Servers](https://bloggeek.me/webrtc-open-source-media-servers-github-2024/)
 
 ### Streaming
 
-*   [HLS vs DASH](https://www.mux.com/articles/hls-vs-dash-what-s-the-difference-between-the-video-streaming-protocols)
-*   [WebRTC to HLS/DASH](https://antmedia.io/webrtc-to-hls-dash/)
-*   [Mux vs Cloudflare Stream](https://www.mux.com/compare/cloudflare-stream)
+- [HLS vs DASH](https://www.mux.com/articles/hls-vs-dash-what-s-the-difference-between-the-video-streaming-protocols)
+- [WebRTC to HLS/DASH](https://antmedia.io/webrtc-to-hls-dash/)
+- [Mux vs Cloudflare Stream](https://www.mux.com/compare/cloudflare-stream)
 
 ### Recording
 
-*   [WebRTC Recording Challenges](https://bloggeek.me/webrtc-recording/)
-*   [Server-side vs Client-side Recording](https://bloggeek.me/recording-webrtc-sessions/)
+- [WebRTC Recording Challenges](https://bloggeek.me/webrtc-recording/)
+- [Server-side vs Client-side Recording](https://bloggeek.me/recording-webrtc-sessions/)
 
-***
+---
 
 ## Appendix B: Glossary
 
@@ -2959,8 +2973,8 @@ export default function () {
 | **Simulcast** | Publishing same content at multiple quality levels                  |
 | **MoQ**       | Media over QUIC - emerging low-latency streaming protocol           |
 
-***
+---
 
-*Document Version: 1.0.0*
-*Last Updated: 2026-02-03*
-*Author: nchat Development Team*
+_Document Version: 1.0.0_
+_Last Updated: 2026-02-03_
+_Author: nchat Development Team_

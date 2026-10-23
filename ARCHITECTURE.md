@@ -7,133 +7,127 @@
 
 ɳChat (nself-chat) is a FOSS team communication platform built as a **reference implementation** of what can be achieved with the [nSelf CLI](https://github.com/nself/nself) backend infrastructure. This document describes the architectural decisions, patterns, and setup instructions for both standalone and monorepo deployments.
 
-***
+---
 
 ## Table of Contents
 
-1.  [Core Principles](#core-principles)
-2.  [System Architecture](#system-architecture)
-3.  [Deployment Models](#deployment-models)
-4.  [Per-App RBAC/ACL](#per-app-rbacacl)
-5.  [Authentication Architecture](#authentication-architecture)
-6.  [Database Schema](#database-schema)
-7.  [Frontend Architecture](#frontend-architecture)
-8.  [Backend Services](#backend-services)
-9.  [Security Model](#security-model)
+1. [Core Principles](#core-principles)
+2. [System Architecture](#system-architecture)
+3. [Deployment Models](#deployment-models)
+4. [Per-App RBAC/ACL](#per-app-rbacacl)
+5. [Authentication Architecture](#authentication-architecture)
+6. [Database Schema](#database-schema)
+7. [Frontend Architecture](#frontend-architecture)
+8. [Backend Services](#backend-services)
+9. [Security Model](#security-model)
 10. [Monorepo Setup Guide](#monorepo-setup-guide)
 
-***
+---
 
 ## Core Principles
 
 ### 1. Backend Exclusivity
-
 ɳChat uses **nSelf CLI exclusively** for all backend operations:
-
-*   ✅ Database: PostgreSQL via nSelf
-*   ✅ GraphQL: Hasura via nSelf
-*   ✅ Authentication: Nhost Auth via nSelf
-*   ✅ Storage: MinIO/S3 via nSelf
-*   ✅ Search: MeiliSearch via nSelf
-*   ✅ Real-time: WebSocket subscriptions via Hasura
+- ✅ Database: PostgreSQL via nSelf
+- ✅ GraphQL: Hasura via nSelf
+- ✅ Authentication: Nhost Auth via nSelf
+- ✅ Storage: MinIO/S3 via nSelf
+- ✅ Search: MeiliSearch via nSelf
+- ✅ Real-time: WebSocket subscriptions via Hasura
 
 **We do NOT use**: Custom Express servers, Firebase, Supabase Auth, or any non-nSelf backend services.
 
 ### 2. Deployment Flexibility
-
 The application supports two deployment models:
 
 **Standalone**
-
-    user@host:~$ git clone nself-chat
-    user@host:~$ cd nself-chat
-    user@host:~$ nself start
-    user@host:~$ pnpm dev
-
+```
+user@host:~$ git clone nself-chat
+user@host:~$ cd nself-chat
+user@host:~$ nself start
+user@host:~$ pnpm dev
+```
 One app, one backend, independent deployment.
 
 **Monorepo ("One of Many")**
-
-    monorepo/
-    ├── backend/          # Shared nSelf backend
-    ├── nchat/            # This app
-    ├── example/          # Another app
-    └── nfamily/          # Another app
-
+```
+monorepo/
+├── backend/          # Shared nSelf backend
+├── nchat/            # This app
+├── example/          # Another app
+└── nfamily/          # Another app
+```
 Multiple apps, one backend, shared authentication, per-app roles.
 
 ### 3. Per-App RBAC/ACL
-
 In monorepo deployments, users authenticate once but can have **different roles in different apps**:
-
-*   Admin in ɳChat, regular user in Example App
-*   Owner in ɳFamily, guest in ɳChat
-*   Moderator in Example App, member in ɳFamily
+- Admin in ɳChat, regular user in Example App
+- Owner in ɳFamily, guest in ɳChat
+- Moderator in Example App, member in ɳFamily
 
 This is implemented via three PostgreSQL tables:
+- `apps` - Registry of all applications
+- `app_user_roles` - User roles per app
+- `app_role_permissions` - Permissions per role per app
 
-*   `apps` - Registry of all applications
-*   `app_user_roles` - User roles per app
-*   `app_role_permissions` - Permissions per role per app
-
-***
+---
 
 ## System Architecture
 
 ### High-Level Diagram
 
-    ┌─────────────────────────────────────────────────────────────────┐
-    │                         Frontend Layer                           │
-    │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐        │
-    │  │   Web    │  │  Mobile  │  │ Desktop  │  │  Admin   │        │
-    │  │ Next.js  │  │Capacitor │  │ Electron │  │  Panel   │        │
-    │  └────┬─────┘  └────┬─────┘  └────┬─────┘  └────┬─────┘        │
-    │       │             │              │             │              │
-    │       └─────────────┴──────────────┴─────────────┘              │
-    │                          │                                       │
-    └──────────────────────────┼───────────────────────────────────────┘
-                               │
-                    ┌──────────▼──────────┐
-                    │   Nginx Reverse     │
-                    │       Proxy         │
-                    └──────────┬──────────┘
-                               │
-            ┌──────────────────┼──────────────────┐
-            │                  │                  │
-    ┌───────▼────────┐ ┌──────▼──────┐ ┌────────▼────────┐
-    │    Hasura      │ │  Nhost Auth │ │  MinIO Storage  │
-    │  GraphQL API   │ │   Service   │ │   (S3-compat)   │
-    └───────┬────────┘ └──────┬──────┘ └────────┬────────┘
-            │                  │                  │
-            └──────────────────┼──────────────────┘
-                               │
-                       ┌───────▼────────┐
-                       │   PostgreSQL   │
-                       │   Database     │
-                       └────────────────┘
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                         Frontend Layer                           │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐        │
+│  │   Web    │  │  Mobile  │  │ Desktop  │  │  Admin   │        │
+│  │ Next.js  │  │Capacitor │  │ Electron │  │  Panel   │        │
+│  └────┬─────┘  └────┬─────┘  └────┬─────┘  └────┬─────┘        │
+│       │             │              │             │              │
+│       └─────────────┴──────────────┴─────────────┘              │
+│                          │                                       │
+└──────────────────────────┼───────────────────────────────────────┘
+                           │
+                ┌──────────▼──────────┐
+                │   Nginx Reverse     │
+                │       Proxy         │
+                └──────────┬──────────┘
+                           │
+        ┌──────────────────┼──────────────────┐
+        │                  │                  │
+┌───────▼────────┐ ┌──────▼──────┐ ┌────────▼────────┐
+│    Hasura      │ │  Nhost Auth │ │  MinIO Storage  │
+│  GraphQL API   │ │   Service   │ │   (S3-compat)   │
+└───────┬────────┘ └──────┬──────┘ └────────┬────────┘
+        │                  │                  │
+        └──────────────────┼──────────────────┘
+                           │
+                   ┌───────▼────────┐
+                   │   PostgreSQL   │
+                   │   Database     │
+                   └────────────────┘
+```
 
 ### Technology Stack
 
 **Frontend**
-
-*   Framework: Next.js 15.1.6 (App Router)
-*   UI: React 19 + Radix UI + Tailwind CSS
-*   State: Zustand + Apollo Client
-*   Real-time: GraphQL subscriptions + Socket.io
-*   Editor: TipTap 2.11.2
-*   Forms: React Hook Form + Zod
+- Framework: Next.js 15.1.6 (App Router)
+- UI: React 19 + Radix UI + Tailwind CSS
+- State: Zustand + Apollo Client
+- Real-time: GraphQL subscriptions + Socket.io
+- Editor: TipTap 2.11.2
+- Forms: React Hook Form + Zod
 
 **Backend (via nSelf CLI)**
+- Database: PostgreSQL 15+ with 60+ extensions
+- GraphQL: Hasura Engine
+- Auth: Nhost Authentication
+- Storage: MinIO (S3-compatible)
+- Search: MeiliSearch
+- Cache: Redis
+- Monitoring: Grafana + Prometheus + Loki
 
-*   Database: PostgreSQL 15+ with 60+ extensions
-*   GraphQL: Hasura Engine
-*   Auth: Nhost Authentication
-*   Storage: MinIO (S3-compatible)
-*   Search: MeiliSearch
-*   Cache: Redis
-*   Monitoring: Grafana + Prometheus + Loki
-
-***
+---
 
 ## Deployment Models
 
@@ -142,20 +136,20 @@ This is implemented via three PostgreSQL tables:
 **Use Case**: Independent installation, single team/organization.
 
 **Directory Structure**:
-
-    nself-chat/
-    ├── backend/              # nSelf CLI project
-    │   ├── migrations/       # DB migrations
-    │   ├── docker-compose.yml
-    │   └── .env
-    ├── frontend/             # Next.js app
-    │   ├── src/
-    │   ├── platforms/
-    │   └── package.json
-    └── README.md
+```
+nself-chat/
+├── backend/              # nSelf CLI project
+│   ├── migrations/       # DB migrations
+│   ├── docker-compose.yml
+│   └── .env
+├── frontend/             # Next.js app
+│   ├── src/
+│   ├── platforms/
+│   └── package.json
+└── README.md
+```
 
 **Setup**:
-
 ```bash
 # 1. Initialize backend
 cd backend
@@ -169,7 +163,6 @@ pnpm dev
 ```
 
 **Environment**:
-
 ```bash
 # frontend/.env.local
 NEXT_PUBLIC_APP_ID=nchat
@@ -178,34 +171,34 @@ NEXT_PUBLIC_AUTH_URL=http://auth.localhost/v1/auth
 NEXT_PUBLIC_STORAGE_URL=http://storage.localhost/v1/storage
 ```
 
-***
+---
 
 ### Monorepo Deployment ("One of Many")
 
 **Use Case**: Multiple applications sharing authentication and users.
 
 **Directory Structure**:
-
-    monorepo/
-    ├── backend/                # Shared nSelf backend
-    │   ├── migrations/
-    │   │   ├── 001_create_users.sql
-    │   │   ├── 002_add_nchat_tables.sql
-    │   │   ├── 003_add_example_tables.sql
-    │   │   └── 004_add_per_app_rbac.sql
-    │   └── docker-compose.yml
-    ├── nchat/                  # ɳChat app
-    │   ├── frontend/
-    │   └── package.json
-    ├── example/                # Example application
-    │   ├── frontend/
-    │   └── package.json
-    └── nfamily/                # ɳFamily app (example)
-        ├── frontend/
-        └── package.json
+```
+monorepo/
+├── backend/                # Shared nSelf backend
+│   ├── migrations/
+│   │   ├── 001_create_users.sql
+│   │   ├── 002_add_nchat_tables.sql
+│   │   ├── 003_add_example_tables.sql
+│   │   └── 004_add_per_app_rbac.sql
+│   └── docker-compose.yml
+├── nchat/                  # ɳChat app
+│   ├── frontend/
+│   └── package.json
+├── example/                # Example application
+│   ├── frontend/
+│   └── package.json
+└── nfamily/                # ɳFamily app (example)
+    ├── frontend/
+    └── package.json
+```
 
 **Setup**:
-
 ```bash
 # 1. Initialize shared backend
 cd backend
@@ -225,7 +218,6 @@ cd ../nfamily/frontend && pnpm dev --port 3002
 ```
 
 **App Environment Configuration**:
-
 ```bash
 # nchat/frontend/.env.local
 NEXT_PUBLIC_APP_ID=nchat
@@ -246,7 +238,7 @@ NEXT_PUBLIC_GRAPHQL_URL=http://api.localhost/v1/graphql
 NEXT_PUBLIC_AUTH_URL=http://auth.localhost/v1/auth
 ```
 
-***
+---
 
 ## Per-App RBAC/ACL
 
@@ -257,7 +249,6 @@ The per-app RBAC system allows users to have **different roles in different appl
 ### Database Schema
 
 **`apps` Table**
-
 ```sql
 CREATE TABLE public.apps (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -271,7 +262,6 @@ CREATE TABLE public.apps (
 ```
 
 **`app_user_roles` Table**
-
 ```sql
 CREATE TABLE public.app_user_roles (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -288,7 +278,6 @@ CREATE TABLE public.app_user_roles (
 ```
 
 **`app_role_permissions` Table**
-
 ```sql
 CREATE TABLE public.app_role_permissions (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -314,18 +303,17 @@ CREATE TABLE public.app_role_permissions (
 ### Permission Format
 
 Permissions use dot notation:
-
-*   `app.admin` - Full app administration
-*   `users.manage` - User management
-*   `users.ban` - Ban users
-*   `channels.create` - Create channels
-*   `channels.delete` - Delete channels
-*   `messages.send` - Send messages
-*   `messages.delete` - Delete own messages
-*   `messages.delete.any` - Delete any message
-*   `files.upload` - Upload files
-*   `settings.manage` - Manage app settings
-*   `billing.manage` - Manage billing
+- `app.admin` - Full app administration
+- `users.manage` - User management
+- `users.ban` - Ban users
+- `channels.create` - Create channels
+- `channels.delete` - Delete channels
+- `messages.send` - Send messages
+- `messages.delete` - Delete own messages
+- `messages.delete.any` - Delete any message
+- `files.upload` - Upload files
+- `settings.manage` - Manage app settings
+- `billing.manage` - Manage billing
 
 ### Helper Functions
 
@@ -355,7 +343,6 @@ SELECT * FROM get_user_app_roles(
 ### Frontend Integration
 
 **Hook Usage**:
-
 ```typescript
 import { useAppPermissions } from '@/hooks/use-app-permissions'
 
@@ -374,7 +361,6 @@ function DeleteChannelButton({ channelId }: { channelId: string }) {
 ```
 
 **Context Access**:
-
 ```typescript
 import { useAuth } from '@/contexts/auth-context'
 
@@ -437,7 +423,7 @@ mutation GrantUserRole(
 }
 ```
 
-***
+---
 
 ## Authentication Architecture
 
@@ -445,15 +431,14 @@ mutation GrantUserRole(
 
 When multiple apps share a backend:
 
-1.  **User logs in to ɳChat** → Nhost creates session
-2.  **User visits Example App** → Session is valid (same auth service)
-3.  **User visits ɳFamily** → Session is valid (same auth service)
+1. **User logs in to ɳChat** → Nhost creates session
+2. **User visits Example App** → Session is valid (same auth service)
+3. **User visits ɳFamily** → Session is valid (same auth service)
 
 All apps use the same:
-
-*   `auth.users` table
-*   Nhost JWT tokens
-*   Session storage
+- `auth.users` table
+- Nhost JWT tokens
+- Session storage
 
 ### App-Specific Context
 
@@ -488,18 +473,17 @@ NEXT_PUBLIC_USE_DEV_AUTH=true
 ```
 
 Test users:
-
-*   `owner@nself.org` (owner role)
-*   `admin@nself.org` (admin role)
-*   `moderator@nself.org` (moderator role)
-*   `member@nself.org` (member role)
-*   `guest@nself.org` (guest role)
+- `owner@nself.org` (owner role)
+- `admin@nself.org` (admin role)
+- `moderator@nself.org` (moderator role)
+- `member@nself.org` (member role)
+- `guest@nself.org` (guest role)
 
 Password for all: `password123`
 
 **IMPORTANT**: Never use `NEXT_PUBLIC_USE_DEV_AUTH=true` in production!
 
-***
+---
 
 ## Database Schema
 
@@ -519,14 +503,12 @@ Password for all: `password123`
 ### Migration Strategy
 
 **Standalone**:
-
 ```bash
 cd backend
 nself exec postgres psql -U postgres -d nself < migrations/init.sql
 ```
 
 **Monorepo**:
-
 ```bash
 # Order matters - run in sequence
 cd backend
@@ -557,66 +539,65 @@ ON app_user_roles FOR SELECT
 USING (user_id = auth.uid());
 ```
 
-***
+---
 
 ## Frontend Architecture
 
 ### Directory Structure
 
-    frontend/
-    ├── src/
-    │   ├── app/                    # Next.js App Router
-    │   │   ├── api/               # API routes
-    │   │   ├── auth/              # Auth pages
-    │   │   ├── chat/              # Main chat UI
-    │   │   ├── setup/             # Setup wizard
-    │   │   └── settings/          # User settings
-    │   ├── components/
-    │   │   ├── chat/              # Chat components
-    │   │   ├── ui/                # Radix UI wrappers
-    │   │   └── layout/            # Header, Sidebar
-    │   ├── contexts/
-    │   │   ├── auth-context.tsx   # Auth state
-    │   │   └── app-config-context.tsx
-    │   ├── hooks/
-    │   │   ├── use-channels.ts
-    │   │   ├── use-messages.ts
-    │   │   └── use-app-permissions.ts  # RBAC hook
-    │   ├── graphql/
-    │   │   ├── queries/
-    │   │   ├── mutations/
-    │   │   └── app-rbac.ts        # RBAC queries
-    │   ├── types/
-    │   │   ├── app-rbac.ts        # RBAC types
-    │   │   └── index.ts
-    │   └── lib/
-    │       ├── apollo-client.ts
-    │       └── utils.ts
-    ├── platforms/
-    │   ├── mobile/                # Capacitor (iOS/Android)
-    │   ├── desktop/               # Electron/Tauri
-    │   └── README.md
-    ├── public/                    # Static assets
-    ├── tests/                     # Jest + Playwright
-    └── package.json
+```
+frontend/
+├── src/
+│   ├── app/                    # Next.js App Router
+│   │   ├── api/               # API routes
+│   │   ├── auth/              # Auth pages
+│   │   ├── chat/              # Main chat UI
+│   │   ├── setup/             # Setup wizard
+│   │   └── settings/          # User settings
+│   ├── components/
+│   │   ├── chat/              # Chat components
+│   │   ├── ui/                # Radix UI wrappers
+│   │   └── layout/            # Header, Sidebar
+│   ├── contexts/
+│   │   ├── auth-context.tsx   # Auth state
+│   │   └── app-config-context.tsx
+│   ├── hooks/
+│   │   ├── use-channels.ts
+│   │   ├── use-messages.ts
+│   │   └── use-app-permissions.ts  # RBAC hook
+│   ├── graphql/
+│   │   ├── queries/
+│   │   ├── mutations/
+│   │   └── app-rbac.ts        # RBAC queries
+│   ├── types/
+│   │   ├── app-rbac.ts        # RBAC types
+│   │   └── index.ts
+│   └── lib/
+│       ├── apollo-client.ts
+│       └── utils.ts
+├── platforms/
+│   ├── mobile/                # Capacitor (iOS/Android)
+│   ├── desktop/               # Electron/Tauri
+│   └── README.md
+├── public/                    # Static assets
+├── tests/                     # Jest + Playwright
+└── package.json
+```
 
 ### State Management
 
 **Global State (Zustand)**:
-
-*   User preferences
-*   Theme settings
-*   UI state (modals, sidebars)
+- User preferences
+- Theme settings
+- UI state (modals, sidebars)
 
 **Server State (Apollo Client)**:
-
-*   Channels
-*   Messages
-*   Users
-*   App configuration
+- Channels
+- Messages
+- Users
+- App configuration
 
 **Real-time (GraphQL Subscriptions)**:
-
 ```typescript
 subscription OnNewMessage($channelId: uuid!) {
   nchat_messages(
@@ -636,7 +617,7 @@ subscription OnNewMessage($channelId: uuid!) {
 }
 ```
 
-***
+---
 
 ## Shared Packages (Monorepo)
 
@@ -655,10 +636,12 @@ Six workspace packages under `packages/` provide shared logic consumed by the we
 
 Packages are strictly layered. Dependencies only flow downward:
 
-    @nself-chat/state  ──> @nself-chat/api  ──> @nself-chat/core
-    @nself-chat/ui     ──────────────────────────────────────────> @nself-chat/core
-    @nself-chat/config ──────────────────────────────────────────> @nself-chat/core
-    @nself-chat/testing ──> (no workspace deps)
+```
+@nself-chat/state  ──> @nself-chat/api  ──> @nself-chat/core
+@nself-chat/ui     ──────────────────────────────────────────> @nself-chat/core
+@nself-chat/config ──────────────────────────────────────────> @nself-chat/core
+@nself-chat/testing ──> (no workspace deps)
+```
 
 No package may import from `frontend/` or from a platform (`desktop/`, `mobile/`). Platforms consume packages — never the reverse.
 
@@ -677,12 +660,12 @@ pnpm --filter @nself-chat/mobile build
 
 ### Adding a New Package
 
-1.  Create `packages/<name>/` with `package.json` (`name: "@nself-chat/<name>"`), `src/index.ts`, and `tsconfig.json` extending `../../tsconfig.json`.
-2.  Add `"@nself-chat/<name>": "workspace:*"` to any consumer's `package.json` `dependencies`.
-3.  Add a vite alias in the consumer's `vite.config.ts`: `'@nself-chat/<name>': resolve(__dirname, '../../packages/<name>/src')`.
-4.  Add a `paths` entry in the consumer's `tsconfig.json`: `"@nself-chat/<name>/*": ["../../../packages/<name>/src/*"]`.
+1. Create `packages/<name>/` with `package.json` (`name: "@nself-chat/<name>"`), `src/index.ts`, and `tsconfig.json` extending `../../tsconfig.json`.
+2. Add `"@nself-chat/<name>": "workspace:*"` to any consumer's `package.json` `dependencies`.
+3. Add a vite alias in the consumer's `vite.config.ts`: `'@nself-chat/<name>': resolve(__dirname, '../../packages/<name>/src')`.
+4. Add a `paths` entry in the consumer's `tsconfig.json`: `"@nself-chat/<name>/*": ["../../../packages/<name>/src/*"]`.
 
-***
+---
 
 ## Backend Services
 
@@ -702,10 +685,12 @@ pnpm --filter @nself-chat/mobile build
 
 ### Service Communication
 
-    Frontend ─┬─> Hasura (8080) ────> PostgreSQL (5432)
-              ├─> Auth (4000) ───────> PostgreSQL (5432)
-              ├─> MinIO (9000) ──────> S3 buckets
-              └─> MeiliSearch (7700) ─> Search indices
+```
+Frontend ─┬─> Hasura (8080) ────> PostgreSQL (5432)
+          ├─> Auth (4000) ───────> PostgreSQL (5432)
+          ├─> MinIO (9000) ──────> S3 buckets
+          └─> MeiliSearch (7700) ─> Search indices
+```
 
 All services run via Docker Compose generated by nSelf CLI:
 
@@ -718,37 +703,34 @@ nself logs hasura  # View logs
 nself urls         # List all service URLs
 ```
 
-***
+---
 
 ## Security Model
 
 ### Authentication Flow
 
-1.  **User submits credentials** → Frontend sends to Nhost Auth
-2.  **Nhost validates** → Returns JWT access token + refresh token
-3.  **Frontend stores tokens** → Secure HTTP-only cookies (production)
-4.  **Subsequent requests** → Include JWT in Authorization header
-5.  **Hasura validates JWT** → Decodes user ID, enforces RLS
+1. **User submits credentials** → Frontend sends to Nhost Auth
+2. **Nhost validates** → Returns JWT access token + refresh token
+3. **Frontend stores tokens** → Secure HTTP-only cookies (production)
+4. **Subsequent requests** → Include JWT in Authorization header
+5. **Hasura validates JWT** → Decodes user ID, enforces RLS
 
 ### Authorization Layers
 
 **Layer 1: Hasura JWT Validation**
-
-*   All requests include JWT
-*   Hasura verifies signature
-*   Extracts `x-hasura-user-id` and `x-hasura-role`
+- All requests include JWT
+- Hasura verifies signature
+- Extracts `x-hasura-user-id` and `x-hasura-role`
 
 **Layer 2: Row-Level Security (RLS)**
-
-*   PostgreSQL policies enforce data access
-*   Uses `auth.uid()` from JWT claims
-*   Cannot be bypassed by GraphQL
+- PostgreSQL policies enforce data access
+- Uses `auth.uid()` from JWT claims
+- Cannot be bypassed by GraphQL
 
 **Layer 3: Application Permissions (RBAC)**
-
-*   Frontend checks `app_user_roles` and `app_role_permissions`
-*   UI hides/disables unauthorized actions
-*   Backend validates via RLS policies
+- Frontend checks `app_user_roles` and `app_role_permissions`
+- UI hides/disables unauthorized actions
+- Backend validates via RLS policies
 
 ### Rate Limiting
 
@@ -775,7 +757,7 @@ api_limits:
         unique_params: ["x-hasura-user-id"]
 ```
 
-***
+---
 
 ## Monorepo Setup Guide
 
@@ -882,7 +864,7 @@ INSERT INTO public.app_user_roles (app_id, user_id, role) VALUES
   ('nfamily', 'user-uuid-here', 'owner');
 ```
 
-***
+---
 
 ## Troubleshooting
 
@@ -910,7 +892,7 @@ CREATE TRIGGER on_user_created
   EXECUTE FUNCTION assign_default_app_role();
 ```
 
-### Issue: "Permission denied for app\_user\_roles"
+### Issue: "Permission denied for app_user_roles"
 
 **Solution**: Grant Hasura access:
 
@@ -931,40 +913,37 @@ nself exec hasura hasura-cli metadata reload
 ```
 
 Or via console:
+1. Visit http://localhost:8080
+2. Data tab → Schema → public
+3. Track tables: `apps`, `app_user_roles`, `app_role_permissions`
 
-1.  Visit http://localhost:8080
-2.  Data tab → Schema → public
-3.  Track tables: `apps`, `app_user_roles`, `app_role_permissions`
-
-***
+---
 
 ## Additional Resources
 
-*   [nSelf CLI Documentation](https://nself.org/docs)
-*   [ɳChat README](Home)
-*   [Hasura Docs](https://hasura.io/docs/)
-*   [Nhost Auth Docs](https://docs.nhost.io/authentication)
-*   [GraphQL Best Practices](https://graphql.org/learn/best-practices/)
+- [nSelf CLI Documentation](https://nself.org/docs)
+- [ɳChat README](./README.md)
+- [Hasura Docs](https://hasura.io/docs/)
+- [Nhost Auth Docs](https://docs.nhost.io/authentication)
+- [GraphQL Best Practices](https://graphql.org/learn/best-practices/)
 
-***
+---
 
 ## Changelog
 
 **v0.9.2** (February 12, 2026)
-
-*   Added per-app RBAC/ACL system
-*   Updated README with FOSS mission
-*   Created ARCHITECTURE.md
-*   Added monorepo setup documentation
+- Added per-app RBAC/ACL system
+- Updated README with FOSS mission
+- Created ARCHITECTURE.md
+- Added monorepo setup documentation
 
 **v0.9.0** (February 6, 2026)
+- Restructured frontend to nself-family pattern
+- Fixed all TypeScript errors
+- Achieved 98%+ test pass rate
+- Production-ready build
 
-*   Restructured frontend to nself-family pattern
-*   Fixed all TypeScript errors
-*   Achieved 98%+ test pass rate
-*   Production-ready build
-
-***
+---
 
 ## Desktop Platform — Tauri 2
 
@@ -987,13 +966,13 @@ legacy Electron shell at `platforms/desktop/` (removed in T19).
 
 ### Key features
 
-*   Native menus (File/Edit/View/Window) with keyboard shortcuts
-*   System tray with hide-to-tray on macOS close
-*   Deep-link handler for `nchat://chat/<room>` and `nchat://invite/<token>`
-*   Window state persistence (size, position, maximized, fullscreen)
-*   Auto-updater with semver downgrade guard
-*   macOS dock badge via `app_set_badge_count`
-*   Optional crash reporting via sentry-tauri (DSN from env)
+- Native menus (File/Edit/View/Window) with keyboard shortcuts
+- System tray with hide-to-tray on macOS close
+- Deep-link handler for `nchat://chat/<room>` and `nchat://invite/<token>`
+- Window state persistence (size, position, maximized, fullscreen)
+- Auto-updater with semver downgrade guard
+- macOS dock badge via `app_set_badge_count`
+- Optional crash reporting via sentry-tauri (DSN from env)
 
 ### Build
 
@@ -1014,14 +993,14 @@ cd desktop && pnpm test:e2e      # Playwright e2e (requires built binary)
 | `.github/workflows/desktop-linux.yml` | tag push, PR, dispatch | Ubuntu 22.04; libwebkit2gtk-4.1-dev; Wayland DMA-BUF disabled |
 | `.github/workflows/desktop-windows.yml` | tag push, PR, dispatch | x64; EV signing via SSL.com eSigner |
 
-Full documentation: [DESKTOP.md](./DESKTOP)
+Full documentation: [DESKTOP.md](./DESKTOP.md)
 
-***
+---
 
 ## License
 
 MIT License - See [LICENSE](./LICENSE) file for details.
 
-***
+---
 
 **Questions?** Open an issue on [GitHub](https://github.com/nself/nself-chat/issues).

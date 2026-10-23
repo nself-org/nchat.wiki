@@ -4,7 +4,7 @@ All nchat web SaaS surfaces (chat.nself.org) implement a consistent 7-state asyn
 contract via the `AsyncScreen` component. This document is the canonical reference
 for the contract, the state machine, and per-surface behavior.
 
-***
+---
 
 ## The 7 States
 
@@ -18,7 +18,7 @@ for the contract, the state machine, and per-surface behavior.
 | `offline` | Network down OR Hasura disconnected | Offline/Reconnecting banner |
 | `connected` | Data loaded; WS healthy | Normal surface UI + children |
 
-***
+---
 
 ## Permission-Denied: Two Distinct States
 
@@ -32,7 +32,7 @@ The `permission-denied` state has two sub-types that MUST show distinct UX:
 These must never show the same message. `data-testid="async-screen-unauthenticated"` vs
 `data-testid="async-screen-unauthorized"` distinguish them in tests.
 
-***
+---
 
 ## Offline State: Two Causes
 
@@ -69,7 +69,7 @@ Detection uses WS lifecycle events (`connected`, `connecting`, `closed`, `error`
 graphql-ws client attached to the Apollo link. A 2-second debounce transitions
 `reconnecting → disconnected` to avoid flicker on brief interruptions.
 
-***
+---
 
 ## 7 Surfaces
 
@@ -85,27 +85,27 @@ graphql-ws client attached to the Apollo link. A 2-second debounce transitions
 
 All surfaces wrap `AsyncScreen` from `src/components/common/AsyncScreen.tsx`.
 
-***
+---
 
 ## MessageThread — Pagination and Optimistic Send
 
 ### Cursor-based Pagination
 
-*   Initial load: last 50 messages.
-*   "Load earlier" button prepends older messages.
-*   Each load uses a dedicated `AbortController`; clicking "Load earlier" again cancels any
-    in-flight fetch (prevents race conditions and duplicate prepends).
+- Initial load: last 50 messages.
+- "Load earlier" button prepends older messages.
+- Each load uses a dedicated `AbortController`; clicking "Load earlier" again cancels any
+  in-flight fetch (prevents race conditions and duplicate prepends).
 
 ### Optimistic Message Send
 
-1.  User submits → message appended with `status: "pending"` (slightly dimmed).
-2.  `_sendMessage` called with channel ID + content + JWT.
-3.  On success: optimistic message replaced with confirmed `status: "sent"`.
-4.  On failure (500): optimistic message **removed from DOM** (not hidden with `display:none`).
-    Toast: `"Failed — tap to retry"`.
-5.  On 429 rate-limit: message NOT sent; countdown shown; no duplicate on retry.
+1. User submits → message appended with `status: "pending"` (slightly dimmed).
+2. `_sendMessage` called with channel ID + content + JWT.
+3. On success: optimistic message replaced with confirmed `status: "sent"`.
+4. On failure (500): optimistic message **removed from DOM** (not hidden with `display:none`).
+   Toast: `"Failed — tap to retry"`.
+5. On 429 rate-limit: message NOT sent; countdown shown; no duplicate on retry.
 
-***
+---
 
 ## AsyncScreen Component API
 
@@ -131,7 +131,7 @@ All surfaces wrap `AsyncScreen` from `src/components/common/AsyncScreen.tsx`.
 </AsyncScreen>
 ```
 
-***
+---
 
 ## Typed Result
 
@@ -149,14 +149,13 @@ matchResult(...)  // exhaustive Ok/Err handling
 `AppResult<T>` narrows `E` to `AppError` with a `GraphQLErrorCode`:
 `permission_denied | unauthenticated | not_found | rate_limited | network_error | unknown`.
 
-***
+---
 
 ## Test Coverage
 
 `src/components/common/__tests__/AsyncScreen.test.tsx` — 7 surfaces × 7 states = **49 core assertions**.
 
 Additional tests:
-
-*   MessageThread cursor pagination with AbortController cancellation
-*   MessageThread optimistic send: failure removes message + fires toast
-*   `useSubscriptionStatus`: 2-second reconnecting → disconnected transition
+- MessageThread cursor pagination with AbortController cancellation
+- MessageThread optimistic send: failure removes message + fires toast
+- `useSubscriptionStatus`: 2-second reconnecting → disconnected transition

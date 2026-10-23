@@ -6,42 +6,44 @@ Complete documentation for the nself-chat keyboard shortcuts system.
 
 The keyboard shortcuts system provides:
 
-*   **Comprehensive Shortcuts**: 40+ pre-defined shortcuts across 5 categories
-*   **Customization**: Users can customize any shortcut key binding
-*   **Conflict Detection**: Automatic detection and warning of shortcut conflicts
-*   **Scope Management**: Context-aware shortcuts (e.g., editor-only, message-selected)
-*   **Platform Support**: Cross-platform compatibility (Mac, Windows, Linux)
-*   **Persistence**: Custom shortcuts saved to localStorage
-*   **Import/Export**: Backup and restore custom configurations
-*   **Help Modal**: Searchable, categorized shortcuts reference (press `?`)
+- **Comprehensive Shortcuts**: 40+ pre-defined shortcuts across 5 categories
+- **Customization**: Users can customize any shortcut key binding
+- **Conflict Detection**: Automatic detection and warning of shortcut conflicts
+- **Scope Management**: Context-aware shortcuts (e.g., editor-only, message-selected)
+- **Platform Support**: Cross-platform compatibility (Mac, Windows, Linux)
+- **Persistence**: Custom shortcuts saved to localStorage
+- **Import/Export**: Backup and restore custom configurations
+- **Help Modal**: Searchable, categorized shortcuts reference (press `?`)
 
 ## Architecture
 
 ### Components
 
-    src/
-    ├── lib/
-    │   ├── keyboard/              # Core keyboard infrastructure
-    │   │   ├── index.ts          # Main exports
-    │   │   ├── shortcuts.ts      # Shortcut definitions
-    │   │   ├── shortcut-store.ts # Zustand store for customization
-    │   │   ├── shortcut-utils.ts # Utility functions
-    │   │   └── use-shortcuts.ts  # React hooks
-    │   └── shortcuts/
-    │       └── shortcut-manager.ts # Central manager class
-    ├── hooks/
-    │   ├── use-keyboard-shortcuts.ts # Basic shortcut hook
-    │   ├── use-hotkey.ts            # Simple hotkey hook
-    │   ├── use-global-shortcuts.ts  # App-level shortcuts
-    │   ├── use-editor-shortcuts.ts  # Editor formatting
-    │   └── use-message-shortcuts.ts # Message actions
-    ├── components/
-    │   ├── modals/
-    │   │   └── ShortcutsModal.tsx   # Help modal (? key)
-    │   └── settings/
-    │       └── KeyboardShortcuts.tsx # Settings panel
-    └── stores/
-        └── settings-store.ts        # Global settings
+```
+src/
+├── lib/
+│   ├── keyboard/              # Core keyboard infrastructure
+│   │   ├── index.ts          # Main exports
+│   │   ├── shortcuts.ts      # Shortcut definitions
+│   │   ├── shortcut-store.ts # Zustand store for customization
+│   │   ├── shortcut-utils.ts # Utility functions
+│   │   └── use-shortcuts.ts  # React hooks
+│   └── shortcuts/
+│       └── shortcut-manager.ts # Central manager class
+├── hooks/
+│   ├── use-keyboard-shortcuts.ts # Basic shortcut hook
+│   ├── use-hotkey.ts            # Simple hotkey hook
+│   ├── use-global-shortcuts.ts  # App-level shortcuts
+│   ├── use-editor-shortcuts.ts  # Editor formatting
+│   └── use-message-shortcuts.ts # Message actions
+├── components/
+│   ├── modals/
+│   │   └── ShortcutsModal.tsx   # Help modal (? key)
+│   └── settings/
+│       └── KeyboardShortcuts.tsx # Settings panel
+└── stores/
+    └── settings-store.ts        # Global settings
+```
 
 ## Usage
 
@@ -217,11 +219,11 @@ unregister()
 
 ### User Customization Flow
 
-1.  **Open Settings** → Keyboard Shortcuts
-2.  **Search/Filter** shortcuts by name or category
-3.  **Click Keyboard Icon** to record new key combo
-4.  **Press Desired Keys** in the recording dialog
-5.  **Save** or cancel
+1. **Open Settings** → Keyboard Shortcuts
+2. **Search/Filter** shortcuts by name or category
+3. **Click Keyboard Icon** to record new key combo
+4. **Press Desired Keys** in the recording dialog
+5. **Save** or cancel
 
 ### Conflict Detection
 
@@ -500,40 +502,40 @@ test('shortcut triggers callback', () => {
 
 ### Optimization Tips
 
-1.  **Debounce Heavy Handlers**: Use `useMemo` or `useCallback`
-2.  **Lazy Registration**: Only register shortcuts when needed
-3.  **Unregister on Unmount**: Prevent memory leaks
-4.  **Use Scopes**: Reduce active shortcut count
-5.  **Priority System**: Most important shortcuts first
+1. **Debounce Heavy Handlers**: Use `useMemo` or `useCallback`
+2. **Lazy Registration**: Only register shortcuts when needed
+3. **Unregister on Unmount**: Prevent memory leaks
+4. **Use Scopes**: Reduce active shortcut count
+5. **Priority System**: Most important shortcuts first
 
 ### Metrics
 
-*   **Registration Time**: < 1ms per shortcut
-*   **Event Processing**: < 5ms average
-*   **Memory Usage**: ~50KB for 40 shortcuts
-*   **Conflict Detection**: O(n²) but cached
+- **Registration Time**: < 1ms per shortcut
+- **Event Processing**: < 5ms average
+- **Memory Usage**: ~50KB for 40 shortcuts
+- **Conflict Detection**: O(n²) but cached
 
 ## Troubleshooting
 
 ### Shortcut Not Working
 
-1.  Check if shortcuts are globally enabled
-2.  Verify scope is active
-3.  Check for conflicts in settings
-4.  Ensure shortcut is not disabled
-5.  Check if input field has focus (and shouldn't)
+1. Check if shortcuts are globally enabled
+2. Verify scope is active
+3. Check for conflicts in settings
+4. Ensure shortcut is not disabled
+5. Check if input field has focus (and shouldn't)
 
 ### Conflicts Not Detected
 
-1.  Check if shortcuts have different scopes
-2.  Verify conflict detection is running
-3.  Check store state in DevTools
+1. Check if shortcuts have different scopes
+2. Verify conflict detection is running
+3. Check store state in DevTools
 
 ### Custom Keys Not Persisting
 
-1.  Check localStorage permissions
-2.  Verify store persistence config
-3.  Check browser console for errors
+1. Check localStorage permissions
+2. Verify store persistence config
+3. Check browser console for errors
 
 ## Migration Guide
 
@@ -553,27 +555,27 @@ useHotkey('mod+k', handleAction)
 
 ## Future Enhancements
 
-*   \[ ] Chord shortcuts (e.g., `g` then `h`)
-*   \[ ] Shortcut recording UI improvements
-*   \[ ] Cloud sync for custom shortcuts
-*   \[ ] Shortcut analytics
-*   \[ ] Voice-controlled shortcuts
-*   \[ ] Gesture shortcuts (mobile)
-*   \[ ] Macro recording
-*   \[ ] Shortcut themes/presets
+- [ ] Chord shortcuts (e.g., `g` then `h`)
+- [ ] Shortcut recording UI improvements
+- [ ] Cloud sync for custom shortcuts
+- [ ] Shortcut analytics
+- [ ] Voice-controlled shortcuts
+- [ ] Gesture shortcuts (mobile)
+- [ ] Macro recording
+- [ ] Shortcut themes/presets
 
 ## References
 
-*   [React Hotkeys Hook](https://github.com/JohannesKlauss/react-hotkeys-hook)
-*   [Zustand](https://github.com/pmndrs/zustand)
-*   [TipTap Editor](https://tiptap.dev/)
-*   [Radix UI](https://www.radix-ui.com/)
+- [React Hotkeys Hook](https://github.com/JohannesKlauss/react-hotkeys-hook)
+- [Zustand](https://github.com/pmndrs/zustand)
+- [TipTap Editor](https://tiptap.dev/)
+- [Radix UI](https://www.radix-ui.com/)
 
 ## Support
 
 For issues or questions:
 
-*   File an issue on GitHub
-*   Check the troubleshooting section
-*   Review the examples in `/examples`
-*   Join our Discord community
+- File an issue on GitHub
+- Check the troubleshooting section
+- Review the examples in `/examples`
+- Join our Discord community

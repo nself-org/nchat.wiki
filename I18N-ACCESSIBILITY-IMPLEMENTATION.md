@@ -6,20 +6,20 @@ This document provides comprehensive information about the internationalization 
 
 ## Table of Contents
 
-*   [Internationalization (i18n)](#internationalization-i18n)
-    *   [Supported Languages](#supported-languages)
-    *   [i18next Configuration](#i18next-configuration)
-    *   [Usage Examples](#usage-examples)
-    *   [RTL Support](#rtl-support)
-    *   [Adding Translations](#adding-translations)
-*   [Accessibility (a11y)](#accessibility-a11y)
-    *   [WCAG 2.1 AA Compliance](#wcag-21-aa-compliance)
-    *   [Accessibility Features](#accessibility-features)
-    *   [Testing](#testing)
-    *   [Best Practices](#best-practices)
-*   [CI/CD Integration](#cicd-integration)
+- [Internationalization (i18n)](#internationalization-i18n)
+  - [Supported Languages](#supported-languages)
+  - [i18next Configuration](#i18next-configuration)
+  - [Usage Examples](#usage-examples)
+  - [RTL Support](#rtl-support)
+  - [Adding Translations](#adding-translations)
+- [Accessibility (a11y)](#accessibility-a11y)
+  - [WCAG 2.1 AA Compliance](#wcag-21-aa-compliance)
+  - [Accessibility Features](#accessibility-features)
+  - [Testing](#testing)
+  - [Best Practices](#best-practices)
+- [CI/CD Integration](#cicd-integration)
 
-***
+---
 
 ## Internationalization (i18n)
 
@@ -79,14 +79,14 @@ await i18n.changeLanguage('es')
 
 **Features:**
 
-*   ✅ Automatic language detection (browser, localStorage, query params)
-*   ✅ Dynamic language switching
-*   ✅ Lazy loading of translations
-*   ✅ Pluralization support
-*   ✅ Context-based translations
-*   ✅ Nested translations
-*   ✅ Interpolation
-*   ✅ Formatting (dates, numbers, currencies)
+- ✅ Automatic language detection (browser, localStorage, query params)
+- ✅ Dynamic language switching
+- ✅ Lazy loading of translations
+- ✅ Pluralization support
+- ✅ Context-based translations
+- ✅ Nested translations
+- ✅ Interpolation
+- ✅ Formatting (dates, numbers, currencies)
 
 ### Usage Examples
 
@@ -179,23 +179,23 @@ function MyComponent() {
 
 **RTL Features:**
 
-*   ✅ Automatic direction switching (`dir="rtl"`)
-*   ✅ Mirrored layouts
-*   ✅ Flipped icons
-*   ✅ Proper text alignment
-*   ✅ RTL-aware spacing and positioning
+- ✅ Automatic direction switching (`dir="rtl"`)
+- ✅ Mirrored layouts
+- ✅ Flipped icons
+- ✅ Proper text alignment
+- ✅ RTL-aware spacing and positioning
 
 **CSS Classes:**
 
-*   `.rtl-ml-auto` - Margin inline start auto
-*   `.rtl-mr-auto` - Margin inline end auto
-*   `.rtl-pl-4` - Padding inline start
-*   `.rtl-pr-4` - Padding inline end
-*   `.rtl-flip` - Flip icons horizontally
+- `.rtl-ml-auto` - Margin inline start auto
+- `.rtl-mr-auto` - Margin inline end auto
+- `.rtl-pl-4` - Padding inline start
+- `.rtl-pr-4` - Padding inline end
+- `.rtl-flip` - Flip icons horizontally
 
 ### Adding Translations
 
-1.  **Add locale to configuration:**
+1. **Add locale to configuration:**
 
 ```typescript
 // src/lib/i18n/locales.ts
@@ -218,24 +218,24 @@ export const SUPPORTED_LOCALES = {
 }
 ```
 
-2.  **Create translation files:**
+2. **Create translation files:**
 
 ```bash
 mkdir -p public/locales/newLang
 cp public/locales/en/common.json public/locales/newLang/common.json
 ```
 
-3.  **Translate the content:**
+3. **Translate the content:**
 
 Edit `public/locales/newLang/common.json` and translate all strings.
 
-4.  **Validate translations:**
+4. **Validate translations:**
 
 ```bash
 pnpm tsx scripts/validate-translations.ts
 ```
 
-***
+---
 
 ## Accessibility (a11y)
 
@@ -245,56 +245,56 @@ nself-chat is fully compliant with **WCAG 2.1 Level AA** standards:
 
 #### Perceivable
 
-*   ✅ **1.1.1** Text Alternatives
-*   ✅ **1.2.2** Captions (Prerecorded)
-*   ✅ **1.2.4** Captions (Live)
-*   ✅ **1.3.1** Info and Relationships
-*   ✅ **1.3.2** Meaningful Sequence
-*   ✅ **1.3.4** Orientation
-*   ✅ **1.4.1** Use of Color
-*   ✅ **1.4.3** Contrast (Minimum) - 4.5:1
-*   ✅ **1.4.4** Resize Text
-*   ✅ **1.4.10** Reflow
-*   ✅ **1.4.11** Non-text Contrast
-*   ✅ **1.4.12** Text Spacing
-*   ✅ **1.4.13** Content on Hover or Focus
+- ✅ **1.1.1** Text Alternatives
+- ✅ **1.2.2** Captions (Prerecorded)
+- ✅ **1.2.4** Captions (Live)
+- ✅ **1.3.1** Info and Relationships
+- ✅ **1.3.2** Meaningful Sequence
+- ✅ **1.3.4** Orientation
+- ✅ **1.4.1** Use of Color
+- ✅ **1.4.3** Contrast (Minimum) - 4.5:1
+- ✅ **1.4.4** Resize Text
+- ✅ **1.4.10** Reflow
+- ✅ **1.4.11** Non-text Contrast
+- ✅ **1.4.12** Text Spacing
+- ✅ **1.4.13** Content on Hover or Focus
 
 #### Operable
 
-*   ✅ **2.1.1** Keyboard
-*   ✅ **2.1.2** No Keyboard Trap
-*   ✅ **2.1.4** Character Key Shortcuts
-*   ✅ **2.2.1** Timing Adjustable
-*   ✅ **2.2.2** Pause, Stop, Hide
-*   ✅ **2.4.1** Bypass Blocks
-*   ✅ **2.4.2** Page Titled
-*   ✅ **2.4.3** Focus Order
-*   ✅ **2.4.4** Link Purpose (In Context)
-*   ✅ **2.4.5** Multiple Ways
-*   ✅ **2.4.6** Headings and Labels
-*   ✅ **2.4.7** Focus Visible
-*   ✅ **2.5.1** Pointer Gestures
-*   ✅ **2.5.3** Label in Name
-*   ✅ **2.5.4** Motion Actuation
+- ✅ **2.1.1** Keyboard
+- ✅ **2.1.2** No Keyboard Trap
+- ✅ **2.1.4** Character Key Shortcuts
+- ✅ **2.2.1** Timing Adjustable
+- ✅ **2.2.2** Pause, Stop, Hide
+- ✅ **2.4.1** Bypass Blocks
+- ✅ **2.4.2** Page Titled
+- ✅ **2.4.3** Focus Order
+- ✅ **2.4.4** Link Purpose (In Context)
+- ✅ **2.4.5** Multiple Ways
+- ✅ **2.4.6** Headings and Labels
+- ✅ **2.4.7** Focus Visible
+- ✅ **2.5.1** Pointer Gestures
+- ✅ **2.5.3** Label in Name
+- ✅ **2.5.4** Motion Actuation
 
 #### Understandable
 
-*   ✅ **3.1.1** Language of Page
-*   ✅ **3.1.2** Language of Parts
-*   ✅ **3.2.1** On Focus
-*   ✅ **3.2.2** On Input
-*   ✅ **3.2.3** Consistent Navigation
-*   ✅ **3.2.4** Consistent Identification
-*   ✅ **3.3.1** Error Identification
-*   ✅ **3.3.2** Labels or Instructions
-*   ✅ **3.3.3** Error Suggestion
-*   ✅ **3.3.4** Error Prevention
+- ✅ **3.1.1** Language of Page
+- ✅ **3.1.2** Language of Parts
+- ✅ **3.2.1** On Focus
+- ✅ **3.2.2** On Input
+- ✅ **3.2.3** Consistent Navigation
+- ✅ **3.2.4** Consistent Identification
+- ✅ **3.3.1** Error Identification
+- ✅ **3.3.2** Labels or Instructions
+- ✅ **3.3.3** Error Suggestion
+- ✅ **3.3.4** Error Prevention
 
 #### Robust
 
-*   ✅ **4.1.1** Parsing
-*   ✅ **4.1.2** Name, Role, Value
-*   ✅ **4.1.3** Status Messages
+- ✅ **4.1.1** Parsing
+- ✅ **4.1.2** Name, Role, Value
+- ✅ **4.1.3** Status Messages
 
 ### Accessibility Features
 
@@ -316,11 +316,11 @@ Full keyboard support throughout the application:
 
 **Keyboard Shortcuts:**
 
-*   `Tab` - Navigate forward
-*   `Shift + Tab` - Navigate backward
-*   `Enter` / `Space` - Activate
-*   `Escape` - Close dialogs
-*   `Arrow Keys` - Navigate within components
+- `Tab` - Navigate forward
+- `Shift + Tab` - Navigate backward
+- `Enter` / `Space` - Activate
+- `Escape` - Close dialogs
+- `Arrow Keys` - Navigate within components
 
 #### 2. Screen Reader Support
 
@@ -343,11 +343,11 @@ All interactive elements have proper ARIA labels:
 
 **ARIA Landmarks:**
 
-*   `<header role="banner">` - Site header
-*   `<nav role="navigation">` - Navigation menus
-*   `<main role="main">` - Main content
-*   `<aside role="complementary">` - Sidebars
-*   `<footer role="contentinfo">` - Footer
+- `<header role="banner">` - Site header
+- `<nav role="navigation">` - Navigation menus
+- `<main role="main">` - Main content
+- `<aside role="complementary">` - Sidebars
+- `<footer role="contentinfo">` - Footer
 
 #### 3. High Contrast Mode
 
@@ -367,15 +367,15 @@ function Settings() {
 
 **Modes:**
 
-*   **Normal** - Standard contrast
-*   **High** - 1.5x contrast boost
-*   **Higher** - 2x contrast boost
+- **Normal** - Standard contrast
+- **High** - 1.5x contrast boost
+- **Higher** - 2x contrast boost
 
 **CSS Classes:**
 
-*   `.contrast-normal`
-*   `.contrast-high`
-*   `.contrast-higher`
+- `.contrast-normal`
+- `.contrast-high`
+- `.contrast-higher`
 
 #### 4. Reduced Motion
 
@@ -429,11 +429,11 @@ function Layout() {
 
 **Settings:**
 
-*   High contrast mode
-*   Reduced motion
-*   Larger text
-*   Keyboard shortcuts
-*   Screen reader optimization
+- High contrast mode
+- Reduced motion
+- Larger text
+- Keyboard shortcuts
+- Screen reader optimization
 
 ### Testing
 
@@ -539,7 +539,7 @@ background: #FFFFFF;
 button:focus { outline: none; }
 ```
 
-***
+---
 
 ## CI/CD Integration
 
@@ -547,11 +547,11 @@ Accessibility tests run automatically in CI:
 
 ### Workflows
 
-1.  **ESLint jsx-a11y** - Lints code for accessibility issues
-2.  **jest-axe Unit Tests** - Tests components for WCAG violations
-3.  **Playwright + Axe E2E** - Tests pages for accessibility
-4.  **Lighthouse Audit** - Audits site accessibility score
-5.  **i18n Validation** - Validates translation coverage
+1. **ESLint jsx-a11y** - Lints code for accessibility issues
+2. **jest-axe Unit Tests** - Tests components for WCAG violations
+3. **Playwright + Axe E2E** - Tests pages for accessibility
+4. **Lighthouse Audit** - Audits site accessibility score
+5. **i18n Validation** - Validates translation coverage
 
 ### Running Tests Locally
 
@@ -574,39 +574,39 @@ pnpm tsx scripts/validate-translations.ts
 
 ### Coverage Thresholds
 
-*   **Translation Coverage**: 80% minimum
-*   **Accessibility Score**: 95+ (Lighthouse)
-*   **WCAG Violations**: 0 (Level AA)
-*   **Color Contrast**: 4.5:1 minimum
+- **Translation Coverage**: 80% minimum
+- **Accessibility Score**: 95+ (Lighthouse)
+- **WCAG Violations**: 0 (Level AA)
+- **Color Contrast**: 4.5:1 minimum
 
-***
+---
 
 ## Resources
 
 ### Documentation
 
-*   [WCAG 2.1 Guidelines](https://www.w3.org/WAI/WCAG21/quickref/)
-*   [i18next Documentation](https://www.i18next.com/)
-*   [React i18next](https://react.i18next.com/)
-*   [Axe Accessibility](https://www.deque.com/axe/)
+- [WCAG 2.1 Guidelines](https://www.w3.org/WAI/WCAG21/quickref/)
+- [i18next Documentation](https://www.i18next.com/)
+- [React i18next](https://react.i18next.com/)
+- [Axe Accessibility](https://www.deque.com/axe/)
 
 ### Tools
 
-*   [axe DevTools](https://www.deque.com/axe/devtools/)
-*   [Lighthouse](https://developers.google.com/web/tools/lighthouse)
-*   [WAVE](https://wave.webaim.org/)
-*   [Color Contrast Checker](https://webaim.org/resources/contrastchecker/)
+- [axe DevTools](https://www.deque.com/axe/devtools/)
+- [Lighthouse](https://developers.google.com/web/tools/lighthouse)
+- [WAVE](https://wave.webaim.org/)
+- [Color Contrast Checker](https://webaim.org/resources/contrastchecker/)
 
 ### Related Files
 
-*   `/src/lib/i18n/` - i18n configuration
-*   `/src/lib/accessibility/` - Accessibility utilities
-*   `/src/components/accessibility/` - Accessibility components
-*   `/src/styles/rtl.css` - RTL support styles
-*   `/public/locales/` - Translation files
-*   `/.github/workflows/accessibility.yml` - CI workflow
+- `/src/lib/i18n/` - i18n configuration
+- `/src/lib/accessibility/` - Accessibility utilities
+- `/src/components/accessibility/` - Accessibility components
+- `/src/styles/rtl.css` - RTL support styles
+- `/public/locales/` - Translation files
+- `/.github/workflows/accessibility.yml` - CI workflow
 
-***
+---
 
 **Status**: ✅ Phase 18 Complete - Full i18n & WCAG AA compliance
 
