@@ -6,43 +6,43 @@ Complete guide for using the message actions and context menu system in nself-ch
 
 The message actions system provides three main components:
 
-1. **MessageActions** - Hover action bar with quick actions
-2. **MessageContextMenu** - Right-click context menu with full action list
-3. **useMessageActions** - Hook for handling all message actions
+1.  **MessageActions** - Hover action bar with quick actions
+2.  **MessageContextMenu** - Right-click context menu with full action list
+3.  **useMessageActions** - Hook for handling all message actions
 
 ## Features
 
 ### Message Hover Actions
 
-- ✅ Quick reactions (emoji picker)
-- ✅ Reply
-- ✅ Thread
-- ✅ Share
-- ✅ More menu (...)
+*   ✅ Quick reactions (emoji picker)
+*   ✅ Reply
+*   ✅ Thread
+*   ✅ Share
+*   ✅ More menu (...)
 
 ### Context Menu (Right-Click)
 
-- ✅ Copy text
-- ✅ Copy link
-- ✅ Edit message (if own)
-- ✅ Delete message (if own/admin)
-- ✅ Pin message
-- ✅ Star/bookmark
-- ✅ Forward message
-- ✅ Report message
-- ✅ Mark unread
-- ✅ Remind me
-- ✅ Start thread
-- ✅ View message details
-- ✅ View edit history
-- ✅ View reactions
+*   ✅ Copy text
+*   ✅ Copy link
+*   ✅ Edit message (if own)
+*   ✅ Delete message (if own/admin)
+*   ✅ Pin message
+*   ✅ Star/bookmark
+*   ✅ Forward message
+*   ✅ Report message
+*   ✅ Mark unread
+*   ✅ Remind me
+*   ✅ Start thread
+*   ✅ View message details
+*   ✅ View edit history
+*   ✅ View reactions
 
 ### Bulk Operations
 
-- ✅ Select multiple messages
-- ✅ Bulk delete
-- ✅ Bulk forward
-- ✅ Copy multiple
+*   ✅ Select multiple messages
+*   ✅ Bulk delete
+*   ✅ Bulk forward
+*   ✅ Copy multiple
 
 ## Quick Start
 
@@ -122,17 +122,17 @@ Hover action bar that appears on message hover.
 
 **Variants:**
 
-- `default` - Full hover bar with all actions
-- `compact` - Smaller inline actions
-- `mobile` - Mobile floating action sheet
+*   `default` - Full hover bar with all actions
+*   `compact` - Smaller inline actions
+*   `mobile` - Mobile floating action sheet
 
 **Actions:**
 
-- React (opens emoji picker)
-- Reply
-- Thread
-- Share
-- More menu
+*   React (opens emoji picker)
+*   Reply
+*   Thread
+*   Share
+*   More menu
 
 ### MessageContextMenu
 
@@ -153,15 +153,15 @@ Right-click context menu with comprehensive actions.
 
 **Menu Structure:**
 
-1. Quick reactions (row of emoji buttons)
-2. Copy text/link
-3. Reply/Thread
-4. Add reaction (submenu with categories)
-5. Edit/Pin/Bookmark/Forward
-6. Share submenu
-7. Mark unread/Remind me
-8. Message info submenu
-9. Report/Delete
+1.  Quick reactions (row of emoji buttons)
+2.  Copy text/link
+3.  Reply/Thread
+4.  Add reaction (submenu with categories)
+5.  Edit/Pin/Bookmark/Forward
+6.  Share submenu
+7.  Mark unread/Remind me
+8.  Message info submenu
+9.  Report/Delete
 
 ### SimpleMessageContextMenu
 
@@ -390,16 +390,16 @@ function MobileMessage({ message }) {
 
 The context menu supports keyboard shortcuts:
 
-- **⌘C** - Copy text
-- **⌘⇧C** - Copy link
-- **R** - Reply
-- **T** - Reply in thread
-- **E** - Edit (if own message)
-- **P** - Pin/Unpin (if moderator)
-- **S** - Save/Bookmark
-- **⌘F** - Forward
-- **U** - Mark as unread
-- **⌘⌫** - Delete
+*   **⌘C** - Copy text
+*   **⌘⇧C** - Copy link
+*   **R** - Reply
+*   **T** - Reply in thread
+*   **E** - Edit (if own message)
+*   **P** - Pin/Unpin (if moderator)
+*   **S** - Save/Bookmark
+*   **⌘F** - Forward
+*   **U** - Mark as unread
+*   **⌘⌫** - Delete
 
 ## Styling
 
@@ -453,38 +453,38 @@ function MessageWithActions({ message }) {
 
 ## Best Practices
 
-1. **Permission Checking**: Always check permissions before showing actions
-2. **Optimistic Updates**: Use optimistic updates for instant feedback
-3. **Error Handling**: Handle errors gracefully with toast notifications
-4. **Accessibility**: Ensure keyboard navigation works
-5. **Mobile**: Use mobile-specific components on mobile devices
-6. **Performance**: Memoize callbacks and use useCallback
-7. **Selection**: Clear selection after bulk operations
+1.  **Permission Checking**: Always check permissions before showing actions
+2.  **Optimistic Updates**: Use optimistic updates for instant feedback
+3.  **Error Handling**: Handle errors gracefully with toast notifications
+4.  **Accessibility**: Ensure keyboard navigation works
+5.  **Mobile**: Use mobile-specific components on mobile devices
+6.  **Performance**: Memoize callbacks and use useCallback
+7.  **Selection**: Clear selection after bulk operations
 
 ## Troubleshooting
 
 ### Actions not appearing
 
-- Check that permissions are correctly set
-- Verify the user is authenticated
-- Ensure the message is not deleted
+*   Check that permissions are correctly set
+*   Verify the user is authenticated
+*   Ensure the message is not deleted
 
 ### Context menu not opening
 
-- Make sure the MessageContextMenu wraps the entire message
-- Check browser console for errors
-- Verify Radix UI context menu is installed
+*   Make sure the MessageContextMenu wraps the entire message
+*   Check browser console for errors
+*   Verify Radix UI context menu is installed
 
 ### Permissions not working
 
-- Check user role is correctly set
-- Verify the isOwnMessage check
-- Ensure message.userId matches current user
+*   Check user role is correctly set
+*   Verify the isOwnMessage check
+*   Ensure message.userId matches current user
 
 ## Examples
 
 See the following files for complete examples:
 
-- `/Users/admin/Sites/nself-chat/src/components/chat/message-item.tsx`
-- `/Users/admin/Sites/nself-chat/src/components/chat/message-list.tsx`
-- `/Users/admin/Sites/nself-chat/src/app/chat/page.tsx`
+*   `/Users/admin/Sites/nself-chat/src/components/chat/message-item.tsx`
+*   `/Users/admin/Sites/nself-chat/src/components/chat/message-list.tsx`
+*   `/Users/admin/Sites/nself-chat/src/app/chat/page.tsx`
