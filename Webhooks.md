@@ -4,29 +4,29 @@ Complete production-ready webhook system for nself-chat, supporting both incomin
 
 ## Table of Contents
 
-1.  [Overview](#overview)
-2.  [Incoming Webhooks](#incoming-webhooks)
-3.  [Outgoing Webhooks](#outgoing-webhooks)
-4.  [Platform-Specific Webhooks](#platform-specific-webhooks)
-5.  [Security](#security)
-6.  [Configuration](#configuration)
-7.  [API Reference](#api-reference)
+1. [Overview](#overview)
+2. [Incoming Webhooks](#incoming-webhooks)
+3. [Outgoing Webhooks](#outgoing-webhooks)
+4. [Platform-Specific Webhooks](#platform-specific-webhooks)
+5. [Security](#security)
+6. [Configuration](#configuration)
+7. [API Reference](#api-reference)
 
-***
+---
 
 ## Overview
 
 The webhook system provides:
 
-*   **Incoming Webhooks**: Post messages to nself-chat channels from external services
-*   **Outgoing Webhooks**: Send nself-chat events to external services
-*   **Platform Integrations**: Pre-built handlers for Slack, GitHub, Jira, Discord, Telegram
-*   **Signature Verification**: HMAC-SHA256 signature verification for all webhooks
-*   **Rate Limiting**: 60 requests/minute per IP for incoming webhooks
-*   **Retry Logic**: Exponential backoff with configurable retry attempts
-*   **Delivery Tracking**: Complete audit trail for all webhook deliveries
+- **Incoming Webhooks**: Post messages to nself-chat channels from external services
+- **Outgoing Webhooks**: Send nself-chat events to external services
+- **Platform Integrations**: Pre-built handlers for Slack, GitHub, Jira, Discord, Telegram
+- **Signature Verification**: HMAC-SHA256 signature verification for all webhooks
+- **Rate Limiting**: 60 requests/minute per IP for incoming webhooks
+- **Retry Logic**: Exponential backoff with configurable retry attempts
+- **Delivery Tracking**: Complete audit trail for all webhook deliveries
 
-***
+---
 
 ## Incoming Webhooks
 
@@ -34,13 +34,13 @@ Incoming webhooks allow external services to post messages to nself-chat channel
 
 ### Creating an Incoming Webhook
 
-1.  Navigate to Channel Settings → Integrations → Webhooks
-2.  Click "Create Incoming Webhook"
-3.  Provide:
-    *   Name (e.g., "Jenkins CI")
-    *   Channel to post to
-    *   Optional: Avatar URL, default username
-4.  Copy the generated webhook URL
+1. Navigate to Channel Settings → Integrations → Webhooks
+2. Click "Create Incoming Webhook"
+3. Provide:
+   - Name (e.g., "Jenkins CI")
+   - Channel to post to
+   - Optional: Avatar URL, default username
+4. Copy the generated webhook URL
 
 ### Using an Incoming Webhook
 
@@ -118,13 +118,13 @@ interface IncomingWebhookAttachment {
 
 ### Rate Limits
 
-*   60 requests per minute per IP address
-*   Response headers indicate rate limit status:
-    *   `X-RateLimit-Limit`: Maximum requests allowed
-    *   `X-RateLimit-Remaining`: Requests remaining in window
-    *   `X-RateLimit-Reset`: Unix timestamp when limit resets
+- 60 requests per minute per IP address
+- Response headers indicate rate limit status:
+  - `X-RateLimit-Limit`: Maximum requests allowed
+  - `X-RateLimit-Remaining`: Requests remaining in window
+  - `X-RateLimit-Reset`: Unix timestamp when limit resets
 
-***
+---
 
 ## Outgoing Webhooks
 
@@ -132,15 +132,15 @@ Outgoing webhooks send nself-chat events to external services.
 
 ### Creating an Outgoing Webhook
 
-1.  Navigate to Workspace Settings → Webhooks → Outgoing
-2.  Click "Create Outgoing Webhook"
-3.  Configure:
-    *   Name (e.g., "Analytics Webhook")
-    *   Target URL
-    *   Events to subscribe to
-    *   Optional: Secret for signature verification
-    *   Optional: Custom headers
-    *   Optional: Filters (channel IDs, user IDs, content patterns)
+1. Navigate to Workspace Settings → Webhooks → Outgoing
+2. Click "Create Outgoing Webhook"
+3. Configure:
+   - Name (e.g., "Analytics Webhook")
+   - Target URL
+   - Events to subscribe to
+   - Optional: Secret for signature verification
+   - Optional: Custom headers
+   - Optional: Filters (channel IDs, user IDs, content patterns)
 
 ### Event Types
 
@@ -253,12 +253,12 @@ interface WebhookRetryConfig {
 
 **Retry Schedule:**
 
-*   Attempt 1: Immediate
-*   Attempt 2: After 1 second
-*   Attempt 3: After 2 seconds
-*   Attempt 4: After 4 seconds (if maxAttempts > 3)
+- Attempt 1: Immediate
+- Attempt 2: After 1 second
+- Attempt 3: After 2 seconds
+- Attempt 4: After 4 seconds (if maxAttempts > 3)
 
-***
+---
 
 ## Platform-Specific Webhooks
 
@@ -268,24 +268,24 @@ interface WebhookRetryConfig {
 
 **Setup:**
 
-1.  Create a Slack App at https://api.slack.com/apps
-2.  Enable Event Subscriptions
-3.  Set Request URL to `https://your-domain.com/api/webhooks/slack`
-4.  Subscribe to events:
-    *   `message.channels`
-    *   `message.groups`
-    *   `reaction_added`
-    *   `reaction_removed`
-5.  Set signing secret in `.env`: `SLACK_SIGNING_SECRET=xxx`
+1. Create a Slack App at https://api.slack.com/apps
+2. Enable Event Subscriptions
+3. Set Request URL to `https://your-domain.com/api/webhooks/slack`
+4. Subscribe to events:
+   - `message.channels`
+   - `message.groups`
+   - `reaction_added`
+   - `reaction_removed`
+5. Set signing secret in `.env`: `SLACK_SIGNING_SECRET=xxx`
 
 **Supported Events:**
 
-*   Message created/updated/deleted
-*   Reactions added/removed
-*   Channel created/renamed/deleted
-*   Member joined/left channel
+- Message created/updated/deleted
+- Reactions added/removed
+- Channel created/renamed/deleted
+- Member joined/left channel
 
-***
+---
 
 ### GitHub
 
@@ -293,39 +293,41 @@ interface WebhookRetryConfig {
 
 **Setup:**
 
-1.  Go to repository Settings → Webhooks
-2.  Add webhook with URL: `https://your-domain.com/api/webhooks/github`
-3.  Set content type to `application/json`
-4.  Set secret and add to `.env`: `GITHUB_WEBHOOK_SECRET=xxx`
-5.  Select events:
-    *   Push
-    *   Pull request
-    *   Issues
-    *   Issue comments
-    *   Releases
-    *   Deployments
+1. Go to repository Settings → Webhooks
+2. Add webhook with URL: `https://your-domain.com/api/webhooks/github`
+3. Set content type to `application/json`
+4. Set secret and add to `.env`: `GITHUB_WEBHOOK_SECRET=xxx`
+5. Select events:
+   - Push
+   - Pull request
+   - Issues
+   - Issue comments
+   - Releases
+   - Deployments
 
 **Supported Events:**
 
-*   Push (with commit details)
-*   Pull request (opened, closed, merged)
-*   Issues (created, updated, closed)
-*   Comments on issues and PRs
-*   PR reviews
-*   Releases
-*   Deployment status
+- Push (with commit details)
+- Pull request (opened, closed, merged)
+- Issues (created, updated, closed)
+- Comments on issues and PRs
+- PR reviews
+- Releases
+- Deployment status
 
 **Example Notification:**
 
-    🔨 john pushed 3 commits to main in my-repo
+```
+🔨 john pushed 3 commits to main in my-repo
 
-    `a1b2c3d` Fix authentication bug
-    `e4f5g6h` Update documentation
-    `i7j8k9l` Add new feature
+`a1b2c3d` Fix authentication bug
+`e4f5g6h` Update documentation
+`i7j8k9l` Add new feature
 
-    [View changes](https://github.com/org/repo/compare/...)
+[View changes](https://github.com/org/repo/compare/...)
+```
 
-***
+---
 
 ### Jira
 
@@ -333,34 +335,36 @@ interface WebhookRetryConfig {
 
 **Setup:**
 
-1.  Jira Settings → System → WebHooks
-2.  Create webhook with URL: `https://your-domain.com/api/webhooks/jira`
-3.  Select events:
-    *   Issue created/updated/deleted
-    *   Comment created/updated
-    *   Sprint started/closed
-4.  Optional: Configure secret in `.env`: `JIRA_WEBHOOK_SECRET=xxx`
+1. Jira Settings → System → WebHooks
+2. Create webhook with URL: `https://your-domain.com/api/webhooks/jira`
+3. Select events:
+   - Issue created/updated/deleted
+   - Comment created/updated
+   - Sprint started/closed
+4. Optional: Configure secret in `.env`: `JIRA_WEBHOOK_SECRET=xxx`
 
 **Supported Events:**
 
-*   Issue created/updated/deleted
-*   Comments on issues
-*   Sprint started/closed
-*   Status transitions
-*   Assignee changes
+- Issue created/updated/deleted
+- Comments on issues
+- Sprint started/closed
+- Status transitions
+- Assignee changes
 
 **Example Notification:**
 
-    🐛 John Doe created Bug PROJ-123
+```
+🐛 John Doe created Bug PROJ-123
 
-    **Login page crashes on mobile**
+**Login page crashes on mobile**
 
-    Priority: High
-    Assignee: Jane Smith
+Priority: High
+Assignee: Jane Smith
 
-    > Users are reporting crashes when trying to log in on mobile devices...
+> Users are reporting crashes when trying to log in on mobile devices...
+```
 
-***
+---
 
 ### Discord
 
@@ -371,7 +375,7 @@ Discord primarily uses Gateway WebSocket for bot events, but this endpoint can r
 
 **Note:** For Discord → nself-chat sync, add `?channel_id=DISCORD_CHANNEL_ID` to webhook URL.
 
-***
+---
 
 ### Telegram
 
@@ -379,10 +383,10 @@ Discord primarily uses Gateway WebSocket for bot events, but this endpoint can r
 
 **Setup:**
 
-1.  Create bot with @BotFather
-2.  Get bot token
-3.  Generate secure secret: `openssl rand -hex 32`
-4.  Set webhook:
+1. Create bot with @BotFather
+2. Get bot token
+3. Generate secure secret: `openssl rand -hex 32`
+4. Set webhook:
 
 ```bash
 curl -X POST "https://api.telegram.org/bot{TOKEN}/setWebhook" \
@@ -390,16 +394,16 @@ curl -X POST "https://api.telegram.org/bot{TOKEN}/setWebhook" \
   -d "secret_token={SECRET}"
 ```
 
-5.  Add secret to `.env`: `TELEGRAM_WEBHOOK_SECRET=xxx`
+5. Add secret to `.env`: `TELEGRAM_WEBHOOK_SECRET=xxx`
 
 **Supported Updates:**
 
-*   Messages (text, photos, documents, videos, voice)
-*   Edited messages
-*   Channel posts
-*   Callback queries
+- Messages (text, photos, documents, videos, voice)
+- Edited messages
+- Channel posts
+- Callback queries
 
-***
+---
 
 ## Security
 
@@ -409,44 +413,44 @@ All webhooks support signature verification using HMAC-SHA256:
 
 **GitHub:**
 
-*   Header: `X-Hub-Signature-256`
-*   Format: `sha256={signature}`
+- Header: `X-Hub-Signature-256`
+- Format: `sha256={signature}`
 
 **Slack:**
 
-*   Header: `X-Slack-Signature`
-*   Format: `v0={signature}`
-*   Uses timestamp to prevent replay attacks
+- Header: `X-Slack-Signature`
+- Format: `v0={signature}`
+- Uses timestamp to prevent replay attacks
 
 **Jira:**
 
-*   Header: `X-Hub-Signature`
-*   Format: `sha256={signature}`
+- Header: `X-Hub-Signature`
+- Format: `sha256={signature}`
 
 **Telegram:**
 
-*   Header: `X-Telegram-Bot-Api-Secret-Token`
-*   Uses simple token comparison
+- Header: `X-Telegram-Bot-Api-Secret-Token`
+- Uses simple token comparison
 
 ### Rate Limiting
 
 Incoming webhooks enforce rate limits:
 
-*   60 requests per minute per IP
-*   Configurable per-webhook limits
-*   Automatic backoff on limit exceeded
+- 60 requests per minute per IP
+- Configurable per-webhook limits
+- Automatic backoff on limit exceeded
 
 ### Best Practices
 
-1.  **Always verify signatures** in production
-2.  **Use HTTPS** for all webhook URLs
-3.  **Rotate secrets** regularly
-4.  **Monitor delivery failures** for suspicious activity
-5.  **Implement IP whitelisting** if possible
-6.  **Use dedicated service users** for webhook messages
-7.  **Log all webhook activity** for auditing
+1. **Always verify signatures** in production
+2. **Use HTTPS** for all webhook URLs
+3. **Rotate secrets** regularly
+4. **Monitor delivery failures** for suspicious activity
+5. **Implement IP whitelisting** if possible
+6. **Use dedicated service users** for webhook messages
+7. **Log all webhook activity** for auditing
 
-***
+---
 
 ## Configuration
 
@@ -478,36 +482,36 @@ REDIS_PASSWORD=optional
 
 ### Database Tables
 
-**nchat\_webhooks:**
+**nchat_webhooks:**
 
-*   `id` (uuid, primary key)
-*   `name` (text)
-*   `avatar_url` (text, nullable)
-*   `channel_id` (uuid, foreign key to channels)
-*   `token` (text, unique, for incoming webhooks)
-*   `url` (text, for outgoing webhooks)
-*   `status` (text: 'active', 'paused', 'disabled')
-*   `created_by` (uuid, foreign key to users)
-*   `created_at` (timestamptz)
-*   `updated_at` (timestamptz)
-*   `last_used_at` (timestamptz, nullable)
+- `id` (uuid, primary key)
+- `name` (text)
+- `avatar_url` (text, nullable)
+- `channel_id` (uuid, foreign key to channels)
+- `token` (text, unique, for incoming webhooks)
+- `url` (text, for outgoing webhooks)
+- `status` (text: 'active', 'paused', 'disabled')
+- `created_by` (uuid, foreign key to users)
+- `created_at` (timestamptz)
+- `updated_at` (timestamptz)
+- `last_used_at` (timestamptz, nullable)
 
-**nchat\_webhook\_deliveries:**
+**nchat_webhook_deliveries:**
 
-*   `id` (uuid, primary key)
-*   `webhook_id` (uuid, foreign key)
-*   `status` (text: 'pending', 'success', 'failed', 'retrying')
-*   `request_body` (text)
-*   `request_headers` (jsonb)
-*   `response_body` (text, nullable)
-*   `response_status` (integer, nullable)
-*   `error_message` (text, nullable)
-*   `attempt_count` (integer, default 0)
-*   `created_at` (timestamptz)
-*   `delivered_at` (timestamptz, nullable)
-*   `next_retry_at` (timestamptz, nullable)
+- `id` (uuid, primary key)
+- `webhook_id` (uuid, foreign key)
+- `status` (text: 'pending', 'success', 'failed', 'retrying')
+- `request_body` (text)
+- `request_headers` (jsonb)
+- `response_body` (text, nullable)
+- `response_status` (integer, nullable)
+- `error_message` (text, nullable)
+- `attempt_count` (integer, default 0)
+- `created_at` (timestamptz)
+- `delivered_at` (timestamptz, nullable)
+- `next_retry_at` (timestamptz, nullable)
 
-***
+---
 
 ## API Reference
 
@@ -567,7 +571,7 @@ Receive webhook events from external platforms.
 
 Platform-specific payload formats and processing logic.
 
-***
+---
 
 ## Monitoring and Debugging
 
@@ -575,28 +579,28 @@ Platform-specific payload formats and processing logic.
 
 View delivery history in the admin dashboard:
 
-1.  Navigate to Admin → Webhooks → Deliveries
-2.  Filter by webhook, status, date range
-3.  View request/response details
-4.  Retry failed deliveries
+1. Navigate to Admin → Webhooks → Deliveries
+2. Filter by webhook, status, date range
+3. View request/response details
+4. Retry failed deliveries
 
 ### Delivery States
 
-*   **pending**: Queued for delivery
-*   **success**: Delivered successfully (HTTP 2xx)
-*   **failed**: All retry attempts exhausted
-*   **retrying**: Temporary failure, will retry
+- **pending**: Queued for delivery
+- **success**: Delivered successfully (HTTP 2xx)
+- **failed**: All retry attempts exhausted
+- **retrying**: Temporary failure, will retry
 
 ### Logging
 
 Webhook activity is logged with:
 
-*   Request ID
-*   Webhook ID
-*   Event type
-*   Delivery status
-*   Duration
-*   Error details (if failed)
+- Request ID
+- Webhook ID
+- Event type
+- Delivery status
+- Duration
+- Error details (if failed)
 
 ### Health Checks
 
@@ -617,7 +621,7 @@ GET /api/admin/webhooks/queue/stats
 }
 ```
 
-***
+---
 
 ## Troubleshooting
 
@@ -625,76 +629,76 @@ GET /api/admin/webhooks/queue/stats
 
 **Webhook not receiving events:**
 
-1.  Check webhook status is "active"
-2.  Verify URL is correct and accessible
-3.  Check firewall/network settings
-4.  Verify signature secret is correct
-5.  Check platform-specific configuration
+1. Check webhook status is "active"
+2. Verify URL is correct and accessible
+3. Check firewall/network settings
+4. Verify signature secret is correct
+5. Check platform-specific configuration
 
 **Signature verification failing:**
 
-1.  Ensure secret matches on both sides
-2.  Check payload is not modified before verification
-3.  Verify using raw request body (not parsed JSON)
-4.  Check timestamp for Slack webhooks (max 5 minutes old)
+1. Ensure secret matches on both sides
+2. Check payload is not modified before verification
+3. Verify using raw request body (not parsed JSON)
+4. Check timestamp for Slack webhooks (max 5 minutes old)
 
 **High failure rate:**
 
-1.  Check target service availability
-2.  Review response status codes
-3.  Increase timeout if needed
-4.  Verify payload format is correct
-5.  Check rate limits on target service
+1. Check target service availability
+2. Review response status codes
+3. Increase timeout if needed
+4. Verify payload format is correct
+5. Check rate limits on target service
 
 **Messages not appearing in channel:**
 
-1.  Verify webhook has permission to post
-2.  Check channel mapping is configured
-3.  Ensure system user exists
-4.  Review webhook delivery logs
-5.  Check GraphQL mutations for errors
+1. Verify webhook has permission to post
+2. Check channel mapping is configured
+3. Ensure system user exists
+4. Review webhook delivery logs
+5. Check GraphQL mutations for errors
 
-***
+---
 
 ## Performance
 
 ### Throughput
 
-*   Incoming webhooks: 60 req/min per IP (configurable)
-*   Outgoing webhooks: 100 req/min per webhook
-*   Queue processing: 10 concurrent deliveries
-*   Average latency: <200ms for incoming, <1s for outgoing
+- Incoming webhooks: 60 req/min per IP (configurable)
+- Outgoing webhooks: 100 req/min per webhook
+- Queue processing: 10 concurrent deliveries
+- Average latency: <200ms for incoming, <1s for outgoing
 
 ### Scaling
 
 For high-volume deployments:
 
-1.  **Horizontal scaling**: Deploy multiple webhook workers
-2.  **Redis cluster**: Use Redis cluster for queue distribution
-3.  **Database optimization**: Add indexes on webhook\_id, status, created\_at
-4.  **CDN/Load balancer**: Distribute incoming webhook requests
-5.  **Batch processing**: Group outgoing webhook deliveries
+1. **Horizontal scaling**: Deploy multiple webhook workers
+2. **Redis cluster**: Use Redis cluster for queue distribution
+3. **Database optimization**: Add indexes on webhook_id, status, created_at
+4. **CDN/Load balancer**: Distribute incoming webhook requests
+5. **Batch processing**: Group outgoing webhook deliveries
 
-***
+---
 
 ## Examples
 
 See `/examples/webhooks/` for complete examples:
 
-*   `incoming-basic.sh` - Simple incoming webhook
-*   `incoming-rich.sh` - Rich embeds and attachments
-*   `outgoing-server.js` - Express server receiving outgoing webhooks
-*   `signature-verify.ts` - Signature verification examples
-*   `slack-integration/` - Complete Slack app example
-*   `github-integration/` - GitHub webhook handler
-*   `jira-integration/` - Jira webhook handler
+- `incoming-basic.sh` - Simple incoming webhook
+- `incoming-rich.sh` - Rich embeds and attachments
+- `outgoing-server.js` - Express server receiving outgoing webhooks
+- `signature-verify.ts` - Signature verification examples
+- `slack-integration/` - Complete Slack app example
+- `github-integration/` - GitHub webhook handler
+- `jira-integration/` - Jira webhook handler
 
-***
+---
 
 ## Support
 
 For issues and questions:
 
-*   GitHub Issues: https://github.com/your-org/nself-chat/issues
-*   Documentation: https://docs.nself-chat.com/webhooks
-*   Discord: https://discord.gg/nself-chat
+- GitHub Issues: https://github.com/your-org/nself-chat/issues
+- Documentation: https://docs.nself-chat.com/webhooks
+- Discord: https://discord.gg/nself-chat

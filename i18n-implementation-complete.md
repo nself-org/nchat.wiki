@@ -8,7 +8,7 @@
 
 This document details the complete, production-ready internationalization (i18n) system implemented for nself-chat. The system provides comprehensive multi-language support with advanced features including RTL support, pluralization, date/time localization, number formatting, lazy loading, and browser language detection.
 
-***
+---
 
 ## Implementation Status
 
@@ -16,24 +16,24 @@ This document details the complete, production-ready internationalization (i18n)
 
 #### 1. Translation System (`src/lib/i18n/`)
 
-*   **translator.ts** - Core translation engine with interpolation, pluralization, and fallbacks
-*   **i18n-config.ts** - Central configuration with environment-aware settings
-*   **locales.ts** - Locale registry with metadata for 9 supported languages
-*   **language-detector.ts** - Auto-detection from browser, cookies, localStorage, URL, and headers
-*   **plurals.ts** - CLDR-compliant pluralization rules for all supported languages
-*   **date-formats.ts** - Date/time formatting with relative times and locale-aware patterns
-*   **number-formats.ts** - Number, currency, percentage, bytes, and compact formatting
-*   **rtl.ts** - Right-to-left (RTL) support with automatic layout mirroring
-*   **index.ts** - Unified export module
+- **translator.ts** - Core translation engine with interpolation, pluralization, and fallbacks
+- **i18n-config.ts** - Central configuration with environment-aware settings
+- **locales.ts** - Locale registry with metadata for 9 supported languages
+- **language-detector.ts** - Auto-detection from browser, cookies, localStorage, URL, and headers
+- **plurals.ts** - CLDR-compliant pluralization rules for all supported languages
+- **date-formats.ts** - Date/time formatting with relative times and locale-aware patterns
+- **number-formats.ts** - Number, currency, percentage, bytes, and compact formatting
+- **rtl.ts** - Right-to-left (RTL) support with automatic layout mirroring
+- **index.ts** - Unified export module
 
 #### 2. React Integration (`src/hooks/`)
 
-*   **use-translation.ts** - React hook for translations with namespaces and interpolation
-*   **use-locale.ts** - React hook for locale management and formatting utilities
+- **use-translation.ts** - React hook for translations with namespaces and interpolation
+- **use-locale.ts** - React hook for locale management and formatting utilities
 
 #### 3. State Management (`src/stores/`)
 
-*   **locale-store.ts** - Zustand store with persistence and lazy loading
+- **locale-store.ts** - Zustand store with persistence and lazy loading
 
 #### 4. Translation Files (`src/locales/`)
 
@@ -56,7 +56,7 @@ This document details the complete, production-ready internationalization (i18n)
 | Portuguese           | `pt` | 40%    | Needs auth/errors/admin/settings               |
 | Russian              | `ru` | 40%    | Needs auth/errors/admin/settings               |
 
-***
+---
 
 ## Features Implemented
 
@@ -77,12 +77,12 @@ t('errors:network.offline') // "You are offline"
 
 **Key Categories:**
 
-*   **common.json** - General UI, buttons, navigation, validation, status
-*   **chat.json** - Messages, channels, threads, reactions, presence
-*   **settings.json** - User preferences, profile, account, appearance
-*   **admin.json** - Dashboard, users, roles, analytics, moderation
-*   **auth.json** - Sign in/up, passwords, 2FA, SSO, sessions
-*   **errors.json** - Network, HTTP, validation, permissions, files
+- **common.json** - General UI, buttons, navigation, validation, status
+- **chat.json** - Messages, channels, threads, reactions, presence
+- **settings.json** - User preferences, profile, account, appearance
+- **admin.json** - Dashboard, users, roles, analytics, moderation
+- **auth.json** - Sign in/up, passwords, 2FA, SSO, sessions
+- **errors.json** - Network, HTTP, validation, permissions, files
 
 ### 2. Interpolation
 
@@ -208,12 +208,12 @@ const styles = rtlStyles({
 
 **Detection sources (in priority order):**
 
-1.  Cookie (`NCHAT_LOCALE`)
-2.  LocalStorage (`nchat-locale`)
-3.  URL query parameter (`?lang=es`)
-4.  Browser navigator languages
-5.  HTML `lang` attribute
-6.  Default locale (`en`)
+1. Cookie (`NCHAT_LOCALE`)
+2. LocalStorage (`nchat-locale`)
+3. URL query parameter (`?lang=es`)
+4. Browser navigator languages
+5. HTML `lang` attribute
+6. Default locale (`en`)
 
 **Server-side detection:**
 
@@ -305,74 +305,76 @@ function ChatPage() {
 }
 ```
 
-***
+---
 
 ## File Structure
 
-    src/
-    ├── lib/i18n/                           # Core i18n library
-    │   ├── index.ts                        # Main exports
-    │   ├── i18n-config.ts                  # Configuration
-    │   ├── translator.ts                   # Translation engine
-    │   ├── locales.ts                      # Locale registry
-    │   ├── language-detector.ts            # Auto-detection
-    │   ├── plurals.ts                      # Pluralization rules
-    │   ├── date-formats.ts                 # Date/time formatting
-    │   ├── number-formats.ts               # Number formatting
-    │   ├── rtl.ts                          # RTL support
-    │   └── __tests__/                      # Unit tests (8 files)
-    ├── hooks/
-    │   ├── use-translation.ts              # Translation hook
-    │   ├── use-locale.ts                   # Locale hook
-    │   └── __tests__/                      # Hook tests
-    ├── stores/
-    │   ├── locale-store.ts                 # Zustand locale store
-    │   └── __tests__/                      # Store tests
-    └── locales/                            # Translation files
-        ├── README.md                       # Translation guide
-        ├── en/                             # English (100%)
-        │   ├── common.json                 # ✅ Complete
-        │   ├── chat.json                   # ✅ Complete
-        │   ├── settings.json               # ✅ Complete
-        │   ├── admin.json                  # ✅ Complete
-        │   ├── auth.json                   # ✅ Complete
-        │   └── errors.json                 # ✅ Complete
-        ├── de/                             # German (100%)
-        │   ├── common.json                 # ✅ Complete
-        │   ├── chat.json                   # ✅ Complete
-        │   ├── settings.json               # ✅ Complete
-        │   ├── admin.json                  # ✅ Complete
-        │   ├── auth.json                   # ✅ Complete
-        │   └── errors.json                 # ✅ Complete
-        ├── ja/                             # Japanese (100%)
-        │   ├── common.json                 # ✅ Complete
-        │   ├── chat.json                   # ✅ Complete
-        │   ├── settings.json               # ✅ Complete
-        │   ├── admin.json                  # ✅ Complete
-        │   ├── auth.json                   # ✅ Complete
-        │   └── errors.json                 # ✅ Complete
-        ├── es/                             # Spanish (60%)
-        │   ├── common.json                 # ✅ Complete
-        │   ├── chat.json                   # ✅ Complete
-        │   └── settings.json               # ✅ Complete
-        ├── fr/                             # French (60%)
-        │   ├── common.json                 # ✅ Complete
-        │   ├── chat.json                   # ✅ Complete
-        │   └── settings.json               # ✅ Complete
-        ├── ar/                             # Arabic (40%, RTL)
-        │   ├── common.json                 # ✅ Complete
-        │   └── chat.json                   # ✅ Complete
-        ├── zh/                             # Chinese (40%)
-        │   ├── common.json                 # ✅ Complete
-        │   └── chat.json                   # ✅ Complete
-        ├── pt/                             # Portuguese (40%)
-        │   ├── common.json                 # ✅ Complete
-        │   └── chat.json                   # ✅ Complete
-        └── ru/                             # Russian (40%)
-            ├── common.json                 # ✅ Complete
-            └── chat.json                   # ✅ Complete
+```
+src/
+├── lib/i18n/                           # Core i18n library
+│   ├── index.ts                        # Main exports
+│   ├── i18n-config.ts                  # Configuration
+│   ├── translator.ts                   # Translation engine
+│   ├── locales.ts                      # Locale registry
+│   ├── language-detector.ts            # Auto-detection
+│   ├── plurals.ts                      # Pluralization rules
+│   ├── date-formats.ts                 # Date/time formatting
+│   ├── number-formats.ts               # Number formatting
+│   ├── rtl.ts                          # RTL support
+│   └── __tests__/                      # Unit tests (8 files)
+├── hooks/
+│   ├── use-translation.ts              # Translation hook
+│   ├── use-locale.ts                   # Locale hook
+│   └── __tests__/                      # Hook tests
+├── stores/
+│   ├── locale-store.ts                 # Zustand locale store
+│   └── __tests__/                      # Store tests
+└── locales/                            # Translation files
+    ├── README.md                       # Translation guide
+    ├── en/                             # English (100%)
+    │   ├── common.json                 # ✅ Complete
+    │   ├── chat.json                   # ✅ Complete
+    │   ├── settings.json               # ✅ Complete
+    │   ├── admin.json                  # ✅ Complete
+    │   ├── auth.json                   # ✅ Complete
+    │   └── errors.json                 # ✅ Complete
+    ├── de/                             # German (100%)
+    │   ├── common.json                 # ✅ Complete
+    │   ├── chat.json                   # ✅ Complete
+    │   ├── settings.json               # ✅ Complete
+    │   ├── admin.json                  # ✅ Complete
+    │   ├── auth.json                   # ✅ Complete
+    │   └── errors.json                 # ✅ Complete
+    ├── ja/                             # Japanese (100%)
+    │   ├── common.json                 # ✅ Complete
+    │   ├── chat.json                   # ✅ Complete
+    │   ├── settings.json               # ✅ Complete
+    │   ├── admin.json                  # ✅ Complete
+    │   ├── auth.json                   # ✅ Complete
+    │   └── errors.json                 # ✅ Complete
+    ├── es/                             # Spanish (60%)
+    │   ├── common.json                 # ✅ Complete
+    │   ├── chat.json                   # ✅ Complete
+    │   └── settings.json               # ✅ Complete
+    ├── fr/                             # French (60%)
+    │   ├── common.json                 # ✅ Complete
+    │   ├── chat.json                   # ✅ Complete
+    │   └── settings.json               # ✅ Complete
+    ├── ar/                             # Arabic (40%, RTL)
+    │   ├── common.json                 # ✅ Complete
+    │   └── chat.json                   # ✅ Complete
+    ├── zh/                             # Chinese (40%)
+    │   ├── common.json                 # ✅ Complete
+    │   └── chat.json                   # ✅ Complete
+    ├── pt/                             # Portuguese (40%)
+    │   ├── common.json                 # ✅ Complete
+    │   └── chat.json                   # ✅ Complete
+    └── ru/                             # Russian (40%)
+        ├── common.json                 # ✅ Complete
+        └── chat.json                   # ✅ Complete
+```
 
-***
+---
 
 ## Configuration
 
@@ -428,7 +430,7 @@ export const i18nConfig = {
 }
 ```
 
-***
+---
 
 ## Usage Examples
 
@@ -570,7 +572,7 @@ export function ErrorBoundary({ error }) {
 }
 ```
 
-***
+---
 
 ## Testing
 
@@ -590,71 +592,71 @@ pnpm test:watch src/lib/i18n
 
 **Test files:**
 
-*   `i18n-config.test.ts`
-*   `translator.test.ts`
-*   `locales.test.ts`
-*   `language-detector.test.ts`
-*   `plurals.test.ts`
-*   `date-formats.test.ts`
-*   `number-formats.test.ts`
-*   `rtl.test.ts`
-*   `use-translation.test.ts`
-*   `use-locale.test.ts`
-*   `locale-store.test.ts`
+- `i18n-config.test.ts`
+- `translator.test.ts`
+- `locales.test.ts`
+- `language-detector.test.ts`
+- `plurals.test.ts`
+- `date-formats.test.ts`
+- `number-formats.test.ts`
+- `rtl.test.ts`
+- `use-translation.test.ts`
+- `use-locale.test.ts`
+- `locale-store.test.ts`
 
 ### Manual Testing Checklist
 
-*   \[ ] Switch between all supported languages
-*   \[ ] Test RTL layout with Arabic
-*   \[ ] Verify date/time formatting in each locale
-*   \[ ] Test pluralization with different counts
-*   \[ ] Verify number and currency formatting
-*   \[ ] Test lazy loading of namespaces
-*   \[ ] Verify browser language detection
-*   \[ ] Test persistence across page reloads
-*   \[ ] Verify missing translation fallbacks
-*   \[ ] Test interpolation with special characters
+- [ ] Switch between all supported languages
+- [ ] Test RTL layout with Arabic
+- [ ] Verify date/time formatting in each locale
+- [ ] Test pluralization with different counts
+- [ ] Verify number and currency formatting
+- [ ] Test lazy loading of namespaces
+- [ ] Verify browser language detection
+- [ ] Test persistence across page reloads
+- [ ] Verify missing translation fallbacks
+- [ ] Test interpolation with special characters
 
-***
+---
 
 ## Performance
 
 ### Bundle Size Impact
 
-*   **Core library**: ~15 KB (minified + gzipped)
-*   **Per locale file**: ~5-10 KB (lazy loaded)
-*   **Initial bundle**: Only default locale (en) loaded
-*   **On-demand**: Additional locales loaded when switched
+- **Core library**: ~15 KB (minified + gzipped)
+- **Per locale file**: ~5-10 KB (lazy loaded)
+- **Initial bundle**: Only default locale (en) loaded
+- **On-demand**: Additional locales loaded when switched
 
 ### Optimization Strategies
 
-1.  **Lazy Loading** - Namespaces loaded on-demand
-2.  **Code Splitting** - Translation files split by locale
-3.  **Caching** - Translations cached in memory and localStorage
-4.  **Tree Shaking** - Unused locales excluded from bundle
-5.  **Compression** - JSON files compressed by Next.js
+1. **Lazy Loading** - Namespaces loaded on-demand
+2. **Code Splitting** - Translation files split by locale
+3. **Caching** - Translations cached in memory and localStorage
+4. **Tree Shaking** - Unused locales excluded from bundle
+5. **Compression** - JSON files compressed by Next.js
 
-***
+---
 
 ## Accessibility (a11y)
 
-1.  **Screen Readers** - Proper `lang` attribute on `<html>`
-2.  **ARIA Labels** - Translated aria-label attributes
-3.  **RTL Support** - Proper text direction for screen readers
-4.  **Focus Management** - RTL-aware focus order
-5.  **Keyboard Navigation** - Works with all locales
+1. **Screen Readers** - Proper `lang` attribute on `<html>`
+2. **ARIA Labels** - Translated aria-label attributes
+3. **RTL Support** - Proper text direction for screen readers
+4. **Focus Management** - RTL-aware focus order
+5. **Keyboard Navigation** - Works with all locales
 
-***
+---
 
 ## Browser Support
 
-*   ✅ Chrome 90+
-*   ✅ Firefox 88+
-*   ✅ Safari 14+
-*   ✅ Edge 90+
-*   ✅ Mobile browsers (iOS Safari, Chrome Android)
+- ✅ Chrome 90+
+- ✅ Firefox 88+
+- ✅ Safari 14+
+- ✅ Edge 90+
+- ✅ Mobile browsers (iOS Safari, Chrome Android)
 
-***
+---
 
 ## Migration Guide
 
@@ -675,39 +677,39 @@ t('key', { value: 'x' })
 setLocale('es')
 ```
 
-***
+---
 
 ## Future Enhancements
 
 ### Planned Features
 
-1.  **Translation Management**
-    *   \[ ] Admin UI for editing translations
-    *   \[ ] Export/import translation files
-    *   \[ ] Translation completion tracking
-    *   \[ ] Crowdsourced translation platform
+1. **Translation Management**
+   - [ ] Admin UI for editing translations
+   - [ ] Export/import translation files
+   - [ ] Translation completion tracking
+   - [ ] Crowdsourced translation platform
 
-2.  **Additional Languages**
-    *   \[ ] Hebrew (RTL)
-    *   \[ ] Hindi
-    *   \[ ] Korean
-    *   \[ ] Italian
-    *   \[ ] Dutch
+2. **Additional Languages**
+   - [ ] Hebrew (RTL)
+   - [ ] Hindi
+   - [ ] Korean
+   - [ ] Italian
+   - [ ] Dutch
 
-3.  **Advanced Features**
-    *   \[ ] Gender-specific translations
-    *   \[ ] Regional variants (en-US, en-GB, pt-BR, pt-PT)
-    *   \[ ] Translation memory
-    *   \[ ] Machine translation integration
-    *   \[ ] A/B testing for translations
+3. **Advanced Features**
+   - [ ] Gender-specific translations
+   - [ ] Regional variants (en-US, en-GB, pt-BR, pt-PT)
+   - [ ] Translation memory
+   - [ ] Machine translation integration
+   - [ ] A/B testing for translations
 
-4.  **Developer Tools**
-    *   \[ ] VS Code extension for translation keys
-    *   \[ ] CLI tool for managing translations
-    *   \[ ] Translation key linting
-    *   \[ ] Unused key detection
+4. **Developer Tools**
+   - [ ] VS Code extension for translation keys
+   - [ ] CLI tool for managing translations
+   - [ ] Translation key linting
+   - [ ] Unused key detection
 
-***
+---
 
 ## Troubleshooting
 
@@ -761,29 +763,29 @@ debug: true // Shows warnings for missing keys
 // 3. Key itself
 ```
 
-***
+---
 
 ## Resources
 
 ### Documentation
 
-*   Full i18n Guide: `/docs/guides/internationalization.md`
-*   Translation Guide: `/src/locales/README.md`
-*   API Reference: `/docs/api/i18n.md`
+- Full i18n Guide: `/docs/guides/internationalization.md`
+- Translation Guide: `/src/locales/README.md`
+- API Reference: `/docs/api/i18n.md`
 
 ### External Resources
 
-*   [CLDR Plural Rules](https://cldr.unicode.org/index/cldr-spec/plural-rules)
-*   [ISO 639-1 Language Codes](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)
-*   [Unicode BCP 47](https://unicode.org/reports/tr35/#BCP_47_Conformance)
-*   [Intl API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl)
+- [CLDR Plural Rules](https://cldr.unicode.org/index/cldr-spec/plural-rules)
+- [ISO 639-1 Language Codes](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)
+- [Unicode BCP 47](https://unicode.org/reports/tr35/#BCP_47_Conformance)
+- [Intl API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl)
 
 ### Tools
 
-*   [date-fns](https://date-fns.org/) - Date formatting
-*   [Intl.NumberFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat) - Number formatting
+- [date-fns](https://date-fns.org/) - Date formatting
+- [Intl.NumberFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat) - Number formatting
 
-***
+---
 
 ## Conclusion
 
@@ -803,7 +805,7 @@ The nself-chat i18n system is a complete, production-ready internationalization 
 
 The system is fully integrated into the application and ready for use. Additional languages can be added by following the guide in `/src/locales/README.md`.
 
-***
+---
 
 **Maintained by**: nself-chat i18n Team
 **Last Updated**: February 1, 2026

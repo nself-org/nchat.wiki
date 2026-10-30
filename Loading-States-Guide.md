@@ -42,71 +42,71 @@ Complete implementation of loading states and skeleton screens for nself-chat.
 
 ### 1. Skeleton Screens ✅
 
-*   Message list skeleton
-*   Channel list skeleton
-*   User profile skeleton
-*   Settings skeleton
-*   Search results skeleton
-*   Matches content shape for smooth transitions
+- Message list skeleton
+- Channel list skeleton
+- User profile skeleton
+- Settings skeleton
+- Search results skeleton
+- Matches content shape for smooth transitions
 
 ### 2. Loading Indicators ✅
 
-*   Inline spinner (for buttons)
-*   Full-page spinner
-*   Button spinner
-*   Progress bar (linear & circular)
-*   Shimmer effect
-*   Step progress indicator
+- Inline spinner (for buttons)
+- Full-page spinner
+- Button spinner
+- Progress bar (linear & circular)
+- Shimmer effect
+- Step progress indicator
 
 ### 3. Loading Patterns ✅
 
-*   Suspense boundaries
-*   Lazy loading with retry
-*   Incremental loading
-*   Optimistic updates
-*   Resource caching
+- Suspense boundaries
+- Lazy loading with retry
+- Incremental loading
+- Optimistic updates
+- Resource caching
 
 ### 4. Loading States ✅
 
-*   Initial page load
-*   Data fetching
-*   Infinite scroll
-*   File uploads
-*   Form submissions
-*   Search queries
+- Initial page load
+- Data fetching
+- Infinite scroll
+- File uploads
+- Form submissions
+- Search queries
 
 ### 5. Progress Components ✅
 
-*   Linear progress bars
-*   Circular progress
-*   Step indicators
-*   Upload progress with file info
-*   Indeterminate progress
+- Linear progress bars
+- Circular progress
+- Step indicators
+- Upload progress with file info
+- Indeterminate progress
 
 ### 6. State Management ✅
 
-*   LoadingState component
-*   DataWrapper (single items)
-*   ListWrapper (arrays)
-*   Empty states
-*   Error states with retry
+- LoadingState component
+- DataWrapper (single items)
+- ListWrapper (arrays)
+- Empty states
+- Error states with retry
 
 ### 7. Optimistic Updates ✅
 
-*   useOptimistic hook
-*   useOptimisticList hook
-*   withOptimisticUpdate utility
-*   OptimisticMessageSender
-*   Retry mechanism
+- useOptimistic hook
+- useOptimisticList hook
+- withOptimisticUpdate utility
+- OptimisticMessageSender
+- Retry mechanism
 
 ### 8. Suspense Helpers ✅
 
-*   Type-safe lazy loading
-*   Named export lazy loading
-*   Retry with exponential backoff
-*   Resource creation
-*   Resource caching
-*   Suspense-compatible fetching
+- Type-safe lazy loading
+- Named export lazy loading
+- Retry with exponential backoff
+- Resource creation
+- Resource caching
+- Suspense-compatible fetching
 
 ## Quick Start
 
@@ -182,41 +182,41 @@ import {
 
 ### ✅ Do
 
-*   Match skeleton shape to actual content
-*   Provide specific loading messages
-*   Show progress for long operations
-*   Handle errors with retry options
-*   Use optimistic updates for instant feedback
-*   Ensure accessibility (aria-labels, roles)
+- Match skeleton shape to actual content
+- Provide specific loading messages
+- Show progress for long operations
+- Handle errors with retry options
+- Use optimistic updates for instant feedback
+- Ensure accessibility (aria-labels, roles)
 
 ### ❌ Don't
 
-*   Use generic "Loading..." everywhere
-*   Show spinners without context
-*   Block entire UI for small operations
-*   Forget error states
-*   Re-mount components unnecessarily
+- Use generic "Loading..." everywhere
+- Show spinners without context
+- Block entire UI for small operations
+- Forget error states
+- Re-mount components unnecessarily
 
 ## Accessibility
 
 All loading components include:
 
-*   ARIA labels
-*   Role attributes
-*   Screen reader announcements
-*   Keyboard navigation support
-*   Focus management
+- ARIA labels
+- Role attributes
+- Screen reader announcements
+- Keyboard navigation support
+- Focus management
 
 ## Performance
 
 Optimizations included:
 
-*   Lazy loading components
-*   Suspense boundaries
-*   Skeleton transitions
-*   Optimistic updates
-*   Resource caching
-*   Retry mechanisms
+- Lazy loading components
+- Suspense boundaries
+- Skeleton transitions
+- Optimistic updates
+- Resource caching
+- Retry mechanisms
 
 ## Testing
 
@@ -236,10 +236,10 @@ test('renders skeleton', () => {
 
 All loading states respect:
 
-*   `prefers-reduced-motion`
-*   Accessibility settings
-*   Custom animation durations
-*   Smooth transitions
+- `prefers-reduced-motion`
+- Accessibility settings
+- Custom animation durations
+- Smooth transitions
 
 ## Documentation
 
@@ -252,10 +252,10 @@ All components and utilities are fully typed with TypeScript generics where appr
 
 ## Browser Support
 
-*   Modern browsers (Chrome, Firefox, Safari, Edge)
-*   IE11 not supported (uses modern CSS animations)
-*   Mobile browsers (iOS Safari, Chrome Mobile)
-*   Progressive enhancement for older browsers
+- Modern browsers (Chrome, Firefox, Safari, Edge)
+- IE11 not supported (uses modern CSS animations)
+- Mobile browsers (iOS Safari, Chrome Mobile)
+- Progressive enhancement for older browsers
 
 ## Summary
 

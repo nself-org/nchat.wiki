@@ -4,13 +4,13 @@
 **Status**: Phase 2 - Plugin Installation
 **nself CLI Version**: v0.9.8
 
-***
+---
 
 ## Overview
 
 This document inventories all ɳPlugins required for ɳChat functionality. Each plugin provides specific backend capabilities that the Next.js frontend integrates with.
 
-***
+---
 
 ## Plugin Architecture
 
@@ -28,7 +28,7 @@ nself restart
 
 **Integration**: Frontend connects via API routes in `src/app/api/` that proxy to plugin services
 
-***
+---
 
 ## Required Plugins for ɳChat
 
@@ -41,11 +41,11 @@ nself restart
 
 **Purpose**:
 
-*   WebSocket server for real-time messaging
-*   Presence tracking (online/away/dnd/offline)
-*   Typing indicators
-*   Live message delivery
-*   Room management
+- WebSocket server for real-time messaging
+- Presence tracking (online/away/dnd/offline)
+- Typing indicators
+- Live message delivery
+- Room management
 
 **Environment Variables**:
 
@@ -64,14 +64,14 @@ REALTIME_REDIS_DB=1
 
 **Frontend Integration**:
 
-*   `src/services/realtime/` (already created)
-*   `src/hooks/use-realtime.ts`
-*   `src/hooks/use-realtime-presence.ts`
-*   `src/hooks/use-realtime-typing.ts`
+- `src/services/realtime/` (already created)
+- `src/hooks/use-realtime.ts`
+- `src/hooks/use-realtime-presence.ts`
+- `src/hooks/use-realtime-typing.ts`
 
 **Dependencies**: Redis (already in stack)
 
-***
+---
 
 ### 2. Notifications Plugin (CRITICAL)
 
@@ -82,11 +82,11 @@ REALTIME_REDIS_DB=1
 
 **Purpose**:
 
-*   Push notifications (FCM, APNS)
-*   Email notifications (SMTP, SendGrid)
-*   SMS notifications (Twilio)
-*   In-app notification center
-*   Notification preferences
+- Push notifications (FCM, APNS)
+- Email notifications (SMTP, SendGrid)
+- SMS notifications (Twilio)
+- In-app notification center
+- Notification preferences
 
 **Environment Variables**:
 
@@ -104,13 +104,13 @@ NOTIFICATIONS_FROM_NAME=nself Chat
 
 **Frontend Integration**:
 
-*   `src/services/notifications/` (already created)
-*   `src/app/api/notifications/`
-*   `src/components/notifications/`
+- `src/services/notifications/` (already created)
+- `src/app/api/notifications/`
+- `src/components/notifications/`
 
 **Dependencies**: Mailpit (dev), SMTP (prod)
 
-***
+---
 
 ### 3. Jobs Plugin (HIGH PRIORITY)
 
@@ -121,12 +121,12 @@ NOTIFICATIONS_FROM_NAME=nself Chat
 
 **Purpose**:
 
-*   Background job queue (BullMQ)
-*   Scheduled tasks (cron)
-*   Message cleanup
-*   Database backups
-*   Analytics generation
-*   Email digests
+- Background job queue (BullMQ)
+- Scheduled tasks (cron)
+- Message cleanup
+- Database backups
+- Analytics generation
+- Email digests
 
 **Environment Variables**:
 
@@ -150,15 +150,15 @@ JOBS_GENERATE_ANALYTICS_SCHEDULE="0 0 * * *"
 
 **Frontend Integration**:
 
-*   `src/services/jobs/` (already created)
-*   `src/hooks/use-job-queue.ts`
-*   `src/hooks/use-job-status.ts`
+- `src/services/jobs/` (already created)
+- `src/hooks/use-job-queue.ts`
+- `src/hooks/use-job-status.ts`
 
 **Dashboard**: BullMQ Dashboard at `http://queues.localhost:4200`
 
 **Dependencies**: Redis (already in stack)
 
-***
+---
 
 ### 4. File Processing Plugin (HIGH PRIORITY)
 
@@ -169,11 +169,11 @@ JOBS_GENERATE_ANALYTICS_SCHEDULE="0 0 * * *"
 
 **Purpose**:
 
-*   Image resizing and optimization
-*   Video thumbnail generation
-*   Document preview (PDF, Office)
-*   EXIF metadata stripping
-*   Virus scanning
+- Image resizing and optimization
+- Video thumbnail generation
+- Document preview (PDF, Office)
+- EXIF metadata stripping
+- Virus scanning
 
 **Environment Variables**:
 
@@ -196,13 +196,13 @@ FILE_PROCESSING_VIDEO_THUMBNAIL_TIME=1
 
 **Frontend Integration**:
 
-*   `src/services/files/` (already created)
-*   `src/app/api/files/`
-*   `src/components/files/`
+- `src/services/files/` (already created)
+- `src/app/api/files/`
+- `src/components/files/`
 
 **Dependencies**: MinIO (already in stack)
 
-***
+---
 
 ### 5. ID.me Plugin (MEDIUM PRIORITY)
 
@@ -213,10 +213,10 @@ FILE_PROCESSING_VIDEO_THUMBNAIL_TIME=1
 
 **Purpose**:
 
-*   Identity verification
-*   Specialized login (military, students, teachers)
-*   OAuth 2.0 integration
-*   Group affiliation verification
+- Identity verification
+- Specialized login (military, students, teachers)
+- OAuth 2.0 integration
+- Group affiliation verification
 
 **Environment Variables**:
 
@@ -230,15 +230,15 @@ IDME_SCOPE=openid,profile,email
 
 **Frontend Integration**:
 
-*   `src/app/api/auth/oauth/callback/route.ts` (already exists)
-*   `src/config/auth.config.ts` (ID.me provider config)
+- `src/app/api/auth/oauth/callback/route.ts` (already exists)
+- `src/config/auth.config.ts` (ID.me provider config)
 
 **Setup Requirements**:
 
-*   ID.me developer account
-*   OAuth application credentials
+- ID.me developer account
+- OAuth application credentials
 
-***
+---
 
 ### 6. Stripe Plugin (LOW PRIORITY - Future)
 
@@ -249,11 +249,11 @@ IDME_SCOPE=openid,profile,email
 
 **Purpose**:
 
-*   Payment processing
-*   Subscription management
-*   Invoice generation
-*   Webhook handling
-*   Customer portal
+- Payment processing
+- Subscription management
+- Invoice generation
+- Webhook handling
+- Customer portal
 
 **Environment Variables**:
 
@@ -266,17 +266,17 @@ STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
 
 **Frontend Integration**:
 
-*   `src/app/api/billing/` (to be created)
-*   Stripe Elements integration
+- `src/app/api/billing/` (to be created)
+- Stripe Elements integration
 
 **Setup Requirements**:
 
-*   Stripe account
-*   API keys
+- Stripe account
+- API keys
 
 **Note**: Not required for MVP, but needed for monetization
 
-***
+---
 
 ### 7. GitHub Plugin (LOW PRIORITY - Integration)
 
@@ -287,11 +287,11 @@ STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
 
 **Purpose**:
 
-*   Repository integration
-*   Issue/PR notifications
-*   Commit notifications
-*   Code snippet embeds
-*   OAuth authentication
+- Repository integration
+- Issue/PR notifications
+- Commit notifications
+- Code snippet embeds
+- OAuth authentication
 
 **Environment Variables**:
 
@@ -304,17 +304,17 @@ GITHUB_WEBHOOK_SECRET=${GITHUB_WEBHOOK_SECRET}
 
 **Frontend Integration**:
 
-*   `src/app/api/integrations/github/` (to be created)
-*   Webhook receiver
+- `src/app/api/integrations/github/` (to be created)
+- Webhook receiver
 
 **Setup Requirements**:
 
-*   GitHub OAuth App
-*   GitHub App (for webhooks)
+- GitHub OAuth App
+- GitHub App (for webhooks)
 
 **Note**: Nice-to-have for developer teams
 
-***
+---
 
 ### 8. Shopify Plugin (LOW PRIORITY - E-commerce)
 
@@ -325,10 +325,10 @@ GITHUB_WEBHOOK_SECRET=${GITHUB_WEBHOOK_SECRET}
 
 **Purpose**:
 
-*   E-commerce store sync
-*   Order notifications
-*   Product embeds
-*   Customer support chat
+- E-commerce store sync
+- Order notifications
+- Product embeds
+- Customer support chat
 
 **Environment Variables**:
 
@@ -341,113 +341,113 @@ SHOPIFY_SCOPES=read_products,read_orders
 
 **Frontend Integration**:
 
-*   `src/app/api/integrations/shopify/` (to be created)
+- `src/app/api/integrations/shopify/` (to be created)
 
 **Setup Requirements**:
 
-*   Shopify Partner account
-*   App credentials
+- Shopify Partner account
+- App credentials
 
 **Note**: Optional for e-commerce use cases
 
-***
+---
 
 ## Installation Priority
 
 ### Phase 1: Core Communication (MUST HAVE)
 
-1.  **Realtime** - Required for chat functionality
-2.  **Notifications** - Required for user engagement
-3.  **Jobs** - Required for background tasks
-4.  **File Processing** - Required for media sharing
+1. **Realtime** - Required for chat functionality
+2. **Notifications** - Required for user engagement
+3. **Jobs** - Required for background tasks
+4. **File Processing** - Required for media sharing
 
 ### Phase 2: Authentication Enhancement (SHOULD HAVE)
 
-5.  **ID.me** - Enables specialized identity verification
+5. **ID.me** - Enables specialized identity verification
 
 ### Phase 3: Monetization & Integrations (NICE TO HAVE)
 
-6.  **Stripe** - When billing is needed
-7.  **GitHub** - For developer community features
-8.  **Shopify** - For e-commerce use cases
+6. **Stripe** - When billing is needed
+7. **GitHub** - For developer community features
+8. **Shopify** - For e-commerce use cases
 
-***
+---
 
 ## Installation Checklist
 
 ### Pre-Installation
 
-*   \[x] nself CLI v0.9.8 installed
-*   \[x] Backend folder exists (`backend/`)
-*   \[x] Docker and Docker Compose available
-*   \[ ] Backend services running
+- [x] nself CLI v0.9.8 installed
+- [x] Backend folder exists (`backend/`)
+- [x] Docker and Docker Compose available
+- [ ] Backend services running
 
 ### Core Plugins (Phase 1)
 
-*   \[ ] Realtime plugin installed
-*   \[ ] Realtime plugin configured
-*   \[ ] Realtime plugin tested
-*   \[ ] Notifications plugin installed
-*   \[ ] Notifications plugin configured
-*   \[ ] Notifications plugin tested
-*   \[ ] Jobs plugin installed
-*   \[ ] Jobs plugin configured
-*   \[ ] Jobs plugin tested
-*   \[ ] File Processing plugin installed
-*   \[ ] File Processing plugin configured
-*   \[ ] File Processing plugin tested
+- [ ] Realtime plugin installed
+- [ ] Realtime plugin configured
+- [ ] Realtime plugin tested
+- [ ] Notifications plugin installed
+- [ ] Notifications plugin configured
+- [ ] Notifications plugin tested
+- [ ] Jobs plugin installed
+- [ ] Jobs plugin configured
+- [ ] Jobs plugin tested
+- [ ] File Processing plugin installed
+- [ ] File Processing plugin configured
+- [ ] File Processing plugin tested
 
 ### Auth Plugins (Phase 2)
 
-*   \[ ] ID.me plugin installed
-*   \[ ] ID.me plugin configured
-*   \[ ] ID.me plugin tested
+- [ ] ID.me plugin installed
+- [ ] ID.me plugin configured
+- [ ] ID.me plugin tested
 
 ### Integration Plugins (Phase 3)
 
-*   \[ ] Stripe plugin installed
-*   \[ ] GitHub plugin installed
-*   \[ ] Shopify plugin installed
+- [ ] Stripe plugin installed
+- [ ] GitHub plugin installed
+- [ ] Shopify plugin installed
 
-***
+---
 
 ## Testing Strategy
 
 Each plugin must pass:
 
-1.  **Health Check**: Plugin service responds to health endpoint
-2.  **API Test**: Frontend API route successfully proxies to plugin
-3.  **Integration Test**: End-to-end test with real data
-4.  **Error Handling**: Graceful degradation if plugin unavailable
+1. **Health Check**: Plugin service responds to health endpoint
+2. **API Test**: Frontend API route successfully proxies to plugin
+3. **Integration Test**: End-to-end test with real data
+4. **Error Handling**: Graceful degradation if plugin unavailable
 
-***
+---
 
 ## Documentation Updates Required
 
 After plugin installation:
 
-*   \[ ] Update `.claude/PROGRESS.md` with completion evidence
-*   \[ ] Update `backend/README.md` with plugin list
-*   \[ ] Update `docs/PLUGIN-INVENTORY.md` with status
-*   \[ ] Create plugin-specific docs in `docs/plugins/`
-*   \[ ] Update `src/app/api/` with integration examples
-*   \[ ] Update `README.md` with plugin features
+- [ ] Update `.claude/PROGRESS.md` with completion evidence
+- [ ] Update `backend/README.md` with plugin list
+- [ ] Update `docs/PLUGIN-INVENTORY.md` with status
+- [ ] Create plugin-specific docs in `docs/plugins/`
+- [ ] Update `src/app/api/` with integration examples
+- [ ] Update `README.md` with plugin features
 
-***
+---
 
 ## Next Steps
 
-1.  Start backend services: `cd backend && nself start`
-2.  Install core plugins: `nself plugin install realtime notifications jobs file-processing`
-3.  Copy `.backend/.env.plugins.example` to `backend/.env.plugins`
-4.  Configure plugin environment variables
-5.  Restart services: `nself restart`
-6.  Test each plugin health endpoint
-7.  Wire frontend integration code
-8.  Run integration tests
-9.  Document completion in PROGRESS.md
+1. Start backend services: `cd backend && nself start`
+2. Install core plugins: `nself plugin install realtime notifications jobs file-processing`
+3. Copy `.backend/.env.plugins.example` to `backend/.env.plugins`
+4. Configure plugin environment variables
+5. Restart services: `nself restart`
+6. Test each plugin health endpoint
+7. Wire frontend integration code
+8. Run integration tests
+9. Document completion in PROGRESS.md
 
-***
+---
 
 ## Plugin Registry
 
@@ -457,7 +457,7 @@ After plugin installation:
 **Cache TTL**: 300 seconds (5 minutes)
 **Installation Dir**: `~/.nself/plugins`
 
-***
+---
 
 ## Troubleshooting
 
@@ -477,11 +477,11 @@ nself doctor              # Run diagnostics
 
 ### Plugin Health Check Fails
 
-*   Verify environment variables in `backend/.env.plugins`
-*   Check port conflicts
-*   Ensure dependent services (Redis, MinIO) are running
+- Verify environment variables in `backend/.env.plugins`
+- Check port conflicts
+- Ensure dependent services (Redis, MinIO) are running
 
-***
+---
 
 ## Success Criteria
 
